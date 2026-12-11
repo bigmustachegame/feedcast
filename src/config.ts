@@ -1,0 +1,57 @@
+import { existsSync } from "node:fs";
+import { dirname, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+
+export const REPO_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+
+// Local runs read .env. Real environment variables win (loadEnvFile does not override).
+if (existsSync(resolve(REPO_ROOT, ".env"))) process.loadEnvFile(resolve(REPO_ROOT, ".env"));
+
+const num = (name: string, dflt: number): number => {
+  const v = process.env[name];
+  return v !== undefined && v !== "" && Number.isFinite(Number(v)) ? Number(v) : dflt;
+};
+
+/** Tunables. Every one can be overridden by an environment variable (also as GitHub Actions vars). */
+export const TUNING = {
+  /** Items older than this are ignored. */
+  maxAgeHours: num("MAX_AGE_HOURS", 12),
+  /** A story needs at least this score to be published. Below it, the run publishes nothing. */
+  minScore: num("MIN_SCORE", 55),
+  secondMinScore: num("SECOND_MIN_SCORE", 75),
+  maxPerRun: num("MAX_PER_RUN", 2),
+  /** Per Turkey calendar day. */
+  maxPerDay: num("MAX_PER_DAY", 8),
+};
+
+export const GEMINI = {
+  key: process.env.GEMINI_API_KEY ?? "",
+  // `gemini-flash-latest` is Google's alias for the current Flash model. Pin a name here if you prefer.
+  model: process.env.GEMINI_MODEL || "gemini-flash-latest",
+};
+
+export const CF = {
+  accountId: process.env.CF_ACCOUNT_ID ?? "",
+  token: process.env.CF_API_TOKEN ?? "",
+  model: process.env.CF_MODEL || "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+};
+
+export const IG = {
+  // Check https://developers.facebook.com/docs/instagram-platform/changelog for the latest version.
+  apiVersion: process.env.IG_API_VERSION ?? "v27.0",
+  host: process.env.IG_GRAPH_HOST ?? ((process.env.IG_ACCESS_TOKEN ?? "").startsWith("EAA") ? "https://graph.facebook.com" : "https://graph.instagram.com"),
+  userId: process.env.IG_USER_ID ?? "",
+  token: process.env.IG_ACCESS_TOKEN ?? "",
+};
+
+export const GITHUB = {
+  mediaRepo: process.env.MEDIA_REPO ?? "",
+  mediaRepoToken: process.env.MEDIA_REPO_TOKEN ?? "",
+  mediaRepoDeployKey: process.env.MEDIA_REPO_DEPLOY_KEY ?? "",
+  mediaBranch: "main",
+  mediaUrlStyle: (process.env.MEDIA_URL_STYLE ?? "jsdelivr") as "raw" | "jsdelivr",
+};
+
+export const CAPTION_MAX = 2200;
+/** Instagram allows at most 5 hashtags per post (since Dec 2025). */
+export const HASHTAG_LIMIT = 5;

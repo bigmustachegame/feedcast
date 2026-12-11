@@ -1,0 +1,15 @@
+{
+  "name": "Transfer Hattı",
+  "handle": "@yourhandle",
+  "tagline": "Transfer haberleri, Türkçe ve kaynaklı",
+  "accent": "#FFD400",
+  "background": "#0A0A0E",
+  "tagLabels": {
+    "breaking": "SON DAKİKA",
+    "official": "RESMİ",
+    "hereWeGo": "HERE WE GO",
+    "transfer": "TRANSFER",
+    "rumour": "İDDİA",
+    "news": "GÜNDEM"
+  }
+}

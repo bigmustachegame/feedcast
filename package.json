@@ -1,0 +1,24 @@
+{
+  "name": "futbolpage",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "run:once": "tsx scripts/run.ts",
+    "dry": "tsx scripts/run.ts --dry-run --mock-llm",
+    "feeds:check": "tsx scripts/feeds-check.ts",
+    "test": "tsx --test test/*.test.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@resvg/resvg-js": "^2.6.2",
+    "fast-xml-parser": "^5.12.1",
+    "satori": "^0.64.3",
+    "sharp": "^0.35.6",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  }
+}

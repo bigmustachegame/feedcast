@@ -1,0 +1,76 @@
+# News run: feeds -> score/dedupe -> Turkish card (Gemini, Workers AI fallback) -> render -> Instagram -> commit state/.
+# Cost: $0. On a PUBLIC repo Actions minutes are unlimited. A run takes about 1-2 minutes
+# (npm ci with cache ~20 s, no browser, one or two cards). On a private repo budget ~8 runs/day * 2 min * 30 = ~500 min/month of the 2000 free.
+name: news-run
+
+on:
+  schedule:
+    # Every 2 hours from 07:00 to 21:00 Turkey time (UTC+3) = 04:00 to 18:00 UTC, 8 runs a day.
+    # Minute 7 instead of 0: the top of the hour is when scheduled runs queue the longest.
+    # Scheduled runs can start late under load, which is fine for news.
+    - cron: "7 4-18/2 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Dry run: write cards but send nothing to Instagram, push nothing."
+        required: false
+        type: boolean
+        default: false
+      max:
+        description: "Max stories this run (empty = MAX_PER_RUN, default 2)."
+        required: false
+        type: string
+
+# Never two runs at once: they share state/ and the media repo.
+concurrency:
+  group: news-run
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      IG_USER_ID: ${{ secrets.IG_USER_ID }}
+      IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+      MEDIA_REPO: ${{ vars.MEDIA_REPO }}
+      MEDIA_REPO_DEPLOY_KEY: ${{ secrets.MEDIA_REPO_DEPLOY_KEY }}
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+      CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+      # Optional tuning (repository variables). Empty = built-in default.
+      MIN_SCORE: ${{ vars.MIN_SCORE }}
+      SECOND_MIN_SCORE: ${{ vars.SECOND_MIN_SCORE }}
+      MAX_PER_RUN: ${{ vars.MAX_PER_RUN }}
+      MAX_PER_DAY: ${{ vars.MAX_PER_DAY }}
+      MAX_AGE_HOURS: ${{ vars.MAX_AGE_HOURS }}
+      GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+      DRY_INPUT: ${{ inputs.dry_run }}
+      MAX_INPUT: ${{ inputs.max }}
+    steps:
+      # Keep the default credentials: the run pushes state/ back to this branch.
+      # Full history so the state push can rebase onto commits that landed during the run.
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Typecheck and test
+        run: npm run typecheck && npm test
+
+      - name: Run pipeline
+        run: |
+          args=(--commit)
+          if [ "$DRY_INPUT" = "true" ]; then args=(--dry-run); fi
+          if [ -n "$MAX_INPUT" ]; then args+=(--max "$MAX_INPUT"); fi
+          npx tsx scripts/run.ts "${args[@]}"

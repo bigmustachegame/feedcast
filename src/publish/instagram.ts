@@ -1,0 +1,175 @@
+// Instagram content publishing for single-image posts. Host is graph.facebook.com (system-user token) or
+// graph.instagram.com (Instagram Login token), picked in config.ts.
+//   image: container (image_url, caption) -> poll status_code -> media_publish
+// Docs: https://developers.facebook.com/docs/instagram-platform/content-publishing
+// Every call goes through graphRequest, so --dry-run prints the exact request and sends nothing.
+
+import { IG } from "../config.js";
+import { GraphError, graphRequest, sleep, type Logger } from "./http.js";
+
+export interface IgContext {
+  dryRun: boolean;
+  log: Logger;
+  /** Poll interval for status_code. */
+  pollMs?: number;
+  /** Max time to wait for one container to reach FINISHED. */
+  pollTimeoutMs?: number;
+}
+
+export interface PublishResult {
+  containerId: string;
+  mediaId: string;
+  permalink: string;
+}
+
+const RATE_LIMIT_CODES = new Set([4, 17, 32, 613]);
+
+/** media_publish is not idempotent. Only retry when Graph says the call was rejected before processing. */
+function publishShouldRetry(err: unknown): boolean {
+  return err instanceof GraphError && (err.status === 429 || (err.code !== undefined && RATE_LIMIT_CODES.has(err.code)));
+}
+
+const base = () => `${IG.host}/${IG.apiVersion}`;
+/** Placeholder in dry-run so printed URLs stay readable without credentials. */
+const userId = () => IG.userId || "IG_USER_ID";
+
+export function requireCreds(ctx: Pick<IgContext, "dryRun">): void {
+  if (ctx.dryRun) return;
+  if (!IG.userId || !IG.token) throw new Error("IG_USER_ID and IG_ACCESS_TOKEN must be set");
+}
+
+/** Synthetic responses so a dry run can walk the whole flow without network. */
+let dryCounter = 0;
+function dryReply(label: string): unknown {
+  dryCounter++;
+  switch (label) {
+    case "publish-limit":
+      return { data: [{ quota_usage: 0, config: { quota_total: 50, quota_duration: 86400 } }] };
+    case "poll-status":
+      return { status_code: "FINISHED" };
+    case "media-publish":
+      return { id: `DRY_MEDIA_${dryCounter}` };
+    case "permalink":
+      return { permalink: "https://www.instagram.com/p/DRY_RUN/" };
+    default:
+      return { id: `DRY_CONTAINER_${dryCounter}` };
+  }
+}
+
+/** Fails before publishing if the account has used up its API publishing quota (50 posts / 24 h). */
+export async function checkPublishingQuota(ctx: IgContext): Promise<void> {
+  requireCreds(ctx);
+  const url = `${base()}/${userId()}/content_publishing_limit?fields=quota_usage,config`;
+  const res = await graphRequest<{ data: { quota_usage: number; config: { quota_total: number; quota_duration: number } }[] }>(
+    { method: "GET", url, token: IG.token, label: "publish-limit" },
+    { dryRun: ctx.dryRun, dryReply, log: ctx.log },
+  );
+  const q = res.data?.[0];
+  if (!q) throw new Error("content_publishing_limit returned no data");
+  ctx.log.info(`publishing quota: ${q.quota_usage}/${q.config.quota_total} in last ${q.config.quota_duration}s`);
+  if (q.quota_usage >= q.config.quota_total) {
+    throw new Error(`Publishing quota reached (${q.quota_usage}/${q.config.quota_total}). Try again later.`);
+  }
+}
+
+export interface RecentMedia {
+  id: string;
+  caption?: string;
+  timestamp: string;
+  permalink: string;
+}
+
+/** Last 10 posts of the account. Used to find out whether a stuck publish actually went live. */
+export async function listRecentMedia(ctx: IgContext & { mockMedia?: RecentMedia[] }): Promise<RecentMedia[]> {
+  requireCreds(ctx);
+  const res = await graphRequest<{ data: RecentMedia[] }>(
+    {
+      method: "GET",
+      url: `${base()}/${userId()}/media?fields=id,caption,timestamp,permalink&limit=10`,
+      token: IG.token,
+      label: "list-media",
+    },
+    {
+      dryRun: ctx.dryRun,
+      dryReply: (label) => (label === "list-media" ? { data: ctx.mockMedia ?? [] } : dryReply(label)),
+      log: ctx.log,
+    },
+  );
+  return res.data ?? [];
+}
+
+async function createContainer(ctx: IgContext, form: Record<string, string>, label: string): Promise<string> {
+  const res = await graphRequest<{ id: string }>(
+    { method: "POST", url: `${base()}/${userId()}/media`, form: { ...form }, token: IG.token, label },
+    { dryRun: ctx.dryRun, dryReply, log: ctx.log },
+  );
+  return res.id;
+}
+
+/** Polls status_code until FINISHED. Throws on ERROR, EXPIRED, or PUBLISHED. */
+async function waitUntilFinished(ctx: IgContext, containerId: string): Promise<void> {
+  if (ctx.dryRun) {
+    await graphRequest(
+      { method: "GET", url: `${base()}/${containerId}?fields=status_code`, token: IG.token, label: "poll-status" },
+      { dryRun: true, dryReply, log: ctx.log },
+    );
+    return;
+  }
+  const interval = ctx.pollMs ?? 5_000;
+  const deadline = Date.now() + (ctx.pollTimeoutMs ?? 300_000);
+  for (;;) {
+    const res = await graphRequest<{ status_code: string; status?: string }>(
+      { method: "GET", url: `${base()}/${containerId}?fields=status_code,status`, token: IG.token, label: "poll-status" },
+      { dryRun: false, dryReply, log: ctx.log },
+    );
+    if (res.status_code === "FINISHED") return;
+    if (res.status_code === "PUBLISHED") throw new Error(`container ${containerId} is already PUBLISHED`);
+    if (res.status_code === "ERROR" || res.status_code === "EXPIRED") {
+      throw new Error(`container ${containerId} status ${res.status_code}: ${res.status ?? "no detail"}`);
+    }
+    if (Date.now() > deadline) throw new Error(`container ${containerId} still ${res.status_code} after timeout`);
+    await sleep(interval);
+  }
+}
+
+/** Non-fatal: the post is already live once media_publish succeeds, so a lookup failure must not lose the record. */
+async function fetchPermalink(ctx: IgContext, mediaId: string): Promise<string> {
+  try {
+    const res = await graphRequest<{ permalink: string }>(
+      { method: "GET", url: `${base()}/${mediaId}?fields=permalink`, token: IG.token, label: "permalink" },
+      { dryRun: ctx.dryRun, dryReply, log: ctx.log },
+    );
+    return res.permalink;
+  } catch (err) {
+    ctx.log.warn(`permalink lookup failed for ${mediaId} (post is live): ${(err as Error).message}`);
+    return "unknown";
+  }
+}
+
+export interface ImageInput {
+  caption: string;
+  /** Public JPEG URL (1080x1350 for 4:5). */
+  imageUrl: string;
+  /** Called right before media_publish, so the caller can persist a "may be live" marker. */
+  beforePublish: () => void;
+}
+
+export async function publishImage(ctx: IgContext, input: ImageInput): Promise<PublishResult> {
+  requireCreds(ctx);
+  const container = await createContainer(ctx, { image_url: input.imageUrl, caption: input.caption }, "create-image-container");
+  await waitUntilFinished(ctx, container);
+  input.beforePublish();
+  const res = await graphRequest<{ id: string }>(
+    {
+      method: "POST",
+      url: `${base()}/${userId()}/media_publish`,
+      form: { creation_id: container },
+      token: IG.token,
+      label: "media-publish",
+      shouldRetry: publishShouldRetry,
+    },
+    { dryRun: ctx.dryRun, dryReply, log: ctx.log },
+  );
+  const permalink = await fetchPermalink(ctx, res.id);
+  return { containerId: container, mediaId: res.id, permalink };
+}
