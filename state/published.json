@@ -565,7 +565,12 @@
     },
     "mediaId": "18112421525104721",
     "permalink": "https://www.instagram.com/p/Dg3UeJbDLfa/",
-    "publishedAt": "2026-12-12T21:56:39.186Z"
+    "publishedAt": "2026-12-12T21:56:39.186Z",
+    "threads": {
+      "at": "2026-12-12T22:20:59.739Z",
+      "skipped": true,
+      "error": "skipped: bad post, deleted from Instagram"
+    }
   },
   {
     "id": "20261212-a66c56",

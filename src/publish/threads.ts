@@ -26,6 +26,8 @@ export interface ThreadsOutcome {
   id?: string;
   permalink?: string;
   error?: string;
+  /** Set by hand to keep a record out of the Threads backfill. */
+  skipped?: boolean;
 }
 
 const base = () => `${THREADS.host}/${THREADS.apiVersion}`;

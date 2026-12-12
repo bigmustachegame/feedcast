@@ -14,7 +14,7 @@ const TELL_US = /\s*Tell us in the comments and follow for every transfer update
  */
 export function pendingBackfill(records: PublishedStory[]): PublishedStory[] {
   return records
-    .filter((r) => !r.threads?.id)
+    .filter((r) => !r.threads?.id && !r.threads?.skipped)
     .sort((a, b) => Date.parse(a.publishedAt) - Date.parse(b.publishedAt) || a.id.localeCompare(b.id));
 }
 

@@ -89,5 +89,5 @@ export interface PublishedStory {
   caption: string;
   photo?: { author: string; license: string; pageUrl: string };
   /** Cross-post to Threads. Absent = not attempted (no credentials). A failure never affects the Instagram record. */
-  threads?: { at: string; id?: string; permalink?: string; error?: string };
+  threads?: { at: string; id?: string; permalink?: string; error?: string; skipped?: boolean };
 }
