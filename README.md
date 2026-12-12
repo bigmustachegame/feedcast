@@ -15,12 +15,13 @@ feeds (19) -> filter -> cluster -> score -> dedupe -> pick 1-2 -> LLM card -> ph
 | Step | Module | What happens |
 |---|---|---|
 | Ingest | `src/ingest/rss.ts`, `feeds.ts` | RSS/Atom only (no X/Twitter, no scraping, no paid APIs). Parsed with fast-xml-parser, Google News run sequentially with one 429 retry. A dead feed never stops a run. |
-| Filter | `src/ingest/filter.ts` | Drops betting/gambling/odds/casino/sponsor-promo items (title, snippet **and** publisher name), junk formats (live blogs, line-ups, ratings, quizzes), other sports, scraper/foreign-script publishers that Google News mixes in, items older than 8 h. |
+| Filter | `src/ingest/filter.ts` | Drops betting/gambling/odds/casino/sponsor-promo items (title, snippet **and** publisher name), content-free items (squad lists, line-ups, starting XI, team news, live blogs, ratings, previews, quizzes, how-to-watch), other sports, scraper/foreign-script publishers that Google News mixes in, items older than 8 h. |
+| Article text | `src/ingest/article.ts` | For the story being written, the article page is fetched (direct publisher links only; Google News redirects, YouTube and video pages are not) and its main text (JSON-LD `articleBody`, else `<article>`/`<p>`, boilerplate stripped, max 4,000 chars, 8 s timeout) joins the SOURCE block. Any failure falls back to the snippet. A story whose sources add fewer than 6 words beyond the lead headline is skipped before the LLM is called. |
 | Cluster | `src/ingest/cluster.ts` | Same story from several outlets becomes one story. Greedy against the cluster lead (no chaining), needs shared distinctive words (names), not just a shared club. |
 | Score | `src/ingest/score.ts`, `data/lexicon.ts` | Official +35, agreed/medical +22, injury +14, coach change +14, bid/interest +10, elite club +16 (major +8), star name +12, Fabrizio Romano +20 (other known reporters +8), fee >= 20M/50M, source trust, extra outlets, freshness (<1h +12). A bare match report gets -8, stories with no news signal -15. Keyword rules are scored per item (best item counts) so words from unrelated items of a cluster cannot add up. |
 | Dedupe | `src/ingest/select.ts`, `state/seen.json`, `state/published.json` | Item hash seen before = skip. A new story that matches a story published in the last 72 h (even re-worded, even by other outlets) = skip. Daily cap per UTC calendar day. |
 | Write | `src/write/*` | Gemini Flash (free tier) first, Cloudflare Workers AI llama-3.3-70b as fallback, `--mock-llm` for local tests. Strict JSON, validated, one retry with the validator's complaints. |
-| Photo | `src/photo/*` | Wikimedia Commons only, CC BY / CC BY-SA / CC0 / public domain, author required for CC BY. Person's own Commons category first, then a name-checked search. Only used when the headline names that person (surname). |
+| Photo | `src/photo/*` | Wikimedia Commons only, CC BY / CC BY-SA / CC0 / public domain, author required for CC BY. Person's own Commons category first, then a name-checked search. **Every post needs a photo**: if no suitable one exists the story is skipped and the next one is tried (the typographic card renderer is kept for previews only and refuses to render a post). Only used when the headline names that person (surname); a surname-only subject is looked up under the full name the source writes for them. Name-search results must also look like football photos (football words, not before 2000). |
 | Render | `src/render/card.ts` | satori + resvg + sharp, 1080x1350 JPEG, about 1 s per card, no browser. |
 | Publish | `src/publish/*` | Image goes to a separate public media repo (jsDelivr URL, raw.githubusercontent fallback), then Graph API container, poll, `media_publish`. Crash recovery via `state/inflight.json`. |
 | State | `src/state/*` | JSON files in `state/`, committed after each run with rebase + retry (5 attempts). |
@@ -44,9 +45,11 @@ The prompt (`src/write/prompt.ts`) teaches this with examples, and `src/write/st
 
 The model returns `headline`, `summary`, `question`, `tag`, `subject_person`, `subject_club`. It does **not** write hashtags or the caption. Output is checked in code (`src/write/validate.ts`, `ground.ts`):
 
-- headline <= 70 chars, summary 1-2 sentences <= 240, one question <= 80 chars, English
+- headline <= 70 chars, summary 1-2 sentences <= 240, one question <= 80 chars, English (checked on lower-case words only, so names like "Bayern München" cannot trip it)
+- the **summary must add facts**: more than 60% of its content words in the headline, or fewer than 4 new ones, is rejected. A what-was-said story must carry one exact quote
+- **every quote** (text in quotation marks) must be word for word in the source (article text included), max 160 chars
 - **every number** in the generated text must appear in the source
-- **every capitalised name** (including the first word of the headline) must appear in the source
+- **every capitalised name**, including the first word of each sentence and each part of a multi-word name, must appear in the source unless it is a common English word ("The", "According" ...). `subject_person` must be written exactly like that in the source and match the person in the headline
 - no betting content (same filter as ingest)
 - `subject_person` must appear in the source before it is used to look up a photo
 - tags are policed against the source: `OFFICIAL` needs a real announcement in one source item ("officially announced", "OFFICIAL:", "completes signing"), `TRANSFER` needs advanced-deal wording (agreed, medical, personal terms, close to signing), `INJURY` needs injury wording, `MATCH` needs a result. Otherwise the tag is downgraded (never upgraded): official -> transfer -> report, injury/match -> news. Tags: TRANSFER, OFFICIAL, REPORT (interest, bids, talks, claims), INJURY, MATCH, NEWS.
@@ -127,7 +130,7 @@ npm test && npm run typecheck
 
 `--dry-run` uses real feeds and real Wikimedia, prints each Instagram request instead of sending it, and keeps its state in `.dryrun/` (seeded from `state/`), so a second dry run shows the dedupe. `--reset-dry` forgets it. Cards land in `out/<date>-<id>/card.jpg` with a `post.json` explaining the decision. `--mock-llm` builds the card from the source headline and snippet (it does not rewrite hype, so clickbait source headlines fail the validator and are skipped); it exists to test the plumbing and layout, not wording. For a dry run with more cards, lower the bar: `SECOND_MIN_SCORE=60 npx tsx scripts/run.ts --dry-run --mock-llm --reset-dry --max 8`.
 
-Other flags: `--max N`, `--min-score N`, `--no-photos`, `--commit` (what the workflow uses).
+Other flags: `--max N`, `--min-score N`, `--commit` (what the workflow uses).
 
 ## State and recovery
 

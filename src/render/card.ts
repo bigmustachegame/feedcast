@@ -25,8 +25,10 @@ export interface CardInput {
   summary: string;
   /** "Source: Football365 · Fabrizio Romano" */
   sourceLine: string;
-  /** Local photo path. Absent = typographic card. */
+  /** Local photo path. Published posts always have one; without it only a preview (allowTypographic) can render. */
   photoPath?: string;
+  /** Preview and design tests only. The pipeline never sets this: a post without a photo is not published. */
+  allowTypographic?: boolean;
   /** "Photo: <author>, <license>, Wikimedia Commons" */
   photoCredit?: string;
   club?: Club;
@@ -209,6 +211,7 @@ export function buildTree(c: CardInput, photoUri?: string): El {
 }
 
 export async function renderCard(c: CardInput): Promise<Buffer> {
+  if (!c.photoPath && !c.allowTypographic) throw new Error("renderCard: every post needs a photo (typographic cards are previews only)");
   const photoUri = c.photoPath ? await photoDataUri(c.photoPath) : undefined;
   const svg = await satori(buildTree(c, photoUri) as never, { width: W, height: H, fonts: fonts() });
   const png = new Resvg(svg, { fitTo: { mode: "width", value: W } }).render().asPng();

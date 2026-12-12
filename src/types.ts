@@ -17,6 +17,8 @@ export interface RawItem {
   /** 0-10, how much we trust the feed for factual transfer news. */
   trust: number;
   kind: "rss" | "gnews" | "youtube";
+  /** Main article text (max ~4000 chars), fetched for the story being written (see ingest/article.ts). */
+  body?: string;
 }
 
 /**

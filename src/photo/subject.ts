@@ -20,7 +20,7 @@ const STOP = new Set(
   ].map(fold),
 );
 
-const isNameWord = (w: string) => {
+export const isNameWord = (w: string) => {
   const f = fold(w).replace(/[^a-z]/g, "");
   return f.length >= 2 && !NOISE.has(f) && !STOP.has(f);
 };
@@ -40,4 +40,19 @@ export function guessPerson(text: string): string | null {
     }
   }
   return null;
+}
+
+/**
+ * A surname-only subject ("Haaland") expanded to the full name the SOURCE writes in front of it ("Erling Haaland").
+ * Returns null when the source never writes one, or writes two different ones (ambiguous): then no photo is looked up.
+ */
+export function expandName(person: string, corpus: string): string | null {
+  const parts = person.trim().split(/\s+/);
+  if (parts.length !== 1) return person.trim();
+  const surname = parts[0].replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const found = new Set<string>();
+  for (const m of corpus.matchAll(new RegExp(`(\\p{Lu}[\\p{L}'’-]+) (${surname})(?![\\p{L}])`, "gu"))) {
+    if (isNameWord(m[1]) && fold(m[1]) !== fold(parts[0])) found.add(`${m[1]} ${m[2]}`);
+  }
+  return found.size === 1 ? [...found][0] : null;
 }

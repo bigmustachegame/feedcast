@@ -1,7 +1,9 @@
 import { resolve } from "node:path";
 import type { Card, PhotoCredit, Story } from "../types.js";
 import { fold } from "../util/text.js";
+import { sourceBlock } from "../write/prompt.js";
 import { downloadPhoto, findPersonPhoto } from "./commons.js";
+import { expandName } from "./subject.js";
 
 /** The photo may only show someone the headline names: the person's surname must be in the headline. */
 export function headlineNames(headline: string, person: string): boolean {
@@ -18,7 +20,12 @@ export function headlineNames(headline: string, person: string): boolean {
  */
 export async function choosePhoto(card: Card, story: Story, outDir: string, log: (m: string) => void): Promise<PhotoCredit | undefined> {
   const tries: { name: string; strict: boolean }[] = [];
-  if (card.subjectPerson && headlineNames(card.headline, card.subjectPerson)) tries.push({ name: card.subjectPerson, strict: false });
+  if (card.subjectPerson && headlineNames(card.headline, card.subjectPerson)) {
+    // A surname-only subject is looked up under the full name the source itself writes ("Haaland" -> "Erling Haaland").
+    const full = expandName(card.subjectPerson, sourceBlock(story));
+    if (full) tries.push({ name: full, strict: false });
+    else log(`  photo: "${card.subjectPerson}" has no full name in the source`);
+  }
   for (const t of tries.slice(0, 2)) {
     try {
       const cand = await findPersonPhoto(t.name, fetch, { categoryOnly: t.strict });

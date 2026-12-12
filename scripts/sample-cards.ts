@@ -20,7 +20,7 @@ const cases = [
 ];
 for (const c of cases) {
   const photo = c.photo ? await downloadPhoto(c.photo, resolve(out, `${c.name}.src.jpg`), c.name) : undefined;
-  const jpg = await renderCard({ tag: c.tag, headline: c.headline, summary: c.summary, sourceLine: c.source, photoPath: photo?.localPath, photoCredit: photo?.creditLine, club: c.club, highlight: c.highlight, brand });
+  const jpg = await renderCard({ tag: c.tag, headline: c.headline, summary: c.summary, sourceLine: c.source, photoPath: photo?.localPath, photoCredit: photo?.creditLine, club: c.club, highlight: c.highlight, allowTypographic: true, brand });
   writeFileSync(resolve(out, `${c.name}.jpg`), jpg);
   console.log(c.name, jpg.length, photo?.creditLine ?? "(typographic)");
 }

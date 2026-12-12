@@ -57,3 +57,10 @@ test("looksEnglish", () => {
   assert.equal(looksEnglish("Arsenal have agreed a fee with the club for the player."), true);
   assert.equal(looksEnglish("Galatasaray yönetimi teknik direktörle yeni sözleşme için anlaştı."), false);
 });
+
+test("a post without a photo cannot be rendered (typographic is preview-only)", async () => {
+  const { renderCard, loadBrand } = await import("../src/render/card.js");
+  const base = { tag: "report" as const, headline: "Real Madrid interested in Haaland", summary: "Real Madrid have made contact, Sky Sports reports.", sourceLine: "Source: Sky Sports", brand: loadBrand() };
+  await assert.rejects(renderCard(base), /needs a photo/);
+  assert.ok((await renderCard({ ...base, allowTypographic: true })).length > 10_000);
+});

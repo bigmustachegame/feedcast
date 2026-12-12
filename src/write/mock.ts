@@ -3,11 +3,13 @@
 // fails the same validator the real model faces, and the story is skipped.
 
 import { CLUBS } from "../data/lexicon.js";
-import { guessPerson } from "../photo/subject.js";
+import { expandName, guessPerson, isNameWord } from "../photo/subject.js";
+import { sourceBlock } from "./prompt.js";
 import { findClubs } from "../ingest/score.js";
 import type { Story, TagKind } from "../types.js";
 import { truncate } from "../util/text.js";
-import type { Provider } from "./providers.js";
+import { quotedPassages, summaryNewInfoIssues, toneIssues } from "./style.js";
+import { ProviderError, type Provider } from "./providers.js";
 
 export const MOCK_PROVIDER_NAME = "mock";
 const DASH = /[—–]/;
@@ -41,19 +43,39 @@ export function mockProvider(story: Story): Provider {
       const clubId = findClubs(lead.title)[0] ?? story.clubs[0];
       const clubName = CLUBS.find((c) => c.id === clubId)?.name ?? null;
       const headline = plainHeadline(lead.title);
-      // Whole sentences only (never cut mid-sentence): the first two that fit in 220 characters.
-      let snippet = "";
-      for (const sent of lead.summary.split(/(?<=[.!?])\s+/).slice(0, 2)) {
-        if (!/[.!?]$/.test(sent) || /\.\.\.$/.test(sent) || (snippet + " " + sent).trim().length > 220) break;
-        snippet = `${snippet} ${sent}`.trim();
+      // The summary must add facts the headline lacks, so it is built from article sentences (or snippets) that do.
+      // When there are none, the mock gives up: it never repeats the headline.
+      const texts = [lead.body, ...story.items.map((i) => i.body), lead.summary, ...story.items.map((i) => i.summary)].filter((t): t is string => !!t);
+      const attribution = [...story.items.map((i) => i.source), ...(story.reporter ? [story.reporter] : [])];
+      // A surname in the headline whose full name the source writes elsewhere ("Jesus" -> "Gabriel Jesus") is the subject too.
+      const person =
+        guessPerson(lead.title) ??
+        lead.title
+          .split(/[^\p{L}'’-]+/u)
+          .filter((w) => /^\p{Lu}/u.test(w) && isNameWord(w))
+          .find((w) => expandName(w, sourceBlock(story))) ??
+        null;
+      const quote = /\b(says?|said|admits?|insists?|explains?|believes?|hopes?|warns?|responds?|reacts?|reveals?|claims?)\b/i.test(lead.title)
+        ? texts.flatMap((t) => quotedPassages(t)).find((q) => q.length <= 160 && q.split(/\s+/).length >= 6 && !/["“”]/.test(q))
+        : undefined;
+      const sentences = texts
+        .flatMap((t) => t.split(/(?<=[.!?])\s+/))
+        .map((x) => x.replace(/\s+/g, " ").trim())
+        .filter((x) => x.length >= 40 && x.length <= 200 && /[.!?]$/.test(x) && !/\.\.\.$/.test(x) && !/["“”]/.test(x) && !toneIssues("summary", x).length);
+      let summary = quote ? `${person?.split(" ").pop() ?? lead.source} said: "${quote}"` : "";
+      for (const sent of sentences) {
+        if (summary.length > 120) break;
+        if (summaryNewInfoIssues(headline, sent, attribution).length && summary === "") continue;
+        const next = `${summary} ${sent}`.trim();
+        if (next.length <= 220) summary = next;
       }
-      const summary = snippet.length >= 40 && !DASH.test(snippet) ? snippet : `${headline}, according to ${lead.source}.`;
+      if (!summary || summaryNewInfoIssues(headline, summary, attribution).length) throw new ProviderError("mock: the sources hold nothing beyond the headline");
       return {
         headline,
         summary,
         question: QUESTIONS[story.tagHint](clubName),
         tag: story.tagHint,
-        subject_person: guessPerson(lead.title),
+        subject_person: person,
         subject_club: clubName,
       };
     },

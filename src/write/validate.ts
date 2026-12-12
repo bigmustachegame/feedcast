@@ -1,12 +1,12 @@
 import { z } from "zod";
 import { OFFICIAL_RE, SCORE_RULES } from "../data/lexicon.js";
-import { containsBetting } from "../ingest/filter.js";
+import { containsBetting, isJunk } from "../ingest/filter.js";
 import type { Card, Story, TagKind } from "../types.js";
 import { fold, sigTokens } from "../util/text.js";
 import { buildHashtags } from "./caption.js";
 import { groundingIssues } from "./ground.js";
 import { sourceBlock } from "./prompt.js";
-import { headlineIssues, looksEnglish, questionIssues, toneIssues } from "./style.js";
+import { headlineIssues, looksEnglish, questionIssues, quoteIssues, quoteRequiredIssues, summaryNewInfoIssues, toneIssues } from "./style.js";
 
 export const HEADLINE_MAX = 70;
 export const SUMMARY_MAX = 240;
@@ -49,6 +49,26 @@ export function tagFor(requested: TagKind, story: Story): TagKind {
   return (FALLBACK[requested] ?? []).find(supported) ?? "news";
 }
 
+/**
+ * The person in the headline must be the person in subject_person. If the headline puts a first name in front of the
+ * subject's surname and the source writes that full name ("Gabriel Jesus"), subject_person must carry it too.
+ */
+export function personHeadlineIssues(headline: string, person: string, corpus: string): string[] {
+  const parts = fold(person).split(/[^a-z0-9]+/).filter(Boolean);
+  const surname = parts[parts.length - 1];
+  if (!surname) return [];
+  const words = headline.split(/\s+/).map((w) => w.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, ""));
+  const out: string[] = [];
+  words.forEach((w, i) => {
+    if (fold(w).replace(/'s$/, "") !== surname || i === 0) return;
+    const prev = words[i - 1];
+    const pf = fold(prev);
+    if (!/^\p{Lu}/u.test(prev) || parts.includes(pf)) return;
+    if (new RegExp(`(^|[^a-z0-9])${pf} ${surname}($|[^a-z0-9])`).test(fold(corpus))) out.push(`the headline says "${prev} ${w}" but subject_person is "${person}", make them the same person`);
+  });
+  return out;
+}
+
 const sentences = (s: string) => s.split(/(?<=[.!?…])\s+/).filter((x) => x.trim().length > 1);
 
 export interface Validated {
@@ -78,6 +98,10 @@ export function validateCard(raw: unknown, story: Story, opts: { skipOriginality
   if (summary.length > SUMMARY_MAX) issues.push(`summary is ${summary.length} characters, the maximum is ${SUMMARY_MAX}`);
   if (sentences(summary).length > 2) issues.push("summary must be at most 2 sentences");
   issues.push(...toneIssues("summary", summary));
+  const attribution = [...story.items.map((i) => i.source), ...(story.reporter ? [story.reporter] : [])];
+  issues.push(...summaryNewInfoIssues(headline, summary, attribution));
+  issues.push(...quoteIssues("headline", headline, corpus), ...quoteIssues("summary", summary, corpus), ...quoteIssues("question", question, corpus));
+  issues.push(...quoteRequiredIssues(headline, summary, corpus));
   issues.push(...questionIssues(question));
 
   if (containsBetting(`${headline} ${summary} ${question}`)) issues.push("betting or sponsor content is not allowed");
@@ -91,10 +115,17 @@ export function validateCard(raw: unknown, story: Story, opts: { skipOriginality
     }
   }
 
-  // The named subject must come from the source (guards against hallucinated photo subjects).
-  const sub = (v: string | null | undefined) => (v && v.trim() && fold(corpus).includes(fold(v.trim())) ? v.trim() : null);
-  const subjectPerson = sub(c.subject_person);
-  const subjectClub = sub(c.subject_club);
+  // A card whose point is a list/line-up/preview the source does not give carries no news.
+  if (isJunk(headline)) issues.push("the headline announces a squad, line-up, live blog, preview or other content-free item, pick a story with a real fact");
+
+  // The named subject must be written in the source exactly like this (guards against hallucinated photo subjects).
+  const inSource = (v: string) => new RegExp(`(^|[^a-z0-9])${fold(v.trim()).replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}($|[^a-z0-9])`).test(fold(corpus));
+  const personRaw = c.subject_person?.trim() || null;
+  if (personRaw && !inSource(personRaw)) issues.push(`subject_person "${personRaw}" is not written like that in the source, use the exact spelling from the source or null`);
+  if (personRaw) issues.push(...personHeadlineIssues(headline, personRaw, corpus));
+  const clubRaw = c.subject_club?.trim() || null;
+  const subjectPerson = personRaw && inSource(personRaw) ? personRaw : null;
+  const subjectClub = clubRaw && inSource(clubRaw) ? clubRaw : null;
 
   const uniq = [...new Set(issues)];
   if (uniq.length) return { issues: uniq };

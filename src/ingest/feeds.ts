@@ -18,7 +18,7 @@ const gn = (q: string): string => `https://news.google.com/rss/search?q=${encode
 /**
  * Feeds verified with curl on 2026-12-12 (HTTP 200, fresh items). See README "Feeds".
  * Google News RSS: `when:1d` limits to the last day. Items carry the headline and the real publisher
- * (<source>), no snippet and a redirect link (we never fetch article bodies).
+ * (<source>), no snippet and a redirect link that is not fetched (see ingest/article.ts for direct links).
  */
 export const FEEDS: FeedDef[] = [
   // Google News: Fabrizio Romano is quoted by many outlets, so this catches his scoops second-hand.

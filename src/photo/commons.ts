@@ -30,7 +30,7 @@ export interface Candidate {
 
 const ALLOWED_LICENSE = /^(CC[- ]BY(-SA)?[- ]\d(\.\d)?(\s[a-z]{2,3})?|CC[- ]?0([- ]1\.0)?|Public domain|PD-(?!.*logo).*)$/i;
 const BAD_LICENSE = /\b(NC|ND|fair use|GFDL|non-?commercial|no[- ]derivs?)\b/i;
-const BAD_TITLE = /\b(logo|crest|badge|escudo|emblem|flag|bandera|kit|jersey|shirt|signature|autograph|poster|banner|coat of arms|stamp|caricature|cartoon|drawing|illustration|wallpaper|statue|graffiti|mural|ticket|map|fan ?art)\b/i;
+const BAD_TITLE = /\b(logo|crest|badge|escudo|emblem|flag|bandera|kit|jersey|shirt|signature|autograph|poster|banner|coat of arms|stamp|caricature|cartoon|drawing|illustration|wallpaper|statue|graffiti|mural|ticket|map|fan ?art|portret|painting|schilderij|engraving|etching|lithograph|woodcut|print|oil on|museum|rijksmuseum|admiral|statue|bust|monument|memorial)\b/i;
 
 export function licenseOk(shortName: string | undefined): boolean {
   const s = (shortName ?? "").trim();
@@ -107,6 +107,18 @@ export function rankCandidate(c: Candidate): number {
   return s;
 }
 
+const FOOTBALL_CONTEXT = /\b(football|footballer|soccer|fc|cf|club|match|cup|league|uefa|fifa|stadium|training|national team|world cup|euro|friendly|champions|usmnt|international|premier|bundesliga|la liga|serie a|ligue)\b/i;
+
+/**
+ * Name-search results are fuzzy ("De Winter" finds an 1800s admiral and a Dutch novelist). A photo of a footballer is recent AND
+ * its title or description says football: reject a known year before 2000, and always demand football words.
+ */
+export function plausibleFootballPhoto(c: Pick<Candidate, "title" | "description" | "date">): boolean {
+  const y = /\b(19\d\d|20\d\d)\b/.exec(c.date ?? "") ?? /\b(19\d\d|20\d\d)\b/.exec(c.title);
+  if (y && Number(y[1]) < 2000) return false;
+  return FOOTBALL_CONTEXT.test(`${c.title} ${c.description}`);
+}
+
 /**
  * A news card crops the photo to a wide band behind a big headline, so a distant action shot leaves the player as a speck.
  * Accept only portrait-oriented files or ones a Commons editor cropped to the person ("(cropped)", "portrait").
@@ -156,7 +168,7 @@ export async function findPersonPhoto(name: string, f: Fetch = fetch, opts: { ca
     const pages = await query({ generator: "search", gsrsearch: `"${clean}" filetype:bitmap`, gsrnamespace: "6", gsrlimit: "40" }, f);
     cands = pages
       .map(toCandidate)
-      .filter((c): c is Candidate => !!c && goodFraming(c))
+      .filter((c): c is Candidate => !!c && goodFraming(c) && plausibleFootballPhoto(c))
       // Search is fuzzy: the file name or description must contain every name part.
       .filter((c) => {
         const hay = fold(`${c.title} ${c.description}`);

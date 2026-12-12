@@ -4,7 +4,8 @@
 //   npx tsx scripts/run.ts --dry-run                # same with the real LLM (needs GEMINI_API_KEY or CF_*)
 //   npx tsx scripts/run.ts --commit                 # what the GitHub workflow runs: publishes, then commits state/ to main
 //
-// Flags: --reset-dry (forget dry-run state), --max N (stories this run), --min-score N, --no-photos
+// Every post needs a background photo (free-licence person photo from Commons). A story without one is skipped and the next one is tried.
+// Flags: --reset-dry (forget dry-run state), --max N (stories this run), --min-score N, --llm-dir DIR (hand-written cards)
 // Exit codes: 0 ok (including "nothing newsworthy"), 1 error.
 
 import { cpSync, existsSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
@@ -12,6 +13,7 @@ import { resolve } from "node:path";
 import { REPO_ROOT, TUNING } from "../src/config.js";
 import { CLUBS } from "../src/data/lexicon.js";
 import { FEEDS } from "../src/ingest/feeds.js";
+import { enrichStory, extraMaterialWords } from "../src/ingest/article.js";
 import { filterItems } from "../src/ingest/filter.js";
 import { fetchAll } from "../src/ingest/rss.js";
 import { canPick, selectStories } from "../src/ingest/select.js";
@@ -66,6 +68,8 @@ async function main(): Promise<number> {
   const brand = loadBrand();
   const published: PublishedStory[] = [];
   let failed = false;
+  let articlesFetched = 0;
+  let storiesTried = 0;
 
   try {
     // 0. A previous run may have died between "container created" and "recorded".
@@ -100,7 +104,7 @@ async function main(): Promise<number> {
 
     // 3. Write, illustrate, render, publish. Walk the queue until the run limit is met.
     const picked: Story[] = [];
-    const maxAttempts = sel.limit * 3 + 1;
+    const maxAttempts = sel.limit * 6 + 2; // stories without a usable photo are skipped, so allow more tries
     let attempts = 0;
     let technicalFailures = 0;
     for (const story of sel.eligible) {
@@ -111,8 +115,18 @@ async function main(): Promise<number> {
         continue;
       }
       attempts++;
+      storiesTried++;
       const hashes = story.items.map((i) => i.id);
       log(`\n== [${story.score}] ${story.lead.title}\n   ${story.lead.source} | ${story.items.length} item(s) | ${story.reasons.join(", ")}`);
+
+      // Article text for the writer (best effort; Google News links and paywalls fall back to the snippet).
+      const withText = await enrichStory(story);
+      log(withText ? `   article text: ${withText.body!.length} chars from ${withText.source}` : "   article text: none (snippets only)");
+      if (withText) articlesFetched++;
+      if (extraMaterialWords(story) < 6) {
+        log("   skipped: the sources hold nothing beyond the headline");
+        continue;
+      }
 
       const llmDir = arg("--llm-dir");
       const providers: Provider[] = llmDir ? [fileProvider(story, llmDir)] : mock ? [mockProvider(story)] : configuredProviders();
@@ -134,7 +148,13 @@ async function main(): Promise<number> {
       const postId = `${utcDate(now).replaceAll("-", "")}-${story.key.slice(0, 6)}`;
       const outDir = resolve(outRoot, postId);
       mkdirSync(outDir, { recursive: true });
-      const photo: PhotoCredit | undefined = has("--no-photos") ? undefined : await choosePhoto(card, story, outDir, log);
+      const photo: PhotoCredit | undefined = await choosePhoto(card, story, outDir, log);
+      if (!photo) {
+        // No photo, no post: the typographic card is never published. Remember the story so it is not written again.
+        log("   skipped: no free-licence photo of the person the headline names");
+        store.markSeen(hashes, now);
+        continue;
+      }
 
       const clubId = findClubs(`${card.subjectClub ?? ""} ${story.lead.title}`)[0] ?? story.clubs[0];
       const club = CLUBS.find((c) => c.id === clubId);
@@ -143,8 +163,8 @@ async function main(): Promise<number> {
         headline: card.headline,
         summary: card.summary,
         sourceLine: sourceLine(story),
-        photoPath: photo?.localPath,
-        photoCredit: photo?.creditLine,
+        photoPath: photo.localPath,
+        photoCredit: photo.creditLine,
         club,
         highlight: headlineSubject(card.headline, card.subjectPerson),
         brand,
@@ -185,7 +205,8 @@ async function main(): Promise<number> {
         break;
       }
     }
-    log(`\ndone: ${published.length} story(ies) ${dryRun ? "prepared (dry-run)" : "published"}`);
+    log(`\narticle text for ${articlesFetched} of ${storiesTried} stories tried`);
+    log(`done: ${published.length} story(ies) ${dryRun ? "prepared (dry-run)" : "published"}`);
     return failed ? 1 : 0;
   } finally {
     // Also runs on failure, so an inflight marker or a published record always reaches the repo.

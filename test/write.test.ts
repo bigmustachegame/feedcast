@@ -6,6 +6,8 @@ import { spawnSync } from "node:child_process";
 import { homedir } from "node:os";
 import { join } from "node:path";
 import { capitalWords, groundingIssues } from "../src/write/ground.js";
+import { looksEnglish, quoteIssues, summaryNewInfoIssues } from "../src/write/style.js";
+import { mockProvider } from "../src/write/mock.js";
 import { cloudflareProvider, geminiProvider, parseJsonText } from "../src/write/providers.js";
 import { validateCard, tagFor } from "../src/write/validate.js";
 import { buildCaption, buildHashtags, sourceLine } from "../src/write/caption.js";
@@ -163,4 +165,75 @@ test("writeCard: retries once with feedback, then falls back to the next provide
   assert.deepEqual(seen, ["p1", "p1-retry", "p2"]);
   const down = { name: "down", async generate() { throw new Error("HTTP 429"); } };
   await assert.rejects(writeCard(S, [down], { log: () => {} }), (e: any) => e.transient === true);
+});
+
+// --- summaries must add information; quotes must be exact -----------------------------------------------------------
+
+const ALONSO_BODY =
+  'Xabi Alonso has taken his post-match press conference following Chelsea\'s frantic 3-3 draw with Manchester City at the Etihad. ' +
+  'Asked about Cole Palmer, who came off late, Alonso said: "Cole is fine, it is only a knock and he should be back for Wednesday." ' +
+  "Reece James and Rogers were also discussed. The result leaves Chelsea fourth in the table.";
+const ALONSO = story("Every word Xabi Alonso said on Palmer and Rogers, Chelsea draw, fresh injury blow, VAR drama", "injury");
+ALONSO.lead.source = "football.london";
+ALONSO.lead.body = ALONSO_BODY;
+ALONSO.items = [ALONSO.lead];
+const alonsoCard = {
+  headline: "Xabi Alonso says Palmer injury is not serious",
+  summary: 'Alonso said: "Cole is fine, it is only a knock and he should be back for Wednesday." Chelsea drew 3-3 with Manchester City.',
+  question: "Is Palmer fit for Chelsea's next game?",
+  tag: "injury",
+  subject_person: "Xabi Alonso",
+  subject_club: "Chelsea",
+};
+
+test("Alonso example: the outlet's teaser is not a headline, a headline-copy summary is rejected, an exact quote passes", () => {
+  const teaser = validateCard({ ...alonsoCard, headline: "Every word Xabi Alonso said on Palmer and Rogers, Chelsea draw", summary: "Every word Xabi Alonso said on Palmer and Rogers, Chelsea draw, according to football.london." }, ALONSO);
+  assert.ok(teaser.issues.some((i) => /teaser/.test(i)), teaser.issues.join("|"));
+  assert.ok(teaser.issues.some((i) => /repeats the headline/.test(i)), teaser.issues.join("|"));
+
+  const copy = validateCard({ ...alonsoCard, summary: "Xabi Alonso says Palmer injury is not serious, according to football.london." }, ALONSO);
+  assert.ok(copy.issues.some((i) => /repeats the headline/.test(i)), copy.issues.join("|"));
+
+  const ok = validateCard(alonsoCard, ALONSO);
+  assert.deepEqual(ok.issues, []);
+});
+
+test("quotes must be word for word in the source and at most 160 characters", () => {
+  const fake = validateCard({ ...alonsoCard, summary: 'Alonso said: "Cole is absolutely fine and will play on Wednesday for sure." Chelsea drew 3-3 with Manchester City.' }, ALONSO);
+  assert.ok(fake.issues.some((i) => /not word for word/.test(i)), fake.issues.join("|"));
+  const curly = validateCard({ ...alonsoCard, summary: "Alonso said: “Cole is fine, it is only a knock and he should be back for Wednesday.” Chelsea drew 3-3 with Manchester City." }, ALONSO);
+  assert.deepEqual(curly.issues, []);
+  const long = "x ".repeat(90).trim();
+  assert.ok(quoteIssues("summary", `He said: "${long}"`, `${long}`).some((i) => /160/.test(i)));
+});
+
+test("a what-was-said story with a usable quote must carry one", () => {
+  const noQuote = validateCard({ ...alonsoCard, summary: "Alonso played down the injury worry after the draw and Chelsea are fourth in the table, the press conference showed." }, ALONSO);
+  assert.ok(noQuote.issues.some((i) => /exact quote/.test(i)), noQuote.issues.join("|"));
+  // No quote in the source: nothing to require.
+  const plain = story("Barcelona boss says Olmo will stay", "news");
+  plain.lead.body = "Barcelona boss Flick said Olmo will stay at the club this winter, with talks over a new contract planned for January and no offers received so far.";
+  plain.items = [plain.lead];
+  const v = validateCard({ headline: "Barcelona boss says Olmo will stay", summary: "Flick said Olmo will stay this winter, with contract talks planned for January and no offers received so far.", question: "Should Olmo sign a new contract?", tag: "news", subject_person: null, subject_club: "Barcelona" }, plain);
+  assert.ok(!v.issues.some((i) => /quote/.test(i)), v.issues.join("|"));
+});
+
+test("summary must add 4+ new content words and at most 60% overlap", () => {
+  assert.equal(summaryNewInfoIssues("Arsenal agree €60m fee for Zubimendi", "Arsenal agree fee for Zubimendi, Sky Sports reports.", ["Sky Sports"]).length, 1);
+  assert.equal(summaryNewInfoIssues("Arsenal agree €60m fee for Zubimendi", "Arsenal have a deal.", []).length, 1);
+  assert.deepEqual(
+    summaryNewInfoIssues("Arsenal agree €60m fee for Zubimendi", "Personal terms and a medical are next, with the Spanish midfielder expected to sign a five-year contract.", ["Sky Sports"]),
+    [],
+  );
+});
+
+test("mock writer skips stories whose sources hold nothing beyond the headline", async () => {
+  const bare = story("Arsenal agree €60m fee for Zubimendi", "transfer");
+  await assert.rejects(mockProvider(bare).generate("", ""), /nothing beyond the headline/);
+  const rich = story("Arsenal agree €60m fee for Zubimendi", "transfer");
+  rich.lead.body = "Arsenal have agreed a fee with Real Sociedad for the Spanish midfielder Martin Zubimendi. Personal terms and a medical are expected early next week before a five-year contract is signed.";
+  rich.items = [rich.lead];
+  const raw = await mockProvider(rich).generate("", "");
+  const v = validateCard(raw, rich, { skipOriginality: true });
+  assert.deepEqual(v.issues, []);
 });
