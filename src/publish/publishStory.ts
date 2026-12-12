@@ -78,6 +78,8 @@ export async function publishStory(input: PublishInput, opts: PublishOptions): P
   const { postId, caption } = input;
   if (caption.length > CAPTION_MAX) throw new Error(`caption is ${caption.length} chars, Instagram max is ${CAPTION_MAX}`);
   if (!dryRun && (!IG.userId || !IG.token)) throw new Error("IG_USER_ID and IG_ACCESS_TOKEN must be set");
+  // Before the inflight marker and the media upload: a skipped run must leave no trace.
+  await checkPublishingQuota({ dryRun, log });
 
   const marker = (stage: Inflight["stage"]): Inflight => ({
     postId,
@@ -105,7 +107,6 @@ export async function publishStory(input: PublishInput, opts: PublishOptions): P
       await verifyPublicUrls([{ url: alt, contentType: "image/jpeg" }], { dryRun, log, attempts: 6 });
       imageUrl = alt;
     }
-    await checkPublishingQuota({ dryRun, log });
 
     const result = await publishImage(
       { dryRun, log },

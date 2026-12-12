@@ -23,6 +23,7 @@ import { choosePhoto } from "../src/photo/pick.js";
 import { loadBrand, renderCard } from "../src/render/card.js";
 import { consoleLogger } from "../src/publish/http.js";
 import { publishStory, reconcileInflight } from "../src/publish/publishStory.js";
+import { PublishSkipped } from "../src/publish/instagram.js";
 import { resolveThreadsToken } from "../src/publish/threadsToken.js";
 import { commitState } from "../src/state/commit.js";
 import { Store } from "../src/state/store.js";
@@ -233,6 +234,11 @@ async function main(): Promise<number> {
         published.push(rec);
         picked.push(story);
       } catch (err) {
+        if (err instanceof PublishSkipped) {
+          // Quota guard: not a failure. The story was never marked seen, so a later run picks it up.
+          log(`publish skipped: ${err.message}`);
+          break;
+        }
         failed = true;
         console.error(`   publish failed for ${postId}: ${(err as Error).message}`);
         // Publishing problems (token, quota, media host) hit every story alike: stop instead of burning LLM calls.

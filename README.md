@@ -9,7 +9,7 @@ Brand name, handle, accent color and tag labels live in [`brand/brand.json`](bra
 ## How a run works
 
 ```
-feeds (19) -> filter -> cluster -> score -> dedupe -> pick 1-2 -> LLM card -> photo -> render -> Instagram -> commit state/
+feeds (32) -> filter -> cluster -> score -> dedupe -> pick 1-2 -> LLM card -> photo -> render -> Instagram -> commit state/
 ```
 
 | Step | Module | What happens |
@@ -104,7 +104,7 @@ Fonts (both SIL OFL 1.1, licenses next to them in `assets/fonts/`): Bebas Neue R
 
 ## Feeds (tested 2026-12-12)
 
-Working and used (19): Google News RSS searches (Fabrizio Romano, official signings, Premier League, La Liga clubs, Serie A / Bundesliga / Ligue 1, Champions League / World Cup), Fabrizio Romano YouTube channel (`UCX1em-uaFMS02Rrk_Bowyng`), BBC Sport football, Sky Sports football and Premier League, ESPN soccer, The Guardian football and transfer window, The Athletic soccer, CBS Sports soccer, Football Italia, football.london, Mirror football and Daily Mail football (trust 3, tabloid). `guardian-transfers` and `yt-romano` are slow feeds; they only matter when fresh.
+Working and used (32; the 13 added 2026-12-13 are Football365, FourFourTwo, Sporting News soccer, GiveMeSport, Planet Football, Football Fancast, Inside Futbol, Football España, SportsMole, TEAMtalk, CaughtOffSide, The Sun football and Metro football): Google News RSS searches (Fabrizio Romano, official signings, Premier League, La Liga clubs, Serie A / Bundesliga / Ligue 1, Champions League / World Cup), Fabrizio Romano YouTube channel (`UCX1em-uaFMS02Rrk_Bowyng`), BBC Sport football, Sky Sports football and Premier League, ESPN soccer, The Guardian football and transfer window, The Athletic soccer, CBS Sports soccer, Football Italia, football.london, Mirror football and Daily Mail football (trust 3, tabloid). `guardian-transfers` and `yt-romano` are slow feeds; they only matter when fresh.
 
 Tried and left out: the earlier Turkish feeds (dropped with the pivot), marca, telegraph, 90min, independent, uefa and goal.com (no working RSS), X/Twitter (ToS). Google News answers HTTP 429 when hit in bursts, so those feeds run one by one with a retry and may occasionally fail; the run continues. See `DEAD_FEEDS` in `src/ingest/feeds.ts`.
 

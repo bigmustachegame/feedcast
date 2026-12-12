@@ -56,10 +56,24 @@ function dryReply(label: string): unknown {
   }
 }
 
-/** Fails before publishing if the account has used up its API publishing quota (50 posts / 24 h). */
+/** Posts kept in reserve: publishing stops when fewer than this many API posts remain in the 24 h window. */
+export const QUOTA_HEADROOM = 2;
+
+/** Not a failure: the quota guard skips publishing for this run. Callers log it and exit 0. */
+export class PublishSkipped extends Error {
+  constructor(message: string) {
+    super(message);
+    this.name = "PublishSkipped";
+  }
+}
+
+/**
+ * Reads content_publishing_limit and throws PublishSkipped when quota_usage >= quota_total - QUOTA_HEADROOM.
+ * Call before any upload so a skipped run leaves no inflight marker and no media behind.
+ */
 export async function checkPublishingQuota(ctx: IgContext): Promise<void> {
   requireCreds(ctx);
-  const url = `${base()}/${userId()}/content_publishing_limit?fields=quota_usage,config`;
+  const url = `${base()}/${userId()}/content_publishing_limit?fields=config,quota_usage`;
   const res = await graphRequest<{ data: { quota_usage: number; config: { quota_total: number; quota_duration: number } }[] }>(
     { method: "GET", url, token: IG.token, label: "publish-limit" },
     { dryRun: ctx.dryRun, dryReply, log: ctx.log },
@@ -67,8 +81,10 @@ export async function checkPublishingQuota(ctx: IgContext): Promise<void> {
   const q = res.data?.[0];
   if (!q) throw new Error("content_publishing_limit returned no data");
   ctx.log.info(`publishing quota: ${q.quota_usage}/${q.config.quota_total} in last ${q.config.quota_duration}s`);
-  if (q.quota_usage >= q.config.quota_total) {
-    throw new Error(`Publishing quota reached (${q.quota_usage}/${q.config.quota_total}). Try again later.`);
+  if (q.quota_usage >= q.config.quota_total - QUOTA_HEADROOM) {
+    throw new PublishSkipped(
+      `publishing quota ${q.quota_usage}/${q.config.quota_total} leaves fewer than ${QUOTA_HEADROOM} posts; skipping publish this run, the story stays queued`,
+    );
   }
 }
 
