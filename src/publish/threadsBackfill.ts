@@ -38,6 +38,7 @@ export function threadsPartsFromCaption(rec: PublishedStory): ThreadsParts | nul
     headline: rec.headline,
     summary: paras[1],
     question: paras[q].replace(TELL_US, ""),
+    hashtags: paras.find((p, i) => i >= 2 && /^#\w+(\s+#\w+)*$/.test(p.trim()))?.trim(),
     topic: clubHashtag({ subjectClub: rec.subjectClub ?? null }, { clubs: rec.clubs }) ?? undefined,
     source,
     credit: credit.join("\n") || undefined,

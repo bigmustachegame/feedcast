@@ -104,14 +104,14 @@ function trimTo(text: string, max: number): string {
 }
 
 /**
- * Text of the Threads post, max 500 characters: headline, summary, question, at most ONE topic tag (the club; Threads has
- * one topic tag per post, so the Instagram hashtags are dropped), then the source line and photo credit at the bottom,
+ * Text of the Threads post, max 500 characters: headline, summary, question, the Instagram hashtags (Threads makes the
+ * first one the topic tag; if they do not fit, only the club tag is kept), then the source line and photo credit at the bottom,
  * the same order as the Instagram caption. The headline and the source line are never cut. The summary is trimmed first;
  * if it would get shorter than 60 characters, the photo credit is dropped first, then the topic tag, then the question.
  */
 export function buildThreadsText(card: Card, story: Story, photo?: Pick<PhotoCredit, "creditLine">, max = THREADS_TEXT_MAX): string {
   return fitThreadsText(
-    { headline: card.headline, summary: card.summary, question: card.question, topic: clubHashtag(card, story) ?? undefined, source: sourceLine(story), credit: photo?.creditLine || undefined },
+    { headline: card.headline, summary: card.summary, question: card.question, hashtags: card.hashtags.join(" ") || undefined, topic: clubHashtag(card, story) ?? undefined, source: sourceLine(story), credit: photo?.creditLine || undefined },
     max,
   );
 }
@@ -121,6 +121,9 @@ export interface ThreadsParts {
   headline: string;
   summary: string;
   question?: string;
+  /** The full Instagram hashtag line. Threads turns the first into the post's topic tag; the rest stay as text. */
+  hashtags?: string;
+  /** Single club tag, the fallback when the full line does not fit. */
   topic?: string;
   source: string;
   credit?: string;
@@ -131,7 +134,10 @@ export function fitThreadsText(parts: ThreadsParts, max = THREADS_TEXT_MAX): str
   const headline = trimTo(parts.headline, 200);
   const assemble = (summary: string, question?: string, topic?: string, creditLine?: string) =>
     [headline, summary, question, topic, [parts.source, creditLine].filter(Boolean).join("\n")].filter(Boolean).join("\n\n");
+  const tags = parts.hashtags ?? parts.topic;
   const variants: [string | undefined, string | undefined, string | undefined][] = [
+    [parts.question, tags, parts.credit],
+    [parts.question, tags, undefined],
     [parts.question, parts.topic, parts.credit],
     [parts.question, parts.topic, undefined],
     [parts.question, undefined, undefined],

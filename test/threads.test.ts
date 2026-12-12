@@ -25,14 +25,14 @@ const card = (over: Partial<Card> = {}): Card => ({
 });
 const credit = { creditLine: "Photo: Jacek Stanislawek (CC BY-SA 4.0)" };
 
-test("threads text: headline, summary, question, ONE club topic tag, then source and photo credit last", () => {
+test("threads text: headline, summary, question, the Instagram hashtags, then source and photo credit last", () => {
   const t = buildThreadsText(card(), story, credit);
   assert.equal(
     t,
-    ["Real Madrid interested in Haaland", card().summary, card().question, "#RealMadrid", `Source: Sky Sports\n${credit.creditLine}`].join("\n\n"),
+    ["Real Madrid interested in Haaland", card().summary, card().question, card().hashtags.join(" "), `Source: Sky Sports\n${credit.creditLine}`].join("\n\n"),
   );
   assert.ok(!buildThreadsText(card(), story, { creditLine: "" }).includes("Photo:"), "no credit line when none is owed");
-  assert.equal((t.match(/#/g) ?? []).length, 1, "a single topic tag, the Instagram hashtags are dropped");
+  assert.equal((t.match(/#/g) ?? []).length, 5, "the 5 Instagram hashtags; Threads makes the first the topic tag");
   assert.ok(t.length <= 500);
 });
 
@@ -44,17 +44,19 @@ test("threads text: never longer than 500, summary trimmed cleanly, attribution 
   assert.ok(t.includes("Source: Sky Sports") && t.includes(credit.creditLine));
   const summary = t.split("\n\n")[1];
   assert.match(summary, /[.…]$/, "ends on a sentence or an ellipsis, not mid-word");
-  // tight budget: the photo credit goes first, then the topic tag, then the question; the source line always stays
-  const lens = [260, 195, 170, 140].map((m) => buildThreadsText(card({ summary: long }), story, credit, m));
+  // tight budget: the photo credit goes first, then the full hashtag line (club tag kept), then the tag, then the question
+  const budgets = [320, 260, 195, 170, 140];
+  const lens = budgets.map((m) => buildThreadsText(card({ summary: long }), story, credit, m));
   lens.forEach((x, i) => {
-    assert.ok(x.length <= [260, 195, 170, 140][i]);
+    assert.ok(x.length <= budgets[i]);
     assert.ok(x.startsWith("Real Madrid interested in Haaland"));
     assert.ok(x.includes("Source: Sky Sports"));
   });
-  assert.ok(lens[0].includes(credit.creditLine) && lens[0].includes("#RealMadrid"));
-  assert.ok(!lens[1].includes("Photo:") && lens[1].includes("#RealMadrid"), "credit dropped before the tag");
-  assert.ok(!lens[2].includes("Photo:") && !lens[2].includes("#RealMadrid") && lens[2].includes("Would Haaland"), "then the tag, question still there");
-  assert.ok(!lens[3].includes("Would Haaland"), "then the question");
+  assert.ok(lens[0].includes(credit.creditLine) && lens[0].includes("#ErlingHaaland"));
+  assert.ok(!lens[1].includes("Photo:") && lens[1].includes("#ErlingHaaland"), "credit dropped before the hashtags");
+  assert.ok(!lens[2].includes("#ErlingHaaland") && lens[2].includes("#RealMadrid"), "then only the club tag is kept");
+  assert.ok(!lens[3].includes("#RealMadrid") && lens[3].includes("Would Haaland"), "then the tag, question still there");
+  assert.ok(!lens[4].includes("Would Haaland"), "then the question");
 });
 
 test("threads: no credentials = one log line, nothing sent; dry run prints the calls with the token masked", async () => {

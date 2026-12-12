@@ -32,7 +32,7 @@ test("backfill picks records without a Threads post id, oldest first; a failed a
 
 const caption = (...paras: string[]) => paras.join("\n\n");
 
-test("threads text from a current caption: headline, summary, question, club tag, source and credit", () => {
+test("threads text from a current caption: headline, summary, question, hashtags, source and credit", () => {
   const r = rec({
     caption: caption(
       "Club sign striker",
@@ -44,7 +44,7 @@ test("threads text from a current caption: headline, summary, question, club tag
   });
   assert.equal(
     threadsTextFor(r),
-    "Club sign striker\n\nSources say the deal is close.\n\nWill the striker shine?\n\n#Barcelona\n\nSource: BBC Sport\nPhoto: Jane Doe (CC BY-SA 4.0)",
+    "Club sign striker\n\nSources say the deal is close.\n\nWill the striker shine?\n\n#Barcelona #Striker #LaLiga\n\nSource: BBC Sport\nPhoto: Jane Doe (CC BY-SA 4.0)",
   );
 });
 
