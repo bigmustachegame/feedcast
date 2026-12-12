@@ -1,6 +1,6 @@
 # News run: feeds -> score/dedupe -> English card (Gemini, Workers AI fallback) -> render -> Instagram -> commit state/.
 # Cost: $0. On a PUBLIC repo Actions minutes are unlimited. A run takes about 1-2 minutes
-# (npm ci with cache ~20 s, no browser, one or two cards). On a private repo 24 runs/day * ~1.5 min * 30 = ~1100 min/month of the 2000 free.
+# (npm ci with cache ~20 s, no browser, one or two cards). The repo is public, so Actions minutes are free and unlimited.
 # Typecheck and tests run in ci.yml on push, not here, so a broken test never blocks a news run.
 name: news-run
 
@@ -8,7 +8,7 @@ on:
   schedule:
     # Every hour, around the clock (UTC). Minute 17 instead of 0: the top of the hour is when scheduled runs queue the longest.
     # Scheduled runs can start late under load, which is fine for news. The daily cap (MAX_PER_DAY) spreads the posts.
-    - cron: "17 * * * *"
+    - cron: "*/15 * * * *"
   workflow_dispatch:
     inputs:
       dry_run:
