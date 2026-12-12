@@ -8,7 +8,7 @@ on:
   schedule:
     # Every hour, around the clock (UTC). Minute 17 instead of 0: the top of the hour is when scheduled runs queue the longest.
     # Scheduled runs can start late under load, which is fine for news. The daily cap (MAX_PER_DAY) spreads the posts.
-    - cron: "*/15 * * * *"
+    - cron: "*/10 * * * *"
   workflow_dispatch:
     inputs:
       dry_run:
