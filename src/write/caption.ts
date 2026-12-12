@@ -110,21 +110,36 @@ function trimTo(text: string, max: number): string {
  * if it would get shorter than 60 characters, the photo credit is dropped first, then the topic tag, then the question.
  */
 export function buildThreadsText(card: Card, story: Story, photo?: Pick<PhotoCredit, "creditLine">, max = THREADS_TEXT_MAX): string {
-  const source = sourceLine(story);
-  const credit = photo?.creditLine || undefined;
-  const tag = clubHashtag(card, story) ?? undefined;
-  const headline = trimTo(card.headline, 200);
+  return fitThreadsText(
+    { headline: card.headline, summary: card.summary, question: card.question, topic: clubHashtag(card, story) ?? undefined, source: sourceLine(story), credit: photo?.creditLine || undefined },
+    max,
+  );
+}
+
+/** The parts of a Threads post as plain text (the one-off backfill rebuilds them from the stored caption). */
+export interface ThreadsParts {
+  headline: string;
+  summary: string;
+  question?: string;
+  topic?: string;
+  source: string;
+  credit?: string;
+}
+
+/** Fits the parts into `max` characters. buildThreadsText is this with the parts taken from a card and a story. */
+export function fitThreadsText(parts: ThreadsParts, max = THREADS_TEXT_MAX): string {
+  const headline = trimTo(parts.headline, 200);
   const assemble = (summary: string, question?: string, topic?: string, creditLine?: string) =>
-    [headline, summary, question, topic, [source, creditLine].filter(Boolean).join("\n")].filter(Boolean).join("\n\n");
+    [headline, summary, question, topic, [parts.source, creditLine].filter(Boolean).join("\n")].filter(Boolean).join("\n\n");
   const variants: [string | undefined, string | undefined, string | undefined][] = [
-    [card.question, tag, credit],
-    [card.question, tag, undefined],
-    [card.question, undefined, undefined],
+    [parts.question, parts.topic, parts.credit],
+    [parts.question, parts.topic, undefined],
+    [parts.question, undefined, undefined],
     [undefined, undefined, undefined],
   ];
   for (const [question, topic, creditLine] of variants) {
     const room = max - assemble("x", question, topic, creditLine).length + 1; // "x" stands for the summary; its own separator is counted
-    if (room >= 60 || question === undefined) return assemble(trimTo(card.summary, Math.max(0, room)), question, topic, creditLine).slice(0, max);
+    if (room >= 60 || question === undefined) return assemble(trimTo(parts.summary, Math.max(0, room)), question, topic, creditLine).slice(0, max);
   }
   return assemble("");
 }

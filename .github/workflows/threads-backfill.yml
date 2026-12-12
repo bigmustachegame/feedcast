@@ -1,0 +1,58 @@
+# One-off backfill: cross-posts every published Instagram card without a Threads post id to Threads, oldest first.
+# Manual only. Dry run by default: it lists the records and image URLs and sends nothing.
+# Rerunning is safe (records with a Threads post id are skipped). Shares the news-run lock: both push state/ to main.
+name: threads-backfill
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Dry run: list the records, Threads texts and image URLs. Nothing is posted or written."
+        required: false
+        type: boolean
+        default: true
+      max:
+        description: "Max posts this run (empty = all)."
+        required: false
+        type: string
+
+# Never two runs at once: they share state/ and the media repo.
+concurrency:
+  group: news-run
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  backfill:
+    runs-on: ubuntu-latest
+    # About 1-1.5 min per post (gap between posts plus Threads container polling).
+    timeout-minutes: 120
+    env:
+      MEDIA_REPO: ${{ vars.MEDIA_REPO }}
+      THREADS_USER_ID: ${{ secrets.THREADS_USER_ID }}
+      THREADS_ACCESS_TOKEN: ${{ secrets.THREADS_ACCESS_TOKEN }}
+      THREADS_TOKEN_KEY: ${{ secrets.THREADS_TOKEN_KEY }}
+      DRY_INPUT: ${{ inputs.dry_run }}
+      MAX_INPUT: ${{ inputs.max }}
+    steps:
+      # Keep the default credentials: the run pushes state/ back to this branch.
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Backfill Threads
+        run: |
+          args=(--commit)
+          if [ "$DRY_INPUT" = "true" ]; then args=(--dry-run); fi
+          if [ -n "$MAX_INPUT" ]; then args+=(--max "$MAX_INPUT"); fi
+          npx tsx scripts/threads-backfill.ts "${args[@]}"

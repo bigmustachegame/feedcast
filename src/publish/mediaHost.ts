@@ -32,6 +32,11 @@ export function createMediaHost(): MediaHost {
   return new GitHubMediaHost(GITHUB.mediaUrlStyle);
 }
 
+/** Primary public URL of a file already in the media repo (no push). Same URL upload() returns for it. */
+export function publicMediaUrl(remotePath: string, dryRun = false): string {
+  return new GitHubMediaHost(GITHUB.mediaUrlStyle).publicUrl(remotePath, mediaRepoSlug(dryRun));
+}
+
 export interface RepoSlug {
   owner: string;
   repo: string;
