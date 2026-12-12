@@ -50,7 +50,6 @@ const STOP = new Set(
   (
     "the a an and or of to in on at for with from by as is are was were be been it its this that these those after before over " +
     "has have had will would could should may might not no but about into out up down more than new says said say " +
-    "ve ile bir bu su icin gibi da de mi mu ama veya olarak daha cok en ne kadar sonra once icinde uzerine hakkinda ise ki " +
     "latest news report reports reportedly claim claims revealed reveals here we go"
   ).split(" "),
 );
@@ -73,11 +72,7 @@ export function overlap(a: string[], b: string[]): { ratio: number; shared: numb
   return { ratio: shared / Math.min(a.length, b.length), shared };
 }
 
-/** Current date in Turkey as YYYY-MM-DD. */
-export function turkeyDate(d = new Date()): string {
-  return new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Istanbul", year: "numeric", month: "2-digit", day: "2-digit" }).format(d);
-}
-
-export function turkeyHour(d = new Date()): number {
-  return Number(new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Istanbul", hour: "2-digit", hour12: false }).format(d)) % 24;
+/** Current UTC date as YYYY-MM-DD. The audience is global, so "a day" is a UTC day. */
+export function utcDate(d = new Date()): string {
+  return d.toISOString().slice(0, 10);
 }

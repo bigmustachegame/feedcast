@@ -11,17 +11,16 @@ mkdirSync(out, { recursive: true });
 const brand = loadBrand();
 const club = (id: string) => CLUBS.find((c) => c.id === id);
 
-const person = await findPersonPhoto("Okan Buruk");
-const place = await findPersonPhoto("Mason Greenwood");
+const haaland = await findPersonPhoto("Erling Haaland");
 const cases = [
-  { name: "1-person", tag: "official" as const, headline: "Okan Buruk yeni sözleşmeyi imzaladı", summary: "Galatasaray yönetimi teknik direktörle yeni sözleşme için anlaştı. Haberi The Athletic duyurdu.", club: club("galatasaray"), photo: person, source: "Kaynak: The Athletic · Fabrizio Romano" },
-  { name: "2-person-fb", tag: "rumour" as const, headline: "Greenwood için PSG ve Chelsea devrede, Fenerbahçe kararlı", summary: "A Spor'un haberine göre sarı-lacivertliler orta saha için de iki isimle temas halinde. Henüz resmi bir açıklama yapılmadı.", club: club("fenerbahce"), photo: place, source: "Kaynak: A Spor" },
-  { name: "3-typo", tag: "breaking" as const, headline: "Beşiktaş'ta teknik direktör kararı!", summary: "Siyah-beyazlı yönetim yeni teknik direktör konusunda son kararını verdi.", club: club("besiktas"), photo: null, source: "Kaynak: Habertürk" },
-  { name: "4-typo-long", tag: "hereWeGo" as const, headline: "Arsenal Brezilyalı yıldız için resmi teklifini yaptı, görüşmeler sürüyor", summary: "Fabrizio Romano'ya göre Arsenal, oyuncunun kulübüyle masaya oturdu. Ücret ve süre konusunda görüşmeler devam ediyor.", club: club("arsenal"), photo: null, source: "Kaynak: Football365 · Fabrizio Romano" },
+  { name: "1-photo", tag: "report" as const, headline: "Real Madrid interested in Haaland", summary: "Real Madrid have made contact over a possible move for the Manchester City striker, Sky Sports reports.", club: club("realmadrid"), photo: haaland, highlight: "Haaland", source: "Source: Sky Sports" },
+  { name: "2-typo-transfer", tag: "transfer" as const, headline: "Arsenal agree €60m fee for Zubimendi", summary: "Fabrizio Romano reports that the clubs have agreed the fee, with personal terms still to be settled.", club: club("arsenal"), photo: null, highlight: "Zubimendi", source: "Source: Football365 · Fabrizio Romano" },
+  { name: "3-typo-injury", tag: "injury" as const, headline: "Mbappé ruled out for three weeks", summary: "The forward suffered a hamstring injury in training, the club said in a statement.", club: club("realmadrid"), photo: null, highlight: "Mbappé", source: "Source: BBC Sport" },
+  { name: "4-typo-long", tag: "official" as const, headline: "Barcelona open talks with Olmo over new contract", summary: "Barcelona have started contract talks with the midfielder, according to The Athletic.", club: club("barcelona"), photo: null, highlight: "Olmo", source: "Source: The Athletic" },
 ];
 for (const c of cases) {
   const photo = c.photo ? await downloadPhoto(c.photo, resolve(out, `${c.name}.src.jpg`), c.name) : undefined;
-  const jpg = await renderCard({ tag: c.tag, headline: c.headline, summary: c.summary, sourceLine: c.source, photoPath: photo?.localPath, photoCredit: photo?.creditLine, club: c.club, brand });
+  const jpg = await renderCard({ tag: c.tag, headline: c.headline, summary: c.summary, sourceLine: c.source, photoPath: photo?.localPath, photoCredit: photo?.creditLine, club: c.club, highlight: c.highlight, brand });
   writeFileSync(resolve(out, `${c.name}.jpg`), jpg);
   console.log(c.name, jpg.length, photo?.creditLine ?? "(typographic)");
 }

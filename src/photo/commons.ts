@@ -2,7 +2,7 @@
 // CC BY, CC BY-SA, CC0 and public domain. NC/ND, GFDL-only, "fair use" and unknown licenses are rejected.
 // Only people are looked up: stadium photos on Commons proved unreliable (construction shots, shop interiors), so stories without a
 // photographable person get a typographic card in the club colors instead.
-// We record author + license and print "Foto: <author>, <license>, Wikimedia Commons" in the caption and on the card.
+// We record author + license and print "Photo: <author>, <license>, Wikimedia Commons" in the caption and on the card.
 
 import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
@@ -12,7 +12,7 @@ import type { PhotoCredit } from "../types.js";
 import { fold, stripHtml } from "../util/text.js";
 
 const API = "https://commons.wikimedia.org/w/api.php";
-const UA = process.env.WIKI_USER_AGENT || `FutbolPageBot/1.0 (+https://github.com/${process.env.GITHUB_REPOSITORY || "OWNER/REPO"}; news card pipeline)`;
+const UA = process.env.WIKI_USER_AGENT || `SwapsFootballBot/1.0 (+https://github.com/${process.env.GITHUB_REPOSITORY || "OWNER/REPO"}; news card pipeline)`;
 
 export interface Candidate {
   title: string;
@@ -40,8 +40,8 @@ export function licenseOk(shortName: string | undefined): boolean {
 /** Cleans the Commons "Artist" HTML into a plain credit name. */
 export function cleanAuthor(html: string | undefined): string {
   let a = stripHtml(html ?? "")
-    .replace(/\b(user|kullanıcı):\s*/i, "")
-    .replace(/\s*\(\s*(talk|page|tartışma).*$/i, "")
+    .replace(/\buser:\s*/i, "")
+    .replace(/\s*\(\s*(talk|page).*$/i, "")
     .replace(/\s+/g, " ")
     .trim();
   if (a.length > 60) a = a.slice(0, 60).replace(/\s+\S*$/, "");
@@ -107,6 +107,16 @@ export function rankCandidate(c: Candidate): number {
   return s;
 }
 
+/**
+ * A news card crops the photo to a wide band behind a big headline, so a distant action shot leaves the player as a speck.
+ * Accept only portrait-oriented files or ones a Commons editor cropped to the person ("(cropped)", "portrait").
+ * Full-body verticals (taller than 1.65:1) are out too: the crop is taken from the top and would hit empty background.
+ */
+export function goodFraming(c: Pick<Candidate, "title" | "width" | "height">): boolean {
+  const ratio = c.height / c.width;
+  return ratio <= 1.65 && (/cropped|portrait|headshot/i.test(c.title) || ratio >= 0.9);
+}
+
 type Fetch = typeof fetch;
 
 async function query(params: Record<string, string>, f: Fetch): Promise<Page[]> {
@@ -141,12 +151,12 @@ export async function findPersonPhoto(name: string, f: Fetch = fetch, opts: { ca
   } catch {
     /* fall through to search */
   }
-  let cands = pools.flat().map(toCandidate).filter((c): c is Candidate => !!c);
+  let cands = pools.flat().map(toCandidate).filter((c): c is Candidate => !!c && goodFraming(c));
   if (!cands.length && !opts.categoryOnly) {
     const pages = await query({ generator: "search", gsrsearch: `"${clean}" filetype:bitmap`, gsrnamespace: "6", gsrlimit: "40" }, f);
     cands = pages
       .map(toCandidate)
-      .filter((c): c is Candidate => !!c)
+      .filter((c): c is Candidate => !!c && goodFraming(c))
       // Search is fuzzy: the file name or description must contain every name part.
       .filter((c) => {
         const hay = fold(`${c.title} ${c.description}`);
@@ -158,7 +168,7 @@ export async function findPersonPhoto(name: string, f: Fetch = fetch, opts: { ca
 }
 
 export function creditLine(c: Pick<Candidate, "author" | "license">): string {
-  return `Foto: ${c.author}, ${c.license}, Wikimedia Commons`;
+  return `Photo: ${c.author}, ${c.license}, Wikimedia Commons`;
 }
 
 /** Downloads the chosen photo (1600px thumbnail) and verifies it decodes. */

@@ -1,6 +1,6 @@
 import { sameStoryTokens } from "./cluster.js";
 import type { PublishedStory, RawItem, Story } from "../types.js";
-import { sigTokens, turkeyDate } from "../util/text.js";
+import { sigTokens, utcDate } from "../util/text.js";
 import { clusterItems } from "./cluster.js";
 import { scoreStory } from "./score.js";
 
@@ -31,8 +31,8 @@ export interface Selection {
 export function selectStories(items: RawItem[], o: SelectOpts): Selection {
   const recentMs = (o.recentHours ?? 72) * 3_600_000;
   const recent = o.published.filter((p) => o.now.getTime() - Date.parse(p.publishedAt) < recentMs);
-  const today = turkeyDate(o.now);
-  const postedToday = o.published.filter((p) => turkeyDate(new Date(p.publishedAt)) === today).length;
+  const today = utcDate(o.now);
+  const postedToday = o.published.filter((p) => utcDate(new Date(p.publishedAt)) === today).length;
   const remainingToday = Math.max(0, o.maxPerDay - postedToday);
 
   const ranked = clusterItems(items)

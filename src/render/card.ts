@@ -9,6 +9,7 @@ import sharp from "sharp";
 import { REPO_ROOT } from "../config.js";
 import type { Club } from "../data/lexicon.js";
 import type { TagKind } from "../types.js";
+import { fold } from "../util/text.js";
 
 export interface Brand {
   name: string;
@@ -22,13 +23,15 @@ export interface CardInput {
   tag: TagKind;
   headline: string;
   summary: string;
-  /** "Kaynak: Football365 · Fabrizio Romano" */
+  /** "Source: Football365 · Fabrizio Romano" */
   sourceLine: string;
   /** Local photo path. Absent = typographic card. */
   photoPath?: string;
-  /** "Foto: <author>, <license>, Wikimedia Commons" */
+  /** "Photo: <author>, <license>, Wikimedia Commons" */
   photoCredit?: string;
   club?: Club;
+  /** Surname of the person the headline is about ("De Bruyne"); those words are set in the accent color. */
+  highlight?: string;
   brand: Brand;
 }
 
@@ -38,27 +41,18 @@ const PHOTO_H = 880;
 
 const fontFile = (f: string) => readFileSync(resolve(REPO_ROOT, "assets/fonts", f));
 let fontsCache: { name: string; data: Buffer; weight: 400 | 500 | 600 | 700; style: "normal" }[] | undefined;
+// Bebas Neue (headline, wordmark) and Figtree (everything else), both SIL OFL, in assets/fonts with their licenses.
 const fonts = () =>
   (fontsCache ??= [
-    { name: "Anton", data: fontFile("Anton-Regular.ttf"), weight: 400, style: "normal" },
-    { name: "Barlow Condensed", data: fontFile("BarlowCondensed-Bold.ttf"), weight: 700, style: "normal" },
-    { name: "Barlow Condensed", data: fontFile("BarlowCondensed-SemiBold.ttf"), weight: 600, style: "normal" },
-    { name: "Barlow Semi Condensed", data: fontFile("BarlowSemiCondensed-Medium.ttf"), weight: 500, style: "normal" },
-    { name: "Barlow Semi Condensed", data: fontFile("BarlowSemiCondensed-Bold.ttf"), weight: 700, style: "normal" },
+    { name: "Bebas Neue", data: fontFile("BebasNeue-Regular.ttf"), weight: 400, style: "normal" },
+    { name: "Figtree", data: fontFile("Figtree-Medium.ttf"), weight: 500, style: "normal" },
+    { name: "Figtree", data: fontFile("Figtree-SemiBold.ttf"), weight: 600, style: "normal" },
+    { name: "Figtree", data: fontFile("Figtree-Bold.ttf"), weight: 700, style: "normal" },
   ]);
 
 type Style = Record<string, string | number>;
 type El = { type: string; props: { style?: Style; children?: unknown; [k: string]: unknown } };
 const h = (type: string, style: Style, children?: unknown, extra: Record<string, unknown> = {}): El => ({ type, props: { style, children, ...extra } });
-
-const TAG_COLORS: Record<TagKind, { bg: string; fg: string }> = {
-  breaking: { bg: "#E5202E", fg: "#FFFFFF" },
-  official: { bg: "#1FBF63", fg: "#06150C" },
-  hereWeGo: { bg: "ACCENT", fg: "#0A0A0E" },
-  transfer: { bg: "ACCENT", fg: "#0A0A0E" },
-  rumour: { bg: "#FF8A1F", fg: "#1A0E00" },
-  news: { bg: "#E6E8F0", fg: "#0A0A0E" },
-};
 
 const lum = (hex: string): number => {
   const n = parseInt(hex.slice(1), 16);
@@ -76,27 +70,24 @@ const mix = (a: string, b: string, t: number): string => {
   return `#${[16, 8, 0].map((s) => ch(s).toString(16).padStart(2, "0")).join("")}`;
 };
 
-/** Turkish-aware uppercase (i -> İ, ı -> I). */
-export const upperTr = (s: string): string => s.toLocaleUpperCase("tr-TR");
-
-/** Photo cards leave room for the picture; typographic cards let the headline fill the space. */
+/** Photo cards leave room for the picture; typographic cards let the headline fill the space. Bebas capitals are ~0.42em wide. */
 export function headlineSize(text: string, hasPhoto = true): number {
   const n = text.length;
-  const tier = hasPhoto ? (n <= 26 ? 138 : n <= 40 ? 116 : n <= 54 ? 100 : 88) : n <= 26 ? 184 : n <= 40 ? 152 : n <= 54 ? 128 : 108;
-  // Anton capitals are ~0.5em wide: the longest word must fit the 950px text column.
+  const tier = hasPhoto ? (n <= 26 ? 170 : n <= 40 ? 140 : n <= 54 ? 120 : 104) : n <= 26 ? 220 : n <= 40 ? 180 : n <= 54 ? 150 : 124;
+  // The longest word must fit the 952px text column.
   const longest = Math.max(...text.split(/\s+/).map((w) => w.length));
-  return Math.min(tier, Math.floor(930 / (longest * 0.5)));
+  return Math.min(tier, Math.floor(940 / (longest * 0.46)));
 }
 
-/** Dark base color + bright highlight derived from the club colors (no crest, colors only). */
+/** Dark base color + glow derived from the club colors (no crest, colors only). */
 export function palette(club: Club | undefined, brand: Brand) {
-  if (!club) return { base: "#1B1F2E", glow: brand.accent, highlight: brand.accent };
+  if (!club) return { base: "#161A22", glow: brand.accent };
   const [a, b] = [club.colors.primary, club.colors.secondary];
   const dark = lum(a) <= lum(b) ? a : b;
   const light = dark === a ? b : a;
-  // Near-white/near-black pairs (Beşiktaş): keep it graphite with a white highlight.
-  const base = lum(dark) < 0.03 ? "#20222C" : mix(dark, "#000000", 0.18);
-  return { base, glow: mix(light, dark, 0.15), highlight: lum(light) > 0.1 ? light : brand.accent };
+  // Near-white/near-black pairs: keep it graphite.
+  const base = lum(dark) < 0.03 ? "#1E212A" : mix(dark, "#000000", 0.2);
+  return { base, glow: mix(light, dark, 0.15) };
 }
 
 async function photoDataUri(path: string): Promise<string> {
@@ -123,7 +114,7 @@ function typographicBackdrop(p: ReturnType<typeof palette>, big: string): El {
       height: PHOTO_H,
       display: "flex",
       overflow: "hidden",
-      backgroundImage: `linear-gradient(150deg, ${mix(p.base, p.glow, 0.35)} 0%, ${p.base} 62%, #0A0A0E 100%)`,
+      backgroundImage: `linear-gradient(150deg, ${mix(p.base, p.glow, 0.35)} 0%, ${p.base} 62%, #0B0D10 100%)`,
     },
     [
       // diagonal pinstripes
@@ -136,20 +127,36 @@ function typographicBackdrop(p: ReturnType<typeof palette>, big: string): El {
         backgroundImage: `repeating-linear-gradient(115deg, rgba(255,255,255,0.055) 0px, rgba(255,255,255,0.055) 3px, rgba(255,255,255,0) 3px, rgba(255,255,255,0) 46px)`,
       }),
       // oversized club word, faded
-      h("div", { position: "absolute", left: -30, top: 150, display: "flex", fontFamily: "Anton", fontSize: 360, lineHeight: 1, color: "rgba(255,255,255,0.09)", whiteSpace: "nowrap", transform: "rotate(-8deg)" }, big),
+      h("div", { position: "absolute", left: -30, top: 150, display: "flex", fontFamily: "Bebas Neue", fontSize: 420, lineHeight: 1, color: "rgba(255,255,255,0.07)", whiteSpace: "nowrap", transform: "rotate(-8deg)" }, big),
       h("div", { position: "absolute", right: -120, top: 120, width: 560, height: 560, borderRadius: 280, backgroundImage: `radial-gradient(circle, ${p.glow}55 0%, ${p.glow}00 70%)` }),
     ],
+  );
+}
+
+const sameWord = (word: string, target: string) => {
+  const w = fold(word).replace(/[^a-z0-9]/g, "");
+  return target.split(/\s+/).some((part) => {
+    const t = fold(part).replace(/[^a-z0-9]/g, "");
+    return t.length >= 2 && (w === t || w === `${t}s`);
+  });
+};
+
+/** Headline as one flex row of words, so the subject's surname (all its words, e.g. "De Bruyne") can take the accent color. */
+function headlineEl(text: string, size: number, lineHeight: number, accent: string, highlight?: string): El {
+  const words = text.split(/\s+/).filter(Boolean);
+  return h(
+    "div",
+    { display: "flex", flexWrap: "wrap", columnGap: Math.round(size * 0.2), fontFamily: "Bebas Neue", fontSize: size, lineHeight, letterSpacing: 1, textShadow: "0 4px 24px rgba(0,0,0,0.5)" },
+    words.map((w) => h("div", { display: "flex", color: highlight && sameWord(w, highlight) ? accent : "#FFFFFF" }, w)),
   );
 }
 
 export function buildTree(c: CardInput, photoUri?: string): El {
   const { brand } = c;
   const p = palette(c.club, brand);
-  const tag = TAG_COLORS[c.tag];
-  const tagBg = tag.bg === "ACCENT" ? brand.accent : tag.bg;
-  const headline = upperTr(c.headline);
+  const headline = c.headline.toUpperCase();
   const size = headlineSize(headline, !!photoUri);
-  const bigWord = upperTr(c.club?.name ?? brand.name).split(" ")[0];
+  const bigWord = (c.club?.name ?? brand.name).toUpperCase().split(" ")[0];
 
   const backdrop = photoUri
     ? h("div", { position: "absolute", left: 0, top: 0, width: W, height: PHOTO_H, display: "flex" }, [
@@ -159,40 +166,42 @@ export function buildTree(c: CardInput, photoUri?: string): El {
 
   return h(
     "div",
-    { width: W, height: H, display: "flex", flexDirection: "column", justifyContent: "flex-end", backgroundColor: brand.background, position: "relative", fontFamily: "Barlow Semi Condensed" },
+    { width: W, height: H, display: "flex", flexDirection: "column", justifyContent: "flex-end", backgroundColor: brand.background, position: "relative", fontFamily: "Figtree" },
     [
       backdrop,
-      // fade photo into the dark lower half + darken the very top for legibility of the tag row
+      // fade the photo into the dark lower half and darken the very top so the brand row stays legible
       h("div", {
         position: "absolute",
         left: 0,
         top: 0,
         width: W,
         height: PHOTO_H + 4,
-        backgroundImage: `linear-gradient(to bottom, rgba(10,10,14,0.62) 0%, rgba(10,10,14,0) 20%, rgba(10,10,14,0) 38%, rgba(10,10,14,0.72) 72%, ${brand.background} 100%)`,
+        backgroundImage: `linear-gradient(to bottom, rgba(11,13,16,0.65) 0%, rgba(11,13,16,0) 20%, rgba(11,13,16,0) 38%, rgba(11,13,16,0.72) 72%, ${brand.background} 100%)`,
       }),
-      // colored accent bar along the left edge
-      h("div", { position: "absolute", left: 0, top: 0, width: 14, height: H, backgroundColor: p.highlight }),
-      // top row: tag + brand
-      h("div", { position: "absolute", left: 64, right: 64, top: 56, display: "flex", justifyContent: "space-between", alignItems: "center" }, [
+      // top row: wordmark left, tag pill right
+      h("div", { position: "absolute", left: 64, right: 64, top: 52, display: "flex", justifyContent: "space-between", alignItems: "center" }, [
+        h("div", { display: "flex", alignItems: "center" }, [
+          h("div", { display: "flex", width: 14, height: 14, borderRadius: 7, backgroundColor: brand.accent, marginRight: 14 }),
+          h("div", { display: "flex", fontFamily: "Bebas Neue", fontSize: 58, lineHeight: 1, color: "#FFFFFF", letterSpacing: 3 }, brand.name.toUpperCase()),
+          h("div", { display: "flex", marginLeft: 12, marginTop: 8, fontFamily: "Figtree", fontWeight: 600, fontSize: 22, color: "rgba(255,255,255,0.75)", letterSpacing: 5 }, "FOOTBALL"),
+        ]),
         h(
           "div",
-          { display: "flex", alignItems: "center", backgroundColor: tagBg, color: tag.fg, fontFamily: "Anton", fontSize: 46, letterSpacing: 1.5, padding: "10px 26px 8px 26px", borderRadius: 6 },
-          upperTr(brand.tagLabels[c.tag]),
+          { display: "flex", alignItems: "center", backgroundColor: brand.accent, color: "#0B0D10", fontFamily: "Figtree", fontWeight: 700, fontSize: 28, letterSpacing: 3, padding: "11px 24px", borderRadius: 999 },
+          brand.tagLabels[c.tag],
         ),
-        h("div", { display: "flex", fontFamily: "Barlow Condensed", fontWeight: 700, fontSize: 42, color: "#FFFFFF", letterSpacing: 1.2 }, upperTr(brand.name)),
       ]),
       // text block
       h("div", { position: "absolute", left: 0, right: 0, bottom: 0, display: "flex", flexDirection: "column", padding: "0 64px 54px 64px" }, [
-        h("div", { display: "flex", width: 120, height: 10, backgroundColor: p.highlight, marginBottom: 26 }),
-        h("div", { display: "flex", fontFamily: "Anton", fontSize: size, lineHeight: photoUri ? 1.14 : 1.1, color: "#FFFFFF", letterSpacing: 0.5, textShadow: "0 4px 24px rgba(0,0,0,0.55)" }, headline),
-        h("div", { display: "flex", marginTop: photoUri ? 26 : 44, fontFamily: "Barlow Semi Condensed", fontWeight: 500, fontSize: 37, lineHeight: 1.26, color: "#D3D5E0", lineClamp: 4 }, c.summary),
-        h("div", { display: "flex", marginTop: 34, paddingTop: 22, borderTop: "2px solid rgba(255,255,255,0.18)", justifyContent: "space-between", alignItems: "center" }, [
-          h("div", { display: "flex", fontFamily: "Barlow Condensed", fontWeight: 700, fontSize: 33, color: "#FFFFFF", letterSpacing: 0.4 }, c.sourceLine),
-          h("div", { display: "flex", fontFamily: "Barlow Condensed", fontWeight: 600, fontSize: 31, color: p.highlight }, brand.handle),
+        h("div", { display: "flex", width: 96, height: 8, borderRadius: 4, backgroundColor: brand.accent, marginBottom: 28 }),
+        headlineEl(headline, size, photoUri ? 1.02 : 1, brand.accent, c.highlight),
+        h("div", { display: "flex", marginTop: photoUri ? 28 : 44, fontFamily: "Figtree", fontWeight: 500, fontSize: 36, lineHeight: 1.3, color: "#C9CDD6", lineClamp: 4 }, c.summary),
+        h("div", { display: "flex", marginTop: 34, paddingTop: 22, borderTop: "2px solid rgba(255,255,255,0.16)", justifyContent: "space-between", alignItems: "center" }, [
+          h("div", { display: "flex", fontFamily: "Figtree", fontWeight: 600, fontSize: 28, color: "#FFFFFF" }, c.sourceLine),
+          h("div", { display: "flex", fontFamily: "Figtree", fontWeight: 700, fontSize: 28, color: brand.accent }, brand.handle),
         ]),
         c.photoCredit
-          ? h("div", { display: "flex", marginTop: 14, fontFamily: "Barlow Semi Condensed", fontWeight: 500, fontSize: 21, color: "#8D90A0" }, c.photoCredit)
+          ? h("div", { display: "flex", marginTop: 14, fontFamily: "Figtree", fontWeight: 500, fontSize: 21, color: "#8A8F9B" }, c.photoCredit)
           : h("div", { display: "flex", height: 0 }),
       ]),
     ],

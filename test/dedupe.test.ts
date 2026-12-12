@@ -29,8 +29,8 @@ test("same story from different outlets clusters, unrelated stories do not", () 
   const groups = clusterItems([
     item("Arsenal make €12m bid for Brazilian winger Endrick", "Sky"),
     item("Arsenal bid €12m for Endrick, Fabrizio Romano confirms", "BBC"),
-    item("Galatasaray sign Mauro Icardi to new contract", "AA"),
-    item("Icardi signs new Galatasaray contract, club announce", "Guardian"),
+    item("Juventus sign Mauro Icardi on new contract", "AA"),
+    item("Icardi signs new Juventus contract, club announce", "Guardian"),
     item("Chelsea face Manchester City in Premier League clash", "BBC"),
   ]);
   assert.equal(groups.length, 3);
@@ -38,12 +38,12 @@ test("same story from different outlets clusters, unrelated stories do not", () 
 });
 
 test("a shared club name alone does not merge stories", () => {
-  assert.equal(sameStoryTokens(sigTokens("Galatasaray sign Victor Osimhen"), sigTokens("Galatasaray appoint new coach Okan Buruk")), false);
+  assert.equal(sameStoryTokens(sigTokens("Juventus sign Victor Osimhen"), sigTokens("Juventus appoint new coach Igor Tudor")), false);
 });
 
 test("seen items and already published stories are not selected again", () => {
-  const a = item("Galatasaray Icardi imzayı attı", "AA", { lang: "tr" });
-  const b = item("Fenerbahçe Greenwood için 35 milyon euro teklif etti", "A Spor", { lang: "tr" });
+  const a = item("Juventus announce Icardi signing on new contract", "AA");
+  const b = item("Arsenal make €35m bid for Greenwood, Fabrizio Romano reports", "Sky");
   const base = { now: NOW, minScore: 20, maxPerRun: 5, secondMinScore: 20, maxPerDay: 8 };
 
   const first = selectStories([a, b], { ...base, seen: new Set(), published: [] });
@@ -55,17 +55,17 @@ test("seen items and already published stories are not selected again", () => {
 
   // 2. same story re-reported with different wording an hour later
   const pub: PublishedStory = {
-    id: "x", storyKey: "k", headline: "h", titleTokens: [sigTokens(a.title)], hashes: [a.id], clubs: ["galatasaray"],
+    id: "x", storyKey: "k", headline: "h", titleTokens: [sigTokens(a.title)], hashes: [a.id], clubs: ["juventus"],
     publishedAt: new Date(NOW.getTime() - 3_600_000).toISOString(), mediaId: "m", permalink: "p", caption: "c",
   };
-  const rewording = item("Galatasaray'da Icardi imzayı attı! Yeni sözleşme resmen açıklandı", "Sporx", { lang: "tr" });
+  const rewording = item("Icardi signs new Juventus contract, club announce", "Guardian");
   const dup = selectStories([rewording, b], { ...base, seen: new Set(), published: [pub] });
   assert.deepEqual(dup.eligible.map((s) => s.lead.id), [b.id]);
   assert.ok(dup.dropped.some((d) => d.why.startsWith("same story")));
 });
 
 test("daily cap and per-run limit", () => {
-  const items = [item("Galatasaray Icardi imzayı attı"), item("Fenerbahçe Greenwood teklif etti")];
+  const items = [item("Juventus announce Icardi signing on new contract"), item("Arsenal make bid for Greenwood")];
   const published: PublishedStory[] = Array.from({ length: 7 }, (_, i) => ({
     id: `p${i}`, storyKey: `k${i}`, headline: "h", titleTokens: [[`zz${i}`]], hashes: [`h${i}`], clubs: [], publishedAt: NOW.toISOString(), mediaId: "m", permalink: "p", caption: "c",
   }));
@@ -77,20 +77,20 @@ test("daily cap and per-run limit", () => {
 });
 
 test("canPick: second story needs a higher score and a different club", () => {
-  const hi = scoreStory([item("Galatasaray here we go Icardi official signing", "AA")], { now: NOW });
-  const same = scoreStory([item("Galatasaray bid for Osimhen agreed", "AA")], { now: NOW });
+  const hi = scoreStory([item("OFFICIAL: Arsenal sign Zubimendi on five-year deal", "AA")], { now: NOW });
+  const same = scoreStory([item("Arsenal agree bid for Osimhen", "AA")], { now: NOW });
   assert.equal(canPick(same, [hi], { minScore: 1, secondMinScore: 1 }).ok, false);
-  const low = { ...scoreStory([item("Arsenal interest in winger")], { now: NOW }), score: 60 };
+  const low = { ...scoreStory([item("Chelsea interest in winger")], { now: NOW }), score: 60 };
   assert.equal(canPick(low, [hi], { minScore: 55, secondMinScore: 75 }).ok, false);
   assert.equal(canPick({ ...low, score: 80 }, [hi], { minScore: 55, secondMinScore: 75 }).ok, true);
 });
 
-test("scoring: here we go / Turkish club outrank generic news", () => {
-  const hwg = scoreStory([item("Fabrizio Romano: Here we go! Galatasaray agree deal for Osimhen, medical tomorrow")], { now: NOW });
+test("scoring: an official or agreed deal at a top club outranks generic news", () => {
+  const deal = scoreStory([item("Fabrizio Romano: Arsenal agree fee for Zubimendi, medical tomorrow")], { now: NOW });
   const meh = scoreStory([item("Wolves discuss midfield options")], { now: NOW });
-  assert.ok(hwg.score > meh.score + 50, `${hwg.score} vs ${meh.score}`);
-  assert.equal(hwg.tagHint, "hereWeGo");
-  assert.equal(hwg.reporter, "Fabrizio Romano");
+  assert.ok(deal.score > meh.score + 40, `${deal.score} vs ${meh.score}`);
+  assert.equal(deal.tagHint, "transfer");
+  assert.equal(deal.reporter, "Fabrizio Romano");
 });
 
 test("Store: seen is pruned after 7 days, published appends once", () => {

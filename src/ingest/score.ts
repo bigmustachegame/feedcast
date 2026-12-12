@@ -1,10 +1,10 @@
-import { BIG_PUBLISHERS, CLUBS, NOTABLE_PEOPLE, REPORTERS, SCORE_RULES } from "../data/lexicon.js";
+import { BIG_PUBLISHERS, CLUBS, NATIONS, NOTABLE_PEOPLE, REPORTERS, SCORE_RULES } from "../data/lexicon.js";
 import type { RawItem, Story, TagKind } from "../types.js";
 import { fold, sha } from "../util/text.js";
 
 const clubRes = CLUBS.map((c) => ({
   club: c,
-  // Long aliases may carry Turkish suffixes (Galatasaraylı), short ones need a hard word boundary.
+  // Long aliases may carry suffixes (Liverpool's, Madridista), short ones need a hard word boundary.
   res: c.aliases.map((a) => new RegExp(`\\b${a.replace(/[-.]/g, "[- .]?")}${a.length >= 7 ? "" : "\\b"}`)),
 }));
 
@@ -24,7 +24,7 @@ export function findReporter(text: string): string | undefined {
   return REPORTERS.find((r) => f.includes(fold(r)));
 }
 
-const TAG_RANK: TagKind[] = ["hereWeGo", "official", "transfer", "breaking", "rumour", "news"];
+const TAG_RANK: TagKind[] = ["official", "transfer", "injury", "report", "match", "news"];
 
 function feeMillions(f: string): number {
   let best = 0;
@@ -64,16 +64,20 @@ export function scoreStory(items: RawItem[], opts: ScoreOpts): Story {
     if (r.tag) tags.add(r.tag);
   }
 
-  // This page is transfer-focused: other football news must earn its place with club, freshness and corroboration.
-  if (!best.hits.some((h) => h.label !== "injury" && h.label !== "confirmation words")) add(-15, "not transfer news");
+  // Stories with no transfer/injury/result/coach signal must earn their place with club, freshness and corroboration.
+  if (!best.hits.some((h) => h.label !== "confirmation words" && h.label !== "big competition")) add(-15, "no news signal");
+
+  // The page is transfer-led: a bare match report ranks below a comparable transfer or injury story.
+  if (tags.size && [...tags].every((t) => t === "match")) add(-8, "match report");
 
   const leadTitleClubs = findClubs(items[0].title);
   const clubs = [...new Set([...leadTitleClubs, ...findClubs(text)])];
   const clubDefs = clubs.map((id) => CLUBS.find((c) => c.id === id)!);
-  if (clubDefs.some((c) => c.tier === "tr-top")) add(25, "big Turkish club");
-  else if (clubDefs.some((c) => c.tier === "tr")) add(8, "Süper Lig club");
-  if (clubDefs.some((c) => c.tier === "big")) add(10, "big European club");
-  if (NOTABLE_PEOPLE.some((p) => f.includes(p))) add(8, "notable name");
+  if (clubDefs.some((c) => c.tier === "elite")) add(16, "elite club");
+  else if (clubDefs.some((c) => c.tier === "major")) add(8, "major club");
+  if (clubDefs.filter((c) => c.tier !== "other").length >= 2) add(4, "two big clubs");
+  if (NATIONS.some((n) => new RegExp(`\\b${n}\\b`).test(f))) add(4, "national team");
+  if (NOTABLE_PEOPLE.some((p) => new RegExp(`\\b${p.replace(/[-.]/g, "[- .]?")}\\b`).test(f))) add(12, "star name");
 
   const fee = feeMillions(f);
   if (fee >= 50) add(14, `fee ${fee}M`);
@@ -94,12 +98,12 @@ export function scoreStory(items: RawItem[], opts: ScoreOpts): Story {
   // Lead = freshest item of the most trusted feed.
   const lead = [...items].sort((a, b) => b.trust - a.trust || Date.parse(b.publishedAt) - Date.parse(a.publishedAt))[0];
   const ageH = (opts.now.getTime() - Date.parse(items.map((i) => i.publishedAt).sort().at(-1)!)) / 3_600_000;
-  if (ageH < 2) add(10, "fresh <2h");
-  else if (ageH < 6) add(6, "fresh <6h");
-  else if (ageH < 12) add(2, "fresh <12h");
+  if (ageH < 1) add(12, "fresh <1h");
+  else if (ageH < 3) add(8, "fresh <3h");
+  else if (ageH < 6) add(4, "fresh <6h");
+  else add(1, "fresh <12h");
 
-  let tagHint: TagKind = TAG_RANK.find((t) => tags.has(t)) ?? "news";
-  if (tagHint === "news" && ageH < 3 && score >= 45) tagHint = "breaking";
+  const tagHint: TagKind = TAG_RANK.find((t) => tags.has(t)) ?? "news";
 
   return { key: sha(fold(lead.title)), lead, items, score, reasons, clubs, reporter, tagHint };
 }

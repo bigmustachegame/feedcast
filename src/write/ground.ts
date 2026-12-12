@@ -1,19 +1,31 @@
-// Cheap, deterministic fact check of the generated Turkish text against the source text.
+// Cheap, deterministic fact check of the generated text against the source text.
 // It cannot prove a card is true, but it catches the typical LLM inventions: new numbers and new names.
 
-import { CLUBS } from "../data/lexicon.js";
+import { CLUBS, NATIONS } from "../data/lexicon.js";
+import { findClubs } from "../ingest/score.js";
 import { fold } from "../util/text.js";
 
-const MONTHS_DAYS = "ocak subat mart nisan mayis haziran temmuz agustos eylul ekim kasim aralik pazartesi sali carsamba persembe cuma cumartesi pazar";
-// Words that may be capitalised mid-sentence without being in the source.
+const MONTHS_DAYS = "january february march april may june july august september october november december monday tuesday wednesday thursday friday saturday sunday";
+// Words that may be capitalised without being in the source (leagues, generic starters, months).
 const ALLOWED = new Set(
   (
-    `${MONTHS_DAYS} super lig turkiye turk avrupa avrupali ingiltere premier kupa kupasi sampiyonlar uefa fifa tff pfdk instagram ` +
-    `londra munih milano roma paris madrid torino napoli dortmund liverpool brezilya arjantin ispanya fransa almanya italya portekiz hollanda ` +
-    `suudi arabistan istanbul ankara izmir kaynak foto transfer resmi son dakika here we go`
+    `${MONTHS_DAYS} premier league champions europa conference la liga serie bundesliga ligue uefa fifa world cup euro euros nations ` +
+    `copa america africa afcon club cup super fa carabao instagram source photo official report injury transfer match news ` +
+    `latest new full reported reports according confirmed confirms agree agrees agreed set close ruled out talks bid offer ` +
+    `interest interested open opens sign signs signed join joins joined extend extends leave leaves the a an in on at for to of and`
   ).split(" "),
 );
-for (const c of CLUBS) for (const t of fold(`${c.name} ${c.aliases.join(" ")}`).split(/[^a-z0-9]+/)) if (t.length > 1) ALLOWED.add(t);
+for (const n of NATIONS) ALLOWED.add(n);
+
+/** Name parts of every club the corpus mentions (so "Manchester City" is fine when the source says "Man City"). */
+function clubTokens(corpus: string): Set<string> {
+  const out = new Set<string>();
+  for (const id of findClubs(corpus)) {
+    const c = CLUBS.find((x) => x.id === id);
+    if (c) for (const t of fold(`${c.name} ${c.aliases.join(" ")}`).split(/[^a-z0-9]+/)) if (t.length > 1) out.add(t);
+  }
+  return out;
+}
 
 const normNum = (s: string) => s.replace(",", ".");
 
@@ -26,42 +38,49 @@ function corpusSets(corpus: string) {
   return { tokens, numbers };
 }
 
-/** Capitalised words that are not the first word of a sentence, base form (suffix after apostrophe removed). */
-export function midSentenceCapitals(text: string): string[] {
+/** Capitalised words, base form (possessive/suffix removed). Sentence-initial words are skipped unless `includeFirst`. */
+export function capitalWords(text: string, includeFirst = false): string[] {
   const out: string[] = [];
   const re = /[\p{L}\p{N}][\p{L}\p{N}'’-]*/gu;
   for (const m of text.matchAll(re)) {
     const w = m[0];
     if (!/^\p{Lu}/u.test(w) || w.length < 2) continue;
     const before = text.slice(0, m.index).replace(/[\s"'“”‘’(«-]+$/u, "");
-    if (before === "" || /[.!?…:]$/.test(before)) continue; // sentence start
+    if (!includeFirst && (before === "" || /[.!?…:]$/.test(before))) continue; // sentence start
     out.push(w.split(/['’]/)[0]);
   }
   return out;
 }
 
-export function groundingIssues(texts: string[], corpus: string): string[] {
+export type GroundText = string | { text: string; includeFirst?: boolean };
+
+export function groundingIssues(texts: GroundText[], corpus: string): string[] {
   const { tokens, numbers } = corpusSets(corpus);
+  for (const t of clubTokens(corpus)) tokens.add(t);
   const issues: string[] = [];
-  for (const text of texts) {
+  for (const t of texts) {
+    const text = typeof t === "string" ? t : t.text;
+    const includeFirst = typeof t === "string" ? false : !!t.includeFirst;
     for (const m of text.matchAll(/\d+(?:[.,]\d+)?/g)) {
       if (!numbers.has(normNum(m[0]))) issues.push(`the number "${m[0]}" is not in the source`);
     }
-    for (const w of midSentenceCapitals(text)) {
-      const t = fold(w).replace(/[^a-z0-9]/g, "");
-      if (t.length < 2 || ALLOWED.has(t) || tokens.has(t)) continue;
-      const stemOk = t.length >= 5 && [...tokens].some((s) => (s.length >= 4 && t.startsWith(s)) || (t.length >= 5 && s.startsWith(t)));
+    for (const w of capitalWords(text, includeFirst)) {
+      const f = fold(w).replace(/[^a-z0-9]/g, "");
+      if (f.length < 2 || ALLOWED.has(f) || tokens.has(f)) continue;
+      const stemOk = f.length >= 5 && [...tokens].some((s) => (s.length >= 4 && f.startsWith(s)) || s.startsWith(f));
       if (!stemOk) issues.push(`the name "${w}" is not in the source`);
     }
   }
   return [...new Set(issues)];
 }
 
-const EN_WORDS = new Set("the and to of for with his has will says after from that this are was were their they have been".split(" "));
-
-/** True when the text reads like English instead of Turkish. */
-export function looksEnglish(text: string): boolean {
-  const words = fold(text).split(/[^a-z']+/).filter(Boolean);
-  if (words.length < 6) return false;
-  return words.filter((w) => EN_WORDS.has(w)).length / words.length > 0.12;
+/** Proper names (capitalised words found in the source, not generic starters) present in `text`. */
+export function properNames(text: string, corpus: string): string[] {
+  const { tokens } = corpusSets(corpus);
+  for (const t of clubTokens(corpus)) tokens.add(t);
+  const generic = new Set(["official", "report", "injury", "transfer", "match", "news", "latest", "new", "full", "the", "a", "an", "why", "how", "what", "when", "who", "will", "could", "is", "are", "after", "before"]);
+  return capitalWords(text, true).filter((w) => {
+    const f = fold(w).replace(/[^a-z0-9]/g, "");
+    return f.length >= 3 && !generic.has(f) && !MONTHS_DAYS.split(" ").includes(f) && tokens.has(f);
+  });
 }

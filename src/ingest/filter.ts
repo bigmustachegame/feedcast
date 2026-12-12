@@ -10,12 +10,20 @@ export function containsBetting(text: string): boolean {
   return BETTING_RE.test(fold(text));
 }
 
+/**
+ * Google News mixes in scraper and foreign-language sites (non-Latin names, "xyz.co.id"). Real outlets are skipped by name pattern:
+ * a publisher name in a non-Latin script or ending in the domain of a country we do not cover is not a source we want to credit.
+ */
+export function isJunkSource(source: string): boolean {
+  return /[^\u0000-\u024F\u2000-\u206F]/.test(source) || /\.(id|ru|cn|in|ng|pk|vn|th|bd)$/i.test(source.trim());
+}
+
 export function isJunk(title: string): boolean {
   return JUNK_RE.test(fold(title));
 }
 
 const FOOTBALL_RE =
-  /\b(futbol|super lig|transfer|galatasaray|fenerbahce|besiktas|trabzonspor|premier|la liga|serie a|bundesliga|ligue 1|champions league|uefa|football|soccer|teknik direktor|derbi)\b/;
+  /\b(football|soccer|transfer|premier league|la liga|serie a|bundesliga|ligue 1|champions league|uefa|fifa|world cup|striker|midfielder|goalkeeper|defender|winger|manager|head coach)\b/;
 
 export function looksLikeFootball(item: RawItem): boolean {
   return FOOTBALL_RE.test(fold(`${item.title} ${item.summary}`));
@@ -47,7 +55,7 @@ export function filterItems(
       stats.betting++;
       continue;
     }
-    if (isJunk(it.title)) {
+    if (isJunk(it.title) || isJunkSource(it.source)) {
       stats.junk++;
       continue;
     }

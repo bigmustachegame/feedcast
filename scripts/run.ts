@@ -23,7 +23,7 @@ import { publishStory, reconcileInflight } from "../src/publish/publishStory.js"
 import { commitState } from "../src/state/commit.js";
 import { Store } from "../src/state/store.js";
 import type { PhotoCredit, PublishedStory, Story } from "../src/types.js";
-import { sigTokens, turkeyDate } from "../src/util/text.js";
+import { fold, sigTokens, utcDate } from "../src/util/text.js";
 import { buildCaption, sourceLine } from "../src/write/caption.js";
 import { mockProvider } from "../src/write/mock.js";
 import { configuredProviders, type Provider } from "../src/write/providers.js";
@@ -35,6 +35,13 @@ const arg = (name: string) => {
   return i >= 0 ? process.argv[i + 1] : undefined;
 };
 const log = (m: string) => console.log(m);
+/** Surname of the verified subject person ("De Bruyne" from "Kevin De Bruyne"), when the headline carries it: set in the accent color. */
+const headlineSubject = (headline: string, person: string | null) => {
+  const parts = person?.split(/\s+/).filter(Boolean) ?? [];
+  const particle = parts.length > 1 && /^(de|van|von|da|di|dos|el|al|le|la|ter|ten)$/i.test(parts[0]);
+  const surname = parts.length > 1 && !particle ? parts.slice(1).join(" ") : parts.join(" ");
+  return surname && fold(headline).includes(fold(parts[parts.length - 1])) ? surname : undefined;
+};
 
 async function main(): Promise<number> {
   const dryRun = has("--dry-run");
@@ -122,7 +129,7 @@ async function main(): Promise<number> {
       const card = w.card;
       log(`   [${w.provider}] ${card.tag} | ${card.headline}\n   ${card.summary}`);
 
-      const postId = `${turkeyDate(now).replaceAll("-", "")}-${story.key.slice(0, 6)}`;
+      const postId = `${utcDate(now).replaceAll("-", "")}-${story.key.slice(0, 6)}`;
       const outDir = resolve(outRoot, postId);
       mkdirSync(outDir, { recursive: true });
       const photo: PhotoCredit | undefined = has("--no-photos") ? undefined : await choosePhoto(card, story, outDir, log);
@@ -137,6 +144,7 @@ async function main(): Promise<number> {
         photoPath: photo?.localPath,
         photoCredit: photo?.creditLine,
         club,
+        highlight: headlineSubject(card.headline, card.subjectPerson),
         brand,
       });
       const cardPath = resolve(outDir, "card.jpg");

@@ -5,94 +5,113 @@ import type { TagKind } from "../types.js";
 
 export interface Club {
   id: string;
-  /** Turkish display name. */
+  /** Display name. */
   name: string;
   aliases: string[];
   /** Brand colors, used only as plain color fills. Never draw a crest. */
   colors: { primary: string; secondary: string };
-  tier: "tr-top" | "tr" | "big";
+  /** elite = global top clubs (+16), major = strong clubs of the big leagues (+8), other = no boost (colors only). */
+  tier: "elite" | "major" | "other";
 }
 
 export const CLUBS: Club[] = [
-  { id: "galatasaray", name: "Galatasaray", aliases: ["galatasaray", "gs"], colors: { primary: "#A90432", secondary: "#FDB913" }, tier: "tr-top" },
-  { id: "fenerbahce", name: "Fenerbahçe", aliases: ["fenerbahce", "fener"], colors: { primary: "#0A2A6B", secondary: "#FFED00" }, tier: "tr-top" },
-  { id: "besiktas", name: "Beşiktaş", aliases: ["besiktas", "bjk"], colors: { primary: "#1B1B1F", secondary: "#FFFFFF" }, tier: "tr-top" },
-  { id: "trabzonspor", name: "Trabzonspor", aliases: ["trabzonspor", "trabzon"], colors: { primary: "#7B1A38", secondary: "#00AEEF" }, tier: "tr-top" },
-  { id: "basaksehir", name: "Başakşehir", aliases: ["basaksehir"], colors: { primary: "#F26B21", secondary: "#0B2545" }, tier: "tr" },
-  { id: "samsunspor", name: "Samsunspor", aliases: ["samsunspor"], colors: { primary: "#C8102E", secondary: "#FFFFFF" }, tier: "tr" },
-  { id: "goztepe", name: "Göztepe", aliases: ["goztepe"], colors: { primary: "#FFD100", secondary: "#C8102E" }, tier: "tr" },
-  { id: "eyupspor", name: "Eyüpspor", aliases: ["eyupspor"], colors: { primary: "#5B2C83", secondary: "#FFD100" }, tier: "tr" },
-  { id: "kasimpasa", name: "Kasımpaşa", aliases: ["kasimpasa"], colors: { primary: "#0B2A5B", secondary: "#FFFFFF" }, tier: "tr" },
-  { id: "konyaspor", name: "Konyaspor", aliases: ["konyaspor"], colors: { primary: "#0E7A3B", secondary: "#FFFFFF" }, tier: "tr" },
-  { id: "antalyaspor", name: "Antalyaspor", aliases: ["antalyaspor"], colors: { primary: "#D71920", secondary: "#FFFFFF" }, tier: "tr" },
-  { id: "alanyaspor", name: "Alanyaspor", aliases: ["alanyaspor"], colors: { primary: "#F37021", secondary: "#0E7A3B" }, tier: "tr" },
-  { id: "rizespor", name: "Rizespor", aliases: ["rizespor"], colors: { primary: "#0E7A3B", secondary: "#0A58CA" }, tier: "tr" },
-  { id: "kayserispor", name: "Kayserispor", aliases: ["kayserispor"], colors: { primary: "#D71920", secondary: "#FFD100" }, tier: "tr" },
-  { id: "gaziantep", name: "Gaziantep FK", aliases: ["gaziantep fk", "gaziantep"], colors: { primary: "#C8102E", secondary: "#111111" }, tier: "tr" },
-  { id: "karagumruk", name: "Karagümrük", aliases: ["karagumruk"], colors: { primary: "#D71920", secondary: "#111111" }, tier: "tr" },
-  { id: "kocaelispor", name: "Kocaelispor", aliases: ["kocaelispor"], colors: { primary: "#0E7A3B", secondary: "#111111" }, tier: "tr" },
-  { id: "genclerbirligi", name: "Gençlerbirliği", aliases: ["genclerbirligi"], colors: { primary: "#D71920", secondary: "#111111" }, tier: "tr" },
-  { id: "realmadrid", name: "Real Madrid", aliases: ["real madrid", "madrid"], colors: { primary: "#F5F5F5", secondary: "#FEBE10" }, tier: "big" },
-  { id: "barcelona", name: "Barcelona", aliases: ["barcelona", "barca", "barselona"], colors: { primary: "#A50044", secondary: "#004D98" }, tier: "big" },
-  { id: "atletico", name: "Atlético Madrid", aliases: ["atletico madrid", "atletico"], colors: { primary: "#CB3524", secondary: "#272E61" }, tier: "big" },
-  { id: "manutd", name: "Manchester United", aliases: ["manchester united", "man united", "man utd", "manchester utd"], colors: { primary: "#DA291C", secondary: "#FBE122" }, tier: "big" },
-  { id: "mancity", name: "Manchester City", aliases: ["manchester city", "man city"], colors: { primary: "#6CABDD", secondary: "#1C2C5B" }, tier: "big" },
-  { id: "liverpool", name: "Liverpool", aliases: ["liverpool"], colors: { primary: "#C8102E", secondary: "#F6EB61" }, tier: "big" },
-  { id: "arsenal", name: "Arsenal", aliases: ["arsenal"], colors: { primary: "#EF0107", secondary: "#FFFFFF" }, tier: "big" },
-  { id: "chelsea", name: "Chelsea", aliases: ["chelsea"], colors: { primary: "#034694", secondary: "#FFFFFF" }, tier: "big" },
-  { id: "tottenham", name: "Tottenham", aliases: ["tottenham", "spurs"], colors: { primary: "#132257", secondary: "#FFFFFF" }, tier: "big" },
-  { id: "newcastle", name: "Newcastle", aliases: ["newcastle"], colors: { primary: "#241F20", secondary: "#FFFFFF" }, tier: "big" },
-  { id: "bayern", name: "Bayern Münih", aliases: ["bayern munich", "bayern munih", "bayern"], colors: { primary: "#DC052D", secondary: "#0066B2" }, tier: "big" },
-  { id: "dortmund", name: "Dortmund", aliases: ["dortmund", "borussia dortmund"], colors: { primary: "#FDE100", secondary: "#111111" }, tier: "big" },
-  { id: "leverkusen", name: "Leverkusen", aliases: ["leverkusen"], colors: { primary: "#E32221", secondary: "#111111" }, tier: "big" },
-  { id: "psg", name: "PSG", aliases: ["psg", "paris saint-germain", "paris saint germain"], colors: { primary: "#004170", secondary: "#DA291C" }, tier: "big" },
-  { id: "juventus", name: "Juventus", aliases: ["juventus", "juve"], colors: { primary: "#F2F2F2", secondary: "#111111" }, tier: "big" },
-  { id: "inter", name: "Inter", aliases: ["inter milan", "inter"], colors: { primary: "#0068A8", secondary: "#111111" }, tier: "big" },
-  { id: "acmilan", name: "Milan", aliases: ["ac milan", "milan"], colors: { primary: "#FB090B", secondary: "#111111" }, tier: "big" },
-  { id: "napoli", name: "Napoli", aliases: ["napoli"], colors: { primary: "#12A0D7", secondary: "#FFFFFF" }, tier: "big" },
-  { id: "roma", name: "Roma", aliases: ["roma", "as roma"], colors: { primary: "#8E1F2F", secondary: "#F0BC42" }, tier: "big" },
-  { id: "benfica", name: "Benfica", aliases: ["benfica"], colors: { primary: "#E83030", secondary: "#FFFFFF" }, tier: "big" },
-  { id: "porto", name: "Porto", aliases: ["fc porto"], colors: { primary: "#003A8F", secondary: "#FFFFFF" }, tier: "big" },
-  { id: "alhilal", name: "Al-Hilal", aliases: ["al-hilal", "al hilal"], colors: { primary: "#0055A4", secondary: "#FFFFFF" }, tier: "big" },
-  { id: "alnassr", name: "Al-Nassr", aliases: ["al-nassr", "al nassr"], colors: { primary: "#FFD100", secondary: "#1B2A6B" }, tier: "big" },
+  // Elite
+  { id: "realmadrid", name: "Real Madrid", aliases: ["real madrid", "los blancos"], colors: { primary: "#F5F5F5", secondary: "#FEBE10" }, tier: "elite" },
+  { id: "barcelona", name: "Barcelona", aliases: ["barcelona", "barca"], colors: { primary: "#A50044", secondary: "#004D98" }, tier: "elite" },
+  { id: "atletico", name: "Atlético Madrid", aliases: ["atletico madrid", "atletico"], colors: { primary: "#CB3524", secondary: "#272E61" }, tier: "elite" },
+  { id: "manutd", name: "Manchester United", aliases: ["manchester united", "man united", "man utd", "manchester utd"], colors: { primary: "#DA291C", secondary: "#FBE122" }, tier: "elite" },
+  { id: "mancity", name: "Manchester City", aliases: ["manchester city", "man city"], colors: { primary: "#6CABDD", secondary: "#1C2C5B" }, tier: "elite" },
+  { id: "liverpool", name: "Liverpool", aliases: ["liverpool"], colors: { primary: "#C8102E", secondary: "#F6EB61" }, tier: "elite" },
+  { id: "arsenal", name: "Arsenal", aliases: ["arsenal"], colors: { primary: "#EF0107", secondary: "#FFFFFF" }, tier: "elite" },
+  { id: "chelsea", name: "Chelsea", aliases: ["chelsea"], colors: { primary: "#034694", secondary: "#FFFFFF" }, tier: "elite" },
+  { id: "tottenham", name: "Tottenham", aliases: ["tottenham", "spurs"], colors: { primary: "#132257", secondary: "#FFFFFF" }, tier: "elite" },
+  { id: "bayern", name: "Bayern Munich", aliases: ["bayern munich", "bayern munchen", "bayern"], colors: { primary: "#DC052D", secondary: "#0066B2" }, tier: "elite" },
+  { id: "dortmund", name: "Borussia Dortmund", aliases: ["borussia dortmund", "dortmund"], colors: { primary: "#FDE100", secondary: "#111111" }, tier: "elite" },
+  { id: "psg", name: "Paris Saint-Germain", aliases: ["paris saint-germain", "paris saint germain", "psg"], colors: { primary: "#004170", secondary: "#DA291C" }, tier: "elite" },
+  { id: "juventus", name: "Juventus", aliases: ["juventus", "juve"], colors: { primary: "#F2F2F2", secondary: "#111111" }, tier: "elite" },
+  { id: "inter", name: "Inter Milan", aliases: ["inter milan", "internazionale", "inter"], colors: { primary: "#0068A8", secondary: "#111111" }, tier: "elite" },
+  { id: "acmilan", name: "AC Milan", aliases: ["ac milan", "milan"], colors: { primary: "#FB090B", secondary: "#111111" }, tier: "elite" },
+  { id: "napoli", name: "Napoli", aliases: ["napoli"], colors: { primary: "#12A0D7", secondary: "#FFFFFF" }, tier: "elite" },
+  // Major
+  { id: "newcastle", name: "Newcastle United", aliases: ["newcastle united", "newcastle"], colors: { primary: "#241F20", secondary: "#FFFFFF" }, tier: "major" },
+  { id: "astonvilla", name: "Aston Villa", aliases: ["aston villa"], colors: { primary: "#670E36", secondary: "#95BFE5" }, tier: "major" },
+  { id: "westham", name: "West Ham", aliases: ["west ham"], colors: { primary: "#7A263A", secondary: "#1BB1E7" }, tier: "major" },
+  { id: "brighton", name: "Brighton", aliases: ["brighton"], colors: { primary: "#0057B8", secondary: "#FFFFFF" }, tier: "major" },
+  { id: "leverkusen", name: "Bayer Leverkusen", aliases: ["bayer leverkusen", "leverkusen"], colors: { primary: "#E32221", secondary: "#111111" }, tier: "major" },
+  { id: "leipzig", name: "RB Leipzig", aliases: ["rb leipzig", "leipzig"], colors: { primary: "#DD0741", secondary: "#001F47" }, tier: "major" },
+  { id: "roma", name: "Roma", aliases: ["as roma", "roma"], colors: { primary: "#8E1F2F", secondary: "#F0BC42" }, tier: "major" },
+  { id: "lazio", name: "Lazio", aliases: ["lazio"], colors: { primary: "#87D8F7", secondary: "#FFFFFF" }, tier: "major" },
+  { id: "atalanta", name: "Atalanta", aliases: ["atalanta"], colors: { primary: "#1E71B8", secondary: "#111111" }, tier: "major" },
+  { id: "fiorentina", name: "Fiorentina", aliases: ["fiorentina"], colors: { primary: "#4B2E83", secondary: "#FFFFFF" }, tier: "major" },
+  { id: "sevilla", name: "Sevilla", aliases: ["sevilla"], colors: { primary: "#D71920", secondary: "#FFFFFF" }, tier: "major" },
+  { id: "athletic", name: "Athletic Club", aliases: ["athletic club", "athletic bilbao"], colors: { primary: "#EE2523", secondary: "#FFFFFF" }, tier: "major" },
+  { id: "realsociedad", name: "Real Sociedad", aliases: ["real sociedad"], colors: { primary: "#0067B1", secondary: "#FFFFFF" }, tier: "major" },
+  { id: "villarreal", name: "Villarreal", aliases: ["villarreal"], colors: { primary: "#FBE10F", secondary: "#005187" }, tier: "major" },
+  { id: "marseille", name: "Marseille", aliases: ["marseille", "olympique de marseille"], colors: { primary: "#2FAEE0", secondary: "#FFFFFF" }, tier: "major" },
+  { id: "monaco", name: "Monaco", aliases: ["as monaco", "monaco"], colors: { primary: "#E51B22", secondary: "#FFFFFF" }, tier: "major" },
+  { id: "lyon", name: "Lyon", aliases: ["olympique lyonnais", "lyon"], colors: { primary: "#1B3E94", secondary: "#E51B22" }, tier: "major" },
+  { id: "benfica", name: "Benfica", aliases: ["benfica"], colors: { primary: "#E83030", secondary: "#FFFFFF" }, tier: "major" },
+  { id: "porto", name: "Porto", aliases: ["fc porto", "porto"], colors: { primary: "#003A8F", secondary: "#FFFFFF" }, tier: "major" },
+  { id: "sporting", name: "Sporting CP", aliases: ["sporting cp", "sporting lisbon"], colors: { primary: "#007A3D", secondary: "#FFFFFF" }, tier: "major" },
+  { id: "ajax", name: "Ajax", aliases: ["ajax"], colors: { primary: "#D2122E", secondary: "#FFFFFF" }, tier: "major" },
+  { id: "psv", name: "PSV", aliases: ["psv eindhoven", "psv"], colors: { primary: "#ED1C24", secondary: "#FFFFFF" }, tier: "major" },
+  { id: "alhilal", name: "Al-Hilal", aliases: ["al-hilal", "al hilal"], colors: { primary: "#0055A4", secondary: "#FFFFFF" }, tier: "major" },
+  { id: "alnassr", name: "Al-Nassr", aliases: ["al-nassr", "al nassr"], colors: { primary: "#FFD100", secondary: "#1B2A6B" }, tier: "major" },
+  { id: "intermiami", name: "Inter Miami", aliases: ["inter miami"], colors: { primary: "#F7B5CD", secondary: "#231F20" }, tier: "major" },
+  // Other: colors only, no score boost (Turkish clubs get no special treatment)
+  { id: "galatasaray", name: "Galatasaray", aliases: ["galatasaray"], colors: { primary: "#A90432", secondary: "#FDB913" }, tier: "other" },
+  { id: "fenerbahce", name: "Fenerbahçe", aliases: ["fenerbahce"], colors: { primary: "#0A2A6B", secondary: "#FFED00" }, tier: "other" },
+  { id: "besiktas", name: "Beşiktaş", aliases: ["besiktas"], colors: { primary: "#1B1B1F", secondary: "#FFFFFF" }, tier: "other" },
+  { id: "celtic", name: "Celtic", aliases: ["celtic"], colors: { primary: "#16974A", secondary: "#FFFFFF" }, tier: "other" },
+  { id: "rangers", name: "Rangers", aliases: ["rangers"], colors: { primary: "#1B458F", secondary: "#FFFFFF" }, tier: "other" },
 ];
 
-/** Names that make a story more interesting to a Turkish audience (folded). */
+/** National teams. A story about one of them gets a small boost (world stage). */
+export const NATIONS = [
+  "england", "france", "spain", "germany", "italy", "portugal", "netherlands", "belgium", "brazil", "argentina",
+  "uruguay", "croatia", "morocco", "usmnt", "mexico", "japan", "senegal", "nigeria",
+];
+
+/** Players and coaches that move the needle worldwide (folded). */
 export const NOTABLE_PEOPLE = [
-  "mbappe", "haaland", "messi", "ronaldo", "salah", "vinicius", "bellingham", "yamal", "lewandowski", "kane",
-  "osimhen", "icardi", "mertens", "dzeko", "tadic", "szymanski", "en-nesyri", "livakovic", "mourinho",
-  "okan buruk", "guardiola", "ancelotti", "xabi alonso", "arda guler", "kenan yildiz", "hakan calhanoglu",
-  "mauro icardi", "victor osimhen", "ferdi kadioglu", "cengiz under", "orkun kokcu", "baris alper",
+  "mbappe", "haaland", "messi", "ronaldo", "salah", "vinicius", "bellingham", "yamal", "lewandowski", "harry kane",
+  "saka", "musiala", "wirtz", "de bruyne", "rodri", "pedri", "raphinha", "osimhen", "lautaro",
+  "rashford", "foden", "cole palmer", "odegaard", "van dijk", "courtois", "modric", "neymar",
+  "griezmann", "kvaratskhelia", "donnarumma", "dembele", "olise", "gyokeres", "isak",
+  "endrick", "camavinga", "tchouameni", "valverde", "alexander-arnold", "bruno fernandes",
+  "guardiola", "ancelotti", "arne slot", "arteta", "hansi flick", "xabi alonso", "mourinho", "klopp", "simeone", "luis enrique",
+  "tuchel", "amorim", "pochettino", "zidane", "conte", "mainoo", "zubimendi", "olmo", "julian alvarez",
+  "szoboszlai", "nico williams",
 ];
 
 export const REPORTERS = [
-  "Fabrizio Romano", "Nicolo Schira", "Gianluca Di Marzio", "David Ornstein", "Ekrem Konur", "Matteo Moretto",
-  "Florian Plettenberg", "Sacha Tavolieri", "Mohamed Bouhafsi", "Rudy Galetti", "Santi Aouna",
+  "Fabrizio Romano", "Nicolo Schira", "Gianluca Di Marzio", "David Ornstein", "Matteo Moretto", "Florian Plettenberg",
+  "Sacha Tavolieri", "Mohamed Bouhafsi", "Rudy Galetti", "Santi Aouna", "Ben Jacobs", "Jacque Talbot", "Pete O'Rourke",
 ];
 
-export const BIG_PUBLISHERS = ["the athletic", "bbc", "sky sports", "guardian", "espn", "anadolu", "reuters", "marca", "as.com", "l'equipe"];
+export const BIG_PUBLISHERS = ["the athletic", "bbc", "sky sports", "guardian", "espn", "reuters", "cbs sports", "associated press", "l'equipe", "marca", "gazzetta", "sky sport"];
 
-/** Folded text that announces a completed move/appointment. Used for scoring and to police the RESMİ tag. */
+/** Folded text that announces a completed move/appointment. Used for scoring and to police the OFFICIAL tag. */
 export const OFFICIAL_RE =
-  /(\bofficially (announce\w*|confirm\w*|sign\w*|join\w*|unveil\w*|appoint\w*|complete\w*)|\bofficial[:!]|\bresmen (acikla\w*|duyur\w*|imzala\w*|kadro\w*|transfer etti|renkler\w*|aramiza)|\bimzayi atti|\bimzaladi|\bkadrosuna kat(ti|ildi)\b|\bdelighted to announce|\b(has been|is|are) (officially )?(announced|unveiled|confirmed) as|\bunveil(s|ed)\b|\bsigns? (a )?(new )?(contract|deal)\b|\bcompletes? (the )?(signing|transfer|move)\b|\bofficial (statement|announcement|confirmation)\b|\bresmi aciklama|\bresmi internet sitesinden|\bimza toreni)/;
+  /(\bofficially (announce\w*|confirm\w*|sign\w*|join\w*|unveil\w*|appoint\w*|complete\w*|extend\w*)|\bofficial[:!]|\bdelighted to announce|\b(has been|is|are) (officially )?(announced|unveiled|confirmed) as|\bunveil(s|ed)\b|\bsigns? (a )?(new )?(contract|deal)\b|\bsigns? (for|with) |\bcompletes? (the )?(signing|transfer|move|capture)\b|\bofficial (statement|announcement|confirmation)\b|\bannounce[sd]? (the )?(signing|arrival|departure|appointment|exit)\b|\bappointed as (head coach|manager)|\bparts? ways with)/;
 
-// Folded regexes. Each match adds its points once.
+// Matching is on folded text. Each rule counts once, per item (the best single item counts, see score.ts).
 export const SCORE_RULES: { re: RegExp; points: number; label: string; tag?: TagKind }[] = [
-  { re: /here we go/, points: 45, label: "here we go", tag: "hereWeGo" },
-  // Strict: only an actual announcement may earn the RESMİ tag ("resmen bitti" is tabloid hype, not an announcement).
   { re: OFFICIAL_RE, points: 35, label: "official", tag: "official" },
-  { re: /\b(official|confirm(s|ed)?|announce[sd]?|acikladi|duyurdu)\b/, points: 8, label: "confirmation words" },
-  { re: /\b(agreement|agreed|agree[sd]?|anlast[iı]|anlasma|anlasmaya|mutabik|kesinles|medical|saglik kontrol|deal (done|agreed|reached)|verbal)\b/, points: 22, label: "advanced talks", tag: "transfer" },
-  { re: /\b(bid|offer(ed|s)?|teklif|talip|interested|interest|ilgileniyor|ilgi|target|hedef|enquiry|approach|negotiat\w*|gorusme\w*|pazarlik)\b/, points: 10, label: "interest", tag: "rumour" },
-  { re: /\b(transfer\w*|sign(s|ed|ing)?|loan|kiralik|bonservis|sozlesme|contract|release clause|fesih|clause|swap|takas|imza)\b/, points: 12, label: "transfer terms", tag: "rumour" },
-  { re: /\b(sacked|appointed|goreve|gorevden|yeni teknik direktor|new manager|resign\w*|istifa)\b/, points: 12, label: "coach change", tag: "breaking" },
-  { re: /\b(injur\w*|sakatlik\w*|ameliyat)\b/, points: 4, label: "injury" },
+  { re: /\b(agree[sd]?|agreement|fee agreed|terms agreed|personal terms|medical|in principle|deal (done|agreed|reached|close)|verbal (agreement|offer)|close to (signing|joining|agreeing)|set to (sign|join))\b/, points: 22, label: "advanced talks", tag: "transfer" },
+  { re: /\b(bid|offer(ed|s)?|interested|interest|target|enquiry|approach(ed)?|negotiat\w*|talks?|monitoring|eyeing|wants?|considering|linked|race for|battle for)\b/, points: 10, label: "interest", tag: "report" },
+  { re: /\b(transfer\w*|signs(?! of)|sign(ed|ing)?|loan|contract|release clause|swap|free agent|renew\w*|extension|buy[- ]?out)\b/, points: 12, label: "transfer terms", tag: "report" },
+  { re: /\b(sacked|sack|appointed|new manager|new head coach|resign\w*|steps? down|dismissed)\b/, points: 14, label: "coach change", tag: "news" },
+  { re: /\b(injur\w*|ruled out|sidelined|surgery|hamstring|acl|ligament|fracture|set to miss|out for|blow for|scan|strain|setback)\b/, points: 14, label: "injury", tag: "injury" },
+  { re: /\b(champions league|europa league|conference league|world cup|euro 20\d\d|nations league|copa america|afcon|club world cup|qualifier|qualif\w+|clasico|derby)\b/, points: 6, label: "big competition" },
+  { re: /\b(beat|beats|defeat\w*|draw(s|n)?|thrash\w*|won|wins|loses?|lost|stun\w*|knock\w* out|reach(es)? the (final|semi))\b/, points: 6, label: "result", tag: "match" },
+  { re: /\b(official|confirm(s|ed)?|announce[sd]?)\b/, points: 6, label: "confirmation words" },
 ];
 
-/** Headlines that are not news items we want (previews, TV guides, ads, quizzes). */
+/** Headlines that are not news items we want (previews, TV guides, ads, quizzes, tips, other sports). */
 export const JUNK_RE =
-  /\b(canli izle|canli yayin|hangi kanalda|sifresiz|muhtemel 11|ilk 11|maci ne zaman|mac ozeti|puan durumu|kac kac|live:|live updates|live blog|how to watch|watch live|tv channel|team news|predicted line-?up|predictions?|player ratings|match preview|fantasy|quiz|horoscope|burc|hava durumu|kupon|iddaa|gol kralligi|haftanin programi|weekend fixtures|what time|preview|transfer window live|as it happened|minute by minute|basketbol\w*|basketball|voleybol\w*|volleyball|nba|euroleague|handbol|hentbol|tenis|tennis|formula 1|motogp|boks|rugby|cricket|olimpiyat\w*|atletizm)\b/;
+  /\b(live:|live updates|live blog|live stream|how to watch|watch live|tv channel|kick-?off time|what time|team news|predicted line-?ups?|predictions?|player ratings|ratings|match preview|preview|fantasy|fpl|gameweek|quiz|horoscope|wordle|tips|best (players|xi)|ranked|power rankings|as it happened|minute by minute|transfer window live|where to watch|free stream|basketball|nba|nfl|rugby|cricket|tennis|golf|formula 1|f1|motogp|boxing|ufc|olympic\w*|athletics|darts|snooker|netball|women'?s (super league|world cup))\b/;
 
 // Applied to FOLDED text (ASCII, lowercase). Deliberately broad: a false positive only skips one story.
 export const BETTING_RE =
-  /(\bbahis\w*|\bbahse\w*|\bbet(s|ting)?\b|\bbettors?\b|\bbetano\b|\bbet365\b|\bbetway\b|\b1xbet\b|\bbwin\b|\bcasino\w*|\bkumar\w*|\bodds\b|\boddschecker\b|\bbookmaker\w*|\bbookie\w*|\bgambl\w*|\bsportsbook\b|\bwager\w*|\bparlay\b|\bsponsor\w*|\bpromos?\b|\bpromo codes?\b|\bpromotional\b|\bpromosyon\w*|\bfree bets?\b|\bslot (oyun|machine)\w*|\biddaa\b|\bnesine\b|\bmisli\b|\btipsters?\b|\bkacak\b|\bpaddy power\b|\bwilliam hill\b|\bladbrokes\b|\bbetfair\b|\bunibet\b|\bskybet\b|\bsky bet\b|\bpoker\b|\blottery\b|\bloto\b|\bstake\.com\b|\bbetmgm\b|\bdraftkings\b|\bfanduel\b|\bbetsson\b|\bbetboo\b|\bbetist\b|\bbets10\b|\btipobet\b|\bsuperbet\b|\bbetturkey\b)/;
+  /(\bbahis\w*|\bbet(s|ting)?\b|\bbettors?\b|\bbetano\b|\bbet365\b|\bbetway\b|\b1xbet\b|\bbwin\b|\bcasino\w*|\bkumar\w*|\bodds\b|\boddschecker\b|\bbookmaker\w*|\bbookie\w*|\bgambl\w*|\bsportsbook\b|\bwager\w*|\bparlay\b|\bsponsor\w*|\bpromos?\b|\bpromo codes?\b|\bpromotional\b|\bfree bets?\b|\bslot (games?|machines?)\b|\biddaa\b|\bnesine\b|\bmisli\b|\btipsters?\b|\bpaddy power\b|\bwilliam hill\b|\bladbrokes\b|\bbetfair\b|\bunibet\b|\bskybet\b|\bsky bet\b|\bpoker\b|\blottery\b|\bloto\b|\bstake\.com\b|\bbetmgm\b|\bdraftkings\b|\bfanduel\b|\bbetsson\b|\bbetboo\b|\bbetist\b|\bbets10\b|\btipobet\b|\bsuperbet\b|\bbetturkey\b|\bbetfred\b|\bparimatch\b|\b888sport\b)/;

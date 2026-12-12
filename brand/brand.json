@@ -1,15 +1,15 @@
 {
-  "name": "Transfer Hattı",
-  "handle": "@yourhandle",
-  "tagline": "Transfer haberleri, Türkçe ve kaynaklı",
-  "accent": "#FFD400",
-  "background": "#0A0A0E",
+  "name": "Swaps",
+  "handle": "@swapsfootball",
+  "tagline": "Football news, plain and sourced",
+  "accent": "#B8FF2C",
+  "background": "#0B0D10",
   "tagLabels": {
-    "breaking": "SON DAKİKA",
-    "official": "RESMİ",
-    "hereWeGo": "HERE WE GO",
     "transfer": "TRANSFER",
-    "rumour": "İDDİA",
-    "news": "GÜNDEM"
+    "official": "OFFICIAL",
+    "report": "REPORT",
+    "injury": "INJURY",
+    "match": "MATCH",
+    "news": "NEWS"
   }
 }

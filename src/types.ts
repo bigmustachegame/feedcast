@@ -1,4 +1,4 @@
-export type Lang = "tr" | "en";
+export type Lang = "en";
 
 /** One entry of one feed, normalised. `id` is a hash of the folded headline (same headline on two feeds = same id). */
 export interface RawItem {
@@ -19,7 +19,12 @@ export interface RawItem {
   kind: "rss" | "gnews" | "youtube";
 }
 
-export type TagKind = "breaking" | "official" | "hereWeGo" | "transfer" | "rumour" | "news";
+/**
+ * Neutral, factual label shown on the card.
+ * transfer = deal agreed or advanced, official = officially announced, report = interest/bid/talks/claims,
+ * injury, match = result or fixture news, news = anything else.
+ */
+export type TagKind = "transfer" | "official" | "report" | "injury" | "match" | "news";
 
 export interface Story {
   /** Stable key: hash of the lead headline. */
@@ -35,11 +40,15 @@ export interface Story {
   tagHint: TagKind;
 }
 
-/** Output of the writer step. All text Turkish. */
+/** Output of the writer step. All text English. */
 export interface Card {
+  /** Plain-fact headline, max 70 characters. Also the first line of the caption. */
   headline: string;
+  /** 1-2 factual sentences. Shown on the card and in the caption. */
   summary: string;
-  caption: string;
+  /** One short question to drive comments. */
+  question: string;
+  /** Exactly 3, built in code: club, player, #football or #transfernews. */
   hashtags: string[];
   tag: TagKind;
   subjectPerson: string | null;
@@ -54,7 +63,7 @@ export interface PhotoCredit {
   author: string;
   license: string;
   licenseUrl?: string;
-  /** "Foto: <author>, <license>, Wikimedia Commons" */
+  /** "Photo: <author>, <license>, Wikimedia Commons" */
   creditLine: string;
   /** What the photo shows, for the log. */
   subject: string;

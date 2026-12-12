@@ -58,11 +58,9 @@ export function parseFeed(xml: string, feed: FeedDef): RawItem[] {
     }
     // "Headline | GS Transfer haberleri | Futbol Haberleri": drop site taxonomy, keep the longest part.
     if (title.includes(" | ")) title = title.split(" | ").sort((a, b) => b.length - a.length)[0].trim();
-    // Feeds that put the publisher name in the title for their own site (e.g. "... - A Spor") keep the feed's source.
-    title = title.replace(/\s+[-–—|]\s+(A Spor|Hürriyet|Milliyet|Sabah|Habertürk)$/i, "").trim();
     const link = text(e.link?.["@_href"] ? e.link["@_href"] : Array.isArray(e.link) ? e.link[0] : e.link) || text(e.guid);
     const when = decodeEntities(text(e.pubDate ?? e.published ?? e.updated ?? e["dc:date"]));
-    const ts = Date.parse(when) - (feed.localTimeLabelledUtc ? 3 * 3_600_000 : 0);
+    const ts = Date.parse(when);
     if (!Number.isFinite(ts)) continue;
     const summary = stripHtml(text(e.description ?? e.summary ?? e["media:group"]?.["media:description"] ?? ""));
     out.push({

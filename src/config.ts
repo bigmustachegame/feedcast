@@ -15,13 +15,14 @@ const num = (name: string, dflt: number): number => {
 /** Tunables. Every one can be overridden by an environment variable (also as GitHub Actions vars). */
 export const TUNING = {
   /** Items older than this are ignored. */
-  maxAgeHours: num("MAX_AGE_HOURS", 12),
+  maxAgeHours: num("MAX_AGE_HOURS", 8),
   /** A story needs at least this score to be published. Below it, the run publishes nothing. */
-  minScore: num("MIN_SCORE", 55),
+  minScore: num("MIN_SCORE", 60),
+  /** The second story of one run must be stronger. */
   secondMinScore: num("SECOND_MIN_SCORE", 75),
   maxPerRun: num("MAX_PER_RUN", 2),
-  /** Per Turkey calendar day. */
-  maxPerDay: num("MAX_PER_DAY", 8),
+  /** Per UTC calendar day. */
+  maxPerDay: num("MAX_PER_DAY", 30),
 };
 
 export const GEMINI = {
@@ -53,5 +54,5 @@ export const GITHUB = {
 };
 
 export const CAPTION_MAX = 2200;
-/** Instagram allows at most 5 hashtags per post (since Dec 2025). */
-export const HASHTAG_LIMIT = 5;
+/** Every post carries exactly this many hashtags (Instagram allows at most 5). */
+export const HASHTAG_COUNT = 3;
