@@ -14,6 +14,37 @@ export interface Club {
   tier: "elite" | "major" | "other";
 }
 
+/** League hashtag per club id (used for the league slot of the hashtags). */
+export const CLUB_LEAGUE_TAG: Record<string, string> = {
+  ...Object.fromEntries(["manutd", "mancity", "liverpool", "arsenal", "chelsea", "tottenham", "newcastle", "astonvilla", "westham", "brighton"].map((id) => [id, "#PremierLeague"])),
+  ...Object.fromEntries(["realmadrid", "barcelona", "atletico", "sevilla", "athletic", "realsociedad", "villarreal"].map((id) => [id, "#LaLiga"])),
+  ...Object.fromEntries(["juventus", "inter", "acmilan", "napoli", "roma", "lazio", "atalanta", "fiorentina"].map((id) => [id, "#SerieA"])),
+  ...Object.fromEntries(["bayern", "dortmund", "leverkusen", "leipzig"].map((id) => [id, "#Bundesliga"])),
+  ...Object.fromEntries(["psg", "marseille", "monaco", "lyon"].map((id) => [id, "#Ligue1"])),
+  ...Object.fromEntries(["benfica", "porto", "sporting"].map((id) => [id, "#PrimeiraLiga"])),
+  ...Object.fromEntries(["ajax", "psv"].map((id) => [id, "#Eredivisie"])),
+  ...Object.fromEntries(["alhilal", "alnassr"].map((id) => [id, "#SaudiProLeague"])),
+  intermiami: "#MLS",
+  ...Object.fromEntries(["galatasaray", "fenerbahce", "besiktas"].map((id) => [id, "#SuperLig"])),
+  ...Object.fromEntries(["celtic", "rangers"].map((id) => [id, "#ScottishPremiership"])),
+};
+
+/** Competition words (folded) -> hashtag, for stories whose text names the competition. */
+export const COMPETITION_TAGS: { re: RegExp; tag: string }[] = [
+  { re: /\bchampions league\b/, tag: "#ChampionsLeague" },
+  { re: /\beuropa league\b/, tag: "#EuropaLeague" },
+  { re: /\bconference league\b/, tag: "#ConferenceLeague" },
+  { re: /\bworld cup\b/, tag: "#WorldCup" },
+  { re: /\bpremier league\b/, tag: "#PremierLeague" },
+  { re: /\bla ?liga\b/, tag: "#LaLiga" },
+  { re: /\bserie a\b/, tag: "#SerieA" },
+  { re: /\bbundesliga\b/, tag: "#Bundesliga" },
+  { re: /\bligue 1\b/, tag: "#Ligue1" },
+  { re: /\bsuper lig\b/, tag: "#SuperLig" },
+  { re: /\b(fa cup|carabao cup)\b/, tag: "#FACup" },
+  { re: /\bcopa del rey\b/, tag: "#CopaDelRey" },
+];
+
 export const CLUBS: Club[] = [
   // Elite
   { id: "realmadrid", name: "Real Madrid", aliases: ["real madrid", "los blancos"], colors: { primary: "#F5F5F5", secondary: "#FEBE10" }, tier: "elite" },

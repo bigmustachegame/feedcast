@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { licenseOk, cleanAuthor, toCandidate, creditLine, goodFraming, plausibleFootballPhoto, findPersonPhoto, RECENT_FROM_YEAR } from "../src/photo/commons.js";
+import { licenseKind, licenseOk, cleanAuthor, toCandidate, creditLine, goodFraming, plausibleFootballPhoto, findPersonPhoto, RECENT_FROM_YEAR } from "../src/photo/commons.js";
 import { decodeBody, parseFeed, splitPublisher } from "../src/ingest/rss.js";
 import type { FeedDef } from "../src/ingest/feeds.js";
 import { staleFolders } from "../src/publish/mediaHost.js";
@@ -67,7 +67,7 @@ test("Commons candidates: author required for CC BY, logos rejected, credit line
   });
   const c = toCandidate(page("File:Erling Haaland.jpg", "CC BY 4.0", '<a href="//commons.wikimedia.org/wiki/User:Zafer">Zafer</a>'))!;
   assert.equal(c.author, "Zafer");
-  assert.equal(creditLine(c), "Photo: Zafer, CC BY 4.0, Wikimedia Commons");
+  assert.equal(creditLine(c), "Photo: Zafer (CC BY 4.0)");
   assert.equal(toCandidate(page("File:No author.jpg", "CC BY-SA 4.0", undefined)), null);
   assert.equal(toCandidate(page("File:Unknown.jpg", "CC BY-SA 4.0", "Unknown author")), null);
   assert.equal(toCandidate(page("File:Arsenal logo.jpg", "CC0", "x")), null);
@@ -75,6 +75,26 @@ test("Commons candidates: author required for CC BY, logos rejected, credit line
   assert.equal(toCandidate(page("File:Tiny.jpg", "CC BY 4.0", "x", 500, 400)), null);
   assert.equal(toCandidate(page("File:Pd.jpg", "Public domain", undefined))!.author, "Wikimedia Commons");
   assert.equal(cleanAuthor('<a href="x">Foo Bar</a> (<a>talk</a>)'), "Foo Bar");
+});
+
+test("PHOTO_LICENSES: default allows all four; CC0,PD keeps only no-attribution photos and drops the credit line", () => {
+  assert.deepEqual(["CC BY 4.0", "CC BY-SA 3.0", "CC0", "Public domain", "PD-USGov"].map(licenseKind), ["CC-BY", "CC-BY-SA", "CC0", "PD", "PD"]);
+  const prev = process.env.PHOTO_LICENSES;
+  try {
+    delete process.env.PHOTO_LICENSES;
+    for (const l of ["CC BY 4.0", "CC BY-SA 4.0", "CC0", "Public domain"]) assert.equal(licenseOk(l), true, l);
+    assert.equal(creditLine({ author: "Zafer", license: "CC BY 4.0" }), "Photo: Zafer (CC BY 4.0)");
+    process.env.PHOTO_LICENSES = "CC0,PD";
+    assert.deepEqual(["CC BY 4.0", "CC BY-SA 4.0", "CC0", "Public domain"].map((l) => licenseOk(l)), [false, false, true, true]);
+    assert.equal(creditLine({ author: "Wikimedia Commons", license: "CC0" }), "");
+    process.env.PHOTO_LICENSES = "cc-by, pd";
+    assert.deepEqual(["CC BY 4.0", "CC BY-SA 4.0", "CC0", "Public domain"].map((l) => licenseOk(l)), [true, false, false, true]);
+    process.env.PHOTO_LICENSES = "nonsense";
+    assert.equal(licenseOk("CC BY 4.0"), true, "an unusable value falls back to the default");
+  } finally {
+    if (prev === undefined) delete process.env.PHOTO_LICENSES;
+    else process.env.PHOTO_LICENSES = prev;
+  }
 });
 
 test("media repo pruning keeps the last days only", () => {

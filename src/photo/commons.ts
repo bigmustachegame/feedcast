@@ -2,11 +2,12 @@
 // CC BY, CC BY-SA, CC0 and public domain. NC/ND, GFDL-only, "fair use" and unknown licenses are rejected.
 // Only people are looked up: stadium photos on Commons proved unreliable (construction shots, shop interiors), so stories without a
 // photographable person get a typographic card in the club colors instead.
-// We record author + license and print "Photo: <author>, <license>, Wikimedia Commons" in the caption and on the card.
+// We record author + license and print "Photo: <author> (<license>)" in the caption and on the card.
 
 import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
 import sharp from "sharp";
+import { photoLicenses, type LicenseKind } from "../config.js";
 import { REPORTERS } from "../data/lexicon.js";
 import type { PhotoCredit } from "../types.js";
 import { fold, stripHtml } from "../util/text.js";
@@ -37,9 +38,19 @@ const ALLOWED_LICENSE = /^(CC[- ]BY(-SA)?[- ]\d(\.\d)?(\s[a-z]{2,3})?|CC[- ]?0([
 const BAD_LICENSE = /\b(NC|ND|fair use|GFDL|non-?commercial|no[- ]derivs?)\b/i;
 const BAD_TITLE = /\b(logo|crest|badge|escudo|emblem|flag|bandera|kit|jersey|shirt|signature|autograph|poster|banner|coat of arms|stamp|caricature|cartoon|drawing|illustration|wallpaper|statue|graffiti|mural|ticket|map|fan ?art|portret|painting|schilderij|engraving|etching|lithograph|woodcut|print|oil on|museum|rijksmuseum|admiral|statue|bust|monument|memorial)\b/i;
 
-export function licenseOk(shortName: string | undefined): boolean {
+export function licenseKind(shortName: string | undefined): LicenseKind | null {
   const s = (shortName ?? "").trim();
-  return !!s && ALLOWED_LICENSE.test(s) && !BAD_LICENSE.test(s);
+  if (!s || !ALLOWED_LICENSE.test(s) || BAD_LICENSE.test(s)) return null;
+  if (/^CC[- ]?0/i.test(s)) return "CC0";
+  if (/^CC[- ]BY-SA/i.test(s)) return "CC-BY-SA";
+  if (/^CC[- ]BY/i.test(s)) return "CC-BY";
+  return "PD";
+}
+
+/** A licence is usable when it is on the allowlist AND enabled by PHOTO_LICENSES (default: all four). */
+export function licenseOk(shortName: string | undefined, allowed: Set<LicenseKind> = photoLicenses()): boolean {
+  const k = licenseKind(shortName);
+  return !!k && allowed.has(k);
 }
 
 /** Cleans the Commons "Artist" HTML into a plain credit name. */
@@ -209,8 +220,13 @@ export async function findPersonPhoto(name: string, f: Fetch = fetch, opts: { ca
   return cands.sort((a, b) => b.score - a.score)[0] ?? null;
 }
 
-export function creditLine(c: Pick<Candidate, "author" | "license">): string {
-  return `Photo: ${c.author}, ${c.license}, Wikimedia Commons`;
+/**
+ * "Photo: Author (CC BY-SA 4.0)". Empty when PHOTO_LICENSES allows no licence that needs attribution
+ * (only CC0 / PD), because then no credit is owed and the line is left out.
+ */
+export function creditLine(c: Pick<Candidate, "author" | "license">, allowed: Set<LicenseKind> = photoLicenses()): string {
+  if (!allowed.has("CC-BY") && !allowed.has("CC-BY-SA")) return "";
+  return `Photo: ${c.author} (${c.license})`;
 }
 
 /** Downloads the chosen photo (1600px thumbnail) and verifies it decodes. */

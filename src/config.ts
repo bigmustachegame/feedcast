@@ -29,6 +29,9 @@ export const GEMINI = {
   key: process.env.GEMINI_API_KEY ?? "",
   // `gemini-flash-latest` is Google's alias for the current Flash model. Pin a name here if you prefer.
   model: process.env.GEMINI_MODEL || "gemini-flash-latest",
+  // Second model on the same key, tried after an overload (503/429/500) survives one retry.
+  fallbackModel: process.env.GEMINI_FALLBACK_MODEL || "gemini-flash-lite-latest",
+  retryDelayMs: 5_000,
 };
 
 export const CF = {
@@ -45,6 +48,16 @@ export const IG = {
   token: process.env.IG_ACCESS_TOKEN ?? "",
 };
 
+/** Threads cross-post (optional). The access token may be replaced by a refreshed one from state/threads-token.json. */
+export const THREADS = {
+  host: process.env.THREADS_GRAPH_HOST ?? "https://graph.threads.net",
+  apiVersion: process.env.THREADS_API_VERSION ?? "v1.0",
+  userId: process.env.THREADS_USER_ID ?? "",
+  token: process.env.THREADS_ACCESS_TOKEN ?? "",
+  /** Passphrase that encrypts the refreshed token stored in state/threads-token.json. */
+  tokenKey: process.env.THREADS_TOKEN_KEY ?? "",
+};
+
 export const GITHUB = {
   mediaRepo: process.env.MEDIA_REPO ?? "",
   mediaRepoToken: process.env.MEDIA_REPO_TOKEN ?? "",
@@ -54,5 +67,17 @@ export const GITHUB = {
 };
 
 export const CAPTION_MAX = 2200;
-/** Every post carries exactly this many hashtags (Instagram allows at most 5). */
-export const HASHTAG_COUNT = 3;
+/** Threads text limit. */
+export const THREADS_TEXT_MAX = 500;
+/** Every post carries this many hashtags (Instagram allows at most 5). */
+export const HASHTAG_COUNT = 5;
+
+export type LicenseKind = "CC0" | "PD" | "CC-BY" | "CC-BY-SA";
+export const DEFAULT_PHOTO_LICENSES = "CC0,PD,CC-BY,CC-BY-SA";
+/** Photo licences the pipeline may use (env PHOTO_LICENSES, comma separated). Read per call so tests can change it. */
+export function photoLicenses(): Set<LicenseKind> {
+  const known: LicenseKind[] = ["CC0", "PD", "CC-BY", "CC-BY-SA"];
+  const want = (process.env.PHOTO_LICENSES || DEFAULT_PHOTO_LICENSES).split(",").map((s) => s.trim().toUpperCase().replace(/_/g, "-"));
+  const set = new Set(known.filter((k) => want.includes(k)));
+  return set.size ? set : new Set(known);
+}

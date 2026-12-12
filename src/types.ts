@@ -65,7 +65,7 @@ export interface PhotoCredit {
   author: string;
   license: string;
   licenseUrl?: string;
-  /** "Photo: <author>, <license>, Wikimedia Commons" */
+  /** "Photo: <author> (<license>)"; empty when only no-attribution licences are enabled */
   creditLine: string;
   /** What the photo shows, for the log. */
   subject: string;
@@ -84,4 +84,6 @@ export interface PublishedStory {
   permalink: string;
   caption: string;
   photo?: { author: string; license: string; pageUrl: string };
+  /** Cross-post to Threads. Absent = not attempted (no credentials). A failure never affects the Instagram record. */
+  threads?: { at: string; id?: string; permalink?: string; error?: string };
 }

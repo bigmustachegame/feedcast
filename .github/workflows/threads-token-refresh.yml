@@ -1,0 +1,36 @@
+# Weekly refresh of the Threads long-lived token (valid 60 days, refreshable after 24 h).
+# The new token is stored ENCRYPTED in state/threads-token.json (key: THREADS_TOKEN_KEY), so no personal access token
+# with secret-write rights is needed. The news run reads that file before THREADS_ACCESS_TOKEN.
+# Secrets: THREADS_ACCESS_TOKEN (the first token you generated), THREADS_TOKEN_KEY (any long random string).
+name: threads-token-refresh
+
+on:
+  schedule:
+    - cron: "41 5 * * 1" # Mondays 05:41 UTC
+  workflow_dispatch:
+
+# Shares the lock with the news run: both push state/ to main.
+concurrency:
+  group: news-run
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      THREADS_ACCESS_TOKEN: ${{ secrets.THREADS_ACCESS_TOKEN }}
+      THREADS_TOKEN_KEY: ${{ secrets.THREADS_TOKEN_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx tsx scripts/threads-refresh.ts --commit

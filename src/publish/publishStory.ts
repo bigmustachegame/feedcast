@@ -6,11 +6,16 @@ import type { Inflight, Store } from "../state/store.js";
 import { consoleLogger, type Logger } from "./http.js";
 import { checkPublishingQuota, listRecentMedia, publishImage, type RecentMedia } from "./instagram.js";
 import { createMediaHost, verifyPublicUrls } from "./mediaHost.js";
+import { crossPostToThreads, type ThreadsCreds } from "./threads.js";
 
 export interface PublishOptions {
   dryRun: boolean;
   store: Store;
   log?: Logger;
+  /** Threads credentials (already resolved, see threadsToken.ts). Absent = no Threads cross-post. */
+  threads?: ThreadsCreds | null;
+  /** Test hook: the Threads poster. */
+  crossPost?: typeof crossPostToThreads;
 }
 
 export interface PublishInput {
@@ -18,6 +23,8 @@ export interface PublishInput {
   /** Absolute path of the rendered JPEG. */
   cardPath: string;
   caption: string;
+  /** Text for the Threads cross-post. Absent = none. */
+  threadsText?: string;
   pending: Inflight["pending"];
 }
 
@@ -117,6 +124,28 @@ export async function publishStory(input: PublishInput, opts: PublishOptions): P
       store.clearInflight();
     }
     log.info(`${dryRun ? "[dry-run] " : ""}published ${postId} -> ${record.permalink} (media ${record.mediaId})`);
+
+    // Threads right after Instagram, with the same image URL. crossPostToThreads never throws, and a failure here
+    // must not touch the Instagram record, the inflight marker (already cleared) or the exit code.
+    if (input.threadsText) {
+      let th: Awaited<ReturnType<typeof crossPostToThreads>>;
+      try {
+        th = await (opts.crossPost ?? crossPostToThreads)({ dryRun, log, creds: opts.threads }, { text: input.threadsText, imageUrl });
+      } catch (err) {
+        log.warn(`threads: unexpected failure (Instagram is unaffected): ${(err as Error).message}`);
+        th = { at: new Date().toISOString(), error: (err as Error).message.slice(0, 300) };
+      }
+      if (th) {
+        record.threads = th;
+        if (!dryRun) {
+          try {
+            store.updatePublished(record.id, { threads: th });
+          } catch (err) {
+            log.warn(`threads: could not record the result in published.json: ${(err as Error).message}`);
+          }
+        }
+      }
+    }
     return record;
   } catch (err) {
     // Before media_publish nothing is live, so clear the marker. After it, keep the marker so the next run reconciles.

@@ -39,6 +39,10 @@ jobs:
       MEDIA_REPO: ${{ vars.MEDIA_REPO }}
       MEDIA_REPO_DEPLOY_KEY: ${{ secrets.MEDIA_REPO_DEPLOY_KEY }}
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      # Optional Threads cross-post (skipped silently when unset). The token may be replaced by state/threads-token.json.
+      THREADS_USER_ID: ${{ secrets.THREADS_USER_ID }}
+      THREADS_ACCESS_TOKEN: ${{ secrets.THREADS_ACCESS_TOKEN }}
+      THREADS_TOKEN_KEY: ${{ secrets.THREADS_TOKEN_KEY }}
       CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
       CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
       # Optional tuning (repository variables). Empty = built-in default.
@@ -48,6 +52,8 @@ jobs:
       MAX_PER_DAY: ${{ vars.MAX_PER_DAY }}
       MAX_AGE_HOURS: ${{ vars.MAX_AGE_HOURS }}
       GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+      GEMINI_FALLBACK_MODEL: ${{ vars.GEMINI_FALLBACK_MODEL }}
+      PHOTO_LICENSES: ${{ vars.PHOTO_LICENSES }}
       DRY_INPUT: ${{ inputs.dry_run }}
       MAX_INPUT: ${{ inputs.max }}
     steps:

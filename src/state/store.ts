@@ -59,6 +59,15 @@ export class Store {
     this.write("published.json", all.slice(-KEEP_PUBLISHED));
   }
 
+  /** Adds fields to an existing record (used to attach the Threads result next to the Instagram one). */
+  updatePublished(id: string, patch: Partial<PublishedStory>) {
+    const all = this.published();
+    const rec = all.find((r) => r.id === id);
+    if (!rec) throw new Error(`${id} not in published.json`);
+    Object.assign(rec, patch);
+    this.write("published.json", all);
+  }
+
   inflight(): Inflight | null {
     return this.read<Inflight | null>("inflight.json", null);
   }

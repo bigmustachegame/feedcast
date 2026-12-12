@@ -10,7 +10,7 @@
 
 import { cpSync, existsSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
-import { REPO_ROOT, TUNING } from "../src/config.js";
+import { REPO_ROOT, THREADS, TUNING } from "../src/config.js";
 import { CLUBS } from "../src/data/lexicon.js";
 import { FEEDS } from "../src/ingest/feeds.js";
 import { enrichStory, extraMaterialWords } from "../src/ingest/article.js";
@@ -22,11 +22,12 @@ import { choosePhoto } from "../src/photo/pick.js";
 import { loadBrand, renderCard } from "../src/render/card.js";
 import { consoleLogger } from "../src/publish/http.js";
 import { publishStory, reconcileInflight } from "../src/publish/publishStory.js";
+import { resolveThreadsToken } from "../src/publish/threadsToken.js";
 import { commitState } from "../src/state/commit.js";
 import { Store } from "../src/state/store.js";
 import type { PhotoCredit, PublishedStory, Story } from "../src/types.js";
 import { fold, sigTokens, utcDate } from "../src/util/text.js";
-import { buildCaption, sourceLine } from "../src/write/caption.js";
+import { buildCaption, buildThreadsText, sourceLine } from "../src/write/caption.js";
 import { mockProvider } from "../src/write/mock.js";
 import { fileProvider } from "../src/write/fileProvider.js";
 import { configuredProviders, type Provider } from "../src/write/providers.js";
@@ -66,6 +67,10 @@ async function main(): Promise<number> {
   const outRoot = resolve(REPO_ROOT, "out");
   mkdirSync(outRoot, { recursive: true });
   const brand = loadBrand();
+  // Threads cross-post is optional: both env vars are needed. The token may be a refreshed one from state/threads-token.json.
+  const threadsToken = resolveThreadsToken(THREADS.token, THREADS.tokenKey, stateDir);
+  const threads = THREADS.userId && threadsToken ? { userId: THREADS.userId, token: threadsToken } : null;
+  if (!threads && !dryRun) log("threads: THREADS_USER_ID / THREADS_ACCESS_TOKEN not set, Threads cross-post is off");
   const published: PublishedStory[] = [];
   let failed = false;
   let articlesFetched = 0;
@@ -191,6 +196,7 @@ async function main(): Promise<number> {
             postId,
             cardPath,
             caption,
+            threadsText: buildThreadsText(card, story, photo),
             pending: {
               id: postId,
               storyKey: story.key,
@@ -202,7 +208,7 @@ async function main(): Promise<number> {
               photo: photo ? { author: photo.author, license: photo.license, pageUrl: photo.pageUrl } : undefined,
             },
           },
-          { dryRun, store, log: consoleLogger },
+          { dryRun, store, log: consoleLogger, threads },
         );
         if (dryRun) store.appendPublished(rec);
         store.markSeen(hashes, now);

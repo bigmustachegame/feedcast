@@ -29,12 +29,12 @@ const good = {
 };
 const S = story("Arsenal make €12m bid for Endrick as Fabrizio Romano confirms Gunners move");
 
-test("validateCard accepts a grounded English card and builds exactly 3 hashtags in code", () => {
+test("validateCard accepts a grounded English card and builds exactly 5 hashtags in code", () => {
   const v = validateCard(good, S);
   assert.deepEqual(v.issues, []);
   assert.equal(v.card?.subjectPerson, "Endrick");
   assert.equal(v.card?.tag, "report");
-  assert.deepEqual(v.card?.hashtags, ["#Arsenal", "#Endrick", "#transfernews"]);
+  assert.deepEqual(v.card?.hashtags, ["#Arsenal", "#Endrick", "#PremierLeague", "#transfernews", "#football"]);
   // The model cannot smuggle hashtags in: the schema has no hashtag field and the text rejects them.
   assert.ok(validateCard({ ...good, summary: "Arsenal have bid €12m for Endrick, Fabrizio Romano reports. #transfer" }, S).issues.some((i) => /hashtags/.test(i)));
 });
@@ -86,33 +86,54 @@ test("grounding helpers", () => {
   assert.equal(groundingIssues([{ text: "Chelsea bid for Endrick", includeFirst: true }], "Arsenal bid for Endrick").length, 1);
 });
 
-test("hashtags: verified club and player, then #transfernews or #football; never more than 3", () => {
+test("hashtags: club, player, league, topic by card tag, #football (5, no duplicates, none from the LLM)", () => {
   const base = { tag: "report" as const, subjectClub: "Man City", subjectPerson: "Erling Haaland" };
-  assert.deepEqual(buildHashtags(base, { clubs: [] }), ["#ManchesterCity", "#ErlingHaaland", "#transfernews"]);
-  assert.deepEqual(buildHashtags({ ...base, tag: "match" }, { clubs: [] }), ["#ManchesterCity", "#ErlingHaaland", "#football"]);
-  assert.deepEqual(buildHashtags({ tag: "news", subjectClub: null, subjectPerson: null }, { clubs: [] }), ["#football", "#transfernews", "#footballnews"]);
-  assert.deepEqual(buildHashtags({ tag: "injury", subjectClub: null, subjectPerson: "Kylian Mbappé" }, { clubs: ["realmadrid"] }), ["#RealMadrid", "#KylianMbappe", "#football"]);
+  assert.deepEqual(buildHashtags(base, { clubs: [] }), ["#ManchesterCity", "#ErlingHaaland", "#PremierLeague", "#transfernews", "#football"]);
+  const topics = { transfer: "#transfernews", report: "#transfernews", injury: "#injurynews", match: "#matchday", official: "#transfers", news: "#footballnews" } as const;
+  for (const [tag, topic] of Object.entries(topics)) assert.equal(buildHashtags({ ...base, tag: tag as keyof typeof topics }, { clubs: [] })[3], topic, tag);
+  assert.deepEqual(buildHashtags({ tag: "injury", subjectClub: null, subjectPerson: "Kylian Mbappé" }, { clubs: ["realmadrid"] }), ["#RealMadrid", "#KylianMbappe", "#LaLiga", "#injurynews", "#football"]);
+  for (const [club, league] of [["Juventus", "#SerieA"], ["Bayern Munich", "#Bundesliga"], ["PSG", "#Ligue1"], ["Galatasaray", "#SuperLig"]] as const) {
+    assert.equal(buildHashtags({ tag: "news", subjectClub: club, subjectPerson: null }, { clubs: [] }).includes(league), true, club);
+  }
+});
+
+test("hashtags: a match story names its competition; empty slots take the second club, then generic football tags; never a duplicate", () => {
+  // Champions League named in the card text wins for a match story
+  assert.equal(buildHashtags({ tag: "match", subjectClub: "Barcelona", subjectPerson: null, headline: "Barcelona beat Paris in the Champions League" }, { clubs: [] })[1], "#ChampionsLeague");
+  // ...but a transfer story at a club keeps the club's league
+  assert.equal(buildHashtags({ tag: "report", subjectClub: "Barcelona", subjectPerson: null, headline: "Barcelona want a Champions League striker" }, { clubs: [] })[1], "#LaLiga");
+  // no player: the second club fills the slot
+  assert.deepEqual(buildHashtags({ tag: "report", subjectClub: "Arsenal", subjectPerson: null }, { clubs: ["arsenal", "chelsea"] }), ["#Arsenal", "#Chelsea", "#PremierLeague", "#transfernews", "#football"]);
+  // no club, no league, no player: only relevant generic tags, no duplicates
+  const bare = buildHashtags({ tag: "news", subjectClub: null, subjectPerson: null }, { clubs: [] });
+  assert.deepEqual(bare, ["#footballnews", "#football", "#soccer", "#soccernews", "#worldfootball"]);
+  // a competition named only in the source fills the league slot
+  assert.equal(buildHashtags({ tag: "report", subjectClub: null, subjectPerson: "Erling Haaland" }, { clubs: [], items: [{ title: "Haaland wanted in the Bundesliga", summary: "" }] }).includes("#Bundesliga"), true);
+  for (const t of [bare, buildHashtags({ tag: "official", subjectClub: "PSV", subjectPerson: "Kevin De Bruyne" }, { clubs: ["psv"] })]) {
+    assert.equal(new Set(t.map((x) => x.toLowerCase())).size, t.length);
+    assert.equal(t.length, 5);
+  }
 });
 
 test("hashtags keep short all-caps club names", () => {
-  assert.deepEqual(buildHashtags({ tag: "report", subjectClub: "PSV", subjectPerson: "Kevin De Bruyne" }, { clubs: [] }), ["#PSV", "#KevinDeBruyne", "#transfernews"]);
+  assert.deepEqual(buildHashtags({ tag: "report", subjectClub: "PSV", subjectPerson: "Kevin De Bruyne" }, { clubs: [] }), ["#PSV", "#KevinDeBruyne", "#Eredivisie", "#transfernews", "#football"]);
 });
 
-test("caption format: headline, summary, source and photo credit, question, 3 hashtags; passes the human-text lint", () => {
+test("caption format: headline, summary, question, 5 hashtags, then source and photo credit at the bottom; passes the human-text lint", () => {
   const card = validateCard(good, S).card!;
-  const text = buildCaption(card, S, { creditLine: "Photo: Jacek Stanislawek, CC BY-SA 4.0, Wikimedia Commons" });
+  const text = buildCaption(card, S, { creditLine: "Photo: Jacek Stanislawek (CC BY-SA 4.0)" });
   assert.equal(
     text,
     [
       "Arsenal make €12m bid for Endrick",
       good.summary,
-      "Source: Football365 · Fabrizio Romano\nPhoto: Jacek Stanislawek, CC BY-SA 4.0, Wikimedia Commons",
       `${good.question} Tell us in the comments and follow for every transfer update.`,
-      "#Arsenal #Endrick #transfernews",
+      "#Arsenal #Endrick #PremierLeague #transfernews #football",
+      "Source: Football365 · Fabrizio Romano\nPhoto: Jacek Stanislawek (CC BY-SA 4.0)",
     ].join("\n\n"),
   );
   assert.equal(sourceLine({ ...S, reporter: undefined }), "Source: Football365");
-  assert.equal(text.split(/\s#/).length - 1 + (text.startsWith("#") ? 1 : 0), 3);
+  assert.equal(text.split(/\s#/).length - 1 + (text.startsWith("#") ? 1 : 0), 5);
   assert.ok(!/[—–!]/.test(text), "no em dashes, en dashes or exclamation marks in a caption");
   humanLint(text);
 });

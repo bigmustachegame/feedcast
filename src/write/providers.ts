@@ -3,6 +3,7 @@
 //   Cloudflare Workers AI (fallback): llama-3.3-70b, shares a 10k neurons/day budget with other pages, so it is the last resort.
 
 import { CF, GEMINI } from "../config.js";
+import { sleep } from "../publish/http.js";
 import { CARD_JSON_SCHEMA, GEMINI_CARD_SCHEMA } from "./prompt.js";
 
 export interface Provider {
@@ -64,34 +65,56 @@ async function post(url: string, headers: Record<string, string>, body: unknown,
   }
 }
 
-export function geminiProvider(f: typeof fetch = fetch, cfg = GEMINI): Provider {
+const OVERLOAD = new Set([429, 500, 502, 503, 504]);
+const overloaded = (err: unknown): boolean => err instanceof ProviderError && err.status !== undefined && OVERLOAD.has(err.status);
+
+type GeminiCfg = { key: string; model: string; fallbackModel?: string; retryDelayMs?: number };
+
+export function geminiProvider(f: typeof fetch = fetch, cfg: GeminiCfg = GEMINI): Provider {
+  const callModel = async (model: string, system: string, user: string): Promise<unknown> => {
+    const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`;
+    const body = (strict: boolean) => ({
+      systemInstruction: { parts: [{ text: system }] },
+      contents: [{ role: "user", parts: [{ text: user }] }],
+      generationConfig: {
+        temperature: 0.4,
+        // Thinking tokens count against the output budget and cut the JSON off: no thinking, and room to spare.
+        maxOutputTokens: 4096,
+        responseMimeType: "application/json",
+        ...(strict ? { responseSchema: GEMINI_CARD_SCHEMA, thinkingConfig: { thinkingBudget: 0 } } : {}),
+      },
+    });
+    let json: any;
+    try {
+      json = await post(url, { "x-goog-api-key": cfg.key }, body(true), f, "gemini");
+    } catch (err) {
+      // A model that rejects responseSchema or thinkingConfig is asked again in plain JSON mode.
+      if (err instanceof ProviderError && err.status === 400) json = await post(url, { "x-goog-api-key": cfg.key }, body(false), f, "gemini");
+      else throw err;
+    }
+    const cand = json.candidates?.[0];
+    const text = (cand?.content?.parts ?? []).filter((p: any) => !p.thought).map((p: any) => p.text ?? "").join("");
+    if (!text) throw new ProviderError(`gemini returned no text (finishReason ${cand?.finishReason ?? json.promptFeedback?.blockReason ?? "?"})`);
+    return parseJsonText(text, cand?.finishReason);
+  };
+
   return {
     name: `gemini:${cfg.model}`,
     async generate(system, user) {
-      const url = `https://generativelanguage.googleapis.com/v1beta/models/${cfg.model}:generateContent`;
-      const body = (strict: boolean) => ({
-        systemInstruction: { parts: [{ text: system }] },
-        contents: [{ role: "user", parts: [{ text: user }] }],
-        generationConfig: {
-          temperature: 0.4,
-          // Thinking tokens count against the output budget and cut the JSON off: no thinking, and room to spare.
-          maxOutputTokens: 4096,
-          responseMimeType: "application/json",
-          ...(strict ? { responseSchema: GEMINI_CARD_SCHEMA, thinkingConfig: { thinkingBudget: 0 } } : {}),
-        },
-      });
-      let json: any;
       try {
-        json = await post(url, { "x-goog-api-key": cfg.key }, body(true), f, "gemini");
+        return await callModel(cfg.model, system, user);
       } catch (err) {
-        // A model that rejects responseSchema or thinkingConfig is asked again in plain JSON mode.
-        if (err instanceof ProviderError && err.status === 400) json = await post(url, { "x-goog-api-key": cfg.key }, body(false), f, "gemini");
-        else throw err;
+        if (!overloaded(err)) throw err;
       }
-      const cand = json.candidates?.[0];
-      const text = (cand?.content?.parts ?? []).filter((p: any) => !p.thought).map((p: any) => p.text ?? "").join("");
-      if (!text) throw new ProviderError(`gemini returned no text (finishReason ${cand?.finishReason ?? json.promptFeedback?.blockReason ?? "?"})`);
-      return parseJsonText(text, cand?.finishReason);
+      // Overloaded (503 "high demand", 429, 500): one more try of the same model after a short pause...
+      await sleep(cfg.retryDelayMs ?? 5_000);
+      try {
+        return await callModel(cfg.model, system, user);
+      } catch (err) {
+        if (!overloaded(err) || !cfg.fallbackModel || cfg.fallbackModel === cfg.model) throw err;
+      }
+      // ...then the second model on the same key. Only when that fails too does the error reach the writer as a technical failure.
+      return callModel(cfg.fallbackModel, system, user);
     },
   };
 }

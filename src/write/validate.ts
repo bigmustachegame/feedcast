@@ -130,5 +130,5 @@ export function validateCard(raw: unknown, story: Story, opts: { skipOriginality
   const uniq = [...new Set(issues)];
   if (uniq.length) return { issues: uniq };
   const tag = tagFor(c.tag, story);
-  return { issues: [], card: { headline, summary, question, hashtags: buildHashtags({ tag, subjectClub, subjectPerson }, story), tag, subjectPerson, subjectClub } };
+  return { issues: [], card: { headline, summary, question, hashtags: buildHashtags({ tag, subjectClub, subjectPerson, headline, summary }, story), tag, subjectPerson, subjectClub } };
 }

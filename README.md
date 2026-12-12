@@ -20,7 +20,7 @@ feeds (19) -> filter -> cluster -> score -> dedupe -> pick 1-2 -> LLM card -> ph
 | Cluster | `src/ingest/cluster.ts` | Same story from several outlets becomes one story. Greedy against the cluster lead (no chaining), needs shared distinctive words (names), not just a shared club. |
 | Score | `src/ingest/score.ts`, `data/lexicon.ts` | Official +35, agreed/medical +22, injury +14, coach change +14, bid/interest +10, elite club +16 (major +8), star name +12, Fabrizio Romano +20 (other known reporters +8), fee >= 20M/50M, source trust, extra outlets, freshness (<1h +12). A bare match report gets -8, stories with no news signal -15. Keyword rules are scored per item (best item counts) so words from unrelated items of a cluster cannot add up. |
 | Dedupe | `src/ingest/select.ts`, `state/seen.json`, `state/published.json` | Item hash seen before = skip. A new story that matches a story published in the last 72 h (even re-worded, even by other outlets) = skip. Daily cap per UTC calendar day. |
-| Write | `src/write/*` | Gemini Flash (free tier) first, Cloudflare Workers AI llama-3.3-70b as fallback, `--mock-llm` for local tests. Strict JSON, validated, one retry with the validator's complaints. |
+| Write | `src/write/*` | Gemini Flash (free tier) first, Cloudflare Workers AI llama-3.3-70b as fallback, `--mock-llm` for local tests. Strict JSON, validated, one retry with the validator's complaints. Gemini 503/429/500: retry the same model once after about 5 s, then a second model on the same key (`GEMINI_FALLBACK_MODEL`, default `gemini-flash-lite-latest`); only then does it count as a technical failure (story retried next run). |
 | Photo | `src/photo/*` | Wikimedia Commons only, CC BY / CC BY-SA / CC0 / public domain, author required for CC BY. Person's own Commons category first, then a name-checked search. **Every post needs a photo**: if no suitable one exists the story is skipped and the next one is tried (the typographic card renderer is kept for previews only and refuses to render a post). Only used when the headline names that person (surname); a surname-only subject is looked up under the full name the source writes for them. Name-search results must also look like football photos (football words, not before 2000). Photos from 2021 on win outright, newer ranks higher, and a file whose name, description or categories mention the player's club ranks higher; older photos are used only when nothing newer exists (logged as a WARNING). |
 | Render | `src/render/card.ts` | satori + resvg + sharp, 1080x1350 JPEG, about 1 s per card, no browser. |
 | Publish | `src/publish/*` | Image goes to a separate public media repo (jsDelivr URL, raw.githubusercontent fallback), then Graph API container, poll, `media_publish`. Crash recovery via `state/inflight.json`. |
@@ -65,15 +65,27 @@ This is a heuristic guard, not proof of truth. Google News gives headlines witho
 
 <summary>
 
+<question> Tell us in the comments and follow for every transfer update.
+
+#RealMadrid #ErlingHaaland #LaLiga #transfernews #football
+
 Source: Football365 · Fabrizio Romano
-Photo: Jacek Stanislawek, CC BY-SA 4.0, Wikimedia Commons
-
-<question>
-
-#RealMadrid #ErlingHaaland #transfernews
+Photo: Jacek Stanislawek (CC BY-SA 4.0)
 ```
 
-Exactly 3 hashtags, built from the verified club and player, then `#transfernews` (transfer/official/report) or `#football`. The LLM's own tags are never used. The source line and photo credit come from feed data. The photo credit lives in the caption only; the card itself shows just the source line.
+Exactly 5 hashtags, picked in code from verified data and never from the LLM, in slot order: club, player or coach, league or competition, a topic tag by card tag (transfer/report `#transfernews`, injury `#injurynews`, match `#matchday`, official `#transfers`, news `#footballnews`), then `#football`. An empty slot takes the second club, then `#soccer` and similar generic tags. Never a duplicate, never a tag unrelated to the story. The source line and photo credit come from feed data and sit at the very bottom, after the hashtags; the credit is compact (`Photo: Author (License)`, licence attribution still requires it). The photo credit lives in the caption only; the card itself shows just the source line. The `ig-caption` lint passes (tags are below the fold; `TAG PLACEMENT` has no complaint about the trailing source line).
+
+`PHOTO_LICENSES` (repo variable, default `CC0,PD,CC-BY,CC-BY-SA`) limits the allowed photo licences. `CC0,PD` uses only no-attribution photos and omits the credit line.
+
+### Threads cross-post
+
+After the Instagram post succeeds, the same card is posted to Threads through the official API (`graph.threads.net`): create an `IMAGE` container (`image_url` = the same jsDelivr URL Instagram used, plus `text`), poll until `FINISHED`, `threads_publish`, fetch the permalink. Instagram always goes first. Threads is strictly non-fatal: any failure is logged and stored as `threads.error` in `state/published.json` next to the Instagram record, and never fails the run, blocks Instagram or the state commit. Without `THREADS_ACCESS_TOKEN` and `THREADS_USER_ID` it skips with one log line. `--dry-run` prints the Threads calls with the token masked.
+
+Text (max 500 characters, `buildThreadsText`): headline, summary, question, at most one topic tag (the club; Threads allows one), then the source line and photo credit last. The summary is trimmed first (at a sentence or word end); if it would drop under 60 characters the photo credit is dropped first, then the tag, then the question. The headline and the source line are never cut.
+
+**Token refresh** (`.github/workflows/threads-token-refresh.yml`, weekly): Threads long-lived tokens last 60 days and are refreshed with `GET https://graph.threads.net/refresh_access_token?grant_type=th_refresh_token&access_token=...` (the token must be at least 24 h old). A refreshed token cannot be written back into a GitHub secret without a personal access token with secrets scope (`GH_SECRETS_PAT`), so the refresh job instead stores the new token **encrypted** (AES-256-GCM, key from the `THREADS_TOKEN_KEY` secret) in `state/threads-token.json` and commits it like any state file. The news run uses that stored token when it decrypts and belongs to the current `THREADS_ACCESS_TOKEN` secret; pasting a new `THREADS_ACCESS_TOKEN` automatically wins over a stale stored one. No PAT, no extra write permission.
+
+Meta side: in the Meta app add the "Access the Threads API" use case with `threads_basic` and `threads_content_publish`, add the Threads account as a Threads tester (Roles) and accept the invite in Threads (Settings > Account > Website permissions > Invites), then generate a long-lived user token in the app's Threads settings and note the Threads user id.
 
 ### Visual design
 
@@ -111,7 +123,10 @@ A run takes about 1-2 minutes (npm ci with cache about 20 s, no browser). **Make
 | Secret | `GEMINI_API_KEY` |
 | Secret | `CF_ACCOUNT_ID` (optional fallback) |
 | Secret | `CF_API_TOKEN` (optional fallback) |
+| Secret | `THREADS_USER_ID`, `THREADS_ACCESS_TOKEN` (optional, Threads cross-post) |
+| Secret | `THREADS_TOKEN_KEY` (any long random string; encrypts the refreshed Threads token in `state/`) |
 | Variable | `MEDIA_REPO` = `owner/swapsfootball-media` |
+| Variable | `GEMINI_FALLBACK_MODEL`, `PHOTO_LICENSES` (optional) |
 
 6. Run the workflow manually once with **dry_run = true** (prints every Instagram request, sends nothing), then enable the schedule.
 
@@ -139,6 +154,6 @@ Other flags: `--max N`, `--min-score N`, `--commit` (what the workflow uses).
 ## Legal and safety notes
 
 - Source text is used for facts only; the output is newly written English with attribution. Review your own risk appetite for news-summary pages.
-- Photos: only Wikimedia Commons files under CC BY, CC BY-SA, CC0 or public domain, with the author and license printed on the card and in the caption ("Photo: <author>, <license>, Wikimedia Commons"). Other licenses are rejected in code (`src/photo/commons.ts`, tested). A wrong-person photo is worse than none, so a photo is used only when the person's full name came from the source text, the headline names that person, and the name matched a Commons category or a file whose name/description contains every part of the name.
+- Photos: only Wikimedia Commons files under CC BY, CC BY-SA, CC0 or public domain, with the author and license in the caption ("Photo: <author> (<license>)"). Other licenses are rejected in code (`src/photo/commons.ts`, tested). A wrong-person photo is worse than none, so a photo is used only when the person's full name came from the source text, the headline names that person, and the name matched a Commons category or a file whose name/description contains every part of the name.
 - Betting: filtered at ingest (including publisher names) and again on the generated text. The filter is deliberately broad (any mention of "sponsor", "odds", "bahis" ...).
 - The page never uses Fabrizio Romano's photo, graphics or wording. His name appears only as an attributed source, and "here we go" is a banned word in generated text. Tag labels can be changed in `brand/brand.json` (`tagLabels`).
