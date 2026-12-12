@@ -79,6 +79,10 @@ export interface PublishedStory {
   titleTokens: string[][];
   hashes: string[];
   clubs: string[];
+  /** What the card was about, for the repeat checks. Absent on older records. */
+  subjectPerson?: string | null;
+  subjectClub?: string | null;
+  tag?: TagKind;
   publishedAt: string;
   mediaId: string;
   permalink: string;

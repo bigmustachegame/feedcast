@@ -1,12 +1,13 @@
 import { CAPTION_MAX, HASHTAG_COUNT, THREADS_TEXT_MAX } from "../config.js";
 import { CLUB_LEAGUE_TAG, CLUBS, COMPETITION_TAGS } from "../data/lexicon.js";
 import { findClubs } from "../ingest/score.js";
+import { cleanSource } from "../ingest/source.js";
 import type { Card, PhotoCredit, RawItem, Story, TagKind } from "../types.js";
 import { fold } from "../util/text.js";
 
 /** "Source: Football365 · Fabrizio Romano". Built from the feed data, never by the LLM. */
 export function sourceLine(story: Story): string {
-  const pub = story.lead.source;
+  const pub = cleanSource(story.lead.source);
   const rep = story.reporter;
   const pubHasRep = rep && pub.toLowerCase().includes(rep.toLowerCase());
   return rep && !pubHasRep ? `Source: ${pub} · ${rep}` : `Source: ${pub}`;

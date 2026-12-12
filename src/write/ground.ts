@@ -29,6 +29,18 @@ const INITIAL_OK = new Set(
   ).split(" "),
 );
 
+/**
+ * Capitalised words that are names (people, places, clubs), lower-cased: common English words, competitions and months
+ * are left out. With `clubs: false` the clubs named in `text` are left out too, which leaves people (and places).
+ */
+export function namedWords(text: string, opts: { clubs: boolean }): string[] {
+  const clubs = opts.clubs ? new Set<string>() : clubTokens(text);
+  const out = capitalTokens(text)
+    .map((t) => fold(t.word).replace(/[^a-z0-9]/g, ""))
+    .filter((f) => f.length >= 2 && !ALLOWED.has(f) && !INITIAL_OK.has(f) && !clubs.has(f));
+  return [...new Set(out)];
+}
+
 /** Name parts of every club the corpus mentions (so "Manchester City" is fine when the source says "Man City"). */
 function clubTokens(corpus: string): Set<string> {
   const out = new Set<string>();

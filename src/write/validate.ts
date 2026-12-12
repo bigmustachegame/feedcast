@@ -1,8 +1,10 @@
 import { z } from "zod";
 import { OFFICIAL_RE, SCORE_RULES } from "../data/lexicon.js";
 import { containsBetting, isJunk } from "../ingest/filter.js";
+import { cleanSource } from "../ingest/source.js";
 import type { Card, Story, TagKind } from "../types.js";
 import { fold, sigTokens } from "../util/text.js";
+import { attributionIssues } from "./attribution.js";
 import { buildHashtags } from "./caption.js";
 import { groundingIssues } from "./ground.js";
 import { sourceBlock } from "./prompt.js";
@@ -92,14 +94,15 @@ export function validateCard(raw: unknown, story: Story, opts: { skipOriginality
 
   if (headline.length < 12) issues.push("headline is too short");
   if (headline.length > HEADLINE_MAX) issues.push(`headline is ${headline.length} characters, the maximum is ${HEADLINE_MAX}`);
-  issues.push(...headlineIssues(headline, corpus));
+  const attribution = [...story.items.map((i) => cleanSource(i.source)), ...(story.reporter ? [story.reporter] : [])];
+  issues.push(...headlineIssues(headline, corpus, attribution));
 
   if (summary.length < 20) issues.push("summary is too short");
   if (summary.length > SUMMARY_MAX) issues.push(`summary is ${summary.length} characters, the maximum is ${SUMMARY_MAX}`);
   if (sentences(summary).length > 2) issues.push("summary must be at most 2 sentences");
   issues.push(...toneIssues("summary", summary));
-  const attribution = [...story.items.map((i) => i.source), ...(story.reporter ? [story.reporter] : [])];
   issues.push(...summaryNewInfoIssues(headline, summary, attribution));
+  issues.push(...attributionIssues(summary, story));
   issues.push(...quoteIssues("headline", headline, corpus), ...quoteIssues("summary", summary, corpus), ...quoteIssues("question", question, corpus));
   issues.push(...quoteRequiredIssues(headline, summary, corpus));
   issues.push(...questionIssues(question));

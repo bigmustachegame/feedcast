@@ -1,4 +1,6 @@
-import { BETTING_RE, JUNK_RE } from "../data/lexicon.js";
+import { BETTING_RE, CLUBS, JUNK_RE, LISTING_RE, YOUTH_RE } from "../data/lexicon.js";
+import { isDomain } from "./source.js";
+import { findClubs } from "./score.js";
 import type { RawItem } from "../types.js";
 import { fold } from "../util/text.js";
 
@@ -20,6 +22,21 @@ export function isJunkSource(source: string): boolean {
 
 export function isJunk(title: string): boolean {
   return JUNK_RE.test(fold(title));
+}
+
+/**
+ * A generic listing page rather than a story: "X - Confirmed Transfers", "transfer list", "all transfers", a headline of
+ * three words or fewer from a bare-domain publisher, and youth/amateur/regional football unless a major club is named.
+ */
+export function isListingPage(item: Pick<RawItem, "title" | "source">): boolean {
+  const t = fold(item.title);
+  if (LISTING_RE.test(t)) return true;
+  if (isDomain(item.source) && t.split(/\s+/).filter(Boolean).length <= 3) return true;
+  if (YOUTH_RE.test(t)) {
+    const major = findClubs(item.title).some((id) => ["elite", "major"].includes(CLUBS.find((c) => c.id === id)?.tier ?? ""));
+    return !major;
+  }
+  return false;
 }
 
 const FOOTBALL_RE =
@@ -55,7 +72,7 @@ export function filterItems(
       stats.betting++;
       continue;
     }
-    if (isJunk(it.title) || isJunkSource(it.source)) {
+    if (isJunk(it.title) || isJunkSource(it.source) || isListingPage(it)) {
       stats.junk++;
       continue;
     }

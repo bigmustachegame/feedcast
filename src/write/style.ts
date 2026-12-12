@@ -1,6 +1,7 @@
 // House style of the page: a news app, not a fan page. Deterministic checks on what the LLM wrote.
 
-import { properNames, groundingIssues } from "./ground.js";
+import { groundingIssues, namedWords, properNames } from "./ground.js";
+import { findClubs } from "../ingest/score.js";
 import { fold, sigTokens } from "../util/text.js";
 
 /** Hype, slang and teaser words. Applied to the folded headline, summary and question. */
@@ -73,8 +74,24 @@ export function toneIssues(label: string, text: string): string[] {
  * The headline states a fact in plain words: no punctuation tricks, no hype, and it must carry a proper name
  * (player, coach or club) that really appears in the source.
  */
-export function headlineIssues(headline: string, corpus: string): string[] {
+const GENERIC_NOUN_RE = /\b(players?|stars?|midfielders?|strikers?|defenders?|forwards?|wingers?|goalkeepers?|keepers?|full-?backs?|targets?|youngsters?|talents?|ace)\b/;
+
+/**
+ * A headline that says "player", "midfielder" or "target" where the name should be tells the reader nothing
+ * ("Arsenal in talks to sign player according to Fabrizio Romano"). Allowed only when a person's name is also there.
+ * Outlet and reporter names do not count as the person.
+ */
+export function thinHeadlineIssues(headline: string, attribution: string[] = []): string[] {
+  const generic = GENERIC_NOUN_RE.exec(fold(headline))?.[1];
+  if (!generic) return [];
+  const skip = new Set(attribution.flatMap((a) => sigTokens(a)));
+  const people = namedWords(headline, { clubs: false }).filter((w) => !skip.has(w));
+  return people.length ? [] : [`the headline says "${generic}" instead of a name: write the name of the person from the source`];
+}
+
+export function headlineIssues(headline: string, corpus: string, attribution: string[] = []): string[] {
   const out = toneIssues("headline", headline);
+  out.push(...thinHeadlineIssues(headline, attribution));
   if (/\?/.test(headline)) out.push("headline must not be a question");
   if (/[:;]/.test(headline)) out.push("headline must be one plain clause, no colons or semicolons");
   if (/^["'“‘]|["”]$/.test(headline)) out.push("headline must not be a quotation");
@@ -93,19 +110,56 @@ export function questionIssues(question: string): string[] {
   return out;
 }
 
+/** Words that fill a sentence without telling anything. They never count as new information. */
+const VAGUE_RE =
+  /\b(regarding|concerning|about|transfers?|board|messages?|plans?|situation|updates?|future|decisions?|news|issues?|matters?|things?|club|clubs|manager|coach|talks|deal|move|sent|sends?|sending|statement|official|officially|sources?|reports?|reportedly|claims?|interest|interested|player|players|team|side|season|latest|currently|current|ahead|amid|following|various|recent|recently|key|important|major|significant|set|ready|close|reveal|reveals|revealed|told|tells|tell|going|expected|likely|possible|potential|yet|there|some|their|other|others)\b/;
+const TIME_RE = /\b(january|february|march|april|may|june|july|august|september|october|november|december|monday|tuesday|wednesday|thursday|friday|saturday|sunday|tomorrow|tonight|today|yesterday|next (week|month|season|summer|window)|this (week|month|season|summer|weekend)|last (week|month|season)|until \d{4}|in (january|summer|winter))\b/;
+
 /**
- * The summary must tell the reader something the headline does not. Content words that belong to the attribution
- * (outlet and reporter names) do not count as new information. Reject when more than 60% of the summary's content words
- * are already in the headline, or when it adds fewer than 4 new ones.
+ * Concrete new facts a summary adds to its headline: a number, a quoted sentence, a time, or a name (person, club, place)
+ * that is not in the headline and not part of the attribution.
+ */
+export function concreteFacts(headline: string, summary: string, attribution: string[] = []): string[] {
+  const facts: string[] = [];
+  const headNums = new Set(headline.match(/\d+(?:[.,]\d+)?/g) ?? []);
+  for (const n of summary.match(/\d+(?:[.,]\d+)?/g) ?? []) if (!headNums.has(n)) facts.push(`number ${n}`);
+  if (quotedPassages(summary).length) facts.push("quote");
+  const fs = fold(summary);
+  const ft = TIME_RE.exec(fs)?.[0];
+  if (ft && !TIME_RE.test(fold(headline))) facts.push(`time "${ft}"`);
+  const skip = new Set([...attribution.flatMap((a) => sigTokens(a)), ...sigTokens(headline)]);
+  const headClubs = findClubs(headline);
+  // A run of capitalised words ("Mauricio Pochettino", "Manchester United") is one name: it is old news when any part of it
+  // is in the headline or attribution, or when it is the same club the headline names.
+  for (const run of summary.match(/\p{Lu}[\p{L}'’-]*(?:\s+\p{Lu}[\p{L}'’-]*)*/gu) ?? []) {
+    const parts = fold(run).split(/[^a-z0-9]+/).filter(Boolean);
+    if (parts.some((w) => skip.has(w))) continue;
+    const runClubs = findClubs(run);
+    if (runClubs.length && runClubs.every((id) => headClubs.includes(id))) continue;
+    for (const w of namedWords(run, { clubs: true })) if (w.length >= 3 && !MONTH_WORDS.has(w)) facts.push(`name ${w}`);
+  }
+  return facts;
+}
+const MONTH_WORDS = new Set("january february march april may june july august september october november december monday tuesday wednesday thursday friday saturday sunday".split(" "));
+
+/**
+ * The summary must tell the reader something the headline does not. Reject when more than 60% of its content words are
+ * already in the headline, when it adds fewer than 4 concrete new words (vague filler like "regarding", "transfers",
+ * "board", "message", "plans" does not count), or when it holds no concrete new fact (a number, a quote, a time, or a
+ * name that is not in the headline). Outlet and reporter names are attribution, not information.
  */
 export function summaryNewInfoIssues(headline: string, summary: string, attribution: string[] = []): string[] {
   const skip = new Set(attribution.flatMap((a) => sigTokens(a)));
   const head = new Set(sigTokens(headline));
   const words = sigTokens(summary).filter((w) => !skip.has(w));
   const fresh = words.filter((w) => !head.has(w));
+  const concrete = fresh.filter((w) => !VAGUE_RE.test(w));
   const overlap = words.length ? (words.length - fresh.length) / words.length : 1;
-  if (overlap > 0.6 || fresh.length < 4) {
-    return [`the summary repeats the headline (${Math.round(overlap * 100)}% of its words are in the headline, ${fresh.length} new): add the key facts the headline lacks (fee, length, reason, score, what was said) from the article text`];
+  if (overlap > 0.6 || concrete.length < 4) {
+    return [`the summary repeats the headline (${Math.round(overlap * 100)}% of its words are in the headline, ${concrete.length} concrete new words): add the key facts the headline lacks (fee, length, reason, score, what was said) from the article text`];
+  }
+  if (!concreteFacts(headline, summary, attribution).length) {
+    return ["the summary adds no concrete fact: it needs a name, number, quote, place or time that is not in the headline, taken from the article text (vague words like transfers, board, message, plans, situation, update, future, decision do not count)"];
   }
   return [];
 }

@@ -21,7 +21,7 @@ const story = (title: string, tagHint: Story["tagHint"] = "report", summary = ""
 });
 const good = {
   headline: "Arsenal make €12m bid for Endrick",
-  summary: "Fabrizio Romano reports that Arsenal have bid €12m for Endrick. There is no official statement yet.",
+  summary: "Fabrizio Romano reports that Arsenal have bid €12m for Endrick. The offer is a loan until June, with no official statement yet.",
   question: "Would Endrick be a good signing for Arsenal?",
   tag: "report",
   subject_person: "Endrick",

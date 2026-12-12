@@ -18,6 +18,7 @@ import { filterItems } from "../src/ingest/filter.js";
 import { fetchAll } from "../src/ingest/rss.js";
 import { canPick, selectStories } from "../src/ingest/select.js";
 import { findClubs } from "../src/ingest/score.js";
+import { clubTopicRepeat, personRepeat, preRepeat } from "../src/ingest/repeat.js";
 import { choosePhoto } from "../src/photo/pick.js";
 import { loadBrand, renderCard } from "../src/render/card.js";
 import { consoleLogger } from "../src/publish/http.js";
@@ -129,6 +130,13 @@ async function main(): Promise<number> {
         log(`skip "${story.lead.title.slice(0, 60)}": ${gate.why}`);
         continue;
       }
+      // Same person as a post of the last 18 h (names in the lead headline): no LLM call needed to know.
+      const again = preRepeat(story, store.published(), now);
+      if (again) {
+        log(`skip "${story.lead.title.slice(0, 60)}": ${again}`);
+        skips.push("same person as a recent post");
+        continue;
+      }
       attempts++;
       storiesTried++;
       const hashes = story.items.map((i) => i.id);
@@ -159,6 +167,13 @@ async function main(): Promise<number> {
       }
       technicalFailures = 0;
       const card = w.card;
+      // Exact repeat rules on the card: same subject_person within 18 h (unless official/transfer/injury and a new tag), same club + tag within 6 h.
+      const repeat = personRepeat(card, store.published(), now) ?? clubTopicRepeat(card, story, store.published(), now);
+      if (repeat) {
+        skip(`repeat: ${repeat}`);
+        store.markSeen(hashes, now);
+        continue;
+      }
       log(`   [${w.provider}] ${card.tag} | ${card.headline}\n   ${card.summary}`);
 
       const postId = `${utcDate(now).replaceAll("-", "")}-${story.key.slice(0, 6)}`;
@@ -204,6 +219,9 @@ async function main(): Promise<number> {
               titleTokens: story.items.slice(0, 8).map((i) => sigTokens(i.title)),
               hashes,
               clubs: story.clubs,
+              subjectPerson: card.subjectPerson,
+              subjectClub: card.subjectClub,
+              tag: card.tag,
               caption,
               photo: photo ? { author: photo.author, license: photo.license, pageUrl: photo.pageUrl } : undefined,
             },

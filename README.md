@@ -58,6 +58,15 @@ A rejected card is retried once with the complaints, then the next provider is t
 
 This is a heuristic guard, not proof of truth. Google News gives headlines without snippets, so cards stay short and attributed. A human should still skim the page now and then.
 
+### Quality guards (found in live posts)
+
+- **Listing pages and youth junk** (`isListingPage`, `src/ingest/filter.ts`): "X - Confirmed Transfers", transfer lists, "all transfers", 3-word headlines from a bare-domain publisher, and U15-U23 / amateur / regional football are dropped at ingest, unless a major club is named (Arsenal U21 is fine).
+- **Clustering** needs two specific words (first name + surname) or one shared person plus one more word; generic words (transfers, confirmed, league, board, message ...) never join items.
+- **Repeats** (`src/ingest/repeat.ts`): before the LLM call, a lead headline naming someone posted in the last 18 h is skipped; after the writer, the same `subject_person` within 18 h is skipped unless the new tag is official, transfer or injury and differs from the earlier tag; the same club + tag within 6 h is skipped. `state/published.json` records `subjectPerson`, `subjectClub` and `tag` for this.
+- **Source names**: a bare domain is mapped to the outlet name (`www.footballtransfers.com` -> FootballTransfers) or stripped of www and TLD (`src/ingest/source.ts`). The summary may credit only the outlet printed in the source line, or the named reporter (`src/write/attribution.ts`); the prompt names that outlet explicitly.
+- **Summary must add something**: vague words (regarding, transfers, board, message, plans, situation, update, future, decision ...) do not count as new, and the summary needs one concrete new fact (a name, number, quote or time not in the headline).
+- **Headlines** may not say "player", "midfielder", "target" ... instead of the person's name.
+
 ### Caption (built in code)
 
 ```
