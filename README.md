@@ -21,7 +21,7 @@ feeds (19) -> filter -> cluster -> score -> dedupe -> pick 1-2 -> LLM card -> ph
 | Score | `src/ingest/score.ts`, `data/lexicon.ts` | Official +35, agreed/medical +22, injury +14, coach change +14, bid/interest +10, elite club +16 (major +8), star name +12, Fabrizio Romano +20 (other known reporters +8), fee >= 20M/50M, source trust, extra outlets, freshness (<1h +12). A bare match report gets -8, stories with no news signal -15. Keyword rules are scored per item (best item counts) so words from unrelated items of a cluster cannot add up. |
 | Dedupe | `src/ingest/select.ts`, `state/seen.json`, `state/published.json` | Item hash seen before = skip. A new story that matches a story published in the last 72 h (even re-worded, even by other outlets) = skip. Daily cap per UTC calendar day. |
 | Write | `src/write/*` | Gemini Flash (free tier) first, Cloudflare Workers AI llama-3.3-70b as fallback, `--mock-llm` for local tests. Strict JSON, validated, one retry with the validator's complaints. |
-| Photo | `src/photo/*` | Wikimedia Commons only, CC BY / CC BY-SA / CC0 / public domain, author required for CC BY. Person's own Commons category first, then a name-checked search. **Every post needs a photo**: if no suitable one exists the story is skipped and the next one is tried (the typographic card renderer is kept for previews only and refuses to render a post). Only used when the headline names that person (surname); a surname-only subject is looked up under the full name the source writes for them. Name-search results must also look like football photos (football words, not before 2000). |
+| Photo | `src/photo/*` | Wikimedia Commons only, CC BY / CC BY-SA / CC0 / public domain, author required for CC BY. Person's own Commons category first, then a name-checked search. **Every post needs a photo**: if no suitable one exists the story is skipped and the next one is tried (the typographic card renderer is kept for previews only and refuses to render a post). Only used when the headline names that person (surname); a surname-only subject is looked up under the full name the source writes for them. Name-search results must also look like football photos (football words, not before 2000). Photos from 2021 on win outright, newer ranks higher, and a file whose name, description or categories mention the player's club ranks higher; older photos are used only when nothing newer exists (logged as a WARNING). |
 | Render | `src/render/card.ts` | satori + resvg + sharp, 1080x1350 JPEG, about 1 s per card, no browser. |
 | Publish | `src/publish/*` | Image goes to a separate public media repo (jsDelivr URL, raw.githubusercontent fallback), then Graph API container, poll, `media_publish`. Crash recovery via `state/inflight.json`. |
 | State | `src/state/*` | JSON files in `state/`, committed after each run with rebase + retry (5 attempts). |
@@ -66,14 +66,14 @@ This is a heuristic guard, not proof of truth. Google News gives headlines witho
 <summary>
 
 Source: Football365 · Fabrizio Romano
-Photo: Jacek Stanislawek, CC BY-SA 4.0, Wikimedia Commons     (only when the card has a photo)
+Photo: Jacek Stanislawek, CC BY-SA 4.0, Wikimedia Commons
 
 <question>
 
 #RealMadrid #ErlingHaaland #transfernews
 ```
 
-Exactly 3 hashtags, built from the verified club and player, then `#transfernews` (transfer/official/report) or `#football`. The LLM's own tags are never used. The source line and photo credit come from feed data. The photo credit is also printed small on the card.
+Exactly 3 hashtags, built from the verified club and player, then `#transfernews` (transfer/official/report) or `#football`. The LLM's own tags are never used. The source line and photo credit come from feed data. The photo credit lives in the caption only; the card itself shows just the source line.
 
 ### Visual design
 

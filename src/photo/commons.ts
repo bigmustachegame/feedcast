@@ -26,6 +26,11 @@ export interface Candidate {
   date?: string;
   description: string;
   score: number;
+  /** Year the photo was taken (Commons DateTimeOriginal, else a year in the file name, else the upload year). */
+  year?: number;
+  /** True when `year` is only the upload year (the photo can be older). */
+  yearFromUpload?: boolean;
+  categories: string[];
 }
 
 const ALLOWED_LICENSE = /^(CC[- ]BY(-SA)?[- ]\d(\.\d)?(\s[a-z]{2,3})?|CC[- ]?0([- ]1\.0)?|Public domain|PD-(?!.*logo).*)$/i;
@@ -50,7 +55,9 @@ export function cleanAuthor(html: string | undefined): string {
 
 interface Page {
   title: string;
+  categories?: { title: string }[];
   imageinfo?: {
+    timestamp?: string;
     url: string;
     thumburl?: string;
     descriptionurl: string;
@@ -76,7 +83,13 @@ export function toCandidate(p: Page): Candidate | null {
   if (m.Copyrighted?.value === "True" && isPd && !/CC0/i.test(license)) return null;
   if (ii.width < 1000 || ii.height < 700) return null;
   const description = stripHtml(m.ImageDescription?.value ?? "") + " " + stripHtml(m.ObjectName?.value ?? "");
+  const dateText = m.DateTimeOriginal?.value ? stripHtml(m.DateTimeOriginal.value) : undefined;
+  const taken = /\b(19\d\d|20\d\d)\b/.exec(dateText ?? "") ?? /\b(20[0-3]\d)\b/.exec(p.title);
+  const uploaded = /^(\d{4})/.exec(ii.timestamp ?? "");
   return {
+    year: taken ? Number(taken[1]) : uploaded ? Number(uploaded[1]) : undefined,
+    yearFromUpload: !taken && !!uploaded,
+    categories: (p.categories ?? []).map((c) => c.title.replace(/^Category:/, "")),
     title: p.title.replace(/^File:/, ""),
     pageUrl: ii.descriptionurl,
     thumbUrl: ii.thumburl ?? ii.url,
@@ -91,17 +104,26 @@ export function toCandidate(p: Page): Candidate | null {
   };
 }
 
+/** Photos from this year on look current. Older ones are used only when nothing newer is suitable. */
+export const RECENT_FROM_YEAR = 2021;
+
 function yearOf(c: Candidate): number {
-  const m = /(20[0-3]\d|19[89]\d)/.exec(c.date ?? "") ?? /(20[0-3]\d)/.exec(c.title);
-  return m ? Number(m[1]) : 2012;
+  return c.year ?? 2012;
 }
 
+const clubMentioned = (c: Pick<Candidate, "title" | "description" | "categories">, clubTerms: string[]): boolean => {
+  const hay = fold(`${c.title} ${c.description} ${c.categories.join(" ")}`);
+  return clubTerms.some((t) => t.length >= 3 && hay.includes(t));
+};
+
 /** Higher is better. Portraits and recent photos win, wide group shots lose. */
-export function rankCandidate(c: Candidate): number {
+export function rankCandidate(c: Candidate, clubTerms: string[] = []): number {
   const ratio = c.height / c.width;
   let s = Math.min(c.width, 3000) / 400;
   s += ratio >= 0.95 ? 8 : ratio >= 0.7 ? 5 : ratio >= 0.55 ? 1 : -6;
-  s += Math.max(-4, Math.min(8, (yearOf(c) - 2014) / 1.5));
+  // Newer is better, strongly: the user wants current-looking photos (current kit).
+  s += Math.max(-8, Math.min(14, (yearOf(c) - 2016) * 1.5));
+  if (clubMentioned(c, clubTerms)) s += 8; // file name, description or categories name the player's current club
   if (/cropped|portrait/i.test(c.title)) s += 4;
   if (/\b(vs|v)\b|\bmatch\b|\bteam\b|\band\b|\bwith\b|\bsquad\b|\btrio\b|\bduo\b|\bgroup\b|\bcelebrat\w*/i.test(c.title)) s -= 6;
   return s;
@@ -136,8 +158,9 @@ async function query(params: Record<string, string>, f: Fetch): Promise<Page[]> 
     action: "query",
     format: "json",
     formatversion: "2",
-    prop: "imageinfo",
-    iiprop: "url|size|mime|extmetadata",
+    prop: "imageinfo|categories",
+    cllimit: "max",
+    iiprop: "url|size|mime|extmetadata|timestamp",
     iiurlwidth: "1600",
     iiextmetadatafilter: "LicenseShortName|LicenseUrl|Artist|ImageDescription|ObjectName|DateTimeOriginal|Copyrighted",
     ...params,
@@ -151,22 +174,25 @@ async function query(params: Record<string, string>, f: Fetch): Promise<Page[]> 
 const nameTokens = (name: string) => fold(name).split(/[^a-z0-9]+/).filter((t) => t.length > 1);
 
 /** Person photo: the person's own Commons category first (precise), then a text search that must name them. */
-export async function findPersonPhoto(name: string, f: Fetch = fetch, opts: { categoryOnly?: boolean } = {}): Promise<Candidate | null> {
+export async function findPersonPhoto(name: string, f: Fetch = fetch, opts: { categoryOnly?: boolean; clubTerms?: string[] } = {}): Promise<Candidate | null> {
   const clean = name.trim().replace(/\s+/g, " ");
   const toks = nameTokens(clean);
   if (toks.length < 2) return null; // surname only is too ambiguous to label a photo
   if (REPORTERS.some((r) => fold(r) === fold(clean))) return null;
+  const club = opts.clubTerms ?? [];
 
-  const pools: Page[][] = [];
+  let cands: Candidate[] = [];
   try {
-    pools.push(await query({ generator: "categorymembers", gcmtitle: `Category:${clean}`, gcmtype: "file", gcmlimit: "60" }, f));
+    const pages = await query({ generator: "categorymembers", gcmtitle: `Category:${clean}`, gcmtype: "file", gcmlimit: "60" }, f);
+    cands = pages.map(toCandidate).filter((c): c is Candidate => !!c && goodFraming(c));
   } catch {
     /* fall through to search */
   }
-  let cands = pools.flat().map(toCandidate).filter((c): c is Candidate => !!c && goodFraming(c));
-  if (!cands.length && !opts.categoryOnly) {
+  // The person's category often holds only older photos: when nothing recent is in it, search too and merge.
+  const hasRecent = () => cands.some((c) => (c.year ?? 0) >= RECENT_FROM_YEAR && !c.yearFromUpload);
+  if (!hasRecent() && !opts.categoryOnly) {
     const pages = await query({ generator: "search", gsrsearch: `"${clean}" filetype:bitmap`, gsrnamespace: "6", gsrlimit: "40" }, f);
-    cands = pages
+    const found = pages
       .map(toCandidate)
       .filter((c): c is Candidate => !!c && goodFraming(c) && plausibleFootballPhoto(c))
       // Search is fuzzy: the file name or description must contain every name part.
@@ -174,8 +200,12 @@ export async function findPersonPhoto(name: string, f: Fetch = fetch, opts: { ca
         const hay = fold(`${c.title} ${c.description}`);
         return toks.every((t) => hay.includes(t));
       });
+    for (const c of found) if (!cands.some((x) => x.pageUrl === c.pageUrl)) cands.push(c);
   }
-  for (const c of cands) c.score = rankCandidate(c);
+  // Recent photos win outright; old ones (before RECENT_FROM_YEAR) are used only when nothing newer is suitable.
+  const recent = cands.filter((c) => (c.year ?? 0) >= RECENT_FROM_YEAR);
+  if (recent.length) cands = recent;
+  for (const c of cands) c.score = rankCandidate(c, club);
   return cands.sort((a, b) => b.score - a.score)[0] ?? null;
 }
 

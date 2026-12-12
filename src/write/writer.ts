@@ -1,6 +1,6 @@
 import type { Card, Story } from "../types.js";
 import { SYSTEM_PROMPT, userPrompt } from "./prompt.js";
-import type { Provider } from "./providers.js";
+import { ParseError, type Provider } from "./providers.js";
 import { validateCard } from "./validate.js";
 
 export interface WriteResult {
@@ -43,6 +43,12 @@ export async function writeCard(
         technicalOnly = false;
         opts.log(`  ${p.name} attempt ${attempt} rejected: ${issues.join(" | ")}`);
       } catch (err) {
+        if (err instanceof ParseError) {
+          // Cut-off or non-JSON answer: one retry with feedback, like any other rejected answer.
+          opts.log(`  ${p.name} attempt ${attempt} unusable: ${err.message}`);
+          issues = ["your previous answer was not complete valid JSON (it was cut off or had text around it): answer with the full JSON object only and keep every text short"];
+          continue;
+        }
         problems.push(`${p.name}: ${(err as Error).message}`);
         opts.log(`  ${p.name} failed: ${(err as Error).message}`);
         break;

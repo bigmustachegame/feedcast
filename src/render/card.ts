@@ -29,8 +29,6 @@ export interface CardInput {
   photoPath?: string;
   /** Preview and design tests only. The pipeline never sets this: a post without a photo is not published. */
   allowTypographic?: boolean;
-  /** "Photo: <author>, <license>, Wikimedia Commons" */
-  photoCredit?: string;
   club?: Club;
   /** Surname of the person the headline is about ("De Bruyne"); those words are set in the accent color. */
   highlight?: string;
@@ -202,9 +200,7 @@ export function buildTree(c: CardInput, photoUri?: string): El {
           h("div", { display: "flex", fontFamily: "Figtree", fontWeight: 600, fontSize: 28, color: "#FFFFFF" }, c.sourceLine),
           h("div", { display: "flex", fontFamily: "Figtree", fontWeight: 700, fontSize: 28, color: brand.accent }, brand.handle),
         ]),
-        c.photoCredit
-          ? h("div", { display: "flex", marginTop: 14, fontFamily: "Figtree", fontWeight: 500, fontSize: 21, color: "#8A8F9B" }, c.photoCredit)
-          : h("div", { display: "flex", height: 0 }),
+
       ]),
     ],
   );

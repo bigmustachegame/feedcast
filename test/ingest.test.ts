@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { licenseOk, cleanAuthor, toCandidate, creditLine, goodFraming, plausibleFootballPhoto } from "../src/photo/commons.js";
+import { licenseOk, cleanAuthor, toCandidate, creditLine, goodFraming, plausibleFootballPhoto, findPersonPhoto, RECENT_FROM_YEAR } from "../src/photo/commons.js";
 import { decodeBody, parseFeed, splitPublisher } from "../src/ingest/rss.js";
 import type { FeedDef } from "../src/ingest/feeds.js";
 import { staleFolders } from "../src/publish/mediaHost.js";
@@ -164,4 +164,69 @@ test("direct publisher links only: Google News, YouTube and video pages are not 
   const story = { key: "k", lead, items: [lead], score: 80, reasons: [], clubs: [], tagHint: "news" as const };
   assert.equal(await enrichStory(story, failing), undefined);
   assert.equal(lead.body, undefined);
+});
+
+// --- photo recency ---------------------------------------------------------------------------------------------------
+
+const cpage = (title: string, over: { date?: string; ts?: string; cats?: string[]; desc?: string; w?: number; h?: number } = {}) => ({
+  title: `File:${title}`,
+  categories: (over.cats ?? []).map((c) => ({ title: `Category:${c}` })),
+  imageinfo: [
+    {
+      timestamp: over.ts ?? "2025-01-01T00:00:00Z",
+      url: "u",
+      thumburl: "t",
+      descriptionurl: `https://commons.wikimedia.org/wiki/File:${title}`,
+      width: over.w ?? 3000,
+      height: over.h ?? 3500,
+      mime: "image/jpeg",
+      extmetadata: {
+        LicenseShortName: { value: "CC BY-SA 4.0" },
+        Artist: { value: "Someone" },
+        ImageDescription: { value: over.desc ?? "" },
+        ...(over.date ? { DateTimeOriginal: { value: over.date } } : {}),
+      },
+    },
+  ],
+});
+const commonsFetch = (category: unknown[], search: unknown[] = []): typeof fetch =>
+  (async (url: string | URL | Request) => {
+    const u = String(url);
+    const pages = u.includes("generator=categorymembers") ? category : search;
+    return new Response(JSON.stringify({ query: { pages } }), { status: 200 });
+  }) as typeof fetch;
+
+test("photo choice: newest wins, the club in the file name/categories ranks higher, old photos only as a last resort", async () => {
+  const old = cpage("Gabriel Jesus 2015 (cropped).jpg", { date: "2015-06-01" });
+  const recentOtherClub = cpage("Gabriel Jesus 2023 (cropped).jpg", { date: "2023-03-01", cats: ["Arsenal F.C. players"] });
+  const recentClub = cpage("Gabriel Jesus 2025 (cropped).jpg", { date: "2025-09-01", cats: ["FC Barcelona players"] });
+  const best = await findPersonPhoto("Gabriel Jesus", commonsFetch([old, recentOtherClub, recentClub]), { clubTerms: ["barcelona", "barca"] });
+  assert.equal(best?.title, "Gabriel Jesus 2025 (cropped).jpg");
+  // a club match beats a photo that is only a year newer
+  const a = cpage("Player Alpha 2024 (cropped).jpg", { date: "2024-01-01", cats: ["Real Madrid players"] });
+  const b = cpage("Player Alpha 2025 (cropped).jpg", { date: "2025-01-01", cats: ["Other FC players"] });
+  assert.equal((await findPersonPhoto("Player Alpha", commonsFetch([a, b]), { clubTerms: ["real madrid"] }))?.title, "Player Alpha 2024 (cropped).jpg");
+  // when a recent photo exists, older ones are dropped even if they rank higher otherwise
+  const oldClub = cpage("Gabriel Jesus 2016 (cropped).jpg", { date: "2016-01-01", cats: ["FC Barcelona players"], w: 4000, h: 4800 });
+  const newPlain = cpage("Gabriel Jesus 2022 (cropped).jpg", { date: "2022-01-01" });
+  assert.equal((await findPersonPhoto("Gabriel Jesus", commonsFetch([oldClub, newPlain]), { clubTerms: ["barcelona"] }))?.title, "Gabriel Jesus 2022 (cropped).jpg");
+  // only old photos: still returned (a photo is required), flagged by its year
+  const only = await findPersonPhoto("Gabriel Jesus", commonsFetch([old], []), { clubTerms: [] });
+  assert.equal(only?.year, 2015);
+  assert.ok((only?.year ?? 0) < RECENT_FROM_YEAR);
+});
+
+test("photo choice: when the person's category has nothing recent, the name search is merged in", async () => {
+  const old = cpage("Gabriel Jesus 2015 (cropped).jpg", { date: "2015-06-01" });
+  const fresh = cpage("Gabriel Jesus 2025 (cropped).jpg", { date: "2025-09-01", desc: "Gabriel Jesus, football match training" });
+  const best = await findPersonPhoto("Gabriel Jesus", commonsFetch([old], [fresh]), { clubTerms: [] });
+  assert.equal(best?.year, 2025);
+});
+
+test("year comes from the photo date, then the file name, then the upload year (flagged)", () => {
+  assert.equal(toCandidate(cpage("X.jpg", { date: "2024-05-01 12:00:00" }))?.year, 2024);
+  assert.equal(toCandidate(cpage("X 2022.jpg"))?.year, 2022);
+  const up = toCandidate(cpage("X.jpg", { ts: "2019-02-02T00:00:00Z" }));
+  assert.equal(up?.year, 2019);
+  assert.equal(up?.yearFromUpload, true);
 });

@@ -107,8 +107,18 @@ async function main(): Promise<number> {
     const maxAttempts = sel.limit * 6 + 2; // stories without a usable photo are skipped, so allow more tries
     let attempts = 0;
     let technicalFailures = 0;
-    for (const story of sel.eligible) {
-      if (picked.length >= sel.limit || attempts >= maxAttempts || technicalFailures >= 2) break;
+    const skips: string[] = [];
+    const skip = (why: string) => {
+      log(`   skipped: ${why}`);
+      skips.push(why.replace(/[:(].*$/, "").trim());
+    };
+    for (const [i, story] of sel.eligible.entries()) {
+      // Every way out of the loop says why, so a story never just disappears from the log.
+      const stop = picked.length >= sel.limit ? `limit of ${sel.limit} reached` : attempts >= maxAttempts ? `attempt limit ${maxAttempts} reached` : technicalFailures >= 2 ? "two technical LLM failures in a row" : "";
+      if (stop) {
+        log(`\nstopping: ${stop}; ${sel.eligible.length - i} eligible stories not tried`);
+        break;
+      }
       const gate = canPick(story, picked, tuning);
       if (!gate.ok) {
         log(`skip "${story.lead.title.slice(0, 60)}": ${gate.why}`);
@@ -124,7 +134,7 @@ async function main(): Promise<number> {
       log(withText ? `   article text: ${withText.body!.length} chars from ${withText.source}` : "   article text: none (snippets only)");
       if (withText) articlesFetched++;
       if (extraMaterialWords(story) < 6) {
-        log("   skipped: the sources hold nothing beyond the headline");
+        skip("the sources hold nothing beyond the headline (no snippet, no article text)");
         continue;
       }
 
@@ -136,6 +146,7 @@ async function main(): Promise<number> {
       } catch (err) {
         const we = err as WriteError;
         log(`   write failed: ${we.message}`);
+        skips.push(we.transient ? "writer unavailable or gave no usable answer" : "writer rejected");
         if (we.transient) {
           if (!mock && !llmDir) technicalFailures++; // mock-llm skipping English stories is not a provider outage
         } else store.markSeen(hashes, now); // judged and rejected: do not ask again
@@ -151,7 +162,7 @@ async function main(): Promise<number> {
       const photo: PhotoCredit | undefined = await choosePhoto(card, story, outDir, log);
       if (!photo) {
         // No photo, no post: the typographic card is never published. Remember the story so it is not written again.
-        log("   skipped: no free-licence photo of the person the headline names");
+        skip("no free-licence photo of the person the headline names");
         store.markSeen(hashes, now);
         continue;
       }
@@ -164,7 +175,6 @@ async function main(): Promise<number> {
         summary: card.summary,
         sourceLine: sourceLine(story),
         photoPath: photo.localPath,
-        photoCredit: photo.creditLine,
         club,
         highlight: headlineSubject(card.headline, card.subjectPerson),
         brand,
@@ -205,6 +215,7 @@ async function main(): Promise<number> {
         break;
       }
     }
+    if (skips.length) log(`\nskip reasons: ${[...new Set(skips)].map((r) => `${r} x${skips.filter((x) => x === r).length}`).join("; ")}`);
     log(`\narticle text for ${articlesFetched} of ${storiesTried} stories tried`);
     log(`done: ${published.length} story(ies) ${dryRun ? "prepared (dry-run)" : "published"}`);
     return failed ? 1 : 0;

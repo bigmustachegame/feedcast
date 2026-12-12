@@ -99,3 +99,18 @@ export const CARD_JSON_SCHEMA = {
   },
   required: ["headline", "summary", "question", "tag", "subject_person", "subject_club"],
 };
+
+/** Same card keys in the subset of OpenAPI that Gemini's responseSchema accepts (nullable instead of a type union). */
+export const GEMINI_CARD_SCHEMA = {
+  type: "OBJECT",
+  properties: {
+    headline: { type: "STRING" },
+    summary: { type: "STRING" },
+    question: { type: "STRING" },
+    tag: { type: "STRING", enum: ["transfer", "official", "report", "injury", "match", "news"] },
+    subject_person: { type: "STRING", nullable: true },
+    subject_club: { type: "STRING", nullable: true },
+  },
+  required: ["headline", "summary", "question", "tag", "subject_person", "subject_club"],
+  propertyOrdering: ["headline", "summary", "question", "tag", "subject_person", "subject_club"],
+};

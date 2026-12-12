@@ -8,7 +8,7 @@ import { join } from "node:path";
 import { capitalWords, groundingIssues } from "../src/write/ground.js";
 import { looksEnglish, quoteIssues, summaryNewInfoIssues } from "../src/write/style.js";
 import { mockProvider } from "../src/write/mock.js";
-import { cloudflareProvider, geminiProvider, parseJsonText } from "../src/write/providers.js";
+import { cloudflareProvider, geminiProvider, ParseError, parseJsonText } from "../src/write/providers.js";
 import { validateCard, tagFor } from "../src/write/validate.js";
 import { buildCaption, buildHashtags, sourceLine } from "../src/write/caption.js";
 import { writeCard } from "../src/write/writer.js";
@@ -236,4 +236,65 @@ test("mock writer skips stories whose sources hold nothing beyond the headline",
   const raw = await mockProvider(rich).generate("", "");
   const v = validateCard(raw, rich, { skipOriginality: true });
   assert.deepEqual(v.issues, []);
+});
+
+// --- Gemini output handling -----------------------------------------------------------------------------------------
+
+test("gemini request: JSON mime type, response schema, no thinking, 2048+ output tokens", async () => {
+  let body: any;
+  const f = (async (_u: string | URL | Request, init?: RequestInit) => {
+    body = JSON.parse(init!.body as string);
+    return new Response(JSON.stringify({ candidates: [{ content: { parts: [{ text: JSON.stringify(good) }] }, finishReason: "STOP" }] }), { status: 200 });
+  }) as typeof fetch;
+  await geminiProvider(f, { key: "K", model: "m" }).generate("s", "u");
+  const g = body.generationConfig;
+  assert.equal(g.responseMimeType, "application/json");
+  assert.ok(g.maxOutputTokens >= 2048);
+  assert.equal(g.thinkingConfig.thinkingBudget, 0);
+  assert.deepEqual(Object.keys(g.responseSchema.properties), ["headline", "summary", "question", "tag", "subject_person", "subject_club"]);
+});
+
+test("gemini: a model that rejects responseSchema or thinkingConfig is asked again in plain JSON mode", async () => {
+  const bodies: any[] = [];
+  const f = (async (_u: string | URL | Request, init?: RequestInit) => {
+    bodies.push(JSON.parse(init!.body as string));
+    return bodies.length === 1
+      ? new Response("thinking_config not supported", { status: 400 })
+      : new Response(JSON.stringify({ candidates: [{ content: { parts: [{ text: JSON.stringify(good) }] } }] }), { status: 200 });
+  }) as typeof fetch;
+  assert.deepEqual(await geminiProvider(f, { key: "K", model: "m" }).generate("s", "u"), good);
+  assert.equal(bodies[1].generationConfig.thinkingConfig, undefined);
+  assert.equal(bodies[1].generationConfig.responseMimeType, "application/json");
+});
+
+test("truncated JSON is a ParseError that names the finishReason; fenced JSON parses", () => {
+  assert.throws(() => parseJsonText("{", "MAX_TOKENS"), (e: any) => e instanceof ParseError && /MAX_TOKENS/.test(e.message));
+  assert.deepEqual(parseJsonText('```json\n{"a":1}\n```'), { a: 1 });
+});
+
+test("writeCard: a cut-off answer counts as one retry (with feedback), not as a provider failure", async () => {
+  const seen: string[] = [];
+  const p = {
+    name: "g",
+    async generate(_s: string, u: string) {
+      seen.push(u.includes("not complete valid JSON") ? "retry" : "first");
+      if (seen.length === 1) throw new ParseError("model did not return complete JSON (finishReason MAX_TOKENS)");
+      return good;
+    },
+  };
+  const logs: string[] = [];
+  const r = await writeCard(S, [p], { log: (m) => logs.push(m) });
+  assert.equal(r.attempts, 2);
+  assert.deepEqual(seen, ["first", "retry"]);
+  assert.ok(logs.some((l) => /MAX_TOKENS/.test(l)));
+  // two cut-off answers in a row: not judged, so the story may be tried again later
+  const bad = { name: "g", async generate() { throw new ParseError("cut"); } };
+  await assert.rejects(writeCard(S, [bad], { log: () => {} }), (e: any) => e.transient === true);
+});
+
+test("the rendered card carries no photo credit line, only the source line (the credit stays in the caption)", async () => {
+  const { buildTree, loadBrand } = await import("../src/render/card.js");
+  const tree = JSON.stringify(buildTree({ tag: "report", headline: "Real Madrid interested in Haaland", summary: "Real Madrid have made contact, Sky Sports reports.", sourceLine: "Source: Sky Sports", brand: loadBrand() }, "data:image/jpeg;base64,AA"));
+  assert.ok(!/Photo:|Wikimedia/.test(tree));
+  assert.ok(tree.includes("Source: Sky Sports"));
 });
