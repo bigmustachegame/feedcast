@@ -48,7 +48,7 @@ export function buildHashtags(card: Pick<Card, "tag" | "subjectClub" | "subjectP
 
 /** Full Instagram caption: headline, summary, source (and photo) credit, question, 3 hashtags. */
 export function buildCaption(card: Card, story: Story, photo?: Pick<PhotoCredit, "creditLine">): string {
-  const parts = [card.headline, card.summary, [sourceLine(story), photo?.creditLine].filter(Boolean).join("\n"), card.question, card.hashtags.join(" ")];
+  const parts = [card.headline, card.summary, [sourceLine(story), photo?.creditLine].filter(Boolean).join("\n"), `${card.question} Tell us in the comments and follow for every transfer update.`, card.hashtags.join(" ")];
   const text = parts.filter(Boolean).join("\n\n");
   if (text.length > CAPTION_MAX) throw new Error(`caption is ${text.length} chars (max ${CAPTION_MAX})`);
   return text;

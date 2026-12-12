@@ -26,6 +26,7 @@ import type { PhotoCredit, PublishedStory, Story } from "../src/types.js";
 import { fold, sigTokens, utcDate } from "../src/util/text.js";
 import { buildCaption, sourceLine } from "../src/write/caption.js";
 import { mockProvider } from "../src/write/mock.js";
+import { fileProvider } from "../src/write/fileProvider.js";
 import { configuredProviders, type Provider } from "../src/write/providers.js";
 import { writeCard, WriteError } from "../src/write/writer.js";
 
@@ -113,7 +114,8 @@ async function main(): Promise<number> {
       const hashes = story.items.map((i) => i.id);
       log(`\n== [${story.score}] ${story.lead.title}\n   ${story.lead.source} | ${story.items.length} item(s) | ${story.reasons.join(", ")}`);
 
-      const providers: Provider[] = mock ? [mockProvider(story)] : configuredProviders();
+      const llmDir = arg("--llm-dir");
+      const providers: Provider[] = llmDir ? [fileProvider(story, llmDir)] : mock ? [mockProvider(story)] : configuredProviders();
       let w;
       try {
         w = await writeCard(story, providers, { log, mock });
@@ -121,7 +123,7 @@ async function main(): Promise<number> {
         const we = err as WriteError;
         log(`   write failed: ${we.message}`);
         if (we.transient) {
-          if (!mock) technicalFailures++; // mock-llm skipping English stories is not a provider outage
+          if (!mock && !llmDir) technicalFailures++; // mock-llm skipping English stories is not a provider outage
         } else store.markSeen(hashes, now); // judged and rejected: do not ask again
         continue;
       }

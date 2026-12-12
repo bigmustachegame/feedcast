@@ -105,7 +105,7 @@ test("caption format: headline, summary, source and photo credit, question, 3 ha
       "Arsenal make €12m bid for Endrick",
       good.summary,
       "Source: Football365 · Fabrizio Romano\nPhoto: Jacek Stanislawek, CC BY-SA 4.0, Wikimedia Commons",
-      good.question,
+      `${good.question} Tell us in the comments and follow for every transfer update.`,
       "#Arsenal #Endrick #transfernews",
     ].join("\n\n"),
   );
