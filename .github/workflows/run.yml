@@ -81,6 +81,13 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      # Reels only: OpenCV for the face-aware photo framing (YuNet model is committed in assets/models). A failure here never blocks a
+      # post: the Reel then uses the plain attention crop.
+      - name: Face detection (REELS_MODE top/all)
+        if: ${{ vars.REELS_MODE == 'top' || vars.REELS_MODE == 'all' }}
+        continue-on-error: true
+        run: pip install --quiet --user opencv-python-headless
+
       # Voiceover only: Kokoro (pip kokoro-onnx, default) and Piper (fallback) plus their voice models, cached. A failure here
       # never blocks a post: the Reel is rendered with the other engine or silent.
       - name: TTS engines (REEL_VOICE=on)

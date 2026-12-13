@@ -2,7 +2,7 @@
 // Text layers are rendered ONCE as transparent PNGs with the same satori/resvg stack as the card, then ffmpeg animates
 // them (fade, slide, Ken Burns, progress bar). No per-frame text rendering, so a Reel renders in seconds.
 //
-//   0.0-0.6 s   photo fades in from black, slow zoom (1.00 -> 1.10) over the whole clip; tag pill + logo
+//   0.0-0.6 s   photo fades in from black, slow zoom (1.00 -> 1.07), anchored on the face over the whole clip; tag pill + logo
 //   0.4-2.5 s   headline, line by line (slide up + fade)
 //   2.5-5.7 s   summary fades in under the headline
 //   5.9 s-end   end beat: FOLLOW @SWAPSFOOTBALL
@@ -19,6 +19,7 @@ import { REELS, REPO_ROOT } from "../config.js";
 import type { Logger } from "../publish/http.js";
 import type { TagKind } from "../types.js";
 import { fonts, h, sameWord, type Brand, type El } from "./card.js";
+import { composeFrame, detectFace, renderPlate, type Composition, type Face } from "./face.js";
 import { probeDuration, runFfmpeg } from "./ffmpeg.js";
 import { END_LINE, spokenScript } from "./script.js";
 import { speakSegments, type SpokenClip } from "./voice.js";
@@ -35,7 +36,7 @@ const X0 = 64;
 const COL_W = REEL_W - SAFE.right - X0; // text column from the left margin to the right safe zone (866 px)
 const TEXT_BOTTOM = REEL_H - SAFE.bottom - 60; // last text pixel
 const BAR_Y = REEL_H - SAFE.bottom + 56;
-const ZOOM = 0.1;
+const ZOOM = 0.07;
 const LIME_FALLBACK = "#B8FF2C";
 
 export interface ReelInput {
@@ -150,15 +151,25 @@ export interface HeadlineLayout {
   lines: { text: string; png: Buffer }[];
 }
 
-/** Largest size (<= 4 lines) whose rendered lines all fit the text column. */
+/** Largest size (3 lines, 4 if that would make the type small) whose rendered lines all fit the text column. */
 export async function fitHeadline(headline: string, accent: string, highlight?: string): Promise<HeadlineLayout> {
   const words = headline.toUpperCase().split(/\s+/).filter(Boolean);
-  for (const size of [168, 150, 134, 120, 108, 98, 90]) {
+  const sizes = [168, 150, 134, 120, 108, 98, 90];
+  const tryLayout = async (size: number, maxLines: number): Promise<HeadlineLayout | null> => {
     const lines = wrapWords(words, size);
-    if (lines.length > 4) continue;
+    if (lines.length > maxLines) return null;
     const rendered = await Promise.all(lines.map(async (text) => ({ text, png: await png(lineEl(text, size, accent, highlight), REEL_W, size) })));
     const widths = await Promise.all(rendered.map((r) => inkWidth(r.png)));
-    if (widths.every((w) => w <= REEL_W - SAFE.right)) return { size, lines: rendered };
+    return widths.every((w) => w <= REEL_W - SAFE.right) ? { size, lines: rendered } : null;
+  };
+  // Three lines leave room for the face above the block; four only when three would make the type small (< 100 px).
+  for (const size of sizes.filter((x) => x >= 100)) {
+    const l = await tryLayout(size, 3);
+    if (l) return l;
+  }
+  for (const size of sizes) {
+    const l = await tryLayout(size, 4);
+    if (l) return l;
   }
   // very long headline: smallest size, hard cap of 4 lines
   const size = 84;
@@ -211,21 +222,11 @@ async function logoDataUri(path: string, height: number): Promise<{ uri: string;
 // swapsfootballlogo.jpeg is the white S on black (its luminance becomes the alpha); the "w" file is black on white.
 const logoPath = () => resolve(REPO_ROOT, "brand/swapsfootballlogo.jpeg");
 
-async function photoJpeg(path: string, outPath: string): Promise<void> {
-  const meta = await sharp(path).rotate().metadata();
-  const tall = (meta.height ?? 0) / (meta.width ?? 1) > 1.2;
-  const w = Math.round(REEL_W * (1 + ZOOM));
-  const hh = Math.round(REEL_H * (1 + ZOOM));
-  await sharp(path)
-    .rotate()
-    .resize(w, hh, { fit: "cover", position: tall ? "top" : sharp.strategy.attention })
-    .modulate({ saturation: 0.95, brightness: 0.97 })
-    .jpeg({ quality: 90 })
-    .toFile(outPath);
-}
-
 export interface Layers {
+  /** The framed photo plate (1.1x the frame). */
   photo: string;
+  /** Face-aware framing of the photo (mode "cover" = no face found). */
+  framing: Composition & { face: Face | null };
   gradient: string;
   top: { path: string; y: number };
   rule: { path: string; y: number };
@@ -238,15 +239,13 @@ export interface Layers {
   summaryText: string;
 }
 
-async function renderLayers(input: ReelInput, dir: string): Promise<Layers> {
+async function renderLayers(input: ReelInput, dir: string, log: Logger): Promise<Layers> {
   const accent = input.brand.accent || LIME_FALLBACK;
   const save = (name: string, buf: Buffer) => {
     const p = join(dir, name);
     writeFileSync(p, buf);
     return p;
   };
-  const photo = join(dir, "photo.jpg");
-  await photoJpeg(input.photoPath, photo);
 
   const gradient = save(
     "gradient.png",
@@ -290,6 +289,15 @@ async function renderLayers(input: ReelInput, dir: string): Promise<Layers> {
   const summaryPath = save("summary.png", summary.png);
   const summaryY = TEXT_BOTTOM - summary.inkTop - summary.inkHeight;
 
+  // photo: placed after the text layout is known, so the chin can stay above the headline block
+  const photo = join(dir, "photo.jpg");
+  const meta = await sharp(input.photoPath).metadata();
+  const upright = (meta.orientation ?? 1) >= 5 ? { w: meta.height!, h: meta.width! } : { w: meta.width!, h: meta.height! };
+  const face = await detectFace(input.photoPath, dir, log);
+  const comp = composeFrame(face, upright.w, upright.h, rule.y, ZOOM);
+  await renderPlate(input.photoPath, comp, ZOOM, photo);
+  log.info(`reel framing: headline block starts at y ${rule.y}; ${comp.mode}${comp.mode === "face" ? `, face centre x ${((comp.faceCx! / REEL_W) * 100).toFixed(1)} %, eye line y ${((comp.eyeLine! / REEL_H) * 100).toFixed(1)} %, scale ${comp.s.toFixed(2)}` : ""}`);
+
   // end beat: dimmed full-canvas card centred inside the safe area
   const cx = (X0 + (REEL_W - SAFE.right)) / 2;
   const endLogo = await logoDataUri(logoPath(), 230);
@@ -312,7 +320,7 @@ async function renderLayers(input: ReelInput, dir: string): Promise<Layers> {
 
   const trackW = COL_W;
   const track = save("track.png", await sharp({ create: { width: trackW, height: 8, channels: 4, background: { r: 255, g: 255, b: 255, alpha: 0.22 } } }).png().toBuffer());
-  return { photo, gradient, top: { path: top, y: SAFE.top + 24 }, rule, lines, summary: { path: summaryPath, y: summaryY }, end, track, headlineSize: headline.size, summaryText };
+  return { photo, framing: { ...comp, face }, gradient, top: { path: top, y: SAFE.top + 24 }, rule, lines, summary: { path: summaryPath, y: summaryY }, end, track, headlineSize: headline.size, summaryText };
 }
 
 // --- ffmpeg ---------------------------------------------------------------------------------------------------------
@@ -328,6 +336,7 @@ export function pickAudio(dir: string, seed: string): string | null {
 }
 
 const f2 = (n: number) => n.toFixed(2);
+const f4 = (n: number) => n.toFixed(4);
 
 interface Plan {
   layers: Layers;
@@ -363,7 +372,7 @@ export function buildArgs(p: Plan): string[] {
   f.push(`color=c=black:s=${REEL_W}x${REEL_H}:r=${REEL_FPS}:d=${f2(D)}[bg]`);
   // Ken Burns: the photo is pre-scaled to the final zoom, so it only ever shrinks (always sharp). Overlay re-reads w/h per frame.
   f.push(`[${inputs.photo}:v]scale=w='2*trunc(${REEL_W / 2}*(1+${ZOOM}*t/${f2(D)}))':h=-2:eval=frame:flags=bicubic[ph]`);
-  f.push(`[bg][ph]overlay=x='(W-w)/2':y='-(h-H)*0.3':eval=frame:format=rgb[p0]`);
+  f.push(`[bg][ph]overlay=x='-(w-W)*${f4(layers.framing.anchorX / REEL_W)}':y='-(h-H)*${f4(layers.framing.anchorY / REEL_H)}':eval=frame:format=rgb[p0]`);
   f.push(`[p0]fade=t=in:st=0:d=0.6[p1]`);
   f.push(`[${inputs.gradient}:v]format=rgba[g]`);
   f.push(`[p1][g]overlay=0:0:format=rgb[o0]`);
@@ -511,7 +520,7 @@ export async function renderReel(input: ReelInput, outDir: string, log: Logger, 
   mkdirSync(outDir, { recursive: true });
   const work = join(outDir, "reel-layers");
   mkdirSync(work, { recursive: true });
-  const layers = await renderLayers(input, work);
+  const layers = await renderLayers(input, work, log);
 
   let voice: Plan["voice"] = null;
   let spokenText = "";

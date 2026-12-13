@@ -93,6 +93,7 @@ const fakeLayers: Layers = {
   track: "/x/track.png",
   headlineSize: 150,
   summaryText: "Summary.",
+  framing: { mode: "cover", s: 1, ox: 0, oy: 0, anchorX: 540, anchorY: 576, face: null },
 };
 
 test("ffmpeg args: 1080x1920 30 fps H.264 high yuv420p, AAC 48 kHz stereo, faststart, silent track when there is no voice or music", () => {
@@ -442,4 +443,105 @@ test("script helpers: sentences, headline sentence, comma phrases (very short ph
 test("timeline: the follow line comes at least 0.6 s after the last spoken sentence", () => {
   const t = timeline(2, { headlineSec: 3, summarySec: 4, endSec: 1.6 })!;
   assert.ok(t.endAudioAt! - (t.summaryAudioAt! + 4) >= 0.6 - 0.01);
+});
+
+// --- face-aware framing ----------------------------------------------------------------------------------------------
+
+import { CHIN_MARGIN, composeFrame, detectFace, EYE_LINE, FACE_MIN_H, HAIR_MIN_Y, MAX_UPSCALE, pickMainFace, renderPlate, type Face } from "../src/render/face.js";
+
+const face = (over: Partial<Face> = {}): Face => ({ x: 900, y: 700, w: 500, h: 650, eyeX: 1150, eyeY: 900, score: 0.9, ...over });
+const ZOOM = 0.07;
+
+test("framing: face centre on the middle line, eyes at 30-34 % of the height, hair clear of the logo row, chin above the headline block", () => {
+  for (const headlineTop of [790, 880, 960]) {
+    const f = face();
+    const c = composeFrame(f, 3000, 4000, headlineTop, ZOOM);
+    assert.equal(c.mode, "face");
+    assert.ok(Math.abs(c.faceCx! - 540) <= 0.03 * 1080 + 0.01, `face centre ${c.faceCx}`);
+    assert.ok(c.eyeLine! >= EYE_LINE.min - 0.01 && c.eyeLine! <= EYE_LINE.max + 0.01, `eye line ${c.eyeLine}`);
+    const eyeFrame = c.oy + f.eyeY * c.s;
+    assert.ok(Math.abs(eyeFrame - c.eyeLine!) < 0.01, "eye line is where the maths says");
+    const hairTop = eyeFrame - (f.eyeY - (f.y - 0.45 * f.h)) * c.s;
+    assert.ok(hairTop >= HAIR_MIN_Y - 0.01, `hair top ${hairTop}`);
+    const chin = c.oy + (f.y + f.h) * c.s;
+    assert.ok(chin <= headlineTop - CHIN_MARGIN + 0.01, `chin ${chin} vs headline ${headlineTop}`);
+    assert.ok(c.s * (1 + ZOOM) <= MAX_UPSCALE + 1e-9);
+  }
+});
+
+test("framing: the zoom anchor is the face (it stays put while zooming), not the frame centre", () => {
+  const f = face();
+  const c = composeFrame(f, 3000, 4000, 900, ZOOM);
+  assert.ok(Math.abs(c.anchorX - c.faceCx!) < 1);
+  const faceMid = c.oy + (f.y + f.h * 0.6) * c.s;
+  assert.ok(Math.abs(c.anchorY - faceMid) < 0.01);
+  assert.ok(c.anchorY > 0.3 * 1920 && c.anchorY < 0.5 * 1920);
+});
+
+test("framing: a tiny face is not zoomed past the upscale cap; a huge face is scaled down so the whole head fits", () => {
+  const tiny = composeFrame(face({ x: 2000, y: 1500, w: 60, h: 80, eyeX: 2030, eyeY: 1530 }), 6000, 4000, 900, ZOOM);
+  assert.ok(Math.abs(tiny.s * (1 + ZOOM) - MAX_UPSCALE) < 1e-6, `${tiny.s}`);
+  const huge = composeFrame(face({ x: 300, y: 600, w: 1400, h: 1800, eyeX: 1000, eyeY: 1250 }), 2000, 3000, 900, ZOOM);
+  assert.ok(huge.s < 0.5, `${huge.s}`);
+});
+
+test("framing: a tall headline block never shrinks the face below FACE_MIN_H, the hair margin stays", () => {
+  const f = face();
+  const c = composeFrame(f, 3000, 4000, 560, ZOOM); // 4+ lines: block starts at y 560
+  assert.ok(f.h * c.s >= FACE_MIN_H - 0.5, `${f.h * c.s}`);
+  const hairTop = c.eyeLine! - (f.eyeY - (f.y - 0.45 * f.h)) * c.s;
+  assert.ok(hairTop >= HAIR_MIN_Y - 0.01);
+});
+
+test("framing: no face means the old cover crop, zoom anchored 30 % down", () => {
+  const c = composeFrame(null, 3000, 2000, 900, ZOOM);
+  assert.equal(c.mode, "cover");
+  assert.ok(c.s * 3000 >= 1080 && c.s * 2000 >= 1920);
+  assert.equal(c.anchorY, 0.3 * 1920);
+});
+
+test("framing: the main face is the big, central one", () => {
+  const small = face({ x: 100, y: 100, w: 80, h: 100 });
+  const big = face({ x: 1200, y: 900, w: 400, h: 520 });
+  const edge = face({ x: 2800, y: 100, w: 380, h: 480, score: 0.95 });
+  assert.equal(pickMainFace([small, edge, big], 3200, 2400), big);
+  assert.equal(pickMainFace([], 3200, 2400), null);
+});
+
+test("framing: detector unavailable -> null, with a warning (the Reel then uses the cover crop)", async () => {
+  const saved = process.env.FACE_PYTHON;
+  process.env.FACE_PYTHON = "/nonexistent/python";
+  try {
+    const dir = mkdtempSync(join(tmpdir(), "ftb-face-"));
+    const photo = join(dir, "p.jpg");
+    await sharp({ create: { width: 400, height: 600, channels: 3, background: "#456" } }).jpeg().toFile(photo);
+    assert.equal(await detectFace(photo, dir, log), null);
+    assert.ok(logs.some((l) => /face detection unavailable/.test(l)));
+  } finally {
+    if (saved === undefined) delete process.env.FACE_PYTHON;
+    else process.env.FACE_PYTHON = saved;
+  }
+});
+
+test("framing: the plate has the zoomed size, and a photo with no headroom gets a blurred extension above it, not a cut head", async () => {
+  const dir = mkdtempSync(join(tmpdir(), "ftb-plate-"));
+  const photo = join(dir, "p.jpg");
+  await sharp({ create: { width: 800, height: 1000, channels: 3, background: { r: 200, g: 60, b: 60 } } }).jpeg().toFile(photo);
+  const comp = { mode: "face" as const, s: 1.0, ox: 140, oy: 300, anchorX: 540, anchorY: 700 }; // photo narrower than the frame and 300 px below the top
+  await renderPlate(photo, comp, ZOOM, join(dir, "plate.jpg"));
+  const meta = await sharp(join(dir, "plate.jpg")).metadata();
+  assert.deepEqual([meta.width, meta.height], [Math.round(1080 * (1 + ZOOM)), Math.round(1920 * (1 + ZOOM))]);
+  const { data, info } = await sharp(join(dir, "plate.jpg")).raw().toBuffer({ resolveWithObject: true });
+  const px = (x: number, y: number) => [data[(y * info.width + x) * info.channels], data[(y * info.width + x) * info.channels + 1]];
+  const above = px(600, 100); // in the extension: reddish (smeared edge), darker than the photo
+  const inside = px(600, 700);
+  assert.ok(above[0] > above[1], "extension is the photo's colour, not black");
+  assert.ok(above[0] < inside[0], "and darker than the photo");
+});
+
+test("ffmpeg args: the Ken Burns zoom is anchored on the framed point", () => {
+  const layers = { ...fakeLayers, framing: { ...fakeLayers.framing, anchorX: 540, anchorY: 768 } };
+  const a = buildArgs({ layers, tl: timeline(2)!, voice: null, music: null, out: "/x/reel.mp4", accent: "#B8FF2C" });
+  const graph = a[a.indexOf("-filter_complex") + 1];
+  assert.match(graph, /overlay=x='-\(w-W\)\*0\.5000':y='-\(h-H\)\*0\.4000'/);
 });
