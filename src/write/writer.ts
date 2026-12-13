@@ -38,7 +38,10 @@ export async function writeCard(
       try {
         const raw = await p.generate(SYSTEM_PROMPT, userPrompt({ story, retryIssues: issues }));
         const v = validateCard(raw, story, { skipOriginality: opts.mock });
-        if (v.card) return { card: v.card, provider: p.name, attempts: attempt };
+        if (v.card) {
+          if (v.voiceoverDropped) opts.log(`  voiceover dropped (the Reel will speak tag, headline and summary): ${v.voiceoverDropped.join(" | ")}`);
+          return { card: v.card, provider: p.name, attempts: attempt };
+        }
         issues = v.issues;
         technicalOnly = false;
         opts.log(`  ${p.name} attempt ${attempt} rejected: ${issues.join(" | ")}`);

@@ -218,7 +218,7 @@ async function main(): Promise<number> {
             cardPath,
             caption,
             reel: asReel
-              ? { tag: card.tag, headline: card.headline, summary: card.summary, highlight: headlineSubject(card.headline, card.subjectPerson), photoPath: photo.localPath, brand, voice: REELS.voice }
+              ? { tag: card.tag, headline: card.headline, summary: card.summary, highlight: headlineSubject(card.headline, card.subjectPerson), photoPath: photo.localPath, brand, voice: REELS.voice, voiceover: card.voiceover }
               : undefined,
             threadsText: buildThreadsText(card, story, photo),
             pending: {

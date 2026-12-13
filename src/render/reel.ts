@@ -20,7 +20,8 @@ import type { Logger } from "../publish/http.js";
 import type { TagKind } from "../types.js";
 import { fonts, h, sameWord, type Brand, type El } from "./card.js";
 import { probeDuration, runFfmpeg } from "./ffmpeg.js";
-import { speak, type SpokenClip } from "./voice.js";
+import { END_LINE, spokenScript } from "./script.js";
+import { speakSegments, type SpokenClip } from "./voice.js";
 
 export const REEL_W = 1080;
 export const REEL_H = 1920;
@@ -46,8 +47,12 @@ export interface ReelInput {
   /** Local photo (the Commons photo the card uses). */
   photoPath: string;
   brand: Brand;
-  /** Read the headline and summary aloud (Piper). Falls back to silent when unavailable. */
+  /** Read the headline, the summary and the follow line aloud (Kokoro, Piper as fallback). Falls back to silent when unavailable. */
   voice?: boolean;
+  /** The card's spoken script (broadcast English, validated). Absent = built from tag, headline and summary. */
+  voiceover?: string;
+  /** Voice override for review samples (e.g. "bf_emma"); default TTS_VOICE or af_heart. */
+  ttsVoice?: string;
 }
 
 export interface Timeline {
@@ -60,11 +65,14 @@ export interface Timeline {
   /** Voice clip start times, absent when silent. */
   headlineAudioAt?: number;
   summaryAudioAt?: number;
+  /** "Follow Swaps Football for more." during the end beat. */
+  endAudioAt?: number;
 }
 
 export interface VoiceTiming {
   headlineSec: number;
   summarySec?: number;
+  endSec?: number;
 }
 
 /** When everything happens. Pure, so it is unit tested. Returns null when the speech would make the clip longer than REEL_MAX_SEC. */
@@ -77,7 +85,12 @@ export function timeline(lineCount: number, voice?: VoiceTiming | null): Timelin
   const gap = 0.45;
   const summaryAt = voice.summarySec ? a0 + voice.headlineSec + gap : undefined;
   const speechEnd = summaryAt !== undefined ? summaryAt + voice.summarySec! : a0 + voice.headlineSec;
-  const total = Math.max(REEL_MIN_SEC, +(speechEnd + 1.5).toFixed(2));
+  // text stays until the speech is over (a headline-only voice keeps the summary on screen a while longer)
+  const base = Math.max(speechEnd, summaryAt === undefined ? 4.5 : 0);
+  const endStart = +(base + 0.4).toFixed(2);
+  // the follow line comes after a clear breath (0.6 s) and once the end card is up
+  const endAudioAt = voice.endSec ? +Math.max(endStart + 0.35, speechEnd + 0.6).toFixed(2) : undefined;
+  const total = Math.max(REEL_MIN_SEC, +(endAudioAt !== undefined ? endAudioAt + voice.endSec! + 0.6 : speechEnd + 1.5).toFixed(2));
   if (total > REEL_MAX_SEC) return null;
   const step = Math.min(0.7, Math.max(0.28, (voice.headlineSec * 0.8) / Math.max(1, lineCount)));
   return {
@@ -85,10 +98,11 @@ export function timeline(lineCount: number, voice?: VoiceTiming | null): Timelin
     lineStarts: lineStarts(a0 - 0.1, step),
     // the summary is not spoken (headline-only voice): show it right after the headline
     summaryStart: +((summaryAt ?? a0 + voice.headlineSec + 0.3) - 0.1).toFixed(2),
-    textOut: +(Math.max(speechEnd, summaryAt === undefined ? 4.5 : 0) + 0.15).toFixed(2),
-    endStart: +(Math.max(speechEnd, summaryAt === undefined ? 4.5 : 0) + 0.4).toFixed(2),
+    textOut: +(base + 0.15).toFixed(2),
+    endStart,
     headlineAudioAt: a0,
     summaryAudioAt: summaryAt,
+    endAudioAt,
   };
 }
 
@@ -288,7 +302,7 @@ async function renderLayers(input: ReelInput, dir: string): Promise<Layers> {
           h("div", { display: "flex", fontFamily: "Bebas Neue", fontSize: 112, lineHeight: 1, color: "#FFFFFF", letterSpacing: 8 }, "FOLLOW"),
           h("div", { display: "flex", fontFamily: "Bebas Neue", fontSize: 118, lineHeight: 1, color: accent, letterSpacing: 2, marginTop: 4 }, input.brand.handle.toUpperCase()),
           h("div", { display: "flex", width: 120, height: 8, borderRadius: 4, backgroundColor: accent, marginTop: 44, marginBottom: 44 }),
-          h("div", { display: "flex", fontFamily: "Figtree", fontWeight: 600, fontSize: 46, color: "rgba(255,255,255,0.88)" }, "for every transfer update"),
+          h("div", { display: "flex", fontFamily: "Figtree", fontWeight: 600, fontSize: 46, color: "rgba(255,255,255,0.88)" }, "for more"),
         ]),
       ]),
       REEL_W,
@@ -318,7 +332,7 @@ const f2 = (n: number) => n.toFixed(2);
 interface Plan {
   layers: Layers;
   tl: Timeline;
-  voice: { headline: SpokenClip; summary?: SpokenClip } | null;
+  voice: { headline: SpokenClip; summary?: SpokenClip; end?: SpokenClip } | null;
   music: string | null;
   out: string;
   accent: string;
@@ -399,6 +413,13 @@ export function buildArgs(p: Plan): string[] {
       norm(s0, "vs");
       parts.push("[s1]", "[vs]");
     }
+    if (voice.end && tl.endAudioAt !== undefined) {
+      const e0 = aIn(["-i", voice.end.path]);
+      const prevEnd = tl.summaryAudioAt !== undefined && voice.summary ? tl.summaryAudioAt + voice.summary.durationSec : tl.headlineAudioAt! + voice.headline.durationSec;
+      sil(tl.endAudioAt - prevEnd, "s2");
+      norm(e0, "ve");
+      parts.push("[s2]", "[ve]");
+    }
     chain.push(`${parts.join("")}concat=n=${parts.length}:v=0:a=1,loudnorm=I=-16:TP=-1.5:LRA=9,aresample=48000,apad=whole_dur=${f2(D)}[voice]`);
     voiceLabel = "voice";
   }
@@ -474,6 +495,8 @@ export interface ReelResult {
   durationSec: number;
   bytes: number;
   voiced: boolean;
+  /** What the voice says (empty when silent), for review. */
+  spokenText: string;
   renderMs: number;
 }
 
@@ -491,21 +514,25 @@ export async function renderReel(input: ReelInput, outDir: string, log: Logger, 
   const layers = await renderLayers(input, work);
 
   let voice: Plan["voice"] = null;
+  let spokenText = "";
   let tl: Timeline | null = null;
   if (input.voice) {
-    const [headline, summary] = await Promise.all([
-      speak(input.headline, join(work, "voice-headline.wav"), log),
-      speak(layers.summaryText, join(work, "voice-summary.wav"), log),
-    ]);
-    if (headline) {
-      tl = timeline(layers.lines.length, { headlineSec: headline.durationSec, summarySec: summary?.durationSec });
-      if (tl) voice = { headline, summary: summary ?? undefined };
-      else {
-        tl = timeline(layers.lines.length, { headlineSec: headline.durationSec });
-        if (tl) {
-          log.warn("reel: headline + summary speech exceeds the length cap, voicing the headline only");
-          voice = { headline };
-        }
+    const script = spokenScript({ tag: input.tag, headline: input.headline, summary: layers.summaryText, voiceover: input.voiceover });
+    log.info(`voice script (${script.source}): ${script.text}`);
+    spokenText = script.text;
+    const segments = [{ key: "headline", chunks: script.headline }, ...(script.summary.length ? [{ key: "summary", chunks: script.summary }] : []), { key: "end", chunks: END_LINE(input.brand.name) }];
+    const spoken = await speakSegments(segments, work, log, input.ttsVoice);
+    if (spoken) {
+      const { headline, summary, end } = spoken; // summary is undefined for a one-sentence script
+      // Everything is read when it fits the length cap; otherwise drop the follow line first, then the summary.
+      const tries: { summary?: SpokenClip; end?: SpokenClip }[] = [{ summary, end }, { summary }, { end }, {}];
+      for (const [i, t] of tries.entries()) {
+        const candidate = timeline(layers.lines.length, { headlineSec: headline.durationSec, summarySec: t.summary?.durationSec, endSec: t.end?.durationSec });
+        if (!candidate) continue;
+        tl = candidate;
+        voice = { headline, ...t };
+        if (i > 0) log.warn("reel: the full speech exceeds the length cap, some of it is not voiced");
+        break;
       }
     }
   }
@@ -518,5 +545,5 @@ export async function renderReel(input: ReelInput, outDir: string, log: Logger, 
   if (bytes > REEL_MAX_BYTES) throw new Error(`reel is ${(bytes / 1048576).toFixed(1)} MB, over the ${REEL_MAX_BYTES / 1048576} MB limit`);
   await runFfmpeg(["-ss", f2(Math.min(tl.textOut - 0.3, tl.summaryStart + 0.9)), "-i", path, "-frames:v", "1", "-q:v", "2", coverPath], 30_000);
   const durationSec = await probeDuration(path);
-  return { path, coverPath, durationSec, bytes, voiced: !!voice, renderMs: Date.now() - started };
+  return { path, coverPath, durationSec, bytes, voiced: !!voice, spokenText: voice ? `${spokenText} ${END_LINE(input.brand.name)[0].text}` : "", renderMs: Date.now() - started };
 }

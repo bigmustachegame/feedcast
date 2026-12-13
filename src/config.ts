@@ -68,7 +68,7 @@ export const GITHUB = {
 
 /**
  * Reels. REELS_MODE: "off" (default: images only), "top" (the first story published in a run goes out as a Reel),
- * "all" (every story). Anything else counts as "off". REEL_VOICE=on adds a Piper text-to-speech voiceover.
+ * "all" (every story). Anything else counts as "off". REEL_VOICE=on adds a text-to-speech voiceover (see TTS).
  */
 export type ReelsMode = "off" | "top" | "all";
 export function parseReelsMode(raw: string | undefined): ReelsMode {
@@ -84,10 +84,30 @@ export const REELS = {
   audioDir: resolve(REPO_ROOT, "brand/audio"),
 };
 
+/** Voiceover engine. Kokoro (default, warm and natural) falls back to Piper, then to a silent Reel. */
+export type TtsEngine = "kokoro" | "piper";
+export const parseTtsEngine = (raw: string | undefined): TtsEngine => ((raw ?? "").trim().toLowerCase() === "piper" ? "piper" : "kokoro");
+export const TTS = {
+  engine: parseTtsEngine(process.env.TTS_ENGINE),
+  /** Voice of the chosen engine (kokoro: af_heart, bf_emma ...; piper: en_GB-cori-high ...). Empty = the engine's default. */
+  voice: (process.env.TTS_VOICE ?? "").trim(),
+};
+
+/** Kokoro TTS through the `kokoro-onnx` pip package (src/render/kokoro_tts.py). Model files are downloaded once, not committed. */
+export const KOKORO = {
+  python: process.env.KOKORO_PYTHON || "python3",
+  defaultVoice: "af_heart",
+  speed: num("KOKORO_SPEED", 1.0),
+  modelDir: process.env.KOKORO_MODEL_DIR || resolve(REPO_ROOT, ".cache/kokoro"),
+  modelUrl: "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/kokoro-v1.0.onnx",
+  voicesUrl: "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/voices-v1.0.bin",
+};
+
+/** Piper: the fallback engine (female voice). */
 export const PIPER = {
   /** Piper executable. Empty = "piper" from PATH. */
   bin: process.env.PIPER_BIN ?? "",
-  voice: process.env.PIPER_VOICE || "en_GB-alan-medium",
+  voice: process.env.PIPER_VOICE || "en_GB-cori-high",
   /** Voice models are downloaded here on first use (gitignored, cached between CI runs). */
   modelDir: process.env.PIPER_MODEL_DIR || resolve(REPO_ROOT, ".cache/piper"),
 };

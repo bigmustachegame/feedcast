@@ -70,9 +70,12 @@ export function mockProvider(story: Story): Provider {
         if (next.length <= 220) summary = next;
       }
       if (!summary || summaryNewInfoIssues(headline, summary, attribution).length) throw new ProviderError("mock: the sources hold nothing beyond the headline");
+      // Mock voiceover: the headline and summary as sentences (the real model writes broadcast English). Left out when too long.
+      const spoken = `${headline.replace(/[.\s]+$/, "")}. ${summary}`;
       return {
         headline,
         summary,
+        voiceover: spoken.split(/\s+/).length <= 45 ? spoken : "",
         question: QUESTIONS[story.tagHint](clubName),
         tag: story.tagHint,
         subject_person: person,

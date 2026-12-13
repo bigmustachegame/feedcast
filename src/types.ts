@@ -55,6 +55,11 @@ export interface Card {
   tag: TagKind;
   subjectPerson: string | null;
   subjectClub: string | null;
+  /**
+   * What the Reel voice says: 2-3 spoken sentences in broadcast English (full grammar), grounded like the summary.
+   * Absent when the writer left it out or it failed validation: the Reel then speaks a script built from tag, headline and summary.
+   */
+  voiceover?: string;
 }
 
 export interface PhotoCredit {

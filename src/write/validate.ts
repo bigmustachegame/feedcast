@@ -22,6 +22,7 @@ export const RawCardSchema = z.object({
   tag: z.enum(TAGS),
   subject_person: z.string().nullable().optional(),
   subject_club: z.string().nullable().optional(),
+  voiceover: z.string().nullable().optional(),
 });
 export type RawCard = z.infer<typeof RawCardSchema>;
 
@@ -73,9 +74,38 @@ export function personHeadlineIssues(headline: string, person: string, corpus: s
 
 const sentences = (s: string) => s.split(/(?<=[.!?…])\s+/).filter((x) => x.trim().length > 1);
 
+export const VOICEOVER_MAX_WORDS = 50;
+
+/**
+ * Checks the spoken script with the same fact rules as the summary (names and numbers must come from the source, no
+ * other outlet credited, no hype or betting, quotes exact) plus spoken-text rules. Returns the problems, [] when fine.
+ * A bad voiceover never rejects the card: the Reel falls back to a script built from tag, headline and summary.
+ */
+export function voiceoverIssues(text: string, story: Story): string[] {
+  const corpus = sourceBlock(story);
+  const issues: string[] = [];
+  const words = text.split(/\s+/).filter(Boolean).length;
+  if (words < 8) issues.push("voiceover is too short");
+  if (words > VOICEOVER_MAX_WORDS) issues.push(`voiceover has ${words} words, the maximum is ${VOICEOVER_MAX_WORDS}`);
+  if (sentences(text).length > 4) issues.push("voiceover must be at most 4 sentences");
+  if (/[#@]|https?:|www\./i.test(text)) issues.push("voiceover must not contain hashtags, mentions or links");
+  if (/[“”"!]/.test(text)) issues.push("voiceover must not contain quotation marks or exclamation marks");
+  if (/\p{Extended_Pictographic}/u.test(text)) issues.push("voiceover must not contain emojis");
+  if (/here we go/i.test(text)) issues.push('voiceover must not say "here we go"');
+  if (/[—–]/.test(text)) issues.push("voiceover must not contain dashes");
+  issues.push(...toneIssues("voiceover", text));
+  issues.push(...attributionIssues(text, story));
+  if (containsBetting(text)) issues.push("betting or sponsor content is not allowed");
+  if (!looksEnglish(text)) issues.push("the voiceover must be in English");
+  issues.push(...groundingIssues([text], corpus));
+  return [...new Set(issues)];
+}
+
 export interface Validated {
   card?: Card;
   issues: string[];
+  /** Why the optional voiceover was dropped (the card itself is fine). */
+  voiceoverDropped?: string[];
 }
 
 /**
@@ -133,5 +163,13 @@ export function validateCard(raw: unknown, story: Story, opts: { skipOriginality
   const uniq = [...new Set(issues)];
   if (uniq.length) return { issues: uniq };
   const tag = tagFor(c.tag, story);
-  return { issues: [], card: { headline, summary, question, hashtags: buildHashtags({ tag, subjectClub, subjectPerson, headline, summary }, story), tag, subjectPerson, subjectClub } };
+  // Optional spoken script: kept only when it passes; never a reason to reject the card.
+  const spoken = c.voiceover?.replace(/\s+/g, " ").trim() ?? "";
+  const voiceoverDropped = spoken ? voiceoverIssues(spoken, story) : [];
+  const voiceover = spoken && !voiceoverDropped.length ? spoken : undefined;
+  return {
+    issues: [],
+    card: { headline, summary, question, hashtags: buildHashtags({ tag, subjectClub, subjectPerson, headline, summary }, story), tag, subjectPerson, subjectClub, ...(voiceover ? { voiceover } : {}) },
+    ...(voiceoverDropped.length ? { voiceoverDropped } : {}),
+  };
 }

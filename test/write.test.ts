@@ -9,7 +9,8 @@ import { capitalWords, groundingIssues } from "../src/write/ground.js";
 import { looksEnglish, quoteIssues, summaryNewInfoIssues } from "../src/write/style.js";
 import { mockProvider } from "../src/write/mock.js";
 import { cloudflareProvider, geminiProvider, ParseError, parseJsonText } from "../src/write/providers.js";
-import { validateCard, tagFor } from "../src/write/validate.js";
+import { validateCard, tagFor, voiceoverIssues } from "../src/write/validate.js";
+import { CARD_JSON_SCHEMA, GEMINI_CARD_SCHEMA, SYSTEM_PROMPT } from "../src/write/prompt.js";
 import { buildCaption, buildHashtags, sourceLine } from "../src/write/caption.js";
 import { writeCard } from "../src/write/writer.js";
 
@@ -272,7 +273,7 @@ test("gemini request: JSON mime type, response schema, no thinking, 2048+ output
   assert.equal(g.responseMimeType, "application/json");
   assert.ok(g.maxOutputTokens >= 2048);
   assert.equal(g.thinkingConfig.thinkingBudget, 0);
-  assert.deepEqual(Object.keys(g.responseSchema.properties), ["headline", "summary", "question", "tag", "subject_person", "subject_club"]);
+  assert.deepEqual(Object.keys(g.responseSchema.properties), ["headline", "summary", "question", "tag", "subject_person", "subject_club", "voiceover"]);
 });
 
 test("gemini: a model that rejects responseSchema or thinkingConfig is asked again in plain JSON mode", async () => {
@@ -318,4 +319,59 @@ test("the rendered card carries no photo credit line, only the source line (the 
   const tree = JSON.stringify(buildTree({ tag: "report", headline: "Real Madrid interested in Haaland", summary: "Real Madrid have made contact, Sky Sports reports.", sourceLine: "Source: Sky Sports", brand: loadBrand() }, "data:image/jpeg;base64,AA"));
   assert.ok(!/Photo:|Wikimedia/.test(tree));
   assert.ok(tree.includes("Source: Sky Sports"));
+});
+
+// --- voiceover (spoken script of the Reel) ---------------------------------------------------------------------------
+
+const VO = "Arsenal have made a twelve million euro bid for Endrick, according to Fabrizio Romano. The offer is a loan until June, and there is no official statement yet.";
+const VO_S = story("Arsenal make €12m bid for Endrick as Fabrizio Romano says loan until June, no statement");
+
+test("voiceover: a grounded broadcast-English script is kept on the card; a missing one is simply absent", () => {
+  const withVo = validateCard({ ...good, voiceover: "Arsenal have bid for Endrick, according to Fabrizio Romano. The offer is a loan until June, and there is no official statement yet." }, S);
+  assert.deepEqual(withVo.issues, []);
+  assert.match(withVo.card?.voiceover ?? "", /^Arsenal have bid for Endrick/);
+  assert.equal(withVo.voiceoverDropped, undefined);
+  assert.equal(validateCard(good, S).card?.voiceover, undefined, "the field is optional");
+  assert.equal(validateCard({ ...good, voiceover: "" }, S).card?.voiceover, undefined);
+  assert.equal(validateCard({ ...good, voiceover: null }, S).card?.voiceover, undefined);
+});
+
+test("voiceover: invented names or numbers, hype, hashtags, other outlets, quotes drop the voiceover but never the card", () => {
+  const cases: [string, RegExp][] = [
+    ["Arsenal have bid for Endrick, and Mikel Arteta is delighted with the deal. The offer is a loan until June, with no statement yet.", /Arteta/],
+    ["Arsenal have bid forty five million for Endrick, and 45 will be paid in June. The loan runs until June, with no statement.", /"45"/],
+    ["Arsenal have made a stunning bid for Endrick, according to Fabrizio Romano. The offer is a loan until June, with no statement.", /stunning|hype/i],
+    ["Arsenal have bid for Endrick, according to Sky Sports. The offer is a loan until June, with no official statement yet.", /Sky Sports/],
+    ["Arsenal have bid for Endrick #transfer, according to Fabrizio Romano. The offer is a loan until June, with no statement.", /hashtags/],
+    ['Arsenal have bid for Endrick, and Romano said "it is done". The offer is a loan until June, with no statement yet.', /quotation/],
+    ["Arsenal bid for Endrick.", /too short/],
+    ["Here we go, Arsenal have bid for Endrick according to Fabrizio Romano. The offer is a loan until June with no statement.", /here we go/],
+  ];
+  for (const [vo, want] of cases) {
+    const v = validateCard({ ...good, voiceover: vo }, S);
+    assert.deepEqual(v.issues, [], "the card itself is unaffected");
+    assert.ok(v.card, "card kept");
+    assert.equal(v.card?.voiceover, undefined, vo);
+    assert.ok(v.voiceoverDropped?.some((i) => want.test(i)), `${vo} -> ${v.voiceoverDropped?.join("|")}`);
+  }
+  const long = validateCard({ ...good, voiceover: Array.from({ length: 60 }, () => "Arsenal").join(" ") + "." }, S);
+  assert.ok(long.voiceoverDropped?.some((i) => /words/.test(i)));
+});
+
+test("voiceover: grounding uses the same corpus as the summary (VO fixture is accepted for its own story)", () => {
+  assert.deepEqual(voiceoverIssues(VO, VO_S), []);
+  assert.ok(voiceoverIssues(VO.replace("twelve million euro", "45"), VO_S).some((i) => /"45"/.test(i)));
+});
+
+test("prompt and schemas ask for the optional voiceover; the mock provider writes one the validator accepts", async () => {
+  assert.match(SYSTEM_PROMPT, /VOICEOVER:/);
+  assert.match(SYSTEM_PROMPT, /"voiceover": string/);
+  assert.ok("voiceover" in CARD_JSON_SCHEMA.properties && !CARD_JSON_SCHEMA.required.includes("voiceover"));
+  assert.ok("voiceover" in GEMINI_CARD_SCHEMA.properties && !GEMINI_CARD_SCHEMA.required.includes("voiceover"));
+  const st = story("Arsenal agree fee for Endrick", "transfer", "Arsenal have agreed a fee with the club for Endrick, according to reports from Spain on Friday. The medical is planned for next week in London.");
+  const raw = (await mockProvider(st).generate("", "")) as { voiceover?: string };
+  assert.ok(raw.voiceover && raw.voiceover.length > 20);
+  const v = validateCard(raw, st, { skipOriginality: true });
+  assert.deepEqual(v.issues, []);
+  assert.equal(v.card?.voiceover, raw.voiceover);
 });

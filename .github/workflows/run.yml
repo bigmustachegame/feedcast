@@ -58,6 +58,9 @@ jobs:
       REELS_MODE: ${{ vars.REELS_MODE }}
       # Voiceover with Piper TTS. Empty = off.
       REEL_VOICE: ${{ vars.REEL_VOICE }}
+      # TTS_ENGINE: kokoro (default) | piper. TTS_VOICE: e.g. af_heart (default), bf_emma.
+      TTS_ENGINE: ${{ vars.TTS_ENGINE }}
+      TTS_VOICE: ${{ vars.TTS_VOICE }}
       PIPER_VOICE: ${{ vars.PIPER_VOICE }}
       DRY_INPUT: ${{ inputs.dry_run }}
       MAX_INPUT: ${{ inputs.max }}
@@ -76,20 +79,23 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      # Voiceover only: Piper (pip) and its voice model (~60 MB, cached). A failure here never blocks a post: the Reel is silent.
-      - name: Piper voice (REEL_VOICE=on)
+      # Voiceover only: Kokoro (pip kokoro-onnx, default) and Piper (fallback) plus their voice models, cached. A failure here
+      # never blocks a post: the Reel is rendered with the other engine or silent.
+      - name: TTS engines (REEL_VOICE=on)
         if: ${{ vars.REEL_VOICE == 'on' }}
         continue-on-error: true
         run: |
-          pip install --quiet --user piper-tts
+          pip install --quiet --user kokoro-onnx soundfile piper-tts
           echo "PIPER_BIN=$(python3 -m site --user-base)/bin/piper" >> "$GITHUB_ENV"
 
-      - name: Cache Piper voice model
+      - name: Cache TTS voice models
         if: ${{ vars.REEL_VOICE == 'on' }}
         uses: actions/cache@v4
         with:
-          path: .cache/piper
-          key: piper-voice-${{ vars.PIPER_VOICE || 'en_GB-alan-medium' }}
+          path: |
+            .cache/kokoro
+            .cache/piper
+          key: tts-models-kokoro-v1.0-${{ vars.PIPER_VOICE || 'en_GB-cori-high' }}
 
       - name: Run pipeline
         run: |

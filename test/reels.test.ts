@@ -4,7 +4,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, beforeEach, test } from "node:test";
 import sharp from "sharp";
-import { IG, parseReelsMode, PIPER } from "../src/config.js";
+import { IG, KOKORO, parseReelsMode, parseTtsEngine, PIPER, TTS } from "../src/config.js";
 import { publishReel } from "../src/publish/instagram.js";
 import { staleFolders } from "../src/publish/mediaHost.js";
 import { publishStory } from "../src/publish/publishStory.js";
@@ -13,7 +13,8 @@ import { crossPostToThreads } from "../src/publish/threads.js";
 import { loadBrand } from "../src/render/card.js";
 import { ffmpegPath } from "../src/render/ffmpeg.js";
 import { buildArgs, pickAudio, REEL_MAX_SEC, REEL_MIN_SEC, renderReel, timeline, wrapWords, type Layers } from "../src/render/reel.js";
-import { speak, speechText, voiceUrl } from "../src/render/voice.js";
+import { kokoroVoice, piperVoice, speakSegments, speechText, voiceUrl } from "../src/render/voice.js";
+import { END_LINE, headlineSentence, commaPhrases, PAUSE_MS, spokenScript, splitSentences } from "../src/render/script.js";
 import { Store } from "../src/state/store.js";
 
 const logs: string[] = [];
@@ -73,6 +74,7 @@ test("timeline with voice: text follows the speech, clip is speech + 1.5 s, capp
   assert.ok(Math.abs(t.summaryStart - (t.summaryAudioAt! - 0.1)) < 0.01, "summary appears as it is spoken");
   assert.ok(t.textOut >= t.summaryAudioAt! + 7, "text stays until the speech ends");
   assert.equal(timeline(3, { headlineSec: 8, summarySec: 12 }), null, "more than the cap");
+  assert.equal(t.endAudioAt, undefined, "no follow line without endSec");
   assert.ok(timeline(3, { headlineSec: 8 })!.total <= REEL_MAX_SEC);
   assert.equal(timeline(1, { headlineSec: 1, summarySec: 1 })!.total, REEL_MIN_SEC, "short speech still gets the minimum length");
 });
@@ -106,20 +108,20 @@ test("ffmpeg args: 1080x1920 30 fps H.264 high yuv420p, AAC 48 kHz stereo, fasts
 });
 
 test("ffmpeg args: voice is concatenated behind a lead-in, music bed sits 20 dB under it", () => {
-  const tl = timeline(2, { headlineSec: 3, summarySec: 5 })!;
+  const tl = timeline(2, { headlineSec: 3, summarySec: 5, endSec: 1.5 })!;
   const a = buildArgs({
     layers: fakeLayers,
     tl,
-    voice: { headline: { path: "/v/h.wav", durationSec: 3 }, summary: { path: "/v/s.wav", durationSec: 5 } },
+    voice: { headline: { path: "/v/h.wav", durationSec: 3 }, summary: { path: "/v/s.wav", durationSec: 5 }, end: { path: "/v/e.wav", durationSec: 1.5 } },
     music: "/m/bed.mp3",
     out: "/x/reel.mp4",
     accent: "#B8FF2C",
   });
   const graph = a[a.indexOf("-filter_complex") + 1];
-  assert.match(graph, /concat=n=4:v=0:a=1,loudnorm/);
+  assert.match(graph, /concat=n=6:v=0:a=1,loudnorm/);
   assert.match(graph, /volume=0\.1,afade/);
   assert.match(graph, /amix=inputs=2:duration=first/);
-  assert.ok(a.includes("/v/h.wav") && a.includes("/v/s.wav") && a.includes("/m/bed.mp3") && a.includes("-stream_loop"));
+  assert.ok(a.includes("/v/h.wav") && a.includes("/v/s.wav") && a.includes("/v/e.wav") && a.includes("/m/bed.mp3") && a.includes("-stream_loop"));
 });
 
 test("headline wrap: greedy, never an empty line, words intact", () => {
@@ -144,25 +146,59 @@ test("music bed: picks an mp3/m4a from the folder (stable per post), none when t
 
 // --- voice ---------------------------------------------------------------------------------------------------------
 
-test("voice: model URL, speech text, and a missing Piper binary means no voice (null), never an error", async () => {
-  assert.equal(voiceUrl("en_GB-alan-medium", ".onnx"), "https://huggingface.co/rhasspy/piper-voices/resolve/main/en/en_GB/alan/medium/en_GB-alan-medium.onnx");
-  assert.equal(voiceUrl("en_US-lessac-medium", ".onnx.json"), "https://huggingface.co/rhasspy/piper-voices/resolve/main/en/en_US/lessac/medium/en_US-lessac-medium.onnx.json");
+test("timeline with voice: the follow line is spoken during the end beat and the clip ends shortly after it", () => {
+  const t = timeline(3, { headlineSec: 4, summarySec: 7, endSec: 1.6 })!;
+  const speechEnd = 0.6 + 4 + 0.45 + 7;
+  assert.ok(t.endAudioAt! > t.endStart && t.endAudioAt! > speechEnd, "after the summary, once the end card is up");
+  assert.ok(t.total >= t.endAudioAt! + 1.6 + 0.5 && t.total <= t.endAudioAt! + 1.6 + 0.7);
+  assert.equal(timeline(3, { headlineSec: 8, summarySec: 9, endSec: 2 }), null, "end line pushes it over the cap");
+  assert.ok(timeline(3, { headlineSec: 8, summarySec: 9 }) !== null);
+});
+
+test("voice: engine and voice settings, model URLs, speech text (abbreviations, money, sentence end)", () => {
+  assert.equal(parseTtsEngine(undefined), "kokoro");
+  assert.equal(parseTtsEngine("piper"), "piper");
+  assert.equal(parseTtsEngine("garbage"), "kokoro");
+  assert.equal(TTS.engine, "kokoro", "default engine");
+  assert.equal(KOKORO.defaultVoice, "af_heart");
+  assert.equal(kokoroVoice(), "af_heart");
+  assert.equal(kokoroVoice("bf_emma"), "bf_emma");
+  assert.equal(piperVoice(), "en_GB-cori-high", "female Piper fallback");
+  assert.equal(voiceUrl("en_GB-cori-high", ".onnx"), "https://huggingface.co/rhasspy/piper-voices/resolve/main/en/en_GB/cori/high/en_GB-cori-high.onnx");
+  assert.equal(voiceUrl("en_US-amy-medium", ".onnx.json"), "https://huggingface.co/rhasspy/piper-voices/resolve/main/en/en_US/amy/medium/en_US-amy-medium.onnx.json");
   assert.throws(() => voiceUrl("nonsense", ".onnx"));
   assert.equal(speechText("Haaland   signs #football"), "Haaland signs football.");
   assert.equal(speechText("Done!"), "Done!");
+  assert.equal(speechText("Man Utd bid £42m for Osimhen"), "Man United bid 42 million pounds for Osimhen.");
+  assert.equal(speechText("Barcelona agree €1.5bn deal"), "Barcelona agree 1.5 billion euros deal.");
+  assert.equal(speechText("Barcelona win 6-0 against Malaga"), "Barcelona win six nil against Malaga.");
+  assert.equal(speechText("Newcastle beat Ipswich 2-1"), "Newcastle beat Ipswich two one.");
+  assert.equal(speechText("A 1-1 draw"), "A one all draw.");
+  assert.equal(speechText("City vs Chelsea"), "City versus Chelsea.");
+  assert.equal(speechText("Inter have dropped Bisseck,"), "Inter have dropped Bisseck,", "a comma chunk keeps its comma, no full stop added");
+});
 
-  const dir = mkdtempSync(join(tmpdir(), "ftb-piper-"));
-  const saved = { bin: PIPER.bin, modelDir: PIPER.modelDir };
+test("voice: when no engine works, speakSegments returns null with warnings (never throws)", async () => {
+  const dir = mkdtempSync(join(tmpdir(), "ftb-tts-"));
+  const saved = { py: KOKORO.python, kdir: KOKORO.modelDir, bin: PIPER.bin, pdir: PIPER.modelDir };
   try {
+    KOKORO.python = join(dir, "no-such-python");
+    KOKORO.modelDir = dir;
+    writeFileSync(join(dir, "kokoro-v1.0.onnx"), "x");
+    writeFileSync(join(dir, "voices-v1.0.bin"), "x");
     PIPER.bin = join(dir, "no-such-piper");
     PIPER.modelDir = dir;
-    writeFileSync(join(dir, `${PIPER.voice}.onnx`), "x");
-    writeFileSync(join(dir, `${PIPER.voice}.onnx.json`), "{}");
-    assert.equal(await speak("hello", join(dir, "o.wav"), log), null);
-    assert.ok(logs.some((l) => /without voiceover/.test(l)));
+    writeFileSync(join(dir, `${piperVoice()}.onnx`), "x");
+    writeFileSync(join(dir, `${piperVoice()}.onnx.json`), "{}");
+    assert.equal(await speakSegments([{ key: "headline", chunks: [{ text: "hello", pauseMs: 0 }] }], dir, log), null);
+    const all = logs.join("\n");
+    assert.match(all, /voice: kokoro: kokoro failed.*trying the other engine/);
+    assert.match(all, /voice: piper: piper failed.*without voiceover/);
   } finally {
+    KOKORO.python = saved.py;
+    KOKORO.modelDir = saved.kdir;
     PIPER.bin = saved.bin;
-    PIPER.modelDir = saved.modelDir;
+    PIPER.modelDir = saved.pdir;
   }
 });
 
@@ -246,7 +282,7 @@ const baseInput = (id: string) => ({
   pending: { id, storyKey: "k", headline: "h", titleTokens: [], hashes: [], clubs: [], caption: "caption" },
   reel: { tag: "report" as const, headline: "H", summary: "S.", photoPath: stand, brand: loadBrand() },
 });
-const fakeRender = async () => ({ path: stand, coverPath: stand, durationSec: 7.5, bytes: 1000, voiced: false, renderMs: 5 });
+const fakeRender = async () => ({ path: stand, coverPath: stand, durationSec: 7.5, bytes: 1000, voiced: false, spokenText: "", renderMs: 5 });
 const newStore = () => new Store(mkdtempSync(join(tmpdir(), "ftb-reel-")));
 
 test("publishStory: Reel path in a dry run records format reel, uploads reel.mp4 + cover.jpg, hands the video to Threads", async () => {
@@ -357,4 +393,53 @@ test("renderReel: real ffmpeg run gives a 7.5 s 1080x1920 MP4 under 8 MB with a 
   assert.equal(r.voiced, false);
   const cover = await sharp(r.coverPath).metadata();
   assert.deepEqual([cover.width, cover.height], [1080, 1920]);
+});
+
+// --- spoken script and pacing -----------------------------------------------------------------------------------------
+
+test("script fallback: tag word as its own sentence, headline as a sentence, then the summary sentences", () => {
+  const sc = spokenScript({ tag: "official", headline: "inter punish Bisseck for late night car crash", summary: "Yann Bisseck was unhurt after the crash, but he is cut from the squad. Inter announced it on Friday." });
+  assert.equal(sc.source, "fallback");
+  assert.equal(sc.text, "Official. Inter punish Bisseck for late night car crash. Yann Bisseck was unhurt after the crash, but he is cut from the squad. Inter announced it on Friday.");
+  assert.deepEqual(sc.headline.map((c) => c.text), ["Official.", "Inter punish Bisseck for late night car crash."]);
+  assert.equal(sc.headline[0].pauseMs, PAUSE_MS.tag);
+  assert.deepEqual(sc.summary.map((c) => c.text), ["Yann Bisseck was unhurt after the crash,", "but he is cut from the squad.", "Inter announced it on Friday."]);
+  assert.deepEqual(sc.summary.map((c) => c.pauseMs), [PAUSE_MS.comma, PAUSE_MS.sentence, 0]);
+});
+
+test("script fallback: a headline that already starts with the tag word does not say it twice", () => {
+  const sc = spokenScript({ tag: "official", headline: "Official Inter punish Bisseck for late night car crash", summary: "He was unhurt." });
+  assert.deepEqual(sc.headline.map((c) => c.text), ["Official.", "Inter punish Bisseck for late night car crash."]);
+  assert.equal(spokenScript({ tag: "injury", headline: "Injury blow for Arsenal as Saka is out", summary: "x" }).headline[1].text, "Blow for Arsenal as Saka is out.");
+  assert.equal(spokenScript({ tag: "official", headline: "Official: Arsenal", summary: "x" }).headline[1].text, "Official: Arsenal.", "too short to strip");
+});
+
+test("script: tag words by tag, none for plain reports and news; the voiceover replaces headline and summary text", () => {
+  const word = (tag: Parameters<typeof spokenScript>[0]["tag"]) => spokenScript({ tag, headline: "Arsenal sign Endrick", summary: "A fee was agreed." }).headline[0].text;
+  assert.equal(word("injury"), "Injury news.");
+  assert.equal(word("transfer"), "Transfer news.");
+  assert.equal(word("match"), "Full time.");
+  assert.equal(word("report"), "Arsenal sign Endrick.");
+  assert.equal(word("news"), "Arsenal sign Endrick.");
+  const vo = spokenScript({ tag: "official", headline: "Inter punish Bisseck", summary: "ignored summary text here", voiceover: "Inter have dropped Yann Bisseck from the squad, following a car accident. The defender was unhurt." });
+  assert.equal(vo.source, "voiceover");
+  assert.deepEqual(vo.headline.map((c) => [c.text, c.pauseMs]), [["Official.", PAUSE_MS.tag], ["Inter have dropped Yann Bisseck from the squad,", PAUSE_MS.comma], ["following a car accident.", PAUSE_MS.sentence]]);
+  assert.deepEqual(vo.summary.map((c) => c.text), ["The defender was unhurt."]);
+  assert.ok(!vo.text.includes("ignored"));
+  const one = spokenScript({ tag: "report", headline: "Arsenal sign Endrick", summary: "", voiceover: "Arsenal have signed Endrick from Palmeiras, according to reports." });
+  assert.equal(one.summary.length, 0, "a one-sentence script has no summary part");
+});
+
+test("script helpers: sentences, headline sentence, comma phrases (very short phrases join their neighbour)", () => {
+  assert.deepEqual(splitSentences("One two.  Three four! Five six?"), ["One two.", "Three four!", "Five six?"]);
+  assert.equal(headlineSentence("arsenal rule out move for Vinicius Junior."), "Arsenal rule out move for Vinicius Junior.");
+  assert.deepEqual(commaPhrases("Inter, who are second, have dropped Bisseck, the defender, from the squad."), ["Inter, who are second,", "have dropped Bisseck,", "the defender,", "from the squad."]);
+  assert.deepEqual(commaPhrases("Well, Inter won."), ["Well, Inter won."]);
+  assert.equal(PAUSE_MS.endLine, 600);
+  assert.equal(END_LINE("Swaps")[0].text, "Follow Swaps Football for more.");
+});
+
+test("timeline: the follow line comes at least 0.6 s after the last spoken sentence", () => {
+  const t = timeline(2, { headlineSec: 3, summarySec: 4, endSec: 1.6 })!;
+  assert.ok(t.endAudioAt! - (t.summaryAudioAt! + 4) >= 0.6 - 0.01);
 });

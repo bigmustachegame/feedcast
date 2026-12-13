@@ -34,6 +34,8 @@ For a story about what someone said (press conference, interview): the summary c
 If the SOURCE holds nothing beyond the headline, you still must answer, but write the facts that exist: do not pad.
 QUESTION: one short neutral question for the followers about the story, max 80 characters, ends with "?". Example: "Would this be a good signing for Arsenal?".
 
+VOICEOVER: what a presenter says over the Reel version of this card. 2 or 3 short spoken sentences, at most 45 words in total, in natural broadcast English with full grammar (articles, proper verbs, no headline style): "Inter have dropped Yann Bisseck from the squad, following a car accident." Put commas where a presenter would pause. The same grounding rules as the summary apply: only names, numbers and facts from the SOURCE, claims stay claims, credit no outlet except the one given under "Attribute to". No hashtags, emojis, quotation marks, exclamation marks, no "here we go". Do not start with the tag word ("Official", "Injury news"), it is added when spoken. If the SOURCE gives too little for this, answer with an empty string.
+
 OUTPUT: a single JSON object, no markdown, with exactly these keys:
 {
   "headline": string,
@@ -41,7 +43,8 @@ OUTPUT: a single JSON object, no markdown, with exactly these keys:
   "question": string,
   "tag": one of "transfer" | "official" | "report" | "injury" | "match" | "news",
   "subject_person": string or null, the full name of the main player or coach written EXACTLY like this in the SOURCE (never the reporter), or null. The person named in the headline must be this person, with the same first name if the headline uses one,
-  "subject_club": string or null, the main club exactly as in the SOURCE, or null
+  "subject_club": string or null, the main club exactly as in the SOURCE, or null,
+  "voiceover": string, the spoken version described above ("" when the SOURCE is too thin)
 }
 
 TAG RULES
@@ -97,6 +100,7 @@ export const CARD_JSON_SCHEMA = {
     tag: { type: "string", enum: ["transfer", "official", "report", "injury", "match", "news"] },
     subject_person: { type: ["string", "null"] },
     subject_club: { type: ["string", "null"] },
+    voiceover: { type: "string" },
   },
   required: ["headline", "summary", "question", "tag", "subject_person", "subject_club"],
 };
@@ -111,7 +115,8 @@ export const GEMINI_CARD_SCHEMA = {
     tag: { type: "STRING", enum: ["transfer", "official", "report", "injury", "match", "news"] },
     subject_person: { type: "STRING", nullable: true },
     subject_club: { type: "STRING", nullable: true },
+    voiceover: { type: "STRING" },
   },
   required: ["headline", "summary", "question", "tag", "subject_person", "subject_club"],
-  propertyOrdering: ["headline", "summary", "question", "tag", "subject_person", "subject_club"],
+  propertyOrdering: ["headline", "summary", "question", "tag", "subject_person", "subject_club", "voiceover"],
 };
