@@ -18,8 +18,8 @@ import { fetchCrest, type Crest } from "../src/render/clubCrest.js";
 import { CUTOUT, ensureCutout } from "../src/render/cutout.js";
 import { DEAL_STAGES, STAGE_RULES, type DealStage } from "../src/render/dealStage.js";
 import { runFfmpeg } from "../src/render/ffmpeg.js";
-import { compositeBackStill, compositePackStill, debugGridPng, renderTransferCard, renderTransferStill, TT, type TransferCardInput } from "../src/render/transferCard.js";
-import { png } from "../src/render/transferCardLayers.js";
+import { compositeBackStill, compositePackStill, compositeStill, debugGridPng, renderTransferCard, renderTransferStill, TT, type TransferCardInput } from "../src/render/transferCard.js";
+import { CARD, png } from "../src/render/transferCardLayers.js";
 import { TRANSFERPACKS } from "../src/render/transferPacksBrand.js";
 
 const args = process.argv.slice(2);
@@ -106,6 +106,8 @@ if (doVideo) {
   if (result.sfxOnlyPath) copyFileSync(result.sfxOnlyPath, resolve(outDir, "sfx-only.wav"));
   await sharp(await compositePackStill(result.assets)).toFile(resolve(outDir, "pack-still.png"));
   await sharp(await compositeBackStill(result.assets)).toFile(resolve(outDir, "card-back.png"));
+  // the filled card on its own (final state, no headline plate): the card with a little of its glow, 1:1
+  await sharp(await compositeStill(result.assets)).extract({ left: CARD.x - 24, top: CARD.y - 24, width: CARD.w + 48, height: CARD.h + 48 }).toFile(resolve(outDir, "card-filled.png"));
   const grid = await debugGridPng(result.assets, stats.length);
   await sharp(grid.png).toFile(resolve(outDir, "debug-grid.png"));
   gridReport = grid.report;
@@ -171,7 +173,7 @@ const notes = [
   `  => ${facts.career.apps} matches, ${facts.career.goals} goals (club career, all senior rows incl. Sporting CP B; no national-team games)`,
   `  Current club (FROM): ${fromClub} (Wikipedia infobox current_club)`,
   `  Age ${facts.age} (born ${facts.birthDate}), nationality ${facts.nationality} -> flag "${facts.countryCode}" (flag-icons, MIT), height ${facts.heightCm ?? "n/a"} cm (Wikidata P2048), Wikidata position "${facts.wikidataPosition}" -> shown as FWD`,
-  "  Flags: flag-icons package (MIT), SVG rendered with a thin gold border. Club crests: see CLUB CREST SOURCES below (the original shield badge, src/render/clubBadge.ts, is only the fallback).",
+  "  Flags: flag-icons package (MIT), SVG rendered with a thin gold border (38x28 on the sub plate). Club crests: see CLUB CREST SOURCES below (the original shield badge, src/render/clubBadge.ts, is only the fallback).",
   "  Assists: not shown (no free, legal source assumed). Loan rule: a loan row is counted once, exact duplicate rows are skipped (no loans for this player).",
   "",
   "PHOTO",
@@ -180,6 +182,16 @@ const notes = [
   `  Credit line for the caption: ${credit.creditLine}`,
   `  Licence: ${credit.license} (${credit.licenseUrl ?? ""}). CC BY-SA needs attribution (above); the cutout/card is an adaptation, so keep the same licence notice in the caption.`,
   `  Cutout: rembg (${CUTOUT.model}), free offline model cached in .cache/rembg. The shirt in the photo shows the Portugal federation crest and a sponsor mark; the card fades the cutout out above them.`,
+  "",
+  "ARTWORK AND SLOTS (the card, the card back and the pack are the page owner's own artwork, brand/transferpacks/*)",
+  "  Card front: card-front.jpeg (864x1152) is used 1:1 (no resampling), corners rounded to the card silhouette; the live parts sit in measured slots:",
+  "    photo window x 105-759, y 215-707 (frame lines at 101-104 / 760-762 and 211-214 / 708-711): cutout (may rise above the top only right of the emblem), stage chip top-left, stats row on its bottom edge",
+  "    name plate text box x 205-659, y 743-793 (given name small white + surname big in the stage colour); sub plate y 817-849: position + flag",
+  "    hexagon slot centre (350.5, 918.5) FROM crest, shield slot centre (512.5, 918.5) TO crest, club names on the two side plates (y 902-944); the artwork's swap glyph is lit cyan, pixel-exact (lifted from the artwork)",
+  "    hexagonal plate at the bottom (x 306-557, y 986-1045): the 5-cell stage meter. Stage effects (glow, flames, ice, sparkles) are clipped to the OUTSIDE of the card; inside the window there is only a faint stage tint.",
+  "  Card back: card-back.jpeg as it is (logo + TRANSFERPACKS), only a faint light sweep on top; no handle text (the logo is enough).",
+  "  Pack: pack-src.jpeg (white background) keyed to pack.png by scripts/make-transferpacks-pack.ts (flood fill from the border, edge pixels un-mixed from white, crimp kept). Tears at 15.5 % of its height, just under the top corner marks.",
+  "  Right safe zone: the card is 864 px wide and centred, so its right notch tab (x 930-972) sits over the Instagram button column; nothing readable is there.",
   "",
   "CLUB CREST SOURCES (the real crests, used at the page owner's decision; crests are trademarks. Fetched with src/render/clubCrest.ts, cached in .cache/crests)",
   ...Object.entries(crests).flatMap(([club, c]) =>
@@ -196,7 +208,7 @@ const notes = [
   "",
   "SOUND (all synthesised in code: src/render/sfx.py with numpy + scipy, no samples, no third-party audio, nothing to license)",
   "  bed drone, pack-drop thud, riser (swept noise + rising tone + foil crinkle), foil tear (band-passed crackle), reveal impact (50 Hz sub boom, transient, reverb tail),",
-  "  card whoosh + landing, holo chime run + sparkle sweep, stage-flavoured stamp (COLD icy crackle, WARM warm whoosh, HOT fire roar + pops, SEALED metal clank, PACKED celebration),",
+  "  card whoosh + landing, holo chime run + sparkle sweep, stage-flavoured stamp (COLD icy crackle, WARM warm whoosh, HOT short heat whoosh + low thump, SEALED metal clank, PACKED celebration),",
   "  meter ticks, FROM/TO slams, arrow blips, counter ticks + bell, headline swipe, flip whoosh, closing chord and gold chime. Voice ducks the effects (side-chain).",
   ...(result?.loudness ? [`  mix measured before normalising: ${result.loudness.integrated.toFixed(1)} LUFS, true peak ${result.loudness.truePeak.toFixed(1)} dBTP, range ${result.loudness.range.toFixed(1)} LU; two-pass loudnorm to -14 LUFS / -1.5 dBTP; sfx-only.wav is the effects alone at the same target`] : []),
   "",

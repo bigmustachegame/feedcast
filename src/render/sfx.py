@@ -8,7 +8,7 @@ clubFrom, clubTo, arrow, stats, statsDur, headline, flipAt, flipMid, flipEnd}, "
 
 Layers: soft ambient bed, pack drop thud, building riser (swept noise + rising tone + foil crinkle), foil tear (band-passed crackle),
 reveal impact (sub boom + transient + reverb tail), card whoosh and landing, holo sparkle chimes, stage-flavoured stamp hit (icy crackle,
-warm whoosh, fire roar, metal seal clank, celebration), soft counting ticks, FROM/TO hits, flip whoosh and a closing gold chime.
+warm whoosh, short heat whoosh + thump, metal seal clank, celebration), soft counting ticks, FROM/TO hits, flip whoosh and a closing gold chime.
 Everything goes through a stereo bus with a synthetic hall reverb send. Output: 48 kHz stereo 16-bit WAV, peak about -1 dBFS (loudness
 is set later by ffmpeg).
 """
@@ -368,15 +368,19 @@ def stamp_warm():
 
 
 def stamp_hot():
-    n = N(1.6)
+    """Short, clean heat: a soft low-passed whoosh rising into a warm low thump. No crackle, no bright noise."""
+    dur = 0.58
+    n = N(dur)
     t = tt(n)
-    flick = 0.55 + 0.45 * filt(R.standard_normal(n), "lowpass", 38)
-    flick /= np.max(np.abs(flick))
-    roar = filt(wide_noise(n), "lowpass", 1250) * (np.minimum(1, t / 0.05) * np.exp(-t / 0.55) * (0.65 + 0.35 * flick))[:, None] * 2.4
-    roar_lo = stereo(filt(R.standard_normal(n), "bandpass", [70, 260])) * (np.exp(-t / 0.5))[:, None] * 2.0
-    pops = crackle(1.6, 340 * np.exp(-t / 0.9) + 25, 800, 5200, 3.0, 0.9) * 4.5
-    big = stereo(sub_boom(95, 50, 0.35, 1.6, 0.06) * 1.2)
-    return mixin(roar, roar_lo, haas(pops, 12), big, stamp_base(0.8, 130, 58))
+    p = t / dur
+    env = np.sin(np.pi * np.clip(p, 0, 1) ** 0.8) ** 2
+    fc = 140.0 * (820.0 / 140.0) ** p
+    sw = np.stack([svf_bp(R.standard_normal(n), fc, 1.1), svf_bp(R.standard_normal(n), fc * 1.03, 1.1)], axis=1)
+    sw = filt(sw, "lowpass", 1100) * env[:, None] * 1.1
+    warm = np.sin(2 * np.pi * np.cumsum(70 + 40 * p) / SR) * env * 0.35
+    thump = stereo(sub_boom(92, 52, 0.16, dur, 0.05)) * 1.15
+    body = stereo(noise_burst(dur, 0.04, None, 320)) * 0.5
+    return mixin(sw, stereo(warm), thump, body)
 
 
 def stamp_sealed():
@@ -479,20 +483,14 @@ def compose(ev):
     bus.add(sparkle_sweep(0.75), T["shimmer"], -27, 0.5)
 
     # stage stamp
-    bus.add(STAMPS[stage](), T["stamp"], -7, 0.35 if stage != "sealed" else 0.25)
+    bus.add(STAMPS[stage](), T["stamp"], -8.5 if stage == "hot" else -7, 0.3 if stage != "sealed" else 0.25)
     # soft ticks on every meter step
     for i, tm in enumerate(ev.get("meterSteps", [])):
         bus.add(tick(1500 + 260 * i, 0.5), tm, -22, 0.2)
     # stage texture while the card is held
     hold0 = T["stamp"] + 0.4
     hold1 = T["flipAt"]
-    if stage == "hot":
-        n = N(hold1 - hold0)
-        c = haas(crackle(hold1 - hold0, 28, 900, 5000, 3.0, 0.8) * 4, 8)
-        low = stereo(filt(R.standard_normal(n), "lowpass", 280)) * 0.5
-        fade = np.minimum(1, tt(n) / 0.4) * np.minimum(1, (hold1 - hold0 - tt(n)) / 0.5)
-        bus.add((c + low) * fade[:, None], hold0, -29, 0.25)
-    elif stage in ("cold", "packed", "sealed"):
+    if stage in ("cold", "packed", "sealed"):
         rate = {"cold": 2.4, "packed": 4.0, "sealed": 1.6}[stage]
         tm = hold0 + 0.2
         while tm < hold1 - 0.4:

@@ -1,16 +1,16 @@
-// "Transfer pack" Reel for @transferpacks (1080x1920, about 10 s). A premium gold-and-black foil pack drops in, tilts and glints while a
-// riser builds, tears open with a flash, and a collectible-style player card flies out. The card (cutout, name, deal-stage stamp, heat
-// meter, "CLUB A -> CLUB B", counting stats) tilts gently in 3D while it is held; one voice line tells the story; at the end the card
-// flips over to its gold BACK (emblem, @handle, follow line). The deal stage (cold / warm / hot / sealed / packed) is an INPUT and drives
+// "Transfer pack" Reel for @transferpacks (1080x1920, about 10 s). The page owner's dark foil pack drops in, tilts and glints while a
+// riser builds, tears open with a flash, and a player card flies out. The card is the owner's artwork with the live parts laid into its slots (cutout, name, position and
+// flag, FROM and TO crests with club names, counting stats, deal-stage chip, heat meter) tilts gently in 3D while it is held; one voice line tells the story; at the end the card
+// flips over to its BACK (the artwork with the logo). The deal stage (cold / warm / hot / sealed / packed) is an INPUT and drives
 // the colours, effects, stamp and meter. The whole sound track is synthesised (sfx.py) and synced to the same timeline.
 // Same stack as the news Reel: layers are drawn once (transferCardLayers.ts, transferCardPack.ts), ffmpeg only moves, fades and tilts
 // them (perspective filter), so a render takes seconds. Not wired into the live pipeline: see scripts/sample-transfer-card.ts.
 //
 //   0.0-0.4  s  pack drops in, thud                0.4-1.6 s  pack wobbles in 3D, specular glints, glow, riser
 //   1.6 s       tear: flash, rays, the top seal flies off, impact; the card flies out of the pack and lands (2.05 s), holo sweep
-//   2.1-3.5  s  cutout rises (breaks out of the frame at the top), stage stamp (2.8 s), heat meter, position, flag, club badge, name
+//   2.1-3.5  s  cutout rises (may break out above the photo window), stage chip (2.8 s), heat meter, position, flag, name
 //   3.0 s       voice line starts
-//   4.0-4.4  s  FROM club, TO club slam in, arrow loops;   4.75-6.3 s stats count up;   6.4 s headline plate;   second foil sweep
+//   4.0-4.4  s  FROM club, TO club slide in, the swap glyph lights up;   4.75-6.3 s stats count up;   6.4 s headline plate;   second foil sweep
 //   flipAt      the card flips to its back (0.8 s), gold sweep, then a short hold
 // Instagram safe zones kept clear of important content: top 220 px, bottom 420 px, right 150 px.
 
@@ -27,12 +27,8 @@ import {
   ARROW,
   AXIS,
   CARD,
-  COL,
-  CONTENT_W,
-  FR,
-  M,
-  REL,
-  XFER,
+  CORNER,
+  SLOT,
   H,
   PACK,
   SAFE,
@@ -41,7 +37,6 @@ import {
   W,
   arrowFrames,
   backgroundPng,
-  badgeColumnLayer,
   beamsPng,
   cardLayer,
   clubCellLayer,
@@ -187,7 +182,7 @@ const shakeX = (at: number, amp: number) => `if(gte(t,${f2(at)}),${amp}*exp(-(t-
 const shakeY = (at: number, amp: number) => `if(gte(t,${f2(at)}),${f2(amp * 0.7)}*exp(-(t-${f2(at)})*7)*cos(51*(t-${f2(at)})),0)`;
 
 /** Canvas of the tilting card group: the card layer (with its glow), the cutout that breaks out at the top and the stage effects. */
-export const GRP = { x: 48, y: 138, w: 984, h: 1320 };
+export const GRP = { x: 0, y: 120, w: 1080, h: 1380 };
 /** Gentle tilt while the card is held, degrees: around the vertical axis (th) and the horizontal axis (ph). */
 const holdTilt = (tv: string) => {
   const ramp = clamp01(`(${tv}-${f2(TT.land)})/0.9`);
@@ -231,7 +226,6 @@ export interface TcAssets {
   cutout: Layer;
   pill: Layer;
   flag: Layer;
-  badge: Layer;
   name: Layer;
   stamp: Layer;
   meterBase: Layer;
@@ -291,7 +285,6 @@ export function buildTransferArgs(p: TcPlan): string[] {
   still("cutout", a.cutout.path);
   still("pill", a.pill.path);
   still("flag", a.flag.path);
-  still("badge", a.badge.path);
   still("name", a.name.path);
   still("clubFrom", a.clubFrom.path);
   still("clubTo", a.clubTo.path);
@@ -399,8 +392,7 @@ export function buildTransferArgs(p: TcPlan): string[] {
   shimmer(gf, "sh1", TT.shimmer1, 22, CARD.x, CARD.y);
   gf.layer("cutout", a.cutout, TT.cutout, 1.05, 0, 90, 5, null, par);
   gf.layer("pill", a.pill, TT.pill, 0.45, -40, 0);
-  gf.layer("flag", a.flag, TT.flag, 0.45, -40, 0);
-  gf.layer("badge", a.badge, TT.badge, 0.45, -40, 0);
+  gf.layer("flag", a.flag, TT.flag, 0.45, 40, 0);
   gf.layer("name", a.name, TT.name, 0.7, 0, 60);
   gf.layer("clubFrom", a.clubFrom, TT.clubFrom, 0.65, -70, 0);
   gf.layer("clubTo", a.clubTo, TT.clubTo, 0.65, 70, 0);
@@ -478,7 +470,7 @@ export function buildTransferArgs(p: TcPlan): string[] {
     "-c:v", "libx264", "-profile:v", "high", "-level:v", "4.0", "-preset", "veryfast", "-crf", "24",
     "-maxrate", "5M", "-bufsize", "10M", "-r", String(TC_FPS), "-g", "60",
     "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709",
-    "-c:a", "aac", "-b:a", "160k", "-ar", "48000", "-ac", "2",
+    "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-ac", "2",
     "-t", f2(D), "-movflags", "+faststart", p.out,
   );
   return args;
@@ -504,19 +496,21 @@ export async function prepareTransferCard(input: TransferCardInput, outDir: stri
   };
   const lay = (name: string, l: { buf: Buffer; x: number; y: number; w: number; h: number }): Layer => ({ path: save(name, l.buf), x: l.x, y: l.y, w: l.w, h: l.h });
 
-  const [crestFrom, crestTo] = await Promise.all([input.from.crestPath ? crestBadgePng(input.from.crestPath) : undefined, input.to.crestPath ? crestBadgePng(input.to.crestPath) : undefined]);
-  const [cutout, pill, flag, name, clubFrom, clubTo, plate, stats] = await Promise.all([
+  const [crestFrom, crestTo] = await Promise.all([input.from.crestPath ? crestBadgePng(input.from.crestPath, SLOT.from.crest) : undefined, input.to.crestPath ? crestBadgePng(input.to.crestPath, SLOT.to.crest) : undefined]);
+  const [cutout, pill, flag, name, clubFrom, clubTo, plate, stats, card, arrow] = await Promise.all([
     cutoutLayer(input.cutoutPath, theme),
     positionLayer(input),
-    flagLayer(input.countryCode, input.nationality),
+    flagLayer(input.countryCode, input.nationality, input.position),
     nameLayer(input, theme),
-    clubCellLayer(input.from.name, "FROM", "left", crestFrom),
-    clubCellLayer(input.to.name, "TO", "right", crestTo),
+    clubCellLayer(input.from.name, "left", crestFrom),
+    clubCellLayer(input.to.name, "right", crestTo),
     headlinePlateLayer(input.headline),
     statsFrames(input.stats, TT.statsFrames),
+    cardLayer(theme),
+    arrowFrames(),
   ]);
-  const pack = packLayers();
-  const back = cardBackLayer(input.brand.handle);
+  const pack = await packLayers();
+  const back = await cardBackLayer();
   const meter = meterLayers();
   const fx = stageFxFrames(theme, 16);
   const meterLit: Record<number, Layer> = {};
@@ -530,26 +524,25 @@ export async function prepareTransferCard(input: TransferCardInput, outDir: stri
     packStrip: lay("pack-strip.png", pack.strip),
     packGlarePattern: saveSeq("glare", pack.glare),
     packGlareFrames: pack.glare.length,
-    card: lay("card.png", cardLayer(theme, input.stats.length)),
+    card: lay("card.png", card),
     back: lay("back.png", back),
     flash: save("flash.png", flashPng(W / 2, PACK.cy - 100)),
     rays: save("rays.png", raysPng(TP.goldLight)),
     shimmerPattern: saveSeq("shimmer", shimmerFrames(theme, 22)),
     shimmerFrames: 22,
-    backShimmerPattern: saveSeq("shimmer-back", shimmerFrames(STAGE_THEMES.packed, 22)),
+    backShimmerPattern: saveSeq("shimmer-back", shimmerFrames(STAGE_THEMES.packed, 22, 0.55)),
     fxPattern: saveSeq("fx", fx),
     fxFrames: fx.length,
     cutout: lay("cutout.png", cutout),
     pill: lay("pill.png", pill),
     flag: lay("flag.png", flag),
-    badge: lay("badge.png", badgeColumnLayer(input.from.name, crestFrom)),
     name: lay("name.png", name),
     stamp: lay("stamp.png", stampLayer(theme)),
     meterBase: lay("meter-base.png", meter.base),
     meterLit,
     clubFrom: lay("club-from.png", clubFrom),
     clubTo: lay("club-to.png", clubTo),
-    arrowPattern: saveSeq("arrow", arrowFrames(theme)),
+    arrowPattern: saveSeq("arrow", arrow),
     statsPattern: saveSeq("stats", stats),
     plate: lay("plate.png", plate),
   };
@@ -573,7 +566,6 @@ export async function compositeStill(a: TcAssets, fxFrame = 5): Promise<Buffer> 
     { path: a.cutout.path, l: a.cutout },
     { path: a.pill.path, l: a.pill },
     { path: a.flag.path, l: a.flag },
-    { path: a.badge.path, l: a.badge },
     { path: a.name.path, l: a.name },
     { path: a.clubFrom.path, l: a.clubFrom },
     { path: a.clubTo.path, l: a.clubTo },
@@ -629,7 +621,7 @@ export interface InkCheck {
   box: { x: number; y: number; w: number; h: number };
 }
 
-/** Measures the ink of the centred layers against the axis they should sit on (stats columns, name, left column, club cells, arrow...). */
+/** Measures the ink of the centred layers against the axis they should sit on (chip, name, position + flag, swap glow, stats columns, headline plate). */
 export async function alignmentReport(a: TcAssets, statsCols: number): Promise<InkCheck[]> {
   const ink = async (path: string, l: Layer) => {
     const { info } = await sharp(path).ensureAlpha().trim({ threshold: 24 }).toBuffer({ resolveWithObject: true });
@@ -642,57 +634,65 @@ export async function alignmentReport(a: TcAssets, statsCols: number): Promise<I
     const r = await ink(path, l);
     out.push({ name, axis, center: r.c, box: { x: r.x, y: r.y, w: r.w, h: r.h } });
   };
-  const colAxis = CARD.x + COL.axis;
-  await add("stage chip", a.stamp.path, a.stamp, colAxis);
-  await add("position pill", a.pill.path, a.pill, colAxis);
-  await add("flag", a.flag.path, a.flag, colAxis);
-  await add("club badge", a.badge.path, a.badge, colAxis);
-  await add("name block", a.name.path, a.name, CARD.x + AXIS);
-  await add("FROM cell", a.clubFrom.path, a.clubFrom, CARD.x + XFER.leftAxis);
-  await add("TO cell", a.clubTo.path, a.clubTo, CARD.x + XFER.rightAxis);
-  await add("arrow (frame 4)", a.arrowPattern.replace("%03d", "004"), { ...a.card, x: Math.round(ARROW.cx - ARROW.w / 2), y: ARROW.y }, CARD.x + AXIS);
-  const colW = CONTENT_W / statsCols;
+  await add("stage chip", a.stamp.path, a.stamp, CARD.x + SLOT.chip.cx);
+  await add("name block", a.name.path, a.name, CARD.x + SLOT.name.x + SLOT.name.w / 2);
+  const p = await ink(a.pill.path, a.pill);
+  const f = await ink(a.flag.path, a.flag);
+  const gx = Math.min(p.x, f.x);
+  const gx1 = Math.max(p.x + p.w, f.x + f.w);
+  out.push({ name: "position + flag", axis: CARD.x + SLOT.sub.cx, center: (gx + gx1) / 2, box: { x: gx, y: Math.min(p.y, f.y), w: gx1 - gx, h: Math.max(p.y + p.h, f.y + f.h) - Math.min(p.y, f.y) } });
+  await add("swap glow (frame 4)", a.arrowPattern.replace("%03d", "004"), { ...a.card, x: Math.round(ARROW.cx - ARROW.w / 2), y: ARROW.y }, CARD.x + SLOT.swap.cx);
+  const S = SLOT.stats;
+  const col = S.colW * (4 / Math.max(4, statsCols));
+  const rowX = STATS.x + (S.w - col * statsCols) / 2;
   const statsFile = a.statsPattern.replace("%03d", String(TT.statsFrames - 1).padStart(3, "0"));
-  // each stats column: crop the column out of the final frame and measure it
+  // each stats column: crop the column out of the final frame (scrim removed by the threshold) and measure the ink
   for (let i = 0; i < statsCols; i++) {
-    const buf = await sharp(statsFile).extract({ left: Math.round(i * colW), top: 0, width: Math.round(colW), height: REL_STATS_H }).png().toBuffer();
-    const { info } = await sharp(buf).trim({ threshold: 24 }).toBuffer({ resolveWithObject: true });
-    const x = STATS.x + Math.round(i * colW) + Math.abs(info.trimOffsetLeft ?? 0);
-    out.push({ name: `stats column ${i + 1}`, axis: STATS.x + i * colW + colW / 2, center: x + info.width / 2, box: { x, y: STATS.y + Math.abs(info.trimOffsetTop ?? 0), w: info.width, h: info.height } });
+    const buf = await sharp(statsFile).extract({ left: Math.round(rowX - STATS.x + i * col), top: 0, width: Math.round(col), height: STATS.h }).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+    let x0 = col, x1 = 0, y0 = STATS.h, y1 = 0;
+    for (let y = 0; y < buf.info.height; y++) for (let x = 0; x < buf.info.width; x++) {
+      const o = (y * buf.info.width + x) * 4;
+      if (buf.data[o + 3] > 150 && Math.max(buf.data[o], buf.data[o + 1], buf.data[o + 2]) > 90) {
+        x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y);
+      }
+    }
+    out.push({ name: `stats column ${i + 1}`, axis: rowX + i * col + col / 2, center: rowX + i * col + (x0 + x1 + 1) / 2, box: { x: rowX + i * col + x0, y: STATS.y + y0, w: x1 - x0 + 1, h: y1 - y0 + 1 } });
   }
   await add("headline plate", a.plate.path, a.plate, CARD.x + AXIS);
   return out;
 }
-const REL_STATS_H = STATS.h;
 
-/** The finished card with the layout grid on top: card box, frame, content margins, axes, row lines, safe zones and the ink boxes. */
+/** The finished card with the slots of the artwork drawn on top: window, breakout area, text boxes, crest boxes, meter, stats, axis, safe zones and the ink boxes. */
 export async function debugGridPng(a: TcAssets, statsCols: number): Promise<{ png: Buffer; report: InkCheck[] }> {
   const report = await alignmentReport(a, statsCols);
   const still = await compositeStill(a);
   const X = (rel: number) => CARD.x + rel;
   const Y = (rel: number) => CARD.y + rel;
   const line = (x1: number, y1: number, x2: number, y2: number, color: string, dash = "") => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-width="1.5" ${dash ? `stroke-dasharray="${dash}"` : ""}/>`;
-  const label = (x: number, y: number, t: string, color: string, anchor = "start") => `<text x="${x}" y="${y}" font-family="Figtree" font-weight="700" font-size="15" fill="${color}" text-anchor="${anchor}" stroke="#000" stroke-width="3" paint-order="stroke">${t}</text>`;
-  const rows: [string, number][] = [["chip centre", REL.chipCy], ["pill", REL.pillY], ["flag", REL.flagY], ["badge", REL.badgeY], ["name bottom", REL.nameBottom], ["plate top", REL.plateTop], ["FROM/TO", REL.xferY], ["divider", REL.dividerY], ["stats", REL.statsY], ["meter", REL.meterY]];
+  const box = (x: number, y: number, w: number, hh: number, color: string, dash = "") => `<rect x="${X(x)}" y="${Y(y)}" width="${w}" height="${hh}" fill="none" stroke="${color}" stroke-width="1.5" ${dash ? `stroke-dasharray="${dash}"` : ""}/>`;
+  const label = (x: number, y: number, t: string, color: string, anchor = "start") => `<text x="${x}" y="${y}" font-family="Figtree" font-weight="700" font-size="14" fill="${color}" text-anchor="${anchor}" stroke="#000" stroke-width="3" paint-order="stroke">${t}</text>`;
   const cyan = "#00E5FF";
   const mag = "#FF2BD6";
+  const grn = "#7CFF6B";
   const parts: string[] = [];
   parts.push(`<rect x="${CARD.x}" y="${CARD.y}" width="${CARD.w}" height="${CARD.h}" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="10 6"/>`);
-  parts.push(`<rect x="${X(FR)}" y="${Y(FR)}" width="${CARD.w - 2 * FR}" height="${CARD.h - 2 * FR}" fill="none" stroke="${cyan}" stroke-width="1" stroke-dasharray="4 4" opacity="0.7"/>`);
-  for (const x of [X(M), X(CARD.w - M)]) parts.push(line(x, 0, x, H, cyan, "6 6"));
-  parts.push(line(X(AXIS), 0, X(AXIS), H, mag));
-  parts.push(line(X(COL.axis), CARD.y, X(COL.axis), Y(430), mag));
-  parts.push(line(X(XFER.leftAxis), Y(REL.xferY), X(XFER.leftAxis), Y(REL.dividerY), mag));
-  parts.push(line(X(XFER.rightAxis), Y(REL.xferY), X(XFER.rightAxis), Y(REL.dividerY), mag));
-  for (let i = 1; i < statsCols; i++) parts.push(line(X(M + (CONTENT_W / statsCols) * i), Y(REL.statsY), X(M + (CONTENT_W / statsCols) * i), Y(REL.statsY + REL_STATS_H), "#FFD24A", "3 3"));
-  for (const [name, rel] of rows) {
-    parts.push(line(CARD.x - 20, Y(rel), CARD.x + CARD.w + 20, Y(rel), "#7CFF6B", "2 8"));
-    parts.push(label(CARD.x - 24, Y(rel) + 5, name, "#7CFF6B", "end"));
+  const Wn = SLOT.window;
+  parts.push(box(Wn.x, Wn.y, Wn.w, Wn.h, cyan, "6 4"), label(X(Wn.x) + 6, Y(Wn.y) + 16, "photo window", cyan));
+  const Bk = SLOT.breakout;
+  parts.push(box(Bk.x, Bk.y, Bk.w, Bk.h, cyan, "3 3"), label(X(Bk.x) + 4, Y(Bk.y) - 4, "cutout break-out area", cyan));
+  parts.push(box(SLOT.chip.cx - 74 * 0.82, SLOT.chip.cy - 42 * 0.82, 148 * 0.82, 84 * 0.82, grn), label(X(SLOT.chip.cx), Y(SLOT.chip.cy) + 60, "stage chip", grn, "middle"));
+  const N = SLOT.name;
+  parts.push(box(N.x, N.cy - 25, N.w, 50, grn), label(X(N.x), Y(N.cy) - 30, "name plate text box", grn));
+  parts.push(box(SLOT.sub.cx - 132, SLOT.sub.cy - 16, 264, 32, grn), label(X(SLOT.sub.cx), Y(SLOT.sub.cy) - 21, "sub plate", grn, "middle"));
+  for (const [s, t] of [[SLOT.from, SLOT.fromText], [SLOT.to, SLOT.toText]] as const) {
+    parts.push(box(s.cx - s.crest.w / 2, s.cy + s.dy - s.crest.h / 2, s.crest.w, s.crest.h, grn), box(t.x, t.cy - 20, t.w, 40, grn));
   }
-  // safe zones
+  parts.push(box(SLOT.swap.cx - 29, SLOT.swap.cy - 27, 58, 54, grn));
+  parts.push(box(SLOT.meter.x, SLOT.meter.y, SLOT.meter.w, 20, grn), label(X(SLOT.meter.x + SLOT.meter.w / 2), Y(SLOT.meter.y) + 40, "meter", grn, "middle"));
+  parts.push(box(SLOT.stats.x, SLOT.stats.y, SLOT.stats.w, SLOT.stats.h, "#FFD24A", "3 3"), label(X(SLOT.stats.x) + 4, Y(SLOT.stats.y) + 14, "stats row", "#FFD24A"));
+  parts.push(line(X(AXIS), 0, X(AXIS), H, mag));
   parts.push(line(0, SAFE.top, W, SAFE.top, "#FF4D4D", "12 8"), line(0, H - SAFE.bottom, W, H - SAFE.bottom, "#FF4D4D", "12 8"), line(W - SAFE.right, 0, W - SAFE.right, H, "#FF4D4D", "12 8"));
   parts.push(label(W - 8, SAFE.top - 6, "TOP SAFE 220", "#FF4D4D", "end"), label(W - 8, H - SAFE.bottom - 6, "BOTTOM SAFE 420", "#FF4D4D", "end"), label(W - SAFE.right - 6, 300, "RIGHT SAFE 150", "#FF4D4D", "end"));
-  // ink boxes
   for (const c of report) {
     parts.push(`<rect x="${c.box.x}" y="${c.box.y}" width="${c.box.w}" height="${c.box.h}" fill="none" stroke="#FFD24A" stroke-width="1.2"/>`);
     parts.push(`<circle cx="${c.center}" cy="${c.box.y + c.box.h / 2}" r="3.5" fill="#FFD24A"/>`);

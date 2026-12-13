@@ -50,7 +50,7 @@ async function normalise(graph: string, inputs: string[], out: string, duration:
   const json = first.stderr.slice(first.stderr.lastIndexOf("{"), first.stderr.lastIndexOf("}") + 1);
   const m = JSON.parse(json) as Record<string, string>;
   const measured = `measured_I=${m.input_i}:measured_TP=${m.input_tp}:measured_LRA=${m.input_lra}:measured_thresh=${m.input_thresh}:offset=${m.target_offset}:linear=true`;
-  await runFfmpeg([...inputs, "-filter_complex", `${graph};[mix]loudnorm=${target}:${measured}:print_format=summary,alimiter=limit=0.72:attack=2:release=50:level=disabled,atrim=0:${duration.toFixed(2)}[o]`, "-map", "[o]", "-ar", "48000", "-c:a", "pcm_s16le", out], 120_000);
+  await runFfmpeg([...inputs, "-filter_complex", `${graph};[mix]loudnorm=${target}:${measured}:print_format=summary,alimiter=limit=0.6:attack=2:release=50:level=disabled,atrim=0:${duration.toFixed(2)}[o]`, "-map", "[o]", "-ar", "48000", "-c:a", "pcm_s16le", out], 120_000);
   return { integrated: Number(m.input_i), truePeak: Number(m.input_tp), range: Number(m.input_lra) };
 }
 

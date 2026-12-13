@@ -133,12 +133,12 @@ export async function fetchCrest(club: string, cacheDir: string, log: Logger): P
 }
 
 /**
- * The crest as a BADGE-sized PNG (same box as the shield badge): trimmed, fitted with a margin, a thin gold rim hugging the shape and a
+ * The crest as a PNG of `size` (default: BADGE, the box of the shield badge): trimmed, fitted with a margin, a thin gold rim hugging the shape and a
  * soft drop shadow, so any crest reads on the dark card.
  */
-export async function crestBadgePng(crestPath: string): Promise<Buffer> {
-  const { w, h } = BADGE;
-  const margin = 4;
+export async function crestBadgePng(crestPath: string, size: { w: number; h: number } = BADGE): Promise<Buffer> {
+  const { w, h } = size;
+  const margin = Math.max(2, Math.round((4 * w) / BADGE.w));
   let src = sharp(crestPath).ensureAlpha();
   try {
     src = sharp(await src.trim({ threshold: 8 }).png().toBuffer());
@@ -150,7 +150,7 @@ export async function crestBadgePng(crestPath: string): Promise<Buffer> {
   const placed = await sharp({ create: canvas }).composite([{ input: fit, left: margin, top: margin }]).png().toBuffer();
   const alpha = await sharp(placed).extractChannel(3).png().toBuffer();
   const rimMask = await sharp(alpha).blur(1.6).threshold(24).blur(0.6).png().toBuffer();
-  const rim = await sharp({ create: { width: w, height: h, channels: 3, background: "#D4AF37" } }).joinChannel(rimMask).png().toBuffer();
+  const rim = await sharp({ create: { width: w, height: h, channels: 3, background: "#F0A800" } }).joinChannel(rimMask).png().toBuffer();
   const shadowMask = await sharp(alpha).blur(3).linear(0.6, 0).png().toBuffer();
   const shadow = await sharp({ create: { width: w, height: h, channels: 3, background: "#000000" } }).joinChannel(shadowMask).png().toBuffer();
   return sharp({ create: canvas })
