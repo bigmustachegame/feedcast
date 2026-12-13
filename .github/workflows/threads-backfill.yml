@@ -40,6 +40,8 @@ jobs:
       # Keep the default credentials: the run pushes state/ back to this branch.
       - uses: actions/checkout@v4
         with:
+          # Branch head at job start, not the commit the run was dispatched/queued at: a queued run must see the state the previous run pushed.
+          ref: main
           fetch-depth: 0
 
       - uses: actions/setup-node@v4

@@ -69,6 +69,8 @@ jobs:
       # Full history so the state push can rebase onto commits that landed during the run.
       - uses: actions/checkout@v4
         with:
+          # Branch head at job start, not the commit the run was dispatched/queued at: a queued run must see the state the previous run pushed.
+          ref: main
           fetch-depth: 0
 
       - uses: actions/setup-node@v4
