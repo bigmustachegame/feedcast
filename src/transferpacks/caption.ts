@@ -25,7 +25,8 @@ export function tag(words: string): string | null {
     .split(/\s+/)
     .map((w) => {
       const f = fold(w).replace(/[^a-z0-9]/g, "");
-      return f ? f[0].toUpperCase() + f.slice(1) : "";
+      // short all-caps names stay capitals (PSV, AEK), everything else is Capitalised
+      return f ? (w === w.toUpperCase() && f.length <= 4 ? f.toUpperCase() : f[0].toUpperCase() + f.slice(1)) : "";
     })
     .join("");
   return t.length >= 3 && t.length <= 30 ? `#${t}` : null;

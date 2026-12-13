@@ -197,6 +197,7 @@ test("caption: plain, stage, context, hashtags, follow line, photo credit last, 
   const tags = hashtags(capIn());
   assert.deepEqual(tags, ["#transfers", "#transfernews", "#RafaelLeao", "#Arsenal", "#Galatasaray"]);
   assert.ok(tags.length <= 5);
+  assert.equal(hashtags(capIn({ facts: { ...facts("hot"), to: "PSV" } }))[3], "#PSV");
 });
 
 test("threads text: at most 500 chars, always keeps the photo credit and the follow line", () => {
