@@ -141,9 +141,13 @@ export async function findTieredPhotos(name: string, club: string, nationality: 
   // 1. the player's own category, and its sub-categories that name the club
   add(await tryQ({ generator: "categorymembers", gcmtitle: `Category:${clean}`, gcmtype: "file", gcmlimit: "100" }), false, false);
   const subs = await tryQ({ generator: "categorymembers", gcmtitle: `Category:${clean}`, gcmtype: "subcat", gcmlimit: "100", prop: "info" });
+  // year categories often sit one level deeper, under "<name> by year" ("Vinícius Júnior by year" > "Vinícius Júnior in 2025")
+  for (const byYear of subs.filter((s) => /\bby year$/i.test(s.title)).slice(0, 1)) subs.push(...(await tryQ({ generator: "categorymembers", gcmtitle: byYear.title, gcmtype: "subcat", gcmlimit: "100", prop: "info" })));
   const clubSubs = subs.map((s) => s.title).filter((t) => mentions(fold(t), terms));
-  // year sub-categories ("Kevin De Bruyne in 2025") hold the newest photos: part of the pool, ranked by date like the rest
-  for (const t of subs.map((s) => s.title).filter((t) => /\b20(2[1-9]|3\d)\b/.test(t)).slice(0, 4)) add(await tryQ({ generator: "categorymembers", gcmtitle: t, gcmtype: "file", gcmlimit: "60" }), false, false);
+  // year sub-categories ("Kevin De Bruyne in 2025") hold the newest photos: the 5 newest years join the pool, ranked by date like the rest
+  const yearOf = (t: string) => Number(/\b(20(?:2[1-9]|3\d))\b/.exec(t)?.[1] ?? 0);
+  const yearSubs = subs.map((s) => s.title).filter((t) => yearOf(t) > 0).sort((a, b) => yearOf(b) - yearOf(a));
+  for (const t of [...new Set(yearSubs)].slice(0, 5)) add(await tryQ({ generator: "categorymembers", gcmtitle: t, gcmtype: "file", gcmlimit: "60" }), false, false);
   for (const c of terms.slice(0, 3)) for (const pat of ["with", "in", "at"]) clubSubs.push(`Category:${clean} ${pat} ${c.replace(/\b\w/g, (m) => m.toUpperCase())}`);
   for (const t of [...new Set(clubSubs)].slice(0, 12)) add(await tryQ({ generator: "categorymembers", gcmtitle: t, gcmtype: "file", gcmlimit: "60" }), true, false);
   // 2. file search naming the club, 3. file search by name only (the newest wins in the ranking)
