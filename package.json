@@ -12,6 +12,7 @@
   "dependencies": {
     "@resvg/resvg-js": "^2.6.2",
     "fast-xml-parser": "^5.12.1",
+    "flag-icons": "^7.8.0",
     "satori": "^0.64.3",
     "sharp": "^0.35.6",
     "zod": "^4.6.7"
