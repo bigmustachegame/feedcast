@@ -153,5 +153,19 @@ export async function findTieredPhotos(name: string, club: string, nationality: 
   // 2. file search naming the club, 3. file search by name only (the newest wins in the ranking)
   for (const term of terms.slice(0, 2)) add(await tryQ({ generator: "search", gsrsearch: `"${clean}" ${term} filetype:bitmap`, gsrnamespace: "6", gsrlimit: "40" }), false, true);
   add(await tryQ({ generator: "search", gsrsearch: `"${clean}" filetype:bitmap`, gsrnamespace: "6", gsrlimit: "40" }), false, true);
-  return rankTiered([...pool.values()], club, nationality);
+  // the face on the card must be this player's: a file whose title does not name him can be a group shot where the only visible face is
+  // someone else's (a "Copa del Rey final" celebration showed Militão's face, Vinícius had his back to the camera). Such files are out.
+  return rankTiered([...pool.values()].filter((p) => titleNamesPlayer(p.cand.title, clean)), club, nationality);
+}
+
+const SUFFIX = new Set(["junior", "jr", "filho", "neto", "sobrinho"]);
+
+/** The file title names the player: his surname (last name token), or for one-name and compound names any name token of 4+ letters. */
+export function titleNamesPlayer(title: string, name: string): boolean {
+  const t = fold(title);
+  // "Júnior", "Filho", "Neto" are suffixes shared by many players: they never count as the name on their own
+  const toks = nameTokens(name).filter((x) => x.length >= 3 && !SUFFIX.has(x));
+  if (!toks.length) return false;
+  const last = toks[toks.length - 1];
+  return new RegExp(`\\b${last}\\b`).test(t) || toks.some((x) => x.length >= 4 && new RegExp(`\\b${x}\\b`).test(t));
 }

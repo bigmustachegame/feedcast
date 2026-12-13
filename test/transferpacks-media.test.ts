@@ -197,3 +197,12 @@ test("music: every stage renders, is deterministic per seed, differs per stage a
   const gap = 20 * Math.log10(peak(readFileSync(sfxWav))) - 20 * Math.log10(peak(bytes.hot));
   assert.ok(gap >= 12 && gap <= 22, `music peak is ${gap.toFixed(1)} dB under the effects peak`);
 });
+
+test("photo: the file title must name the player (group shots can show someone else's face)", async () => {
+  const { titleNamesPlayer } = await import("../src/transferpacks/photo.js");
+  assert.equal(titleNamesPlayer("File:2023 05 06 Final de la Copa del Rey - 52878867076.jpg", "Vinícius Júnior"), false);
+  assert.equal(titleNamesPlayer("File:2025 04 26 Final de la Copa del Rey - Vinícius Júnior.jpg", "Vinícius Júnior"), true);
+  assert.equal(titleNamesPlayer("File:Vinicius Junior Brazil V Morocco 13 June 2026-94 (cropped).jpg", "Vinícius Júnior"), true);
+  assert.equal(titleNamesPlayer("File:Victor Osimhen (LOSC) (cropped).jpg", "Victor Osimhen"), true);
+  assert.equal(titleNamesPlayer("File:Ronaldo Junior celebrates.jpg", "Vinícius Júnior"), false);
+});
