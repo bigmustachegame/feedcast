@@ -234,6 +234,58 @@ async function customPackLayers(files: { front: string; top: string }, emblem?: 
   };
 }
 
+// --- grid cover ---------------------------------------------------------------------------------------------------------
+
+/** Pack height on the cover (px): the whole pack sits inside the 3:4 grid crop (y 240-1680 of 1080x1920) with room for the glow. */
+export const COVER_PACK_H = 1180;
+/** The crest on the cover is this much larger (relative to the pack) than in the Reel, so it is clearly readable as a grid thumbnail. */
+export const COVER_EMBLEM_BOOST = 1.12;
+/** Vertical centre of the crest on the cover (share of pack height): a little lower than in the Reel so the larger crest clears the wordmark. */
+export const COVER_EMBLEM_CY = 0.832;
+
+/**
+ * Transparent 1080x1920 layer of the pack for the profile-grid cover: the owner's pack art large and centred, the buying club's crest on
+ * it (larger than in the Reel), a soft stage-coloured rim light and glow behind it and a contact shadow. No player, no name (no spoiler).
+ * null when brand/transferpacks/pack.png does not exist. `emblem` is crestBadgePng at 2x of `coverEmblemBox()`.
+ */
+export function coverEmblemBox(files: { front: string; top: string } = PACK_FILES): number {
+  if (!existsSync(files.front)) return EMBLEM_BOX;
+  const { w, h } = pngSize(readFileSync(files.front));
+  const sc = Math.min(CUSTOM_BOX.w / w, CUSTOM_BOX.h / h);
+  return Math.round(((EMBLEM_BOX * COVER_PACK_H) / (h * sc)) * COVER_EMBLEM_BOOST);
+}
+
+export function packCoverLayer(stageColor: string, emblem?: Buffer, files: { front: string; top: string } = PACK_FILES): Buffer | null {
+  if (!existsSync(files.front)) return null;
+  const front = readFileSync(files.front);
+  const { w, h } = pngSize(front);
+  const ph = COVER_PACK_H;
+  const pw = (w * ph) / h;
+  const px = (1080 - pw) / 2;
+  const py = (1920 - ph) / 2;
+  const img = `<image x="${px}" y="${py}" width="${pw}" height="${ph}" href="${asUri(front)}"/>`;
+  const e = coverEmblemBox(files);
+  let emblemG = "";
+  if (emblem) {
+    const ex = px + pw / 2 - e / 2;
+    const ey = py + ph * COVER_EMBLEM_CY - e / 2;
+    const uri = asUri(emblem);
+    emblemG = `<g filter="url(#embShadow)"><image x="${ex - 1.6}" y="${ey - 1.6}" width="${e}" height="${e}" href="${uri}" filter="url(#embLight)"/><image x="${ex}" y="${ey}" width="${e}" height="${e}" href="${uri}"/></g>`;
+  }
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920"><defs>
+    <radialGradient id="halo" cx="540" cy="960" r="640" gradientUnits="userSpaceOnUse" gradientTransform="translate(540 960) scale(1 1.2) translate(-540 -960)"><stop offset="0" stop-color="${stageColor}" stop-opacity="0.5"/><stop offset="0.45" stop-color="${stageColor}" stop-opacity="0.2"/><stop offset="1" stop-color="${stageColor}" stop-opacity="0"/></radialGradient>
+    <filter id="rimWide" x="-30%" y="-20%" width="160%" height="140%"><feGaussianBlur in="SourceAlpha" stdDeviation="34" result="b"/><feFlood flood-color="${stageColor}" flood-opacity="0.8"/><feComposite in2="b" operator="in"/></filter>
+    <filter id="rimTight" x="-10%" y="-8%" width="120%" height="116%"><feGaussianBlur in="SourceAlpha" stdDeviation="7" result="b"/><feFlood flood-color="${stageColor}" flood-opacity="0.95"/><feComposite in2="b" operator="in"/></filter>
+    <filter id="shadow" x="-30%" y="-20%" width="160%" height="140%"><feGaussianBlur in="SourceAlpha" stdDeviation="26" result="b"/><feFlood flood-color="#000" flood-opacity="0.65"/><feComposite in2="b" operator="in"/></filter>
+    <filter id="embShadow" x="-25%" y="-25%" width="150%" height="150%"><feDropShadow dx="0" dy="5" stdDeviation="4.6" flood-color="#000" flood-opacity="0.8"/></filter>
+    <filter id="embLight" x="-10%" y="-10%" width="120%" height="120%"><feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 0.93  0 0 0 0 0.72  0 0 0 0.5 0"/></filter>
+  </defs>
+  <rect width="1080" height="1920" fill="url(#halo)"/>
+  <g filter="url(#rimWide)">${img}</g><g filter="url(#rimTight)">${img}</g>
+  <g filter="url(#shadow)" transform="translate(0,34)">${img}</g>${img}${emblemG}</svg>`;
+  return svgPng(svg);
+}
+
 // --- card back --------------------------------------------------------------------------------------------------------
 
 /**

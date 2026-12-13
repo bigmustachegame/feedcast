@@ -445,7 +445,77 @@ def slam_hit(pitch=90.0, level=1.0):
 # --- composition --------------------------------------------------------------------------------------------------------
 
 
+def frost():
+    """COLD: a glassy frost shimmer, a few very high partials ringing out over an airy breath (after the tear)."""
+    dur = 1.7
+    n = N(dur)
+    t = tt(n)
+    out = np.zeros(n)
+    for f, a, tau, dl in ((5274.0, 1.0, 0.55, 0.0), (6272.0, 0.7, 0.5, 0.035), (7902.0, 0.5, 0.42, 0.07), (4699.0, 0.6, 0.6, 0.1), (9397.0, 0.28, 0.32, 0.13)):
+        s0 = N(dl)
+        out[s0:] += a * np.sin(2 * np.pi * f * t[: n - s0] + R.uniform(0, 6.28)) * np.exp(-t[: n - s0] / tau) * np.minimum(1, t[: n - s0] / 0.003)
+    air = filt(wide_noise(n), "highpass", 7000) * exp_env(n, 0.4, 0.02)[:, None] * 0.22
+    return stereo(out) * 0.3 + air
+
+
+def embers():
+    """HOT: sparse ember crackle that thins out, with a few rising heat sparks on top."""
+    dur = 1.2
+    n = N(dur)
+    t = tt(n)
+    rates = 260.0 * np.exp(-t / 0.4) + 18.0
+    c = haas(crackle(dur, rates, 2200, 8500, 2.4, 0.6) * 2.6, 7)
+    sp = sparkle_run(0, 6, 0.07, 0.03, 0.9, 0.7)
+    c[: len(sp)] += sp[:n] * 0.6
+    return c
+
+
+def lock_thump():
+    """SEALED: the seal locks in with a heavy sub thump, a metallic clank and a softer second thump just behind it."""
+    n = N(1.1)
+    out = stereo(thud(78, 38, 0.2, 1.1, 300)) * 1.2
+    d = N(0.11)
+    out[d:] += stereo(thud(95, 46, 0.12, 1.1, 360))[: n - d] * 0.5
+    clank = noise_burst(0.1, 0.014, 700, 4200) * 1.4
+    out[: len(clank)] += stereo(clank) * 0.55
+    return out
+
+
+def burst():
+    """PACKED: a celebratory burst, a bright sparkle shower, a cymbal-like wash and rising chime fifths."""
+    n = N(2.0)
+    wash = filt(wide_noise(n), "highpass", 3500) * exp_env(n, 0.8, 0.004)[:, None] * 0.28
+    out = wash
+    sp = sparkle_run(0, 14, 0.045, 0.015, 1.6, 0.9)
+    out[: len(sp)] += sp[:n]
+    for i, f in enumerate((1174.66, 1760.0, 2349.32, 3520.0)):
+        b = stereo(bell(f, 1.6, 0.9, **GLASS)) * 0.5
+        d = N(0.07 * i)
+        out[d: d + len(b)] += b[: n - d]
+    return out
+
+
+def stage_extras(stage, bus, T):
+    """Small stage-flavoured additions on top of the common effects (tasteful: all well below the main hits)."""
+    if stage == "cold":
+        bus.add(frost(), T["tear"] + 0.05, -21, 0.7)
+        bus.add(frost(), T["stamp"] + 0.05, -26, 0.7)
+    elif stage == "hot":
+        bus.add(embers(), T["tear"] + 0.12, -25, 0.3)
+        bus.add(embers(), T["stamp"] + 0.05, -24, 0.3)
+        bus.add(sparkle_sweep(0.6), T["stamp"] + 0.08, -26, 0.3)
+    elif stage == "sealed":
+        bus.add(lock_thump(), T["stamp"], -9, 0.2)
+    elif stage == "packed":
+        bus.add(burst(), T["stamp"] + 0.04, -19, 0.6)
+        bus.add(burst(), T["tear"] + 0.08, -26, 0.6)
+
+
 def compose(ev):
+    global R
+    # per-post seed: the same post id always renders the same sound
+    R = np.random.default_rng(int(ev.get("seed", 20260213)) & 0xFFFFFFFF)
+    music = bool(ev.get("music"))
     D = ev["duration"]
     T = ev["t"]
     stage = ev["stage"]
@@ -461,9 +531,10 @@ def compose(ev):
     env *= np.where(after > 0, 0.5 + 0.5 * (1 - np.exp(-np.clip(after, 0, None) / 0.9)), 1.0)
     env += 0.5 * np.clip((tb - T["flipMid"]) / 0.8, 0, 1) * (1 - np.clip((tb - (D - 1.4)) / 1.3, 0, 1)) * 0.6
     env *= 1 - np.clip((tb - (D - 1.3)) / 1.3, 0, 1)
-    bed = pad_bed(D) * env[:, None]
-    bus.add(bed, 0, -17, 0.45)
-    bus.add(airy(D) * (np.clip(tb / 1.5, 0, 1) * (1 - np.clip((tb - (D - 1.3)) / 1.3, 0, 1)))[:, None], 0, -38, 0.3)
+    if not music:  # with a music bed the harmony comes from music.py
+        bed = pad_bed(D) * env[:, None]
+        bus.add(bed, 0, -17, 0.45)
+        bus.add(airy(D) * (np.clip(tb / 1.5, 0, 1) * (1 - np.clip((tb - (D - 1.3)) / 1.3, 0, 1)))[:, None], 0, -38, 0.3)
 
     # pack drops, riser builds while it glows and shakes
     bus.add(thud(100, 46, 0.14, 0.6, 450) * 1.0, T["packDrop"], -9, 0.2)
@@ -484,6 +555,7 @@ def compose(ev):
 
     # stage stamp
     bus.add(STAMPS[stage](), T["stamp"], -8.5 if stage == "hot" else -7, 0.3 if stage != "sealed" else 0.25)
+    stage_extras(stage, bus, T)
     # soft ticks on every meter step
     for i, tm in enumerate(ev.get("meterSteps", [])):
         bus.add(tick(1500 + 260 * i, 0.5), tm, -22, 0.2)
@@ -540,7 +612,8 @@ def compose(ev):
             chord[:, c] += a * (np.sin(2 * np.pi * f * det * tc) + 0.25 * np.sin(4 * np.pi * f * det * tc))
     chord = filt(chord, "lowpass", 1800)
     cenv = np.clip(tc / 0.9, 0, 1) ** 2 * (1 - np.clip((tc - (D - T["flipMid"] - 1.0)) / 1.3, 0, 1))
-    bus.add(chord * cenv[:, None] * 0.07, T["flipMid"], -8, 0.5)
+    if not music:
+        bus.add(chord * cenv[:, None] * 0.07, T["flipMid"], -8, 0.5)
     bus.add(pan_mono(bell(880.0, 3.0, 1.4, **GLASS) + bell(1318.5, 3.0, 1.1, **GLASS) * 0.6, 0.0), T["flipEnd"], -19, 0.8)
     bus.add(sparkle_run(0, 8, 0.07, 0.02, 1.6, 0.8), T["flipEnd"] + 0.02, -23, 0.7)
     bus.add(sparkle_sweep(0.9), T["flipEnd"], -28, 0.6)

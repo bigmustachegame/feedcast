@@ -4,12 +4,18 @@
 // and the item's own "from" club is used).
 
 import { resolve } from "node:path";
+import sharp from "sharp";
 import { REPO_ROOT } from "../config.js";
 import { fetchPlayerFacts, extractInfobox, fetchWikipediaPage, infoboxParams, plainWikitext, type PlayerFacts } from "../data/playerStats.js";
-import { downloadPhoto, findPersonPhoto } from "../photo/commons.js";
+import { downloadPhoto } from "../photo/commons.js";
 import type { Logger } from "../publish/http.js";
 import { fetchCrest, type Crest } from "../render/clubCrest.js";
 import { ensureCutout } from "../render/cutout.js";
+import { STYLED_ZOOM, cutoutStyleFromEnv, styleCutout, type CutoutStyle } from "../render/cutoutStyle.js";
+import { STAGE_THEMES } from "../render/dealStage.js";
+import { clubColors, type ClubColors } from "./clubColors.js";
+import { findTieredPhotos, type PhotoTier, type TieredPhoto } from "./photo.js";
+import { detectFace } from "../render/face.js";
 import { findClubs } from "../ingest/score.js";
 import type { PhotoCredit } from "../types.js";
 import { fold } from "../util/text.js";
@@ -108,12 +114,73 @@ export interface ResolvedDeal {
   role: string;
   facts: PlayerFacts;
   photo: PhotoCredit;
+  /** Which tier of the photo search found the photo (club-category, club-mention, recent, other, national-team) and why. */
+  photoTier: { tier: PhotoTier; no: number; why: string; counts: Record<PhotoTier, number>; year?: number; file: string };
+  /** The cutout the card uses: the plain one, or the styled one (TP_CUTOUT_STYLE). */
   cutoutPath: string;
+  cutoutStyle: { style: CutoutStyle | null; zoom: number; colors?: ClubColors };
   crests: { from: Crest | null; to: Crest | null };
   views: number;
 }
 
 const crestDir = resolve(REPO_ROOT, ".cache/crests");
+/** Head width / figure height of a cutout below this is a full-body shot: the face would be a speck on the card. (Portraits measure 0.22-0.35.) */
+const MIN_HEAD_RATIO = 0.14;
+
+/** A real portrait: a face is found in the cutout, in its upper part and not tiny (rembg sometimes keeps only a boot or an arm of an action shot). */
+async function faceInCutout(cutoutPath: string, workDir: string, log: Logger): Promise<boolean> {
+  const flat = resolve(workDir, "cutout-flat.jpg");
+  const info = await sharp(cutoutPath).flatten({ background: "#808080" }).resize({ width: 900, withoutEnlargement: true }).jpeg({ quality: 90 }).toFile(flat);
+  const face = await detectFace(flat, workDir, log);
+  return !!face && face.w / info.width >= 0.12 && (face.y + face.h / 2) / info.height <= 0.5;
+}
+
+/** Head width (median width of the rows at 3-10 % of the figure) divided by the figure height, from the alpha channel of a cutout. */
+export async function headRatio(cutoutPath: string): Promise<number> {
+  const { data, info } = await sharp(cutoutPath).resize({ width: 400, withoutEnlargement: true }).ensureAlpha().extractChannel(3).raw().toBuffer({ resolveWithObject: true });
+  const widths: number[] = [];
+  for (let y = 0; y < info.height; y++) {
+    let n = 0;
+    for (let x = 0; x < info.width; x++) if (data[y * info.width + x] > 128) n++;
+    widths.push(n);
+  }
+  const rows = widths.map((n, y) => (n > 0 ? y : -1)).filter((y) => y >= 0);
+  if (!rows.length) return 0;
+  const top = rows[0];
+  const h = rows[rows.length - 1] - top + 1;
+  const band = widths.slice(top + Math.floor(0.03 * h), top + Math.max(Math.floor(0.03 * h) + 1, Math.floor(0.1 * h))).sort((a, b) => a - b);
+  return band.length ? band[Math.floor(band.length / 2)] / h : 0;
+}
+
+/**
+ * Photos in the order to try them (club kit first, national team last). The first one whose cutout is a head-and-shoulders or half-length
+ * figure wins: a full-body action shot would leave the face a speck on the card, so it is passed over.
+ */
+export async function pickPhotoAndCutout(names: string[], club: string, nationality: string | undefined, workDir: string, subject: string, log: Logger): Promise<{ found: TieredPhoto; photo: PhotoCredit; cut: { path: string } }> {
+  let tried = 0;
+  let fallback: { found: TieredPhoto; photo: PhotoCredit; cut: { path: string }; ratio: number } | null = null;
+  for (const n of names) {
+    for (const t of await findTieredPhotos(n, club, nationality)) {
+      if (tried++ >= 10) break;
+      log.info(`photo: try tier ${t.tierNo} ${t.tier} (${t.why}): ${t.cand.title} [${t.cand.year ?? "?"}]`);
+      const photo = await downloadPhoto(t.cand, resolve(workDir, `photo-${tried}.jpg`), subject);
+      const cut = await ensureCutout(photo.localPath, log);
+      const ratio = await headRatio(cut.path);
+      if (ratio < MIN_HEAD_RATIO || !(await faceInCutout(cut.path, workDir, log))) {
+        log.info(`photo: passed over, not a head-and-shoulders portrait (head/height ${ratio.toFixed(3)}, or no face in the cutout)`);
+        if (!fallback || ratio > fallback.ratio) fallback = { found: t, photo, cut, ratio };
+        continue;
+      }
+      log.info(`photo: tier ${t.tierNo} ${t.tier}; head/height ${ratio.toFixed(3)}; candidates per tier ${JSON.stringify(t.counts)}`);
+      return { found: t, photo, cut };
+    }
+  }
+  if (fallback) {
+    log.warn("photo: no head-and-shoulders portrait found, using the closest one");
+    return { found: fallback.found, photo: fallback.photo, cut: fallback.cut };
+  }
+  throw new SkipDefinitive(`no usable free-licence Commons photo of ${subject}`);
+}
 
 /** Everything except the cheap lookups: facts, photo, cutout, crests. Throws SkipDefinitive for permanent problems, Error for transient ones. */
 export async function resolveDeal(c: Candidate, page: PlayerPage, views: number, workDir: string, log: Logger): Promise<ResolvedDeal> {
@@ -129,15 +196,17 @@ export async function resolveDeal(c: Candidate, page: PlayerPage, views: number,
   const position = positionGroup(page.infoPosition) ?? positionGroup(facts.wikidataPosition) ?? c.cls.position;
 
   const names = [...new Set([stripDisambig(page.title), c.cls.player])];
-  let cand = null;
-  for (const n of names) {
-    cand = await findPersonPhoto(n, fetch, { clubTerms: [from] });
-    if (cand) break;
-  }
-  if (!cand) throw new SkipDefinitive(`no free-licence Commons photo of ${stripDisambig(page.title)}`);
-  const photo = await downloadPhoto(cand, resolve(workDir, "photo.jpg"), stripDisambig(page.title));
-  const cut = await ensureCutout(photo.localPath, log);
+  const { found, photo, cut } = await pickPhotoAndCutout(names, from, facts.nationality, workDir, stripDisambig(page.title), log);
   const [fromCrest, toCrest] = await Promise.all([fetchCrest(from, crestDir, log), fetchCrest(to, crestDir, log)]);
+  // Look of the cutout (TP_CUTOUT_STYLE): graded in the colours of the buying club, whose crest is on the pack. Unset keeps the original.
+  const style = cutoutStyleFromEnv();
+  let cutoutPath = cut.path;
+  let colors: ClubColors | undefined;
+  if (style) {
+    colors = await clubColors(to, toCrest);
+    log.info(`cutout style: ${style}, club colours ${colors.dark} / ${colors.light} (${colors.via})`);
+    cutoutPath = (await styleCutout(cut.path, style, colors, STAGE_THEMES[c.stage].main, log)).path;
+  }
   return {
     fullName: stripDisambig(page.title),
     spokenName: c.cls.player,
@@ -147,7 +216,9 @@ export async function resolveDeal(c: Candidate, page: PlayerPage, views: number,
     role: roleNoun(c.cls.role, position),
     facts,
     photo,
-    cutoutPath: cut.path,
+    photoTier: { tier: found.tier, no: found.tierNo, why: found.why, counts: found.counts, year: found.cand.year, file: found.cand.title },
+    cutoutPath,
+    cutoutStyle: { style, zoom: style ? STYLED_ZOOM : 1, colors },
     crests: { from: fromCrest, to: toCrest },
     views,
   };

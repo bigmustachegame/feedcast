@@ -1,11 +1,12 @@
 // Publishers of @transferpacks. Instagram (Reel) and Threads (video) are implemented on top of the shared publishers in src/publish/ (the
-// credentials come from TP_IG_* / TP_THREADS_*: env.ts maps the Instagram ones before config.ts loads). YouTube Shorts, TikTok and X are
+// credentials come from TP_IG_* / TP_THREADS_* / TP_FB_*: env.ts maps the Instagram ones before config.ts loads). YouTube Shorts, TikTok and X are
 // declared here as stubs with the same interface so the pipeline can list them; they have no implementation and are never run.
 
 import { IG } from "../config.js";
 import type { Logger } from "../publish/http.js";
 import { publishReel } from "../publish/instagram.js";
 import { crossPostToThreads } from "../publish/threads.js";
+import { fbCredsFromEnv, publishFacebookReel } from "./facebook.js";
 
 export interface PublishPayload {
   postId: string;
@@ -34,7 +35,7 @@ export interface PublishOutcome {
 }
 
 export interface SocialPublisher {
-  readonly id: "instagram" | "threads" | "youtube" | "tiktok" | "x";
+  readonly id: "instagram" | "threads" | "facebook" | "youtube" | "tiktok" | "x";
   /** False for the stubs. */
   readonly implemented: boolean;
   /** Credentials present (dry runs treat every implemented publisher as configured). */
@@ -64,6 +65,22 @@ export const threadsPublisher: SocialPublisher = {
   },
 };
 
+/** Facebook Page Reel (hosted-file upload of the same mp4 and caption). An error is returned, not thrown: it must never undo Instagram or Threads. */
+export const facebookPublisher: SocialPublisher = {
+  id: "facebook",
+  implemented: true,
+  configured: () => !!fbCredsFromEnv(),
+  async publish(post, urls, ctx) {
+    try {
+      const r = await publishFacebookReel(urls.video, post.caption, { dryRun: ctx.dryRun, log: ctx.log, creds: fbCredsFromEnv() });
+      return { mediaId: r.id, permalink: r.permalink };
+    } catch (err) {
+      ctx.log.warn(`facebook: failed (Instagram and Threads are unaffected): ${(err as Error).message}`);
+      return { error: (err as Error).message };
+    }
+  },
+};
+
 class Stub implements SocialPublisher {
   readonly implemented = false;
   constructor(readonly id: "youtube" | "tiktok" | "x") {}
@@ -81,4 +98,4 @@ export const tiktokPublisher = new Stub("tiktok");
 export const xPublisher = new Stub("x");
 
 /** Every publisher the pipeline knows; only the implemented and configured ones run. Instagram is the primary: its record is the post. */
-export const PUBLISHERS: SocialPublisher[] = [instagramPublisher, threadsPublisher, youtubePublisher, tiktokPublisher, xPublisher];
+export const PUBLISHERS: SocialPublisher[] = [instagramPublisher, threadsPublisher, facebookPublisher, youtubePublisher, tiktokPublisher, xPublisher];

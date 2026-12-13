@@ -473,7 +473,7 @@ export const CUTOUT = { top: -30, targetW: 830, headX: 570 };
  * on the edges facing the light, a pale rim on the other side and a soft drop shadow so it stands off the amber. Only the part inside
  * the photo area (plus the break-out above the card top) is kept, so the layer is exactly that size.
  */
-export async function cutoutLayer(cutoutPath: string, theme: StageTheme): Promise<Drawn> {
+export async function cutoutLayer(cutoutPath: string, theme: StageTheme, zoom = 1): Promise<Drawn> {
   const B = BORDER;
   const meta = await sharp(cutoutPath).metadata();
   // 1. where is the figure: bounding box and head centre, measured on a small copy
@@ -488,7 +488,7 @@ export async function cutoutLayer(cutoutPath: string, theme: StageTheme): Promis
   for (let y = minY; y < minY + Math.round((maxY - minY) * 0.14); y++) for (let x = minX; x <= maxX; x++) if (small.data[(y * sw + x) * 4 + 3] > 40) { hsum += x; hn++; }
   const headX = hn ? hsum / hn : (minX + maxX) / 2;
   const r = meta.width! / sw; // original px per small px
-  const k = CUTOUT.targetW / (maxX - minX + 1); // final px per small px
+  const k = (CUTOUT.targetW * zoom) / (maxX - minX + 1); // final px per small px
   const fscale = k / r; // final px per original px
   const visH = LAY.band.top - CUTOUT.top;
   // 2. the part of the original that ends up visible, scaled to final size

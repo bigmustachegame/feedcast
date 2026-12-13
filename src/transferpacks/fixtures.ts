@@ -1,4 +1,4 @@
-// `--fixture` mode: three real items recorded from the live feeds on 2026-12-13 (headline and snippet exactly as the feeds gave them) with the
+// `--fixture` mode: three real items (plus three demo rows for the other stages, see below) recorded from the live feeds on 2026-12-13 (headline and snippet exactly as the feeds gave them) with the
 // classifier answer that Gemini is expected to give for them, written by hand. The answer goes through the same validation as a live
 // answer (evidence quote must be verbatim, stage wording, names in the text), so the fixture exercises everything except the model call.
 
@@ -23,6 +23,19 @@ const rows: FixtureRow[] = [
     item: { feedId: "football365", title: "Man Utd told chances of signing Victor Osimhen amid claims he ‘wants’ transfer – ‘anything could happen’", summary: "A couple of reporters have revealed Manchester United’s chances of signing Galatasaray striker Victor Osimhen in January.", link: "", source: "Football365", hoursAgo: 5, trust: 6 },
     // The model overreaches here (HOT); the evidence rule must bring it back to WARM: "chances of signing" is interest, not a bid.
     answer: { player: "Victor Osimhen", fromClub: "Galatasaray", toClub: "Manchester United", position: "FWD", role: "striker", nationality: "Nigeria", stage: "HOT", quote: "Man Utd told chances of signing Victor Osimhen amid claims he ‘wants’ transfer" },
+  },
+  // Demo rows (written for the sound / cover review, not recorded): they complete the five stages, so every mood of the music can be heard.
+  {
+    item: { feedId: "tp-demo-cold", title: "Mikel Merino rejects Juventus approach as talks collapse", summary: "", link: "", source: "Demo", hoursAgo: 4, trust: 7, reporter: "Fabrizio Romano" },
+    answer: { player: "Mikel Merino", fromClub: "Arsenal", toClub: "Juventus", position: "MID", role: "midfielder", nationality: "Spain", stage: "COLD", quote: "Mikel Merino rejects Juventus approach as talks collapse" },
+  },
+  {
+    item: { feedId: "tp-demo-sealed", title: "Rafael Leão: agreement reached with Chelsea, medical booked", summary: "", link: "", source: "Demo", hoursAgo: 3, trust: 7, reporter: "Fabrizio Romano" },
+    answer: { player: "Rafael Leão", fromClub: "AC Milan", toClub: "Chelsea", position: "FWD", role: "winger", nationality: "Portugal", stage: "SEALED", quote: "agreement reached with Chelsea, medical booked" },
+  },
+  {
+    item: { feedId: "tp-demo-packed", title: "Official: Chelsea announce signing of Ronald Araújo", summary: "", link: "", source: "Demo", hoursAgo: 2, trust: 7, reporter: "David Ornstein" },
+    answer: { player: "Ronald Araújo", fromClub: "Barcelona", toClub: "Chelsea", position: "DEF", role: "centre-back", nationality: "Uruguay", stage: "PACKED", quote: "Official: Chelsea announce signing of Ronald Araújo" },
   },
 ];
 

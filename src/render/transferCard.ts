@@ -22,7 +22,7 @@ import { crestBadgePng } from "./clubCrest.js";
 import { STAGE_THEMES, stageIndex, type DealStage } from "./dealStage.js";
 import { probeDuration, runFfmpeg } from "./ffmpeg.js";
 import { PAUSE_MS, commaPhrases, type Chunk } from "./script.js";
-import { exportSfxOnly, mixAudio, renderSfx, type Loudness, type SfxEvents } from "./sfx.js";
+import { exportSfxOnly, mixAudio, renderMusic, renderSfx, type Loudness, type SfxEvents } from "./sfx.js";
 import {
   ARROW,
   AXIS,
@@ -54,7 +54,7 @@ import {
   type CardContent,
   type Layer,
 } from "./transferCardLayers.js";
-import { EMBLEM_BOX, cardBackLayer, packLayers } from "./transferCardPack.js";
+import { EMBLEM_BOX, cardBackLayer, coverEmblemBox, packCoverLayer, packLayers } from "./transferCardPack.js";
 import { TP, logoImage } from "./transferPacksBrand.js";
 import { speakSegments, type SpokenClip } from "./voice.js";
 
@@ -100,13 +100,19 @@ export const TT = {
 export interface TransferCardInput extends CardContent {
   /** Transparent PNG of the player (src/render/cutout.ts). */
   cutoutPath: string;
-  /** Speak the line (Kokoro af_heart). Silent when false or when no voice engine works. */
+  /** Speak the line (Kokoro af_heart). Off by default: the transferpacks Reels have no voice-over (only the sample script sets it). */
   voice?: boolean;
   ttsVoice?: string;
   /** The one spoken line (said once the card is revealed). */
   voiceover?: string;
   /** Synthesised sound effects (default true). */
   sfx?: boolean;
+  /** Scale of the player cutout (1 = as before; about 1.28 = head and upper chest, a tighter crop that hides most of the kit). */
+  cutoutZoom?: number;
+  /** Synthesised music bed, one mood per stage (default true unless a voice-over is spoken). */
+  music?: boolean;
+  /** Seed of the sound (derive from the post id): the same seed renders the same effects and music. */
+  seed?: number;
 }
 
 // --- script -----------------------------------------------------------------------------------------------------------
@@ -499,7 +505,7 @@ export async function prepareTransferCard(input: TransferCardInput, outDir: stri
 
   const [crestFrom, crestTo] = await Promise.all([input.from.crestPath ? crestBadgePng(input.from.crestPath, LAY.xfer.crest) : undefined, input.to.crestPath ? crestBadgePng(input.to.crestPath, LAY.xfer.crest) : undefined]);
   const [cutout, pill, flag, name, clubFrom, clubTo, stats, stamp] = await Promise.all([
-    cutoutLayer(input.cutoutPath, theme),
+    cutoutLayer(input.cutoutPath, theme, input.cutoutZoom ?? 1),
     positionLayer(input),
     flagLayer(input.countryCode, input.nationality),
     nameLayer(input, theme),
@@ -581,18 +587,24 @@ export async function compositeStill(a: TcAssets, fxFrame = 5, dy = 0, extra: { 
 }
 
 /**
- * The profile-grid cover, 1080x1920: the revealed card front (final state, stats counted, stage badge) large and centred on the branded
- * background. Instagram shows the grid as a 3:4 centre crop (1080x1440, y 240-1680): the card, with the cutout that breaks out above it,
- * sits inside that area (the card is moved down so its centre is on the middle of the frame); only the wordmark lies outside.
+ * The profile-grid cover, 1080x1920: the sealed pack (the owner's artwork) large and centred with the BUYING club's crest on it, a
+ * stage-coloured rim and glow behind it and the branded background. No player, no name: it does not spoil the card. Instagram shows
+ * the grid as a 3:4 centre crop (1080x1440, y 240-1680): the pack and its glow sit inside that area; only the wordmark lies outside.
+ * Falls back to the generated sealed pack when brand/transferpacks/pack.png does not exist.
  */
 export const COVER_SAFE = { top: 240, bottom: 1680 };
-export async function compositeCover(a: TcAssets): Promise<Buffer> {
-  const dy = Math.round(H / 2 - (CARD.y + CARD.h / 2));
+export async function compositeCover(a: TcAssets, toCrestPath?: string): Promise<Buffer> {
+  const theme = STAGE_THEMES[a.stage];
+  const emblem = toCrestPath ? await crestBadgePng(toCrestPath, { w: coverEmblemBox() * 2, h: coverEmblemBox() * 2 }) : undefined;
+  const pack = packCoverLayer(theme.main, emblem);
   const mark = logoImage("wordmark");
   const mw = 440;
   const wordmark = await sharp(mark.buf).resize({ width: mw }).png().toBuffer();
   const mh = Math.round((mw * mark.h) / mark.w);
-  return compositeStill(a, 5, dy, [{ input: wordmark, left: Math.round((W - mw) / 2), top: COVER_SAFE.bottom + Math.round((H - COVER_SAFE.bottom - mh) / 2) }]);
+  const mark1 = { input: wordmark, left: Math.round((W - mw) / 2), top: COVER_SAFE.bottom + Math.round((H - COVER_SAFE.bottom - mh) / 2) };
+  if (!pack) return sharp(await compositePackStill(a)).composite([mark1]).png().toBuffer();
+  const bgBuf = await sharp(a.bg).extract({ left: 40, top: 40, width: W, height: H }).toBuffer();
+  return sharp(bgBuf).composite([{ input: pack, left: 0, top: 0 }, mark1]).png().toBuffer();
 }
 
 /** The sealed pack on the dark stage (frame 0.9 s of the Reel, one specular glint on it). */
@@ -737,9 +749,16 @@ export async function renderTransferCard(input: TransferCardInput, outDir: strin
     const tl = transferTimeline(spoken?.durationSec) ?? transferTimeline()!;
     if (input.sfx === false) return { spoken, tl, voiceMs, ms: Date.now() - t0, mix: null as string | null, sfxOnly: null as string | null, loudness: null as Loudness | null };
     const sfxWav = join(work, "sfx.wav");
-    await renderSfx(sfxEvents(input.stage, tl), sfxWav);
+    const withMusic = input.music ?? !spoken;
+    const ev: SfxEvents = { ...sfxEvents(input.stage, tl), seed: input.seed, music: withMusic };
+    await renderSfx(ev, sfxWav);
+    let musicWav: string | undefined;
+    if (withMusic) {
+      musicWav = join(work, "music.wav");
+      await renderMusic(ev, musicWav);
+    }
     const mix = join(work, "mix.wav");
-    const loudness = await mixAudio({ sfxWav, voice: spoken ? { path: spoken.path, at: TT.voice } : undefined, duration: tl.total, out: mix });
+    const loudness = await mixAudio({ sfxWav, musicWav, voice: spoken ? { path: spoken.path, at: TT.voice } : undefined, duration: tl.total, out: mix });
     const sfxOnly = join(outDir, "sfx-only.wav");
     await exportSfxOnly(sfxWav, sfxOnly, tl.total);
     return { spoken, tl, voiceMs, ms: Date.now() - t0, mix, sfxOnly, loudness };
@@ -757,7 +776,7 @@ export async function renderTransferCard(input: TransferCardInput, outDir: strin
   await runFfmpeg(["-ss", f2(tl.flipAt - 0.25), "-i", path, "-frames:v", "1", stillPath], 30_000);
   const coverPath = join(outDir, "cover.png");
   const coverJpgPath = join(outDir, "cover.jpg");
-  const cover = await compositeCover(assets);
+  const cover = await compositeCover(assets, input.to.crestPath);
   await sharp(cover).toFile(coverPath);
   await sharp(cover).jpeg({ quality: 90 }).toFile(coverJpgPath);
   const durationSec = await probeDuration(path);

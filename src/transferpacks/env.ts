@@ -15,4 +15,8 @@ set("THREADS_USER_ID", "");
 set("THREADS_ACCESS_TOKEN", "");
 set("THREADS_TOKEN_KEY", "");
 
+// Facebook Page: nothing from a news-page FB setup may leak into the @transferpacks Page publisher (src/transferpacks/facebook.ts reads
+// TP_FB_PAGE_ID / TP_FB_PAGE_TOKEN only). Blank any non-TP Facebook variable so no shared code can pick it up.
+for (const name of ["FB_PAGE_ID", "FB_PAGE_TOKEN", "FB_PAGE_ACCESS_TOKEN", "FACEBOOK_PAGE_ID", "FACEBOOK_PAGE_TOKEN", "FACEBOOK_ACCESS_TOKEN"]) set(name, "");
+
 export {};

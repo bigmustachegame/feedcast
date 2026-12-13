@@ -164,7 +164,7 @@ export function goodFraming(c: Pick<Candidate, "title" | "width" | "height">): b
 
 type Fetch = typeof fetch;
 
-async function query(params: Record<string, string>, f: Fetch): Promise<Page[]> {
+export async function query(params: Record<string, string>, f: Fetch): Promise<Page[]> {
   const qs = new URLSearchParams({
     action: "query",
     format: "json",

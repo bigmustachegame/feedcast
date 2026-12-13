@@ -67,6 +67,7 @@ export interface PostRecord {
   permalink: string;
   photo: { author: string; license: string; pageUrl: string };
   threads?: { at: string; id?: string; permalink?: string; error?: string };
+  fb?: { at: string; id?: string; permalink?: string; error?: string };
 }
 
 export interface InflightPost {
