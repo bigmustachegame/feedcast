@@ -4,7 +4,7 @@ import sharp from "sharp";
 import { existsSync, mkdtempSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { fetchCrest, infoboxImageFile, looksLikeWordmark, pickLogoClaim } from "../src/render/clubCrest.js";
+import { fetchCrest, infoboxImageFile, looksLikeWordmark, pickClubHit, pickLogoClaim } from "../src/render/clubCrest.js";
 
 test("crest: the enwiki infobox image is read in its usual spellings", () => {
   assert.equal(infoboxImageFile("{{Infobox football club\n| clubname = Liverpool\n| image = Liverpool FC.svg\n| upright = 0.8\n}}"), "Liverpool FC.svg");
@@ -74,4 +74,20 @@ test("crest: with no infobox image, a P154 wordmark is passed over and the card 
   const dir = mkdtempSync(join(tmpdir(), "crest-"));
   const { result } = await withFakeWiki({ "Liverpool FC logo.svg": { w: 600, h: 180 } }, null, "Liverpool FC logo.svg", () => fetchCrest("Liverpool", dir, quietLog));
   assert.equal(result, null);
+});
+
+test("crest: of clubs that share a name, the best-known one is picked", () => {
+  const search = [
+    { id: "Q8682", label: "Real Madrid Club de Fútbol", description: "association football club in Madrid, Spain" },
+    { id: "Q54922", label: "Real Madrid Baloncesto", description: "professional basketball team in Madrid, Spain" },
+    { id: "Q2469894", label: "Real Madrid", description: "Argentine football club" },
+    { id: "Q6362982", label: "Real Madrid CF", description: "multi-sport club" },
+    { id: "Q12217", label: "Real Madrid Castilla", description: "association football reserve team of Real Madrid CF" },
+    { id: "Q1246437", label: "Real Madrid C", description: "association football team in Spain" },
+  ];
+  assert.equal(pickClubHit(search, "Real Madrid", { Q8682: 180, Q2469894: 12, Q1246437: 9 })?.id, "Q8682");
+  // no sitelink counts: search order
+  assert.equal(pickClubHit(search, "Real Madrid")?.id, "Q8682");
+  assert.equal(pickClubHit([{ id: "Q1", label: "Galatasaray S.K.", description: "multi-sport club in Istanbul" }, { id: "Q2", label: "Galatasaray S.K. (football)", description: "football club in Istanbul, Turkey" }], "Galatasaray")?.id, "Q2");
+  assert.equal(pickClubHit([{ id: "Q1", label: "Galatasaray S.K.", description: "sports club in Istanbul" }], "Galatasaray")?.id, "Q1");
 });

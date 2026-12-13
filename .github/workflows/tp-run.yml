@@ -50,6 +50,8 @@ jobs:
       TP_MAX_PER_DAY: ${{ vars.TP_MAX_PER_DAY }}
       # Look of the player cutout: duotone | mono | natural | game | none. Empty = game, the one look every card shares.
       TP_CUTOUT_STYLE: ${{ vars.TP_CUTOUT_STYLE }}
+      # National-team kit photos are skipped (the player must be shown in a club kit) unless this is "true".
+      TP_ALLOW_NATIONAL_TEAM_PHOTO: ${{ vars.TP_ALLOW_NATIONAL_TEAM_PHOTO }}
       DRY_INPUT: ${{ inputs.dry_run }}
       MAX_INPUT: ${{ inputs.max }}
     steps:

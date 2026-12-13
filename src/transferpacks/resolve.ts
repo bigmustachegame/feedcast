@@ -160,7 +160,7 @@ export async function headRatio(cutoutPath: string): Promise<number> {
 }
 
 /**
- * Photos in the order to try them (club kit first, national team last). The first one whose cutout is a head-and-shoulders or half-length
+ * Photos in the order to try them (club kit first; national-team kit only when TP_ALLOW_NATIONAL_TEAM_PHOTO allows it, and then last). The first one whose cutout is a head-and-shoulders or half-length
  * figure wins: a full-body action shot would leave the face a speck on the card, so it is passed over.
  */
 export interface PickedPhoto {
@@ -175,12 +175,20 @@ export interface PickedPhoto {
  * A photo too tight to reach the name band once the face sits in the card's face slot (the chest would stop short of the band) is kept
  * only as a reserve: the next candidate that does reach it wins. Throws SkipDefinitive when no usable free-licence photo exists.
  */
+/** National-team photos are off unless TP_ALLOW_NATIONAL_TEAM_PHOTO is "true" or "1". */
+export const allowNationalTeamPhoto = (env: NodeJS.ProcessEnv = process.env) => /^(true|1)$/i.test(env.TP_ALLOW_NATIONAL_TEAM_PHOTO ?? "");
+
 export async function pickPhotoAndCutout(names: string[], club: string, nationality: string | undefined, workDir: string, subject: string, log: Logger): Promise<PickedPhoto> {
   let tried = 0;
   let fallback: (PickedPhoto & { ratio: number }) | null = null;
   let tight: PickedPhoto | null = null;
   for (const n of names) {
     for (const t of await findTieredPhotos(n, club, nationality)) {
+      // the card shows a club move: a national-team kit is never used unless TP_ALLOW_NATIONAL_TEAM_PHOTO=true (then only as the last resort)
+      if (t.tier === "national-team" && !allowNationalTeamPhoto()) {
+        log.info(`photo: passed over, national-team kit: ${t.cand.title}`);
+        continue;
+      }
       if (tried++ >= 10) break;
       log.info(`photo: try tier ${t.tierNo} ${t.tier} (${t.why}): ${t.cand.title} [${t.cand.year ?? "?"}]`);
       const photo = await downloadPhoto(t.cand, resolve(workDir, `photo-${tried}.jpg`), subject);

@@ -46,15 +46,40 @@ async function api<T = any>(base: string, params: Record<string, string>): Promi
 
 const slug = (club: string) => fold(club).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "club";
 
-/** Wikidata item of the football club called `club`: the first search hit whose description says football/soccer club. */
+type Hit = { id: string; label?: string; description?: string };
+
+/** Club name without the usual suffixes and dots ("Real Madrid CF" and "Real Madrid C.F." -> "real madrid"). */
+const bareName = (s: string) => fold(s).replace(/\b(fc|cf|sk|s k|afc|a s)\b|\./g, " ").replace(/\s+/g, " ").trim();
+
+/**
+ * Picks the club among Wikidata search hits. Several clubs can share a name: "Real Madrid" is also the label of an old Argentine club
+ * (Barracas Central), "Barcelona" of a club in Ecuador, "Arsenal" of one in Argentina. Of the football-club hits whose name holds the
+ * searched name, the best-known one wins: the item with the most Wikipedia sitelinks (ties keep the search order). Without sitelink counts
+ * the first such hit in search order wins. Multi-sport "sports club" items are taken only when no football club matched.
+ */
+export function pickClubHit(search: Hit[], club: string, sitelinks: Record<string, number> = {}): Hit | undefined {
+  const hits = search.filter((x) => /football|soccer/i.test(x.description ?? "") && /club|team/i.test(x.description ?? "") && !/women|u-?\d\d|youth|academy|reserves?|basketball|volleyball|beach|futsal|handball|rugby|hockey|esports|e-sports/i.test(`${x.label} ${x.description}`));
+  const f = bareName(club);
+  const named = hits.filter((x) => bareName(x.label ?? "").includes(f));
+  if (named.length) return named.reduce((best, x) => ((sitelinks[x.id] ?? 0) > (sitelinks[best.id] ?? 0) ? x : best));
+  const sports = search.filter((x) => /sports? club/i.test(x.description ?? "") && bareName(x.label ?? "").includes(f));
+  return hits[0] ?? sports[0];
+}
+
+/** Wikidata item of the football club called `club` (see pickClubHit). */
 async function findClubItem(club: string): Promise<{ id: string; label: string; description: string } | null> {
-  const r = await api<{ search?: { id: string; label?: string; description?: string }[] }>(WD, { action: "wbsearchentities", search: club, language: "en", type: "item", limit: "10" });
-  const hits = (r.search ?? []).filter((x) => /football|soccer/i.test(x.description ?? "") && /club|team/i.test(x.description ?? "") && !/women|u-?\d\d|youth|academy|reserves?|basketball|volleyball|beach|futsal|handball|rugby|hockey|esports|e-sports/i.test(`${x.label} ${x.description}`));
-  const f = fold(club);
-  const exact = hits.find((x) => fold(x.label ?? "") === f || fold(x.label ?? "").replace(/\b(fc|cf|sk|s k|afc|a s)\b|\./g, "").trim() === f);
-  // multi-sport clubs are described as "sports club": accept those only as a last resort
-  const sports = (r.search ?? []).filter((x) => /sports? club/i.test(x.description ?? "") && fold(x.label ?? "").includes(f));
-  const pick = exact ?? hits[0] ?? sports[0];
+  const r = await api<{ search?: Hit[] }>(WD, { action: "wbsearchentities", search: club, language: "en", type: "item", limit: "10" });
+  const search = r.search ?? [];
+  const sitelinks: Record<string, number> = {};
+  if (search.length > 1) {
+    try {
+      const e = await api<{ entities?: Record<string, { sitelinks?: Record<string, unknown> }> }>(WD, { action: "wbgetentities", ids: search.map((x) => x.id).join("|"), props: "sitelinks" });
+      for (const [id, v] of Object.entries(e.entities ?? {})) sitelinks[id] = Object.keys(v.sitelinks ?? {}).length;
+    } catch {
+      /* search order decides */
+    }
+  }
+  const pick = pickClubHit(search, club, sitelinks);
   return pick ? { id: pick.id, label: pick.label ?? club, description: pick.description ?? "" } : null;
 }
 
@@ -106,8 +131,8 @@ export async function looksLikeWordmark(buf: Buffer): Promise<boolean> {
 /** Fetches (or reads from `cacheDir`) the crest PNG of a club. null when nothing usable is found. Never throws on network trouble. */
 export async function fetchCrest(club: string, cacheDir: string, log: Logger): Promise<Crest | null> {
   mkdirSync(cacheDir, { recursive: true });
-  // v2: crests fetched before the infobox-first order may be wordmarks; never reuse them
-  const base = join(cacheDir, `v2-${slug(club)}`);
+  // v3: crests cached before the best-known-club pick may belong to a namesake club (v2 "Real Madrid" was Barracas Central); never reuse them
+  const base = join(cacheDir, `v3-${slug(club)}`);
   const metaPath = `${base}.json`;
   if (existsSync(metaPath) && existsSync(`${base}.png`)) {
     try {

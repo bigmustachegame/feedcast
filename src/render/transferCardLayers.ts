@@ -720,8 +720,9 @@ export function arrowFrames(): Buffer[] {
 export const STATS = { x: CARD.x + LAY.stats.x, y: CARD.y + LAY.stats.y, w: LAY.stats.w, h: LAY.stats.h };
 
 /**
- * Stats row: equal-width columns (the dividers are in the card), numbers 84 px and labels 22 px on shared baselines, numbers counting
- * up with an ease-out. The last frame shows the final numbers.
+ * Stats row: equal-width columns (the dividers are in the card), numbers 84 px and labels 22 px on shared baselines. MATCHES and GOALS
+ * count up with an ease-out; AGE and CM show their real value from the first frame (a paused reel must never show a wrong age or
+ * height). The last frame shows the final numbers.
  */
 export async function statsFrames(stats: CardContent["stats"], frames: number): Promise<Buffer[]> {
   const col = STATS.w / stats.length;
@@ -733,7 +734,7 @@ export async function statsFrames(stats: CardContent["stats"], frames: number): 
     const p = ease3(frames === 1 ? 1 : k / (frames - 1));
     const cells = stats.map((s, i) =>
       h("div", txt({ width: col, flexDirection: "column", alignItems: "center", justifyContent: "flex-end" }), [
-        h("div", txt({ width: boxW[i], justifyContent: "flex-end", fontFamily: "Bebas Neue", fontSize: numSize, lineHeight: 1, letterSpacing: 1, color: "#FFFFFF", height: numSize }), String(Math.round(s.value * p))),
+        h("div", txt({ width: boxW[i], justifyContent: "flex-end", fontFamily: "Bebas Neue", fontSize: numSize, lineHeight: 1, letterSpacing: 1, color: "#FFFFFF", height: numSize }), String(s.label === "AGE" || s.label === "CM" ? s.value : Math.round(s.value * p))),
         h("div", txt({ fontFamily: "Figtree", fontWeight: 700, fontSize: 22, letterSpacing: 5, paddingLeft: 5, color: TP.gold, marginTop: 4, height: 26 }), s.label),
       ]),
     );

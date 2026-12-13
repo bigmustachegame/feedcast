@@ -2,7 +2,7 @@
 # Nothing is published or committed: no Instagram, Threads or Facebook secrets are passed to the job.
 # The reels, covers, captions and audit json are uploaded as an artifact for review.
 # Runs when this file changes on transfer-card (bump "rev" below to run it again).
-# rev: 1
+# rev: 2
 name: tp-preview
 
 on:
@@ -12,7 +12,7 @@ on:
   workflow_dispatch:
     inputs:
       max:
-        description: "Max reels (empty = 3)."
+        description: "Max reels (empty = 5)."
         required: false
         type: string
 
@@ -34,6 +34,8 @@ jobs:
       PHOTO_LICENSES: ${{ vars.PHOTO_LICENSES }}
       TP_MIN_SCORE: ${{ vars.TP_MIN_SCORE }}
       TP_CUTOUT_STYLE: ${{ vars.TP_CUTOUT_STYLE }}
+      # National-team kit photos are skipped (the player must be shown in a club kit) unless this is "true".
+      TP_ALLOW_NATIONAL_TEAM_PHOTO: ${{ vars.TP_ALLOW_NATIONAL_TEAM_PHOTO }}
       MAX_INPUT: ${{ inputs.max }}
     steps:
       - uses: actions/checkout@v4
@@ -64,7 +66,7 @@ jobs:
 
       - name: Dry run
         run: |
-          npx tsx scripts/transferpacks-run.ts --dry-run --reset-dry --max "${MAX_INPUT:-3}"
+          npx tsx scripts/transferpacks-run.ts --dry-run --reset-dry --max "${MAX_INPUT:-5}"
 
       - name: Upload preview reels
         if: ${{ always() }}
