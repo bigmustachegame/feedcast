@@ -2,7 +2,7 @@
 # Nothing is published or committed: no Instagram, Threads or Facebook secrets are passed to the job.
 # The reels, covers, captions and audit json are uploaded as an artifact for review.
 # Runs when this file changes on transfer-card (bump "rev" below to run it again).
-# rev: 2
+# rev: 3
 name: tp-preview
 
 on:
