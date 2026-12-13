@@ -22,6 +22,8 @@ export interface SfxEvents {
   meterSteps: number[];
   glints: number[];
   tickCount: number;
+  /** Seconds of smooth fade-out at the end of the track (default 0.05: the old short tail). */
+  fadeOut?: number;
 }
 
 /** Synthesises the effects for the given moments into a 48 kHz stereo WAV. */

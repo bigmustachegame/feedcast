@@ -1,0 +1,111 @@
+# @transferpacks run: transfer-rumour "pack opening" Reels. Feeds (reporter queries + publishers) -> one Gemini call -> evidence rules ->
+# Wikipedia / Commons -> reel + grid cover (ffmpeg, rembg cutout, Kokoro voice, synthesised sound) -> Instagram Reel + Threads video -> state/transferpacks.json.
+# Manual dispatch only (a pacer can dispatch it later, like run.yml). Max 1 post per run, 6 per UTC day.
+# Without the TP_IG_* secrets the run is a DRY RUN: the reel, cover and caption are uploaded as an artifact, nothing is published or committed.
+name: tp-run
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Dry run: render and upload the reel as an artifact, publish and commit nothing."
+        required: false
+        type: boolean
+        default: false
+      max:
+        description: "Max posts this run (empty = 1)."
+        required: false
+        type: string
+
+# Never two runs at once: they share state/ and the media repo.
+concurrency:
+  group: tp-run
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      # @transferpacks accounts (separate from the @swapsfootball secrets).
+      TP_IG_USER_ID: ${{ secrets.TP_IG_USER_ID }}
+      TP_IG_ACCESS_TOKEN: ${{ secrets.TP_IG_ACCESS_TOKEN }}
+      TP_THREADS_USER_ID: ${{ secrets.TP_THREADS_USER_ID }}
+      TP_THREADS_ACCESS_TOKEN: ${{ secrets.TP_THREADS_ACCESS_TOKEN }}
+      # Shared with the news pipeline: the public media repo (CDN) and the Gemini key (free quota: one call per run).
+      MEDIA_REPO: ${{ vars.MEDIA_REPO }}
+      MEDIA_REPO_DEPLOY_KEY: ${{ secrets.MEDIA_REPO_DEPLOY_KEY }}
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+      GEMINI_FALLBACK_MODEL: ${{ vars.GEMINI_FALLBACK_MODEL }}
+      PHOTO_LICENSES: ${{ vars.PHOTO_LICENSES }}
+      TTS_ENGINE: ${{ vars.TTS_ENGINE }}
+      TTS_VOICE: ${{ vars.TTS_VOICE }}
+      PIPER_VOICE: ${{ vars.PIPER_VOICE }}
+      # Optional tuning (repository variables). Empty = built-in default.
+      TP_MIN_SCORE: ${{ vars.TP_MIN_SCORE }}
+      TP_MAX_PER_DAY: ${{ vars.TP_MAX_PER_DAY }}
+      DRY_INPUT: ${{ inputs.dry_run }}
+      MAX_INPUT: ${{ inputs.max }}
+    steps:
+      # Keep the default credentials: the run pushes state/ back to main. Full history so the push can rebase.
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      # Reel stack: rembg (player cutout, onnxruntime, free offline model), numpy + scipy (synthesised sound), Kokoro (voice) with Piper as
+      # the fallback voice. ffmpeg is preinstalled on ubuntu-latest. A voice failure never blocks a post (silent reel); a cutout failure skips the item.
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/pip
+          key: tp-pip-${{ runner.os }}-v1
+      - name: Python packages
+        run: |
+          python3 -m pip install --quiet --user "rembg[cpu]" onnxruntime numpy scipy pillow soundfile kokoro-onnx
+          python3 -m pip install --quiet --user piper-tts || echo "piper-tts not installed (Kokoro only)"
+          echo "PIPER_BIN=$(python3 -m site --user-base)/bin/piper" >> "$GITHUB_ENV"
+
+      # Models are downloaded once and cached: u2net_human_seg (~170 MB), Kokoro (~340 MB), Piper voice, club crests.
+      - name: Cache models
+        uses: actions/cache@v4
+        with:
+          path: |
+            .cache/rembg
+            .cache/kokoro
+            .cache/piper
+            .cache/crests
+          key: tp-models-u2net_human_seg-kokoro-v1.0-${{ vars.PIPER_VOICE || 'en_GB-cori-high' }}-v1
+
+      - name: Run pipeline
+        run: |
+          args=(--commit)
+          if [ "$DRY_INPUT" = "true" ]; then args=(--dry-run); fi
+          if [ -n "$MAX_INPUT" ]; then args+=(--max "$MAX_INPUT"); fi
+          npx tsx scripts/transferpacks-run.ts "${args[@]}"
+
+      # Dry runs (input, or the TP_IG_* secrets are missing) keep the reel, cover, caption and the audit json for review.
+      - name: Upload dry-run reels
+        if: ${{ always() && (inputs.dry_run || env.TP_IG_ACCESS_TOKEN == '' || env.TP_IG_USER_ID == '') }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: transferpacks-dry-run
+          path: |
+            out/transferpacks/*/reel.mp4
+            out/transferpacks/*/cover.png
+            out/transferpacks/*/cover.jpg
+            out/transferpacks/*/caption.txt
+            out/transferpacks/*/threads.txt
+            out/transferpacks/*/post.json
+          if-no-files-found: ignore

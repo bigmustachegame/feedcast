@@ -551,10 +551,12 @@ def compose(ev):
     mix = mix[: N(D)]
     # gentle glue: soft saturation, then normalise to -1 dBFS peak
     mix = np.tanh(mix * 1.15) / np.tanh(1.15)
-    # short fade at both ends so nothing clicks
+    # short fade-in so nothing clicks; the end is a smooth cosine fade-out over ev["fadeOut"] seconds (default 0.05 s, the old hard
+    # tail): the bells and the reverb ring out and then fade, never a cut
     a = N(0.01)
     mix[:a] *= np.linspace(0, 1, a)[:, None]
-    mix[-N(0.05):] *= np.linspace(1, 0, N(0.05))[:, None]
+    fo = N(max(0.05, float(ev.get("fadeOut", 0.05))))
+    mix[-fo:] *= (0.5 + 0.5 * np.cos(np.linspace(0, np.pi, fo)))[:, None]
     mix *= dbg(-3.0) / np.max(np.abs(mix))
     return mix
 

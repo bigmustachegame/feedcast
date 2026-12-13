@@ -54,12 +54,12 @@ import {
   type CardContent,
   type Layer,
 } from "./transferCardLayers.js";
-import { cardBackLayer, packLayers } from "./transferCardPack.js";
-import { TP } from "./transferPacksBrand.js";
+import { EMBLEM_BOX, cardBackLayer, packLayers } from "./transferCardPack.js";
+import { TP, logoImage } from "./transferPacksBrand.js";
 import { speakSegments, type SpokenClip } from "./voice.js";
 
 export const TC_FPS = 30;
-export const TC_MAX_SEC = 14;
+export const TC_MAX_SEC = 15;
 export const TC_MIN_SEC = 9;
 
 /** The choreography, in seconds. */
@@ -87,8 +87,14 @@ export const TT = {
   /** Earliest moment the card flips to its back. */
   minFlip: 7.3,
   flipDur: 0.8,
-  /** Seconds the back is shown after the flip. */
-  backHold: 1.9,
+  /** Ending: after the flip the back keeps swaying for `settleAt`, eases to rest over `settleDur`, then the end frame holds still for `endHold`. */
+  settleAt: 0.6,
+  settleDur: 1.2,
+  endHold: 1.6,
+  /** Seconds the back is shown after the flip (settleAt + settleDur + endHold). */
+  backHold: 3.4,
+  /** Fade-out of the sound at the end. */
+  audioFade: 0.8,
 };
 
 export interface TransferCardInput extends CardContent {
@@ -160,8 +166,9 @@ export function sfxEvents(stage: DealStage, tl: TcTimeline): SfxEvents {
       flipEnd: tl.flipEnd,
     },
     meterSteps: steps.map((i) => +(TT.meter + 0.14 * i).toFixed(2)),
-    glints: [+(TT.stats + statsDur + 0.1).toFixed(2), +(tl.flipEnd + 1.2).toFixed(2)],
+    glints: [+(TT.stats + statsDur + 0.1).toFixed(2), +(tl.flipEnd + 0.95).toFixed(2)],
     tickCount: 18,
+    fadeOut: TT.audioFade,
   };
 }
 
@@ -328,7 +335,7 @@ export function buildTransferArgs(p: TcPlan): string[] {
   f.push(`[${names.bg}:v]format=rgba[bgf]`);
   main.ov("bgf", `-40+0.35*(${sX})+0.5*(0.3+8*${prog(TT.packDrop, tear - TT.packDrop)})*sin(70*t)*(1-${prog(tear, 0.1)})`, `-40+0.35*(${sY})`);
   f.push(`[${names.beams}:v]format=rgba,fade=t=in:st=0.1:d=1.2:alpha=1[bm]`);
-  main.ov("bm", "-160+55*sin(0.5*t)", "0");
+  main.ov("bm", `-160+55*sin(0.5*min(t,${f2(tl.flipEnd + TT.settleAt + TT.settleDur)}))`, "0");
 
   // --- pack phase: drops in (thud), wobbles in 3D with specular glints, shakes harder and harder, tears open at TT.tear
   const dropE = `pow(1-${prog(0, TT.packDrop)},3)`;
@@ -348,7 +355,7 @@ export function buildTransferArgs(p: TcPlan): string[] {
   f.push(`[pg2][pgg]overlay=0:0:format=auto:enable='gte(t,0.55)'[pg3]`);
   const pth = `13*${wob("(in/30)")}*sin(10*((in/30)-${f2(TT.packDrop)}))`;
   const pph = `5*${wob("(in/30)")}*sin(7.5*((in/30)-${f2(TT.packDrop)})+1.2)`;
-  f.push(`[pg3]fade=t=in:st=0:d=0.12:alpha=1,perspective=${perspectiveOpts(PACK.canvasW, PACK.canvasH, pth, pph)}:enable='lt(t,${f2(tear)})'[pgp]`);
+  f.push(`[pg3]perspective=${perspectiveOpts(PACK.canvasW, PACK.canvasH, pth, pph)}:enable='lt(t,${f2(tear)})'[pgp]`);
   main.ov("pgp", `${pk.x}+${dx}`, `${pk.y}+${dy}`, `:enable='lt(t,${f2(tear)})'`);
 
   // at the tear the pieces take over: the body bursts (grows, fades), the top seal flicks up and away, rotating
@@ -421,11 +428,13 @@ export function buildTransferArgs(p: TcPlan): string[] {
   f.push(`[${names.back}:v]format=rgba[bcard]`);
   gb.ov("bcard", String(a.back.x), String(a.back.y));
   shimmer(gb, "shb1", tl.flipEnd + 0.05, 22, CARD.x, CARD.y);
-  shimmer(gb, "shb2", tl.flipEnd + 1.25, 22, CARD.x, CARD.y);
+  shimmer(gb, "shb2", tl.flipEnd + 0.85, 22, CARD.x, CARD.y);
   const pbk = prog(tl.flipMid, 0.4, "(in/30)");
   const bhold = holdTilt("(in/30)");
-  const bth = `-88.5*(1-${easeIO(pbk)})+(${bhold.th})*${easeIO(pbk)}`;
-  const bph = `(${bhold.ph})*${easeIO(pbk)}`;
+  // the sway eases to a standstill (settle), so the end frame is a still hold
+  const rest = `(1-${easeIO(prog(tl.flipEnd + TT.settleAt, TT.settleDur, "(in/30)"))})`;
+  const bth = `-88.5*(1-${easeIO(pbk)})+(${bhold.th})*${easeIO(pbk)}*${rest}`;
+  const bph = `(${bhold.ph})*${easeIO(pbk)}*${rest}`;
   f.push(`[${gb.c.prev}]perspective=${perspectiveOpts(GRP.w, GRP.h, bth, bph)}:enable='gte(t,${f2(tl.flipMid)})'[gback]`);
   main.ov("gback", String(GRP.x), String(GRP.y), `:enable='gte(t,${f2(tl.flipMid)})'`);
 
@@ -499,7 +508,8 @@ export async function prepareTransferCard(input: TransferCardInput, outDir: stri
     statsFrames(input.stats, TT.statsFrames),
     stampLayer(theme),
   ]);
-  const pack = await packLayers();
+  const emblem = input.to.crestPath ? await crestBadgePng(input.to.crestPath, { w: EMBLEM_BOX * 2, h: EMBLEM_BOX * 2 }) : undefined;
+  const pack = await packLayers(undefined, emblem);
   const back = await cardBackLayer();
   const meter = meterLayers();
   const fx = stageFxFrames(theme, 16);
@@ -542,7 +552,7 @@ export async function prepareTransferCard(input: TransferCardInput, outDir: stri
  * The finished card as one PNG (final state, no video needed): all layers composited at their resting positions. Used for the
  * per-stage comparison stills.
  */
-export async function compositeStill(a: TcAssets, fxFrame = 5): Promise<Buffer> {
+export async function compositeStill(a: TcAssets, fxFrame = 5, dy = 0, extra: { input: Buffer; left: number; top: number }[] = []): Promise<Buffer> {
   const read = async (p: string) => sharp(p).ensureAlpha().png().toBuffer();
   const lastStats = a.statsPattern.replace("%03d", String(TT.statsFrames - 1).padStart(3, "0"));
   const arrowFile = a.arrowPattern.replace("%03d", "004");
@@ -564,9 +574,25 @@ export async function compositeStill(a: TcAssets, fxFrame = 5): Promise<Buffer> 
     { path: a.meterBase.path, l: a.meterBase },
     ...litSteps(a.stage).map((i) => ({ path: a.meterLit[i].path, l: a.meterLit[i] })),
   ];
-  const comp = [{ input: beams, left: 0, top: 0 }];
-  for (const it of items) comp.push({ input: await read(it.path), left: Math.round(it.l.x), top: Math.round(it.l.y) });
+  const comp: { input: Buffer; left: number; top: number }[] = [{ input: beams, left: 0, top: 0 }];
+  for (const it of items) comp.push({ input: await read(it.path), left: Math.round(it.l.x), top: Math.round(it.l.y) + dy });
+  comp.push(...extra);
   return sharp(bgBuf).composite(comp).png().toBuffer();
+}
+
+/**
+ * The profile-grid cover, 1080x1920: the revealed card front (final state, stats counted, stage badge) large and centred on the branded
+ * background. Instagram shows the grid as a 3:4 centre crop (1080x1440, y 240-1680): the card, with the cutout that breaks out above it,
+ * sits inside that area (the card is moved down so its centre is on the middle of the frame); only the wordmark lies outside.
+ */
+export const COVER_SAFE = { top: 240, bottom: 1680 };
+export async function compositeCover(a: TcAssets): Promise<Buffer> {
+  const dy = Math.round(H / 2 - (CARD.y + CARD.h / 2));
+  const mark = logoImage("wordmark");
+  const mw = 440;
+  const wordmark = await sharp(mark.buf).resize({ width: mw }).png().toBuffer();
+  const mh = Math.round((mw * mark.h) / mark.w);
+  return compositeStill(a, 5, dy, [{ input: wordmark, left: Math.round((W - mw) / 2), top: COVER_SAFE.bottom + Math.round((H - COVER_SAFE.bottom - mh) / 2) }]);
 }
 
 /** The sealed pack on the dark stage (frame 0.9 s of the Reel, one specular glint on it). */
@@ -670,6 +696,9 @@ export interface TransferCardResult {
   path: string;
   /** 1080x1920 frame of the finished card (stats counted, headline showing), just before the flip. */
   stillPath: string;
+  /** The profile-grid cover (compositeCover) as PNG and as JPEG (for the Instagram cover_url). */
+  coverPath: string;
+  coverJpgPath: string;
   durationSec: number;
   bytes: number;
   voiced: boolean;
@@ -726,10 +755,17 @@ export async function renderTransferCard(input: TransferCardInput, outDir: strin
   const bytes = statSync(path).size;
   if (bytes > TC_MAX_BYTES) throw new Error(`transfer card is ${(bytes / 1048576).toFixed(1)} MB, over the ${TC_MAX_BYTES / 1048576} MB limit`);
   await runFfmpeg(["-ss", f2(tl.flipAt - 0.25), "-i", path, "-frames:v", "1", stillPath], 30_000);
+  const coverPath = join(outDir, "cover.png");
+  const coverJpgPath = join(outDir, "cover.jpg");
+  const cover = await compositeCover(assets);
+  await sharp(cover).toFile(coverPath);
+  await sharp(cover).jpeg({ quality: 90 }).toFile(coverJpgPath);
   const durationSec = await probeDuration(path);
   return {
     path,
     stillPath,
+    coverPath,
+    coverJpgPath,
     durationSec,
     bytes,
     voiced: !!audio.spoken,

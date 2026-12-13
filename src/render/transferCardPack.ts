@@ -58,8 +58,8 @@ export interface PackLayers {
  * soft glow and shadow), same canvas, so the two together are the whole pack. `aura` is the glow behind it. Glare frames (`glare`) are
  * a moving specular band clipped to the pack, for the light sweep before the tear.
  */
-export async function packLayers(files: { front: string; top: string } = PACK_FILES): Promise<PackLayers> {
-  const custom = await customPackLayers(files);
+export async function packLayers(files: { front: string; top: string } = PACK_FILES, emblem?: Buffer): Promise<PackLayers> {
+  const custom = await customPackLayers(files, emblem);
   if (custom) return custom;
   const { canvasW: cw, canvasH: ch } = PACK;
   const { x0, x1, y0, y1, crimp } = PK;
@@ -158,6 +158,9 @@ export const PACK_FILES = { front: resolve(LOGO_DIR, "pack.png"), top: resolve(L
 /** Share of the pack height above the tear line: that strip tears off (pack-top.png, when present, replaces it). */
 export const PACK_TEAR_FRACTION = 0.155;
 const CUSTOM_BOX = { w: 640, h: 930 };
+/** Club crest on the pack: square box (pack canvas px) and the vertical centre as a share of the pack height (the free field under the wordmark). */
+export const EMBLEM_BOX = 176;
+export const EMBLEM_CY = 0.822;
 
 const pngSize = (buf: Buffer) => ({ w: buf.readUInt32BE(16), h: buf.readUInt32BE(20) });
 const asUri = (buf: Buffer) => `data:image/png;base64,${buf.toString("base64")}`;
@@ -167,7 +170,7 @@ const asUri = (buf: Buffer) => `data:image/png;base64,${buf.toString("base64")}`
  * same way (drop, 3D wobble, specular glint, tear). It is cut horizontally at PACK_TEAR_FRACTION from the top along the jagged tear
  * line; if pack-top.png exists it is the torn-off strip (drawn at the top of the pack, as wide as the pack). null when no pack.png.
  */
-async function customPackLayers(files: { front: string; top: string }): Promise<PackLayers | null> {
+async function customPackLayers(files: { front: string; top: string }, emblem?: Buffer): Promise<PackLayers | null> {
   if (!existsSync(files.front)) return null;
   const { canvasW: cw, canvasH: ch } = PACK;
   const front = readFileSync(files.front);
@@ -182,6 +185,16 @@ async function customPackLayers(files: { front: string; top: string }): Promise<
   const stripClip = `M-10,-10 L${cw + 10},-10 L${tear.slice().reverse().join(" L")} Z`;
   const bodyClip = `M-10,${ch + 10} L${cw + 10},${ch + 10} L${tear.slice().reverse().join(" L")} Z`;
   const img = `<image x="${px}" y="${py}" width="${pw}" height="${ph}" href="${asUri(front)}"/>`;
+  // The club crest (the buying club) on the free field under the wordmark, like the emblem of a real game pack: it is printed on the foil
+  // with a soft contact shadow and a faint light edge on the upper left (embossed), never a flat sticker. `emblem` is crestBadgePng at 2x.
+  let emblemG = "";
+  if (emblem) {
+    const e = EMBLEM_BOX;
+    const ex = px + pw / 2 - e / 2;
+    const ey = py + ph * EMBLEM_CY - e / 2;
+    const uri = asUri(emblem);
+    emblemG = `<g filter="url(#embShadow)"><image x="${ex - 1.2}" y="${ey - 1.2}" width="${e}" height="${e}" href="${uri}" filter="url(#embLight)"/><image x="${ex}" y="${ey}" width="${e}" height="${e}" href="${uri}"/></g>`;
+  }
   let topImg = "";
   if (existsSync(files.top)) {
     const top = readFileSync(files.top);
@@ -190,13 +203,15 @@ async function customPackLayers(files: { front: string; top: string }): Promise<
   }
   const defs = `<defs>
     <clipPath id="strip"><path d="${stripClip}"/></clipPath><clipPath id="body"><path d="${bodyClip}"/></clipPath>
+    <filter id="embShadow" x="-25%" y="-25%" width="150%" height="150%"><feDropShadow dx="0" dy="3.5" stdDeviation="3.6" flood-color="#000" flood-opacity="0.8"/></filter>
+    <filter id="embLight" x="-10%" y="-10%" width="120%" height="120%"><feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 0.93  0 0 0 0 0.72  0 0 0 0.5 0"/></filter>
     <filter id="glow" x="-30%" y="-20%" width="160%" height="140%"><feGaussianBlur in="SourceAlpha" stdDeviation="26" result="b"/><feFlood flood-color="${TP.gold}" flood-opacity="0.7"/><feComposite in2="b" operator="in"/></filter>
     <filter id="shadow" x="-30%" y="-20%" width="160%" height="140%"><feGaussianBlur in="SourceAlpha" stdDeviation="22" result="b"/><feFlood flood-color="#000" flood-opacity="0.7"/><feComposite in2="b" operator="in"/></filter>
   </defs>`;
   const wrap = (clip: string, inner: string) => `<svg xmlns="http://www.w3.org/2000/svg" width="${cw}" height="${ch}" viewBox="0 0 ${cw} ${ch}">${defs}<g clip-path="url(#${clip})">${inner}</g></svg>`;
   const pos = { x: PACK.cx - cw / 2, y: PACK.cy - ch / 2, w: cw, h: ch };
   // the strip: the top of pack.png, or pack-top.png; the body carries the glow and the shadow of the whole pack
-  const bodyInner = `<g filter="url(#glow)">${img}</g><g filter="url(#shadow)" transform="translate(0,30)">${img}</g>${img}`;
+  const bodyInner = `<g filter="url(#glow)">${img}</g><g filter="url(#shadow)" transform="translate(0,30)">${img}</g>${img}${emblemG}`;
   const aura = svgPng(`<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1200"><defs><radialGradient id="a" cx="500" cy="600" r="520" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="${TP.goldLight}" stop-opacity="0.5"/><stop offset="0.5" stop-color="${TP.gold}" stop-opacity="0.16"/><stop offset="1" stop-color="${TP.gold}" stop-opacity="0"/></radialGradient></defs><rect width="1000" height="1200" fill="url(#a)"/></svg>`);
   // glare: a diagonal band masked by the pack's own alpha
   const packPlaced = svgPng(`<svg xmlns="http://www.w3.org/2000/svg" width="${cw}" height="${ch}" viewBox="0 0 ${cw} ${ch}">${img}</svg>`);

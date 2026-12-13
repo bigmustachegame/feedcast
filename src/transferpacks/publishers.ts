@@ -1,0 +1,84 @@
+// Publishers of @transferpacks. Instagram (Reel) and Threads (video) are implemented on top of the shared publishers in src/publish/ (the
+// credentials come from TP_IG_* / TP_THREADS_*: env.ts maps the Instagram ones before config.ts loads). YouTube Shorts, TikTok and X are
+// declared here as stubs with the same interface so the pipeline can list them; they have no implementation and are never run.
+
+import { IG } from "../config.js";
+import type { Logger } from "../publish/http.js";
+import { publishReel } from "../publish/instagram.js";
+import { crossPostToThreads } from "../publish/threads.js";
+
+export interface PublishPayload {
+  postId: string;
+  caption: string;
+  threadsText: string;
+}
+
+/** Public URLs of the media after the CDN upload. */
+export interface MediaUrls {
+  video: string;
+  /** 1080x1920 grid cover (JPEG). */
+  cover: string;
+}
+
+export interface PublishContext {
+  dryRun: boolean;
+  log: Logger;
+  /** Called right before the post can become live (Instagram: before media_publish), so the caller can persist a marker. */
+  beforePublish?: () => void;
+}
+
+export interface PublishOutcome {
+  mediaId?: string;
+  permalink?: string;
+  error?: string;
+}
+
+export interface SocialPublisher {
+  readonly id: "instagram" | "threads" | "youtube" | "tiktok" | "x";
+  /** False for the stubs. */
+  readonly implemented: boolean;
+  /** Credentials present (dry runs treat every implemented publisher as configured). */
+  configured(): boolean;
+  publish(post: PublishPayload, urls: MediaUrls, ctx: PublishContext): Promise<PublishOutcome>;
+}
+
+export const instagramPublisher: SocialPublisher = {
+  id: "instagram",
+  implemented: true,
+  configured: () => !!IG.userId && !!IG.token,
+  async publish(post, urls, ctx) {
+    const r = await publishReel({ dryRun: ctx.dryRun, log: ctx.log }, { caption: post.caption, videoUrl: urls.video, coverUrl: urls.cover, beforePublish: ctx.beforePublish ?? (() => {}) });
+    return { mediaId: r.mediaId, permalink: r.permalink };
+  },
+};
+
+export const threadsPublisher: SocialPublisher = {
+  id: "threads",
+  implemented: true,
+  configured: () => !!process.env.TP_THREADS_USER_ID && !!process.env.TP_THREADS_ACCESS_TOKEN,
+  async publish(post, urls, ctx) {
+    const creds = this.configured() ? { userId: process.env.TP_THREADS_USER_ID!, token: process.env.TP_THREADS_ACCESS_TOKEN! } : null;
+    const r = await crossPostToThreads({ dryRun: ctx.dryRun, log: ctx.log, creds }, { text: post.threadsText, imageUrl: urls.cover, videoUrl: urls.video });
+    if (!r) return {};
+    return { mediaId: r.id, permalink: r.permalink, error: r.error };
+  },
+};
+
+class Stub implements SocialPublisher {
+  readonly implemented = false;
+  constructor(readonly id: "youtube" | "tiktok" | "x") {}
+  configured() {
+    return false;
+  }
+  async publish(): Promise<PublishOutcome> {
+    throw new Error(`${this.id} publishing is not implemented`);
+  }
+}
+
+/** Not implemented yet: YouTube Shorts, TikTok, X. */
+export const youtubePublisher = new Stub("youtube");
+export const tiktokPublisher = new Stub("tiktok");
+export const xPublisher = new Stub("x");
+
+/** Every publisher the pipeline knows; only the implemented and configured ones run. Instagram is the primary: its record is the post. */
+export const PUBLISHERS: SocialPublisher[] = [instagramPublisher, threadsPublisher, youtubePublisher, tiktokPublisher, xPublisher];
