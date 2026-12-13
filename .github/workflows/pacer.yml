@@ -1,0 +1,37 @@
+# Pacer: starts news-run every 10 minutes, because GitHub's cron never fired on this repo.
+# One job lives ~5h40m (under the 6 h job limit), dispatching news-run every 10 min, then dispatches a fresh pacer.
+# workflow_dispatch from GITHUB_TOKEN is allowed to start runs (unlike push events). Public repo: minutes are free.
+# Stop it: cancel the running pacer (a cancelled pacer does not hand over) or disable this workflow. Start it: Actions > pacer > Run workflow.
+name: pacer
+
+on:
+  workflow_dispatch:
+  schedule:
+    # Backup kick in case the chain ever breaks (only helps if GitHub's cron works here).
+    - cron: "5 */6 * * *"
+
+concurrency:
+  group: pacer
+  cancel-in-progress: false
+
+permissions:
+  actions: write
+  contents: read
+
+jobs:
+  pace:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Dispatch news-run every 10 minutes
+        run: |
+          end=$(( $(date +%s) + 340*60 ))
+          while [ "$(date +%s)" -lt "$end" ]; do
+            gh workflow run run.yml --ref main || echo "dispatch failed, retrying next tick"
+            sleep 600
+          done
+      - name: Hand over to a fresh pacer
+        run: gh workflow run pacer.yml --ref main
