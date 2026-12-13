@@ -38,7 +38,7 @@ jobs:
       # Shared with the news pipeline: the public media repo (CDN) and the Gemini key (free quota: one call per run).
       MEDIA_REPO: ${{ vars.MEDIA_REPO }}
       MEDIA_REPO_DEPLOY_KEY: ${{ secrets.MEDIA_REPO_DEPLOY_KEY }}
-      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      GEMINI_API_KEY: ${{ secrets.TP_GEMINI_API_KEY || secrets.GEMINI_API_KEY }}
       GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
       GEMINI_FALLBACK_MODEL: ${{ vars.GEMINI_FALLBACK_MODEL }}
       PHOTO_LICENSES: ${{ vars.PHOTO_LICENSES }}
