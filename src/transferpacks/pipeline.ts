@@ -7,6 +7,7 @@ import { GITHUB } from "../config.js";
 import { type Logger } from "../publish/http.js";
 import { checkPublishingQuota, listRecentMedia, PublishSkipped } from "../publish/instagram.js";
 import { createMediaHost, verifyPublicUrls, type MediaFile } from "../publish/mediaHost.js";
+import { cardStats } from "../data/playerStats.js";
 import { renderTransferCard } from "../render/transferCard.js";
 import { TRANSFERPACKS } from "../render/transferPacksBrand.js";
 import { sha, utcDate } from "../util/text.js";
@@ -155,12 +156,10 @@ async function buildAndPublish(o: RunOptions, c: Candidate, deal: ResolvedDeal, 
   const facts: DealFacts = { stage: c.stage, from: deal.from, to: deal.to, name: deal.spokenName, role: deal.role, fame: fameWord(deal.views), quote: c.cls.quote };
   const line = voiceLine(facts);
   const f = deal.facts;
-  const stats = [
-    { value: f.career.apps, label: "MATCHES" },
-    { value: f.career.goals, label: "GOALS" },
-    ...(f.age ? [{ value: f.age, label: "AGE" }] : []),
-    ...(f.heightCm ? [{ value: f.heightCm, label: "CM" }] : []),
-  ];
+  // only trustworthy numbers: a stat with no plausible value is left out, never guessed (see cardStats / reconcileAgeHeight)
+  const stats = cardStats(f);
+  if (f.checks.length) log.info(`facts: ${f.checks.join("; ")}`);
+  if (stats.length < 4) log.warn(`facts: ${4 - stats.length} stat(s) left off the card (no trustworthy value)`);
   const render = await renderTransferCard(
     {
       name: deal.fullName,
@@ -178,12 +177,14 @@ async function buildAndPublish(o: RunOptions, c: Candidate, deal: ResolvedDeal, 
       seed: seedOf(postId),
       cutoutPath: deal.cutoutPath,
       cutoutZoom: deal.cutoutStyle.zoom,
+      cutoutFace: deal.cutoutFace,
       brand: TRANSFERPACKS,
     },
     dir,
     log,
   );
-  const capIn: CaptionInput = { facts, fullName: deal.fullName, age: f.age, nationality: f.nationality, apps: f.career.apps, goals: f.career.goals, photo: { author: deal.photo.author, license: deal.photo.license } };
+  const shown = (label: string) => stats.find((x) => x.label === label)?.value;
+  const capIn: CaptionInput = { facts, fullName: deal.fullName, age: shown("AGE"), nationality: f.nationality, apps: shown("MATCHES"), goals: shown("GOALS"), photo: { author: deal.photo.author, license: deal.photo.license } };
   const caption = buildCaption(capIn);
   const threadsText = buildThreadsText(capIn);
   const reelPath = resolve(dir, "reel.mp4");
@@ -193,7 +194,7 @@ async function buildAndPublish(o: RunOptions, c: Candidate, deal: ResolvedDeal, 
   writeFileSync(resolve(dir, "threads.txt"), threadsText + "\n");
   const record = { postId, key: c.key, player: deal.fullName, from: deal.from, to: deal.to, stage: c.stage, evidence: c.cls.quote, voiceLine: line, caption, threadsText, dir };
   // Internal facts (reporter, item, evidence) stay in this JSON in the artifact / state, never in the caption.
-  writeFileSync(resolve(dir, "post.json"), JSON.stringify({ ...record, reporter: c.item.reporter ?? null, stageNote: c.stageNote ?? null, claimedStage: c.cls.stage, item: { title: c.item.title, feedId: c.item.feedId, publishedAt: c.item.publishedAt }, photo: deal.photo, photoTier: deal.photoTier, cutoutStyle: deal.cutoutStyle, views: deal.views, voiced: render.voiced, durationSec: render.durationSec }, null, 2));
+  writeFileSync(resolve(dir, "post.json"), JSON.stringify({ ...record, reporter: c.item.reporter ?? null, stageNote: c.stageNote ?? null, claimedStage: c.cls.stage, item: { title: c.item.title, feedId: c.item.feedId, publishedAt: c.item.publishedAt }, photo: deal.photo, photoTier: deal.photoTier, cutoutFace: deal.cutoutFace ?? null, cutoutStyle: deal.cutoutStyle, facts: { apps: f.career.apps, goals: f.career.goals, age: f.age, birthDate: f.birthDate, heightCm: f.heightCm, checks: f.checks, source: f.source, rows: f.career.rows }, crests: { from: deal.crests.from?.source ?? null, to: deal.crests.to?.source ?? null }, views: deal.views, voiced: render.voiced, durationSec: render.durationSec }, null, 2));
   log.info(`reel: ${render.durationSec.toFixed(1)} s, ${(render.bytes / 1048576).toFixed(1)} MB, no voice-over, music bed`);
 
   const pending: Omit<PostRecord, "mediaId" | "permalink" | "postedAt"> = {

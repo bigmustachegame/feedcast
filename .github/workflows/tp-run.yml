@@ -48,7 +48,7 @@ jobs:
       # Optional tuning (repository variables). Empty = built-in default.
       TP_MIN_SCORE: ${{ vars.TP_MIN_SCORE }}
       TP_MAX_PER_DAY: ${{ vars.TP_MAX_PER_DAY }}
-      # Look of the player cutout: duotone | mono | natural | game. Empty = the original look (until the owner picks).
+      # Look of the player cutout: duotone | mono | natural | game | none. Empty = game, the one look every card shares.
       TP_CUTOUT_STYLE: ${{ vars.TP_CUTOUT_STYLE }}
       DRY_INPUT: ${{ inputs.dry_run }}
       MAX_INPUT: ${{ inputs.max }}

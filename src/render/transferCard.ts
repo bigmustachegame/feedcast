@@ -52,10 +52,11 @@ import {
   statsFrames,
   writeFile,
   type CardContent,
+  type CutoutFace,
   type Layer,
 } from "./transferCardLayers.js";
 import { EMBLEM_BOX, cardBackLayer, coverEmblemBox, packCoverLayer, packLayers } from "./transferCardPack.js";
-import { TP, logoImage } from "./transferPacksBrand.js";
+import { TP } from "./transferPacksBrand.js";
 import { speakSegments, type SpokenClip } from "./voice.js";
 
 export const TC_FPS = 30;
@@ -109,6 +110,8 @@ export interface TransferCardInput extends CardContent {
   sfx?: boolean;
   /** Scale of the player cutout (1 = as before; about 1.28 = head and upper chest, a tighter crop that hides most of the kit). */
   cutoutZoom?: number;
+  /** Face found in the cutout (eye midpoint, face height): the face then sits at the same size and place on every card (FACE_SLOT). */
+  cutoutFace?: CutoutFace;
   /** Synthesised music bed, one mood per stage (default true unless a voice-over is spoken). */
   music?: boolean;
   /** Seed of the sound (derive from the post id): the same seed renders the same effects and music. */
@@ -505,7 +508,7 @@ export async function prepareTransferCard(input: TransferCardInput, outDir: stri
 
   const [crestFrom, crestTo] = await Promise.all([input.from.crestPath ? crestBadgePng(input.from.crestPath, LAY.xfer.crest) : undefined, input.to.crestPath ? crestBadgePng(input.to.crestPath, LAY.xfer.crest) : undefined]);
   const [cutout, pill, flag, name, clubFrom, clubTo, stats, stamp] = await Promise.all([
-    cutoutLayer(input.cutoutPath, theme, input.cutoutZoom ?? 1),
+    cutoutLayer(input.cutoutPath, theme, input.cutoutZoom ?? 1, input.cutoutFace),
     positionLayer(input),
     flagLayer(input.countryCode, input.nationality),
     nameLayer(input, theme),
@@ -536,7 +539,7 @@ export async function prepareTransferCard(input: TransferCardInput, outDir: stri
     rays: save("rays.png", raysPng(TP.goldLight)),
     shimmerPattern: saveSeq("shimmer", shimmerFrames(theme, 22, 0.5)),
     shimmerFrames: 22,
-    backShimmerPattern: saveSeq("shimmer-back", shimmerFrames(STAGE_THEMES.packed, 22, 0.55)),
+    backShimmerPattern: saveSeq("shimmer-back", shimmerFrames(STAGE_THEMES.sealed, 22, 0.55)),
     fxPattern: saveSeq("fx", fx),
     fxFrames: fx.length,
     cutout: lay("cutout.png", cutout),
@@ -589,7 +592,7 @@ export async function compositeStill(a: TcAssets, fxFrame = 5, dy = 0, extra: { 
 /**
  * The profile-grid cover, 1080x1920: the sealed pack (the owner's artwork) large and centred with the BUYING club's crest on it, a
  * stage-coloured rim and glow behind it and the branded background. No player, no name: it does not spoil the card. Instagram shows
- * the grid as a 3:4 centre crop (1080x1440, y 240-1680): the pack and its glow sit inside that area; only the wordmark lies outside.
+ * the grid as a 3:4 centre crop (1080x1440, y 240-1680): the pack and its glow sit inside that area.
  * Falls back to the generated sealed pack when brand/transferpacks/pack.png does not exist.
  */
 export const COVER_SAFE = { top: 240, bottom: 1680 };
@@ -597,14 +600,10 @@ export async function compositeCover(a: TcAssets, toCrestPath?: string): Promise
   const theme = STAGE_THEMES[a.stage];
   const emblem = toCrestPath ? await crestBadgePng(toCrestPath, { w: coverEmblemBox() * 2, h: coverEmblemBox() * 2 }) : undefined;
   const pack = packCoverLayer(theme.main, emblem);
-  const mark = logoImage("wordmark");
-  const mw = 440;
-  const wordmark = await sharp(mark.buf).resize({ width: mw }).png().toBuffer();
-  const mh = Math.round((mw * mark.h) / mark.w);
-  const mark1 = { input: wordmark, left: Math.round((W - mw) / 2), top: COVER_SAFE.bottom + Math.round((H - COVER_SAFE.bottom - mh) / 2) };
-  if (!pack) return sharp(await compositePackStill(a)).composite([mark1]).png().toBuffer();
+  // no wordmark under the pack: the logo is on the pack itself, under the crest
+  if (!pack) return compositePackStill(a);
   const bgBuf = await sharp(a.bg).extract({ left: 40, top: 40, width: W, height: H }).toBuffer();
-  return sharp(bgBuf).composite([{ input: pack, left: 0, top: 0 }, mark1]).png().toBuffer();
+  return sharp(bgBuf).composite([{ input: pack, left: 0, top: 0 }]).png().toBuffer();
 }
 
 /** The sealed pack on the dark stage (frame 0.9 s of the Reel, one specular glint on it). */

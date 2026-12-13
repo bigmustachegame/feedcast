@@ -58,7 +58,7 @@ export interface PackLayers {
  * soft glow and shadow), same canvas, so the two together are the whole pack. `aura` is the glow behind it. Glare frames (`glare`) are
  * a moving specular band clipped to the pack, for the light sweep before the tear.
  */
-export async function packLayers(files: { front: string; top: string } = PACK_FILES, emblem?: Buffer): Promise<PackLayers> {
+export async function packLayers(files: PackFiles = PACK_FILES, emblem?: Buffer): Promise<PackLayers> {
   const custom = await customPackLayers(files, emblem);
   if (custom) return custom;
   const { canvasW: cw, canvasH: ch } = PACK;
@@ -153,24 +153,78 @@ function packGlareFrames(shape: string, frames: number): Buffer[] {
 
 // --- pluggable pack artwork -------------------------------------------------------------------------------------------
 
-/** Where the pack artwork may be dropped in (transparent PNGs). Both optional; without pack.png the generated pack above is used. */
-export const PACK_FILES = { front: resolve(LOGO_DIR, "pack.png"), top: resolve(LOGO_DIR, "pack-top.png") };
+/**
+ * Where the pack artwork may be dropped in (transparent PNGs). All optional; without pack.png the generated pack above is used.
+ * `blank` is pack.png with the printed logo taken off (scripts/make-transferpacks-pack-blank.py): with a club crest the pack is drawn from
+ * it, the crest big in the middle and the full logo small under it. Without a crest (none found) pack.png is used as it is.
+ */
+export const PACK_FILES = { front: resolve(LOGO_DIR, "pack.png"), top: resolve(LOGO_DIR, "pack-top.png"), blank: resolve(LOGO_DIR, "pack-blank.png") };
+export type PackFiles = { front: string; top: string; blank?: string };
 /** Share of the pack height above the tear line: that strip tears off (pack-top.png, when present, replaces it). */
 export const PACK_TEAR_FRACTION = 0.155;
 const CUSTOM_BOX = { w: 640, h: 930 };
-/** Club crest on the pack: square box (pack canvas px) and the vertical centre as a share of the pack height (the free field under the wordmark). */
-export const EMBLEM_BOX = 176;
-export const EMBLEM_CY = 0.822;
+
+/**
+ * Layout of the front of the pack when it carries a club crest, as shares of the pack width (w) and height (h): the crest is the hero,
+ * centred and a little above the middle; the TP logo (emblem + TRANSFERPACKS) is small under it with a clear gap. The group sits between
+ * the tear line (0.155 h) and the bottom crimp (about 0.9 h).
+ */
+export const PACK_FRONT = { crestW: 0.5, crestCY: 0.4, gap: 0.06, logoW: 0.3 };
 
 const pngSize = (buf: Buffer) => ({ w: buf.readUInt32BE(16), h: buf.readUInt32BE(20) });
 const asUri = (buf: Buffer) => `data:image/png;base64,${buf.toString("base64")}`;
+
+/** Side of the square crest box (px) on a pack drawn `pw` wide. */
+export const crestBoxFor = (pw: number) => Math.round(pw * PACK_FRONT.crestW);
+
+/** Size of the pack art when fitted into the Reel's pack box. */
+function reelPackSize(files: PackFiles = PACK_FILES): { pw: number; ph: number } {
+  const { w, h } = pngSize(readFileSync(files.front));
+  const sc = Math.min(CUSTOM_BOX.w / w, CUSTOM_BOX.h / h);
+  return { pw: w * sc, ph: h * sc };
+}
+
+/** Crest box of the Reel's pack (px); crestBadgePng is asked for twice this size. */
+export function reelEmblemBox(files: PackFiles = PACK_FILES): number {
+  return existsSync(files.front) ? crestBoxFor(reelPackSize(files).pw) : 176;
+}
+
+/** Back-compat name: the Reel crest box. */
+export const EMBLEM_BOX = existsSync(PACK_FILES.front) ? reelEmblemBox() : 176;
+
+/**
+ * SVG of the pack art at (px, py, pw, ph): with a crest and pack-blank.png, the blank foil, the crest (printed: contact shadow and a faint
+ * light edge, never a flat sticker) and the small logo under it; otherwise pack.png as it is.
+ */
+export function packFrontSvg(files: PackFiles, px: number, py: number, pw: number, ph: number, emblem?: Buffer): string {
+  const blank = files.blank && existsSync(files.blank) ? files.blank : undefined;
+  if (!emblem || !blank) return `<image x="${px}" y="${py}" width="${pw}" height="${ph}" href="${asUri(readFileSync(files.front))}"/>`;
+  const e = crestBoxFor(pw);
+  const cx = px + pw / 2;
+  const ey = py + ph * PACK_FRONT.crestCY - e / 2;
+  const uri = asUri(emblem);
+  const logo = logoImage("full");
+  const lw = pw * PACK_FRONT.logoW;
+  const lh = (lw * logo.h) / logo.w;
+  // the crest box has a few px of margin: measure the gap from the box edge, which is close to the crest's own edge
+  const ly = ey + e + ph * PACK_FRONT.gap;
+  const lift = Math.max(1, e / 140);
+  return `<image x="${px}" y="${py}" width="${pw}" height="${ph}" href="${asUri(readFileSync(blank))}"/>
+    <g filter="url(#embShadow)"><image x="${cx - e / 2 - lift}" y="${ey - lift}" width="${e}" height="${e}" href="${uri}" filter="url(#embLight)"/><image x="${cx - e / 2}" y="${ey}" width="${e}" height="${e}" href="${uri}"/></g>
+    <g filter="url(#logoPrint)"><image x="${cx - lw / 2}" y="${ly}" width="${lw}" height="${lh}" href="${logo.uri}"/></g>`;
+}
+
+/** Filters packFrontSvg refers to. */
+const FRONT_DEFS = (scale: number) => `<filter id="embShadow" x="-25%" y="-25%" width="150%" height="150%"><feDropShadow dx="0" dy="${(4 * scale).toFixed(1)}" stdDeviation="${(4 * scale).toFixed(1)}" flood-color="#000" flood-opacity="0.8"/></filter>
+    <filter id="embLight" x="-10%" y="-10%" width="120%" height="120%"><feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 0.93  0 0 0 0 0.72  0 0 0 0.5 0"/></filter>
+    <filter id="logoPrint" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="${(2.5 * scale).toFixed(1)}" stdDeviation="${(2.5 * scale).toFixed(1)}" flood-color="#000" flood-opacity="0.7"/></filter>`;
 
 /**
  * The pack from brand/transferpacks/pack.png (portrait, transparent): fitted into the same box as the generated pack and animated the
  * same way (drop, 3D wobble, specular glint, tear). It is cut horizontally at PACK_TEAR_FRACTION from the top along the jagged tear
  * line; if pack-top.png exists it is the torn-off strip (drawn at the top of the pack, as wide as the pack). null when no pack.png.
  */
-async function customPackLayers(files: { front: string; top: string }, emblem?: Buffer): Promise<PackLayers | null> {
+async function customPackLayers(files: PackFiles, emblem?: Buffer): Promise<PackLayers | null> {
   if (!existsSync(files.front)) return null;
   const { canvasW: cw, canvasH: ch } = PACK;
   const front = readFileSync(files.front);
@@ -184,17 +238,9 @@ async function customPackLayers(files: { front: string; top: string }, emblem?: 
   const tear = tearLine(tearY);
   const stripClip = `M-10,-10 L${cw + 10},-10 L${tear.slice().reverse().join(" L")} Z`;
   const bodyClip = `M-10,${ch + 10} L${cw + 10},${ch + 10} L${tear.slice().reverse().join(" L")} Z`;
+  // the plain pack (strip, glare mask) and the front with the buying club's crest (body): see packFrontSvg
   const img = `<image x="${px}" y="${py}" width="${pw}" height="${ph}" href="${asUri(front)}"/>`;
-  // The club crest (the buying club) on the free field under the wordmark, like the emblem of a real game pack: it is printed on the foil
-  // with a soft contact shadow and a faint light edge on the upper left (embossed), never a flat sticker. `emblem` is crestBadgePng at 2x.
-  let emblemG = "";
-  if (emblem) {
-    const e = EMBLEM_BOX;
-    const ex = px + pw / 2 - e / 2;
-    const ey = py + ph * EMBLEM_CY - e / 2;
-    const uri = asUri(emblem);
-    emblemG = `<g filter="url(#embShadow)"><image x="${ex - 1.2}" y="${ey - 1.2}" width="${e}" height="${e}" href="${uri}" filter="url(#embLight)"/><image x="${ex}" y="${ey}" width="${e}" height="${e}" href="${uri}"/></g>`;
-  }
+  const frontImg = packFrontSvg(files, px, py, pw, ph, emblem);
   let topImg = "";
   if (existsSync(files.top)) {
     const top = readFileSync(files.top);
@@ -203,15 +249,14 @@ async function customPackLayers(files: { front: string; top: string }, emblem?: 
   }
   const defs = `<defs>
     <clipPath id="strip"><path d="${stripClip}"/></clipPath><clipPath id="body"><path d="${bodyClip}"/></clipPath>
-    <filter id="embShadow" x="-25%" y="-25%" width="150%" height="150%"><feDropShadow dx="0" dy="3.5" stdDeviation="3.6" flood-color="#000" flood-opacity="0.8"/></filter>
-    <filter id="embLight" x="-10%" y="-10%" width="120%" height="120%"><feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 0.93  0 0 0 0 0.72  0 0 0 0.5 0"/></filter>
+    ${FRONT_DEFS(1)}
     <filter id="glow" x="-30%" y="-20%" width="160%" height="140%"><feGaussianBlur in="SourceAlpha" stdDeviation="26" result="b"/><feFlood flood-color="${TP.gold}" flood-opacity="0.7"/><feComposite in2="b" operator="in"/></filter>
     <filter id="shadow" x="-30%" y="-20%" width="160%" height="140%"><feGaussianBlur in="SourceAlpha" stdDeviation="22" result="b"/><feFlood flood-color="#000" flood-opacity="0.7"/><feComposite in2="b" operator="in"/></filter>
   </defs>`;
   const wrap = (clip: string, inner: string) => `<svg xmlns="http://www.w3.org/2000/svg" width="${cw}" height="${ch}" viewBox="0 0 ${cw} ${ch}">${defs}<g clip-path="url(#${clip})">${inner}</g></svg>`;
   const pos = { x: PACK.cx - cw / 2, y: PACK.cy - ch / 2, w: cw, h: ch };
   // the strip: the top of pack.png, or pack-top.png; the body carries the glow and the shadow of the whole pack
-  const bodyInner = `<g filter="url(#glow)">${img}</g><g filter="url(#shadow)" transform="translate(0,30)">${img}</g>${img}${emblemG}`;
+  const bodyInner = `<g filter="url(#glow)">${img}</g><g filter="url(#shadow)" transform="translate(0,30)">${img}</g>${frontImg}`;
   const aura = svgPng(`<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1200"><defs><radialGradient id="a" cx="500" cy="600" r="520" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="${TP.goldLight}" stop-opacity="0.5"/><stop offset="0.5" stop-color="${TP.gold}" stop-opacity="0.16"/><stop offset="1" stop-color="${TP.gold}" stop-opacity="0"/></radialGradient></defs><rect width="1000" height="1200" fill="url(#a)"/></svg>`);
   // glare: a diagonal band masked by the pack's own alpha
   const packPlaced = svgPng(`<svg xmlns="http://www.w3.org/2000/svg" width="${cw}" height="${ch}" viewBox="0 0 ${cw} ${ch}">${img}</svg>`);
@@ -227,7 +272,7 @@ async function customPackLayers(files: { front: string; top: string }, emblem?: 
   }
   return {
     body: { ...pos, buf: svgPng(wrap("body", bodyInner)) },
-    strip: { ...pos, buf: svgPng(topImg ? `<svg xmlns="http://www.w3.org/2000/svg" width="${cw}" height="${ch}" viewBox="0 0 ${cw} ${ch}">${topImg}</svg>` : wrap("strip", img)) },
+    strip: { ...pos, buf: svgPng(topImg ? `<svg xmlns="http://www.w3.org/2000/svg" width="${cw}" height="${ch}" viewBox="0 0 ${cw} ${ch}">${topImg}</svg>` : wrap("strip", frontImg)) },
     aura: { x: PACK.cx - 500, y: PACK.cy - 600, w: 1000, h: 1200, buf: aura },
     glare,
     custom: true,
@@ -238,24 +283,20 @@ async function customPackLayers(files: { front: string; top: string }, emblem?: 
 
 /** Pack height on the cover (px): the whole pack sits inside the 3:4 grid crop (y 240-1680 of 1080x1920) with room for the glow. */
 export const COVER_PACK_H = 1180;
-/** The crest on the cover is this much larger (relative to the pack) than in the Reel, so it is clearly readable as a grid thumbnail. */
-export const COVER_EMBLEM_BOOST = 1.12;
-/** Vertical centre of the crest on the cover (share of pack height): a little lower than in the Reel so the larger crest clears the wordmark. */
-export const COVER_EMBLEM_CY = 0.832;
 
-/**
- * Transparent 1080x1920 layer of the pack for the profile-grid cover: the owner's pack art large and centred, the buying club's crest on
- * it (larger than in the Reel), a soft stage-coloured rim light and glow behind it and a contact shadow. No player, no name (no spoiler).
- * null when brand/transferpacks/pack.png does not exist. `emblem` is crestBadgePng at 2x of `coverEmblemBox()`.
- */
-export function coverEmblemBox(files: { front: string; top: string } = PACK_FILES): number {
-  if (!existsSync(files.front)) return EMBLEM_BOX;
+/** Crest box of the cover's pack (px); crestBadgePng is asked for twice this size. */
+export function coverEmblemBox(files: PackFiles = PACK_FILES): number {
+  if (!existsSync(files.front)) return 176;
   const { w, h } = pngSize(readFileSync(files.front));
-  const sc = Math.min(CUSTOM_BOX.w / w, CUSTOM_BOX.h / h);
-  return Math.round(((EMBLEM_BOX * COVER_PACK_H) / (h * sc)) * COVER_EMBLEM_BOOST);
+  return crestBoxFor((w * COVER_PACK_H) / h);
 }
 
-export function packCoverLayer(stageColor: string, emblem?: Buffer, files: { front: string; top: string } = PACK_FILES): Buffer | null {
+/**
+ * Transparent 1080x1920 layer of the pack for the profile-grid cover: the owner's pack art large and centred, the buying club's crest big
+ * in the middle with the TP logo small under it (packFrontSvg), a soft stage-coloured rim light and glow behind it and a contact shadow.
+ * No player, no name (no spoiler). null when brand/transferpacks/pack.png does not exist. `emblem` is crestBadgePng at 2x of `coverEmblemBox()`.
+ */
+export function packCoverLayer(stageColor: string, emblem?: Buffer, files: PackFiles = PACK_FILES): Buffer | null {
   if (!existsSync(files.front)) return null;
   const front = readFileSync(files.front);
   const { w, h } = pngSize(front);
@@ -264,25 +305,17 @@ export function packCoverLayer(stageColor: string, emblem?: Buffer, files: { fro
   const px = (1080 - pw) / 2;
   const py = (1920 - ph) / 2;
   const img = `<image x="${px}" y="${py}" width="${pw}" height="${ph}" href="${asUri(front)}"/>`;
-  const e = coverEmblemBox(files);
-  let emblemG = "";
-  if (emblem) {
-    const ex = px + pw / 2 - e / 2;
-    const ey = py + ph * COVER_EMBLEM_CY - e / 2;
-    const uri = asUri(emblem);
-    emblemG = `<g filter="url(#embShadow)"><image x="${ex - 1.6}" y="${ey - 1.6}" width="${e}" height="${e}" href="${uri}" filter="url(#embLight)"/><image x="${ex}" y="${ey}" width="${e}" height="${e}" href="${uri}"/></g>`;
-  }
+  const frontImg = packFrontSvg(files, px, py, pw, ph, emblem);
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920"><defs>
     <radialGradient id="halo" cx="540" cy="960" r="640" gradientUnits="userSpaceOnUse" gradientTransform="translate(540 960) scale(1 1.2) translate(-540 -960)"><stop offset="0" stop-color="${stageColor}" stop-opacity="0.5"/><stop offset="0.45" stop-color="${stageColor}" stop-opacity="0.2"/><stop offset="1" stop-color="${stageColor}" stop-opacity="0"/></radialGradient>
     <filter id="rimWide" x="-30%" y="-20%" width="160%" height="140%"><feGaussianBlur in="SourceAlpha" stdDeviation="34" result="b"/><feFlood flood-color="${stageColor}" flood-opacity="0.8"/><feComposite in2="b" operator="in"/></filter>
     <filter id="rimTight" x="-10%" y="-8%" width="120%" height="116%"><feGaussianBlur in="SourceAlpha" stdDeviation="7" result="b"/><feFlood flood-color="${stageColor}" flood-opacity="0.95"/><feComposite in2="b" operator="in"/></filter>
     <filter id="shadow" x="-30%" y="-20%" width="160%" height="140%"><feGaussianBlur in="SourceAlpha" stdDeviation="26" result="b"/><feFlood flood-color="#000" flood-opacity="0.65"/><feComposite in2="b" operator="in"/></filter>
-    <filter id="embShadow" x="-25%" y="-25%" width="150%" height="150%"><feDropShadow dx="0" dy="5" stdDeviation="4.6" flood-color="#000" flood-opacity="0.8"/></filter>
-    <filter id="embLight" x="-10%" y="-10%" width="120%" height="120%"><feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 0.93  0 0 0 0 0.72  0 0 0 0.5 0"/></filter>
+    ${FRONT_DEFS(1.3)}
   </defs>
   <rect width="1080" height="1920" fill="url(#halo)"/>
   <g filter="url(#rimWide)">${img}</g><g filter="url(#rimTight)">${img}</g>
-  <g filter="url(#shadow)" transform="translate(0,34)">${img}</g>${img}${emblemG}</svg>`;
+  <g filter="url(#shadow)" transform="translate(0,34)">${img}</g>${frontImg}</svg>`;
   return svgPng(svg);
 }
 

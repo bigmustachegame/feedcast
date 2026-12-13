@@ -56,3 +56,57 @@ test("age is counted from the birth date", () => {
   assert.equal(ageOn("1999-06-10", new Date("2026-12-13T00:00:00Z")), 27);
   assert.equal(ageOn("1999-06-10", new Date("2026-06-09T00:00:00Z")), 26);
 });
+
+// --- age, height and the stats row: only trustworthy numbers reach the card ---------------------------------------------
+
+import { bestClaim, cardStats, infoboxBirthDate, infoboxHeightCm, plausibleCareer, reconcileAgeHeight, wikidataHeightCm } from "../src/data/playerStats.js";
+
+test("infobox birth date templates", () => {
+  assert.equal(infoboxBirthDate("{{birth date and age|1999|3|7|df=y}}"), "1999-03-07");
+  assert.equal(infoboxBirthDate("{{Birth date and age|df=yes|1999|03|07}}<ref>x</ref>"), "1999-03-07");
+  assert.equal(infoboxBirthDate("{{bda|1998|12|29}}"), "1998-12-29");
+  assert.equal(infoboxBirthDate("7 March 1999"), undefined);
+});
+
+test("infobox height in m, cm, ft/in and convert", () => {
+  assert.equal(infoboxHeightCm("{{height|m=1.91}}"), 191);
+  assert.equal(infoboxHeightCm("{{height|cm=188}}<ref>a</ref>"), 188);
+  assert.equal(infoboxHeightCm("{{height|ft=6|in=2}}"), 188);
+  assert.equal(infoboxHeightCm("{{convert|1.85|m|ftin|abbr=on}}"), 185);
+  assert.equal(infoboxHeightCm("1.80 m"), 180);
+});
+
+test("wikidata: preferred rank wins, deprecated never, only metre / centimetre heights", () => {
+  const c = (rank: string, value: unknown) => ({ rank, mainsnak: { datavalue: { value } } });
+  assert.equal(bestClaim([c("normal", "a"), c("preferred", "b")])?.mainsnak?.datavalue?.value, "b");
+  assert.equal(bestClaim([c("deprecated", "x"), c("normal", "a")])?.mainsnak?.datavalue?.value, "a");
+  assert.equal(wikidataHeightCm({ amount: "+1.88", unit: "http://www.wikidata.org/entity/Q11573" }), 188);
+  assert.equal(wikidataHeightCm({ amount: "+188", unit: "http://www.wikidata.org/entity/Q174728" }), 188);
+  assert.equal(wikidataHeightCm({ amount: "+6.2", unit: "http://www.wikidata.org/entity/Q3710" }), undefined);
+});
+
+test("a wrong Wikidata value (age 127, 158 cm, as on the Araújo card) loses to the Wikipedia infobox", () => {
+  const today = new Date("2026-12-13T00:00:00Z");
+  // Wikidata with a wrong birth year and a wrong height: Wikipedia's 1999-03-07 and 1.91 m are used
+  const r = reconcileAgeHeight({ birthDate: "1999-03-07", heightCm: 191 }, { birthDate: "1899-03-07", heightCm: 158 }, today);
+  assert.equal(r.age, 27);
+  assert.equal(r.heightCm, 191);
+  assert.ok(r.notes.some((n) => n.includes("age 127")));
+  // nothing trustworthy at all: the stat is left out, not guessed
+  const none = reconcileAgeHeight({}, { birthDate: "1899-03-07", heightCm: 120 }, today);
+  assert.equal(none.age, undefined);
+  assert.equal(none.heightCm, undefined);
+  assert.deepEqual(cardStats({ career: { apps: 235, goals: 24, rows: [], skipped: [] }, age: none.age, heightCm: none.heightCm }).map((s) => s.label), ["MATCHES", "GOALS"]);
+});
+
+test("stats row leaves out implausible values", () => {
+  assert.equal(plausibleCareer({ apps: 0, goals: 0 }), false);
+  assert.equal(plausibleCareer({ apps: 10, goals: 40 }), false);
+  assert.equal(plausibleCareer({ apps: 235, goals: 24 }), true);
+  const s = cardStats({ career: { apps: 235, goals: 24, rows: [], skipped: [] }, age: 127, heightCm: 158 });
+  assert.deepEqual(s, [
+    { value: 235, label: "MATCHES" },
+    { value: 24, label: "GOALS" },
+    { value: 158, label: "CM" },
+  ]);
+});

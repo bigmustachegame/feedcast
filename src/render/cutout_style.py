@@ -4,14 +4,14 @@
 
 style: duotone | mono | natural | game.  Deterministic filters only (numpy, scipy, OpenCV): no generative model, nothing is painted
 or invented, the person and the kit keep their exact shape and likeness. The input is the rembg cutout (RGBA, cropped to the person);
-the output has the same geometry (the lower, never visible part of the body is dropped to save time). The stage-colour rim light and the
+the output has the same geometry (only a very long figure is cut at 1.6x its width, far below anything the card shows). The stage-colour rim light and the
 drop shadow are added afterwards by cutoutLayer (transferCardLayers.ts); the styles here add an inner edge glow in the stage colour.
 
   duotone  gradient map from the club's dark colour to its light colour, fine halftone dots and film grain
   mono     high-contrast black and white, soft shadows, stage-colour edge glow (premium trading card)
   natural  real colours, local contrast, clarity and a skin-safe saturation lift
-  game     video-game card art: edge-preserving smoothing, k-means colour planes in Lab, thin ink lines on strong edges only, specular
-           highlights on the face, shirt and hair graded towards the club colours, faint halftone texture
+  game     card portrait close to the photo (the default look): exposure and white balance evened out first, light edge-preserving smoothing, clarity, soft k-means tone planes blended in lightly,
+           real kit colours (never regraded to another club), a thin outline and faint texture
 """
 import sys
 
@@ -158,98 +158,96 @@ def kmeans_planes(lab, mask, k):
     return centres, d.argmin(-1).astype(np.uint8)
 
 
+def normalize(rgb, alpha):
+    """Same exposure and white balance for every photo before any look is applied, so a dim stadium shot and a bright studio portrait end up
+    in one series: the figure's highlights are pulled towards neutral (at most 12 % per channel, so a real kit colour survives), then a gamma
+    puts the median lightness of the upper body (face and shoulders) at one target."""
+    solid = alpha > 0.6
+    if solid.sum() < 500:
+        return rgb
+    pix = rgb[solid]
+    l = pix.mean(1)
+    hi = pix[l >= np.percentile(l, 94)]
+    if len(hi) > 50:
+        m = hi.mean(0)
+        gain = np.clip(m.mean() / np.maximum(m, 1e-3), 0.88, 1.12)
+        rgb = np.clip(rgb * gain, 0, 1)
+    rows = np.where(solid.any(1))[0]
+    upper = solid.copy()
+    upper[int(rows.min() + 0.45 * (rows.max() - rows.min())):] = False
+    med = float(np.median(lum(rgb)[upper])) if upper.sum() > 200 else 0.5
+    g = np.clip(np.log(0.5) / np.log(np.clip(med, 0.05, 0.95)), 0.7, 1.45)
+    return np.clip(rgb, 0, 1) ** g
+
+
 def game(rgb, alpha, dark, light, stage):
+    """Card portrait: a polished, lightly painted look that stays close to the photo. The kit keeps its REAL colours (the player is shown
+    in the shirt of the club he plays for now), the face keeps its detail; only soft tone planes, clarity and a clean outline make it read
+    as card art. (The first version graded the kit to the buying club's colours and posterized hard: too far from the real player.)"""
     h, w = alpha.shape
     solid = alpha > 0.5
+    rgb = normalize(rgb.astype(np.float32), alpha).astype(np.float32)
     u8 = (rgb * 255).astype(np.uint8)
-    # 1. edge-preserving smoothing; the shirt (busy fabric pattern) gets a much stronger pass than the face
-    face_sm = cv2.bilateralFilter(cv2.bilateralFilter(u8, 9, 34, 9), 9, 26, 7)
-    shirt_sm = cv2.pyrMeanShiftFiltering(cv2.bilateralFilter(u8, 15, 70, 15), 14, 38)
-    smf = face_sm.astype(np.float32) / 255.0
-    sk = skin_mask(smf)
+    # 1. edge-preserving smoothing: light on the face (skin texture calms down, features stay), stronger on the busy shirt fabric
+    face_sm = cv2.bilateralFilter(u8, 7, 22, 5).astype(np.float32) / 255.0
+    kit_sm = cv2.bilateralFilter(cv2.bilateralFilter(u8, 9, 40, 9), 9, 30, 7).astype(np.float32) / 255.0
+    sk = skin_mask(face_sm)
     rows = np.where(solid.any(1))[0]
     top = rows.min() if len(rows) else 0
+    yy = np.arange(h)[:, None] * np.ones((1, w))
     widths = solid.sum(1)
     base = np.median(widths[int(top + 0.10 * h): int(top + 0.25 * h)]) if h > 40 else 1
     shoulder = next((y for y in range(int(top + 0.2 * h), h) if widths[y] > 1.45 * max(base, 1)), int(h * 0.5))
-    yy = np.arange(h)[:, None] * np.ones((1, w))
-    # zone A = face, neck and hair (kept detailed); zone B = everything else, the kit (flattened and graded to the club colours)
-    skb = (sk > 0.4).astype(np.uint8)
-    n0, comp0, st0, _ = cv2.connectedComponentsWithStats(skb, connectivity=8)
-    zone_u8 = np.zeros((h, w), np.uint8)
-    for i in range(1, n0):
-        if st0[i, cv2.CC_STAT_AREA] >= 0.02 * solid.sum():  # face, neck: the convex hull also takes in the bright forehead and nose highlights
-            cnts, _h = cv2.findContours((comp0 == i).astype(np.uint8), cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
-            for c in cnts:
-                cv2.fillConvexPoly(zone_u8, cv2.convexHull(c), 1)
-    zone = ndi.binary_dilation(zone_u8 > 0, iterations=4) & solid
-    Ls0 = lum(smf)
-    hairz = (yy < shoulder) & (~zone) & solid & (Ls0 < 0.38)
-    hairz = ndi.binary_dilation(hairz, iterations=2) & solid & (yy < shoulder) & (Ls0 < 0.5)
-    cols = np.where(zone[: int(shoulder)].any(0))[0]
-    if len(cols):
-        xx = np.arange(w)[None, :] * np.ones((h, 1))
-        neck = solid & (yy < shoulder + 0.04 * h) & (xx >= cols.min()) & (xx <= cols.max()) & (Ls0 < 0.55)
-        zone = zone | ndi.binary_dilation(neck, iterations=2) & solid
-    A = zone | hairz
-    mA = cv2.GaussianBlur(A.astype(np.float32), (0, 0), 3.0)
-    mB = np.clip(1 - mA, 0, 1)
-    mix = (face_sm.astype(np.float32) * mA[..., None] + shirt_sm.astype(np.float32) * mB[..., None]) / 255.0
+    head = np.clip(cv2.GaussianBlur(((yy < shoulder) & solid).astype(np.float32), (0, 0), 6.0), 0, 1)
+    mA = np.clip(np.maximum(sk, head), 0, 1)
+    mix = face_sm * mA[..., None] + kit_sm * (1 - mA[..., None])
     lab = cv2.cvtColor(mix.astype(np.float32), cv2.COLOR_RGB2LAB)
     L = lab[..., 0] / 100.0
-    L = np.clip(0.5 * clahe(L, 2.0, 6) + 0.5 * L, 0, 1)
-    L = np.where(mA > 0.5, L - 0.4 * np.clip(L - 0.62, 0, 1), L)  # tame blown highlights on the face
+    # 2. clarity: a little local contrast and an unsharp mask on lightness, highlights on the face held back
+    L = np.clip(0.72 * L + 0.28 * clahe(L, 1.8, 8), 0, 1)
+    blur = cv2.GaussianBlur(L, (0, 0), 2.5)
+    L = np.clip(L + 0.45 * (L - blur), 0, 1)
+    L = np.where(mA > 0.5, L - 0.3 * np.clip(L - 0.7, 0, 1), L)
     lab[..., 0] = L * 100.0
-    # 2. k-means in Lab: 8 tones for the face and hair zone, 5 for the kit
-    cA, lA = kmeans_planes(lab, A & solid, 10)
-    cB, lB = kmeans_planes(lab, (~A) & solid, 5)
-    inA = (mA > 0.5)
+    # 3. soft tone planes: k-means in Lab blended in lightly (a painted hint, not a posterize)
+    cA, lA = kmeans_planes(lab, (mA > 0.5) & solid, 12)
+    cB, lB = kmeans_planes(lab, (mA <= 0.5) & solid, 8)
+    inA = mA > 0.5
     planes = np.where(inA[..., None], cA[lA], cB[lB])
-    lbl = np.where(inA, lA, lB + 10).astype(np.uint8)
-    lbl = cv2.medianBlur(lbl, 5)
-    lab_q = np.where(inA[..., None], 0.45 * planes + 0.55 * lab, 0.85 * planes + 0.15 * lab)
-    lab_q[..., 1:] = lab_q[..., 1:] * (1 + 0.4 * mA[..., None])  # keep the skin warm
-    lab_q = cv2.GaussianBlur(lab_q.astype(np.float32), (0, 0), 0.9)
-    out = np.clip(cv2.cvtColor(lab_q, cv2.COLOR_LAB2RGB), 0, 1)
-    # 3. club colours: the kit is graded through the club's duotone gradient, the hair leans a little towards the dark club colour
-    Ls = lum(out)
-    gm = gradient_map(np.clip(Ls * 1.12, 0, 1), [(0.0, dark * 0.2), (0.35, dark), (0.72, light), (1.0, light + (1 - light) * 0.55)])
-    out = out * (1 - 0.88 * mB[..., None]) + gm * (0.88 * mB[..., None])
-    hair = np.clip(mA * (1 - sk) * np.clip((0.3 - Ls) / 0.15, 0, 1) * (yy < shoulder), 0, 1)
-    gh = gradient_map(np.clip(Ls * 1.4, 0, 1), [(0.0, dark * 0.12), (0.5, dark * 0.5), (1.0, dark)])
-    out = out * (1 - 0.4 * hair[..., None]) + gh * (0.4 * hair[..., None])
-    head = mA
-    # 4. rendered feel: small specular glints on the brightest skin, a touch more contrast
+    planes = cv2.GaussianBlur(planes.astype(np.float32), (0, 0), 1.2)
+    wq = np.where(inA, 0.26, 0.4)[..., None]
+    lab_q = planes * wq + lab * (1 - wq)
+    out = np.clip(cv2.cvtColor(lab_q.astype(np.float32), cv2.COLOR_LAB2RGB), 0, 1)
+    # 4. colour: real kit colours with a small vibrance lift; skin left natural
+    hsv = cv2.cvtColor(out, cv2.COLOR_RGB2HSV)
+    sat = hsv[..., 1]
+    hsv[..., 1] = np.clip(sat + 0.14 * (1 - sat) * sat * (1 - sk), 0, 1)
+    out = np.clip(cv2.cvtColor(hsv, cv2.COLOR_HSV2RGB), 0, 1)
+    # 5. a rendered touch: faint specular glints on the brightest skin, gentle S curve
     face = np.clip(sk * head, 0, 1)
     Lf = cv2.GaussianBlur(lum(out), (0, 0), 2.0)
-    thr = np.percentile(Lf[face > 0.5], 96) if (face > 0.5).sum() > 500 else 1.0
+    thr = np.percentile(Lf[face > 0.5], 97) if (face > 0.5).sum() > 500 else 1.0
     spec = np.clip((Lf - thr) / max(0.03, 1 - thr), 0, 1) * face
     spec = cv2.GaussianBlur(spec.astype(np.float32), (0, 0), 2.5)
-    out = 1 - (1 - out) * (1 - np.clip(spec[..., None] * np.array([1.0, 0.97, 0.9]) * 0.32, 0, 1))
-    out = np.clip(0.5 + (out - 0.5) * 1.08, 0, 1)
-    # 5. ink: only strong plane boundaries, long strokes only (short ones are noise), thin and dark, fewer on skin than on hair and cloth
-    cl = planes[..., 0]
-    gx = cv2.Sobel(lbl.astype(np.float32), cv2.CV_32F, 1, 0)
-    gy = cv2.Sobel(lbl.astype(np.float32), cv2.CV_32F, 0, 1)
-    changed = (np.abs(gx) + np.abs(gy)) > 0
-    dl = np.abs(cv2.Sobel(cl, cv2.CV_32F, 1, 0)) + np.abs(cv2.Sobel(cl, cv2.CV_32F, 0, 1))
-    thr_l = np.where(sk > 0.5, 90.0, 55.0)
-    strong = changed & (dl > thr_l) & ndi.binary_erosion(solid, iterations=3)
+    out = 1 - (1 - out) * (1 - np.clip(spec[..., None] * np.array([1.0, 0.97, 0.92]) * 0.18, 0, 1))
+    out = np.clip(0.5 + (out - 0.5) * 1.05, 0, 1)
+    # 6. outline: a thin dark contour just inside the cut, and only the strongest long edges inside, faint
+    inner = cv2.GaussianBlur(np.clip(alpha - ndi.grey_erosion(alpha, size=(5, 5)), 0, 1), (0, 0), 0.9)
+    out = out * (1 - 0.65 * inner[..., None]) + (out * 0.15) * (0.65 * inner[..., None])
+    Lg = lum(out).astype(np.float32)
+    mag = np.abs(cv2.Sobel(Lg, cv2.CV_32F, 1, 0, ksize=3)) + np.abs(cv2.Sobel(Lg, cv2.CV_32F, 0, 1, ksize=3))
+    strong = (mag > np.percentile(mag[solid], 97.5) if solid.sum() > 1000 else mag > 9) & ndi.binary_erosion(solid, iterations=3) & (sk < 0.5)
     n, comp, stats, _ = cv2.connectedComponentsWithStats(strong.astype(np.uint8), connectivity=8)
     keep = np.zeros_like(strong)
     for i in range(1, n):
-        if stats[i, cv2.CC_STAT_AREA] >= 160:
+        if stats[i, cv2.CC_STAT_AREA] >= 120:
             keep |= comp == i
-    ink = cv2.GaussianBlur(keep.astype(np.float32), (0, 0), 0.9)
-    ink = np.clip(ink * 1.1, 0, 0.8)
-    out = out * (1 - ink[..., None]) + np.clip(out * 0.16, 0, 1) * ink[..., None]
-    # silhouette line: a thin dark contour just inside the cut
-    inner = cv2.GaussianBlur(np.clip(alpha - ndi.grey_erosion(alpha, size=(5, 5)), 0, 1), (0, 0), 0.9)
-    out = out * (1 - 0.8 * inner[..., None]) + (out * 0.12) * (0.8 * inner[..., None])
-    # 6. texture that matches the card: faint halftone dots and grain, then the stage-colour edge glow
+    ink = np.clip(cv2.GaussianBlur(keep.astype(np.float32), (0, 0), 0.8) * 0.35, 0, 0.35)
+    out = out * (1 - ink[..., None]) + np.clip(out * 0.2, 0, 1) * ink[..., None]
+    # 7. texture that matches the card: very faint halftone and grain, then the stage-colour edge glow
     dots = halftone((h, w), 4.0)
-    out = out * (1 + 0.04 * (dots - 0.5)[..., None] * 2.0) + grain((h, w), 0.009, 13)[..., None]
-    out, _ = edge_glow(alpha, np.clip(out, 0, 1), stage, 0.2)
+    out = out * (1 + 0.02 * (dots - 0.5)[..., None] * 2.0) + grain((h, w), 0.007, 13)[..., None]
+    out, _ = edge_glow(alpha, np.clip(out, 0, 1), stage, 0.18)
     return np.clip(out, 0, 1)
 
 
@@ -264,9 +262,10 @@ def main():
     rgb = cv2.cvtColor(img[..., :3], cv2.COLOR_BGR2RGB).astype(np.float32) / 255.0
     alpha = img[..., 3].astype(np.float32) / 255.0
     H0, W0 = alpha.shape
-    # work at the size the card shows, drop the lower body that is hidden behind the name band anyway
+    # work at the size the card shows; the whole height is kept, because the face slot decides how much of the body shows above the
+    # name band (a long half-length shot is cut at 1.6x its width, far below any band)
     s = WORK_W / W0
-    keep_h = int(H0 * 0.62)
+    keep_h = min(H0, int(W0 * 1.6))
     rgb, alpha = rgb[:keep_h], alpha[:keep_h]
     rgb = cv2.resize(rgb, None, fx=s, fy=s, interpolation=cv2.INTER_AREA)
     alpha = cv2.resize(alpha, None, fx=s, fy=s, interpolation=cv2.INTER_AREA)

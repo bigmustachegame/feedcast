@@ -317,7 +317,7 @@ function edgePoints(step: number): { x: number; y: number; nx: number; ny: numbe
  * Looping stage effects around the card (same canvas as the card layer), `frames` frames that loop seamlessly. Everything is clipped
  * to the OUTSIDE of the card, so the artwork and its frame lines are never covered.
  *  cold: ice glints, warm: pulsing amber glow and embers, hot: flame tongues and heat glow, sealed: slow gold pulse and glints,
- *  packed: gold sparkles all around.
+ *  packed: green and white sparkles all around.
  */
 export function stageFxFrames(theme: StageTheme, frames: number): Buffer[] {
   const { w, h: hh } = CARD;
@@ -405,7 +405,7 @@ async function textWidth(text: string, family: string, size: number, ls: number,
 const BADGE_H = 124;
 const BADGE_PAD = 26;
 
-/** The stage badge, top-left of the photo: a skewed solid block in the stage colour (gold for SEALED and PACKED) with the stage word at 104 px. */
+/** The stage badge, top-left of the photo: a skewed solid block in the stage colour (a gold gradient for SEALED, a green one for PACKED) with the stage word at 104 px. */
 export async function stampLayer(theme: StageTheme): Promise<Drawn> {
   const size = 104;
   const ls = 4;
@@ -415,12 +415,13 @@ export async function stampLayer(theme: StageTheme): Promise<Drawn> {
   const H2 = BADGE_H + 2 * BADGE_PAD;
   const gold = theme.stage === "sealed" || theme.stage === "packed";
   const fill = gold ? "url(#bg)" : theme.main;
+  const grad = theme.stage === "packed" ? [theme.light, theme.main, "#15803D"] : [TP.goldLight, TP.gold, "#B07A10"];
   const ink = theme.stage === "hot" ? "#FFFFFF" : "#0A0A0A";
   const sk = 16;
   const pts = `${BADGE_PAD + sk},${BADGE_PAD} ${BADGE_PAD + bw},${BADGE_PAD} ${BADGE_PAD + bw - sk},${BADGE_PAD + BADGE_H} ${BADGE_PAD},${BADGE_PAD + BADGE_H}`;
   const sparkle = gold ? `${star(BADGE_PAD + bw - 4, BADGE_PAD + 4, 22, "#FFF7D6", 1)}${star(BADGE_PAD + 6, BADGE_PAD + BADGE_H - 4, 16, "#FFF7D6", 0.95)}` : "";
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W2}" height="${H2}" viewBox="0 0 ${W2} ${H2}">
-  <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${TP.goldLight}"/><stop offset="0.5" stop-color="${TP.gold}"/><stop offset="1" stop-color="#B07A10"/></linearGradient>
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${grad[0]}"/><stop offset="0.5" stop-color="${grad[1]}"/><stop offset="1" stop-color="${grad[2]}"/></linearGradient>
   <filter id="drop" x="-20%" y="-20%" width="150%" height="170%"><feDropShadow dx="0" dy="8" stdDeviation="7" flood-color="#000" flood-opacity="0.7"/></filter></defs>
   <g filter="url(#drop)"><polygon points="${pts}" fill="${fill}" stroke="#0A0A0A" stroke-width="7" stroke-linejoin="round"/></g>
   <polygon points="${pts}" fill="none" stroke="#fff" stroke-opacity="0.35" stroke-width="2" stroke-linejoin="round" transform="translate(2,2) scale(0.985)"/>
@@ -468,13 +469,57 @@ export const litSteps = (stage: DealStage): number[] => (stage === "packed" ? [0
  */
 export const CUTOUT = { top: -30, targetW: 830, headX: 570 };
 
+/** Face found in a cutout (face.ts, YuNet): eye midpoint and face box height, in pixels of an image `srcW` wide (the same picture at any size). */
+export interface CutoutFace {
+  eyeX: number;
+  eyeY: number;
+  h: number;
+  srcW: number;
+}
+
+/**
+ * Where a detected face goes on the card, in card coordinates: the eye midpoint at (eyeX, eyeY) and the face box `h` tall, so every player
+ * sits at the same size and place whatever the photo. A small source is enlarged at most `maxUpscale` (more gets soft): the face is then
+ * a little smaller, the eyes stay on the same line.
+ */
+export const FACE_SLOT = { eyeX: 560, eyeY: 236, h: 300, maxUpscale: 2.8 };
+
+/** Distance (card px) from the eye line of the face slot down to the name band: the figure has to cover it, or its foot shows. */
+const EYE_TO_BAND = LAY.band.top - FACE_SLOT.eyeY;
+/** A photo that falls short of the name band may be enlarged up to this much beyond the face slot so it still reaches the band. */
+export const FACE_FILL_MAX = 1.35;
+
+/**
+ * Scale (final px per cutout px) and destination offsets of a cutout whose face was detected, for the photo-area layer of cutoutLayer
+ * (destination origin = card x BORDER, card y -70). `srcTop` is the first cutout row that is drawn. The face fills the face slot; a cutout
+ * whose bottom edge would stop above the name band is enlarged around the eyes (at most FACE_FILL_MAX, never past maxUpscale) to reach it.
+ * `reaches` says whether the figure covers the photo area down to the band at the plain face-slot scale.
+ */
+export function facePlacement(face: CutoutFace, cutoutW: number, srcTop: number, cutoutH = Infinity): { scale: number; left: number; top: number; reaches: boolean } {
+  const k = cutoutW / face.srcW; // cutout px per face-measurement px
+  const eyeX = face.eyeX * k;
+  const eyeY = face.eyeY * k;
+  const base = Math.min(FACE_SLOT.h / Math.max(1, face.h * k), FACE_SLOT.maxUpscale);
+  const below = cutoutH - eyeY; // cutout px from the eyes down to the bottom edge
+  const reaches = below * base >= EYE_TO_BAND - 2;
+  const scale = reaches ? base : Math.min(Math.max(base, EYE_TO_BAND / Math.max(1, below)), base * FACE_FILL_MAX, FACE_SLOT.maxUpscale);
+  return { scale, left: Math.round(FACE_SLOT.eyeX - BORDER - eyeX * scale), top: Math.round(70 + FACE_SLOT.eyeY - (eyeY - srcTop) * scale), reaches };
+}
+
+/** Whether the cutout at `path` covers the photo area down to the name band when its face sits in the face slot. */
+export async function reachesNameBand(path: string, face: CutoutFace): Promise<boolean> {
+  const m = await sharp(path).metadata();
+  return facePlacement(face, m.width!, 0, m.height!).reaches;
+}
+
 /**
  * Player cutout: large head and shoulders anchored to the card (no fade: the chest is cut by the name band), a stage-coloured rim light
  * on the edges facing the light, a pale rim on the other side and a soft drop shadow so it stands off the amber. Only the part inside
  * the photo area (plus the break-out above the card top) is kept, so the layer is exactly that size.
  */
-export async function cutoutLayer(cutoutPath: string, theme: StageTheme, zoom = 1): Promise<Drawn> {
+export async function cutoutLayer(cutoutPath: string, theme: StageTheme, zoom = 1, face?: CutoutFace): Promise<Drawn> {
   const B = BORDER;
+  const BREAK = 70;
   const meta = await sharp(cutoutPath).metadata();
   // 1. where is the figure: bounding box and head centre, measured on a small copy
   const small = await sharp(cutoutPath).resize(480).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
@@ -488,14 +533,18 @@ export async function cutoutLayer(cutoutPath: string, theme: StageTheme, zoom = 
   for (let y = minY; y < minY + Math.round((maxY - minY) * 0.14); y++) for (let x = minX; x <= maxX; x++) if (small.data[(y * sw + x) * 4 + 3] > 40) { hsum += x; hn++; }
   const headX = hn ? hsum / hn : (minX + maxX) / 2;
   const r = meta.width! / sw; // original px per small px
-  const k = (CUTOUT.targetW * zoom) / (maxX - minX + 1); // final px per small px
-  const fscale = k / r; // final px per original px
-  const visH = LAY.band.top - CUTOUT.top;
-  // 2. the part of the original that ends up visible, scaled to final size
   const srcTop = Math.round(minY * r);
-  const srcH = Math.min(meta.height! - srcTop, Math.round(visH / fscale));
-  const cw = Math.round(meta.width! * fscale);
-  const ch = Math.round(srcH * fscale);
+  // 2. scale and position: from the detected face (same size and place on every card), else from the figure width and head centre
+  const place = face ? facePlacement(face, meta.width!, srcTop, meta.height!) : null;
+  const k = (CUTOUT.targetW * zoom) / (maxX - minX + 1); // final px per small px
+  const fscale = place ? place.scale : k / r; // final px per original px
+  const figLeft = place ? place.left : Math.round(CUTOUT.headX - headX * k) - B; // destination x of the cutout's left edge
+  const figTop = place ? place.top : BREAK + CUTOUT.top; // destination y of row srcTop
+  // 3. the part of the original that ends up visible, scaled to final size
+  const visH = BREAK + LAY.band.top - figTop;
+  const srcH = Math.max(1, Math.min(meta.height! - srcTop, Math.ceil(visH / fscale)));
+  const cw = Math.max(1, Math.round(meta.width! * fscale));
+  const ch = Math.max(1, Math.round(srcH * fscale));
   const raw = await sharp(cutoutPath).extract({ left: 0, top: srcTop, width: meta.width!, height: srcH }).resize(cw, ch, { kernel: "lanczos3" }).ensureAlpha().raw().toBuffer();
   const px = cw * ch;
   const A = new Float32Array(px);
@@ -525,12 +574,9 @@ export async function cutoutLayer(cutoutPath: string, theme: StageTheme, zoom = 
   const rimSoft = await sharp(rim, { raw: { width: cw, height: ch, channels: 4 } }).blur(1.6).raw().toBuffer();
   const body = await sharp(raw, { raw: { width: cw, height: ch, channels: 4 } }).linear(1.08, -4).modulate({ saturation: 1.06 }).png().toBuffer();
   const lit = await sharp(body).composite([{ input: await sharp(rimSoft, { raw: { width: cw, height: ch, channels: 4 } }).png().toBuffer(), blend: "over" }]).raw().toBuffer();
-  // 3. crop to the photo area: x BORDER..card.w-BORDER, y -BREAK..band.top
-  const BREAK = 70;
+  // 4. crop to the photo area: x BORDER..card.w-BORDER, y -BREAK..band.top
   const dw = CARD.w - 2 * B;
   const dh = BREAK + LAY.band.top;
-  const figLeft = Math.round(CUTOUT.headX - headX * k) - B; // figure left edge in destination px
-  const figTop = BREAK + CUTOUT.top; // figure top in destination px
   const dest = Buffer.alloc(dw * dh * 4);
   for (let dy = 0; dy < dh; dy++) {
     const sy = dy - figTop;

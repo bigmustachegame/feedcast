@@ -1,6 +1,6 @@
-// Original club badges for the transfer card: a generic shield in the club's colours with its short code. Real crests are trademarks and
-// their image files are mostly not free, so none is used or imitated: the shield shape is the same for every club and the colours/code
-// come from the small table below. Unknown clubs get a neutral gold shield and a three-letter code made from the name.
+// Stand-in club badge for the transfer card, drawn only when clubCrest.ts found no real crest file (the real crest always comes first).
+// It imitates no crest: the roundel is the same for every club, only the colours and the short code from the table below change.
+// Unknown clubs get a neutral dark and gold roundel and a code made from the name.
 
 import { fold } from "../util/text.js";
 
@@ -87,17 +87,40 @@ const TEXT_ON = (hex: string) => {
 
 export const BADGE = { w: 72, h: 86 };
 
-/** SVG fragment of the badge at (0,0), size BADGE. Needs the Bebas Neue font for the code (resvg fontFiles). `id` keeps gradient ids unique. */
+/**
+ * SVG fragment of the badge at (0,0), size BADGE: a roundel (the stand-in when no real crest file was found). Outer ring in the club's
+ * main colour with a gold hairline, an inner disc in the second colour crossed by a band of the main colour, the short code in the middle
+ * and a small star above it. Needs the Bebas Neue font for the code (resvg fontFiles). `id` keeps gradient ids unique.
+ */
 export function badgeSvg(spec: BadgeSpec, id: string, gold = "#D4AF37"): string {
   const { w, h } = BADGE;
-  const shield = `M10,0 H${w - 10} L${w},12 V${h * 0.5} Q${w},${h * 0.8} ${w / 2},${h} Q0,${h * 0.8} 0,${h * 0.5} V12 Z`;
-  const ink = TEXT_ON(spec.primary);
-  const fs = spec.code.length > 2 ? 30 : 36;
+  const cx = w / 2;
+  const cy = h / 2;
+  const R = Math.min(w, h) / 2 - 1.5;
+  const ri = R - 8;
+  const ringInk = TEXT_ON(spec.primary);
+  const fs = spec.code.length > 2 ? 22 : 27;
+  const band = ri * 0.62;
+  const star = (x: number, y: number, r: number) =>
+    Array.from({ length: 10 }, (_, i) => {
+      const a = -Math.PI / 2 + (i * Math.PI) / 5;
+      const rr = i % 2 ? r * 0.45 : r;
+      return `${(x + rr * Math.cos(a)).toFixed(2)},${(y + rr * Math.sin(a)).toFixed(2)}`;
+    }).join(" ");
   return `<defs>
-    <clipPath id="bc${id}"><path d="${shield}"/></clipPath>
-    <linearGradient id="bg${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.38"/><stop offset="0.45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.22"/></linearGradient>
+    <clipPath id="bc${id}"><circle cx="${cx}" cy="${cy}" r="${ri}"/></clipPath>
+    <radialGradient id="bg${id}" cx="0.35" cy="0.3" r="0.8"><stop offset="0" stop-color="#fff" stop-opacity="0.34"/><stop offset="0.55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.28"/></radialGradient>
   </defs>
-  <g clip-path="url(#bc${id})"><rect width="${w}" height="${h}" fill="${spec.secondary}"/><polygon points="0,0 ${w},0 ${w},${h * 0.58} 0,${h * 0.74}" fill="${spec.primary}"/><rect width="${w}" height="${h}" fill="url(#bg${id})"/></g>
-  <path d="${shield}" fill="none" stroke="${gold}" stroke-width="3.5" stroke-linejoin="round"/>
-  <text x="${w / 2}" y="${h * 0.5 + fs * 0.34}" text-anchor="middle" font-family="Bebas Neue" font-size="${fs}" letter-spacing="1" fill="${ink}" stroke="${ink === "#FFFFFF" ? "#000" : "#fff"}" stroke-opacity="0.55" stroke-width="3" paint-order="stroke">${spec.code}</text>`;
+  <circle cx="${cx}" cy="${cy}" r="${R}" fill="${spec.primary}" stroke="${gold}" stroke-width="2.5"/>
+  <circle cx="${cx}" cy="${cy}" r="${R - 4.5}" fill="none" stroke="${ringInk}" stroke-opacity="0.55" stroke-width="1" stroke-dasharray="1.5 2.2"/>
+  <g clip-path="url(#bc${id})">
+    <rect width="${w}" height="${h}" fill="${spec.secondary}"/>
+    <rect x="0" y="${cy - band / 2}" width="${w}" height="${band}" fill="${spec.primary}"/>
+    <rect x="0" y="${cy - band / 2 - 2.2}" width="${w}" height="1.4" fill="${gold}"/>
+    <rect x="0" y="${cy + band / 2 + 0.8}" width="${w}" height="1.4" fill="${gold}"/>
+  </g>
+  <circle cx="${cx}" cy="${cy}" r="${ri}" fill="none" stroke="${gold}" stroke-width="2"/>
+  <circle cx="${cx}" cy="${cy}" r="${R}" fill="url(#bg${id})"/>
+  <polygon points="${star(cx, cy - ri * 0.62, 4.2)}" fill="${gold}"/>
+  <text x="${cx}" y="${cy + fs * 0.35}" text-anchor="middle" font-family="Bebas Neue" font-size="${fs}" letter-spacing="1" fill="${ringInk}" stroke="${ringInk === "#FFFFFF" ? "#000" : "#fff"}" stroke-opacity="0.35" stroke-width="2" paint-order="stroke">${spec.code}</text>`;
 }

@@ -142,10 +142,11 @@ test("photo tiers: national-team detection and club names", () => {
 
 // --- cutout style, sound ---------------------------------------------------------------------------------------------------
 
-test("cutout style: TP_CUTOUT_STYLE selects the look, anything else keeps the original", () => {
+test("cutout style: every card gets the game look unless TP_CUTOUT_STYLE picks another one or says none", () => {
   for (const s of ["duotone", "mono", "natural", "game"]) assert.equal(cutoutStyleFromEnv({ TP_CUTOUT_STYLE: s.toUpperCase() } as NodeJS.ProcessEnv), s);
-  assert.equal(cutoutStyleFromEnv({} as NodeJS.ProcessEnv), null);
-  assert.equal(cutoutStyleFromEnv({ TP_CUTOUT_STYLE: "plain" } as NodeJS.ProcessEnv), null);
+  assert.equal(cutoutStyleFromEnv({} as NodeJS.ProcessEnv), "game");
+  assert.equal(cutoutStyleFromEnv({ TP_CUTOUT_STYLE: "plain" } as NodeJS.ProcessEnv), "game");
+  assert.equal(cutoutStyleFromEnv({ TP_CUTOUT_STYLE: "none" } as NodeJS.ProcessEnv), null);
 });
 
 test("sound: the seed is stable per post id; the events carry it and the music flag", () => {

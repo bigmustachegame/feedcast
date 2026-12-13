@@ -7,7 +7,7 @@ import { mkdirSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import sharp from "sharp";
 import { REPO_ROOT } from "../src/config.js";
-import { fetchPlayerFacts } from "../src/data/playerStats.js";
+import { cardStats, fetchPlayerFacts } from "../src/data/playerStats.js";
 import { consoleLogger } from "../src/publish/http.js";
 import { fetchCrest } from "../src/render/clubCrest.js";
 import { CUTOUT_STYLES, STYLED_ZOOM, styleCutout } from "../src/render/cutoutStyle.js";
@@ -30,7 +30,7 @@ async function main() {
   const facts = await fetchPlayerFacts(page.title);
   const from = canonicalClub(facts.currentClub ?? "");
   const to = canonicalClub(toClub);
-  const { found, photo, cut } = await pickPhotoAndCutout([page.title.replace(/\s*\(.*\)$/, "")], from, facts.nationality, work, name, log);
+  const { found, photo, cut, face } = await pickPhotoAndCutout([page.title.replace(/\s*\(.*\)$/, "")], from, facts.nationality, work, name, log);
   log.info(`photo: tier ${found.tierNo} ${found.tier} (${found.why}): ${found.cand.title} [${found.cand.year}] ${JSON.stringify(found.counts)}`);
   const crestDir = resolve(REPO_ROOT, ".cache/crests");
   const [fromCrest, toCrest] = await Promise.all([fetchCrest(from, crestDir, log), fetchCrest(to, crestDir, log)]);
@@ -46,7 +46,7 @@ async function main() {
     from: { name: from, crestPath: fromCrest?.path },
     to: { name: to, crestPath: toCrest?.path },
     stage: st,
-    stats: [{ value: f.career.apps, label: "MATCHES" }, { value: f.career.goals, label: "GOALS" }, ...(f.age ? [{ value: f.age, label: "AGE" }] : []), ...(f.heightCm ? [{ value: f.heightCm, label: "CM" }] : [])],
+    stats: cardStats(f),
     headline: "TRANSFER WATCH",
     brand: TRANSFERPACKS,
   };
@@ -54,7 +54,7 @@ async function main() {
   for (const style of CUTOUT_STYLES) {
     const styled = await styleCutout(cut.path, style, colors, STAGE_THEMES[st].main, log);
     const dir = join(work, style);
-    const still = await renderTransferStill({ ...base, cutoutPath: styled.path, cutoutZoom: STYLED_ZOOM } as never, dir);
+    const still = await renderTransferStill({ ...base, cutoutPath: styled.path, cutoutZoom: STYLED_ZOOM, cutoutFace: face ?? undefined } as never, dir);
     const label = svgPng(`<svg xmlns="http://www.w3.org/2000/svg" width="540" height="64"><rect width="540" height="64" fill="#0A0A0A"/><text x="270" y="44" font-family="Figtree" font-weight="800" font-size="36" fill="#F0A800" text-anchor="middle">${style.toUpperCase()}</text></svg>`);
     const card = await sharp(still.path).extract({ left: 40, top: 200, width: 1000, height: 1300 }).resize({ width: 540 }).png().toBuffer();
     cells.push(await sharp({ create: { width: 540, height: 64 + (await sharp(card).metadata()).height!, channels: 4, background: "#0A0A0A" } }).composite([{ input: label, left: 0, top: 0 }, { input: card, left: 0, top: 64 }]).png().toBuffer());

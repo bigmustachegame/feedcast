@@ -1,6 +1,10 @@
 // Club crest images for the transfer card, fetched from Wikimedia and cached on disk. Order of tries:
-//   1. Wikidata: the football-club item for the name, its "logo image" (P154) file on Commons, rendered to PNG by the Commons thumbnailer;
-//   2. the English Wikipedia article of that item: the image of its club infobox (the crest), else its page image.
+//   1. the English Wikipedia article of the club's Wikidata item: the image of its club infobox. That is the club's current, original crest
+//      (most crests are non-free and live only on English Wikipedia, so Commons cannot hold them);
+//   2. Wikidata "logo image" (P154) on Commons: preferred rank first, values with an end date last. Commons only takes free files, so
+//      this is often a wordmark or an old version (Liverpool's is the "L.F.C." lettering): it is only the fallback;
+//   3. the page image of the article.
+// A picture much wider than tall is a wordmark, not a crest: it is passed over.
 // Crests are trademarks. Using the real ones is the page owner's decision; the source of every file (file page, licence text as Wikimedia
 // states it) is returned so it can be listed in the notes. No crest found: the caller keeps the original shield badge (clubBadge.ts).
 
@@ -75,10 +79,35 @@ async function download(url: string): Promise<Buffer> {
   return Buffer.from(await res.arrayBuffer());
 }
 
+/** File name of the crest in a club infobox (`| image = Liverpool FC.svg`, `[[File:X.png|200px]]`, `logo` / `badge` / `crest`), or undefined. */
+export function infoboxImageFile(wikitext: string): string | undefined {
+  return wikitext.match(/^\s*\|\s*(?:image|logo|clubbadge|badge|crest)\s*=\s*(?:\[\[)?(?:File:|Image:)?([^|\]\n{}<]+?\.(?:svg|png|jpe?g|gif|webp))/im)?.[1]?.trim();
+}
+
+/** The P154 value to use: preferred rank first, then normal; a value with an end time (P582, an old logo) only when nothing else. */
+export function pickLogoClaim(claims: { rank?: string; mainsnak?: { datavalue?: { value?: unknown } }; qualifiers?: Record<string, unknown[]> }[]): string | undefined {
+  const score = (c: (typeof claims)[number]) => (c.rank === "preferred" ? 0 : 1) + (c.qualifiers?.P582?.length ? 2 : 0);
+  return claims
+    .filter((c) => c.rank !== "deprecated" && typeof c.mainsnak?.datavalue?.value === "string")
+    .sort((a, b) => score(a) - score(b))
+    .map((c) => c.mainsnak!.datavalue!.value as string)[0];
+}
+
+/** A wordmark (club name lettering) is much wider than tall; crests are roughly square or taller. */
+export async function looksLikeWordmark(buf: Buffer): Promise<boolean> {
+  try {
+    const trimmed = await sharp(buf).ensureAlpha().trim({ threshold: 8 }).toBuffer({ resolveWithObject: true });
+    return trimmed.info.width / trimmed.info.height > 1.9;
+  } catch {
+    return false;
+  }
+}
+
 /** Fetches (or reads from `cacheDir`) the crest PNG of a club. null when nothing usable is found. Never throws on network trouble. */
 export async function fetchCrest(club: string, cacheDir: string, log: Logger): Promise<Crest | null> {
   mkdirSync(cacheDir, { recursive: true });
-  const base = join(cacheDir, slug(club));
+  // v2: crests fetched before the infobox-first order may be wordmarks; never reuse them
+  const base = join(cacheDir, `v2-${slug(club)}`);
   const metaPath = `${base}.json`;
   if (existsSync(metaPath) && existsSync(`${base}.png`)) {
     try {
@@ -93,25 +122,31 @@ export async function fetchCrest(club: string, cacheDir: string, log: Logger): P
       log.warn(`crest: no football-club item on Wikidata for "${club}"`);
       return null;
     }
-    const ent = (await api<{ entities: Record<string, { claims?: Record<string, { mainsnak?: { datavalue?: { value?: unknown } } }[]>; sitelinks?: Record<string, { title: string }> }> }>(WD, { action: "wbgetentities", ids: item.id, props: "claims|sitelinks" })).entities[item.id];
-    const logo = ent?.claims?.P154?.map((c) => c.mainsnak?.datavalue?.value).find((v): v is string => typeof v === "string");
+    type Claim = { rank?: string; mainsnak?: { datavalue?: { value?: unknown } }; qualifiers?: Record<string, unknown[]> };
+    const ent = (await api<{ entities: Record<string, { claims?: Record<string, Claim[]>; sitelinks?: Record<string, { title: string }> }> }>(WD, { action: "wbgetentities", ids: item.id, props: "claims|sitelinks" })).entities[item.id];
+    const logo = pickLogoClaim(ent?.claims?.P154 ?? []);
     const article = ent?.sitelinks?.enwiki?.title;
-    let got: { buf: Buffer; file: string; pageUrl: string; license: string; via: Crest["source"]["via"] } | null = null;
-    if (logo) {
-      const info = await imageInfo(COMMONS, logo);
-      if (info?.thumb) got = { buf: await download(info.thumb), file: logo, pageUrl: info.pageUrl, license: info.license, via: "wikidata-P154" };
-    }
-    if (!got && article) {
-      // the infobox image of the club article (that is the crest), else the page image of the article
-      const rev = await api<{ query?: { pages?: { revisions?: { slots?: { main?: { content?: string } } }[] }[] } }>(ENWIKI, { action: "query", titles: article, prop: "revisions", rvprop: "content", rvslots: "main", rvsection: "0" });
-      const wikitext = rev.query?.pages?.[0]?.revisions?.[0]?.slots?.main?.content ?? "";
-      const infoboxFile = wikitext.match(/^\s*\|\s*(?:logo|image|clubbadge)\s*=\s*(?:\[\[)?(?:File:|Image:)?([^|\]\n{}<]+?\.(?:svg|png|jpe?g|gif|webp))/im)?.[1]?.trim();
-      const pageImage = infoboxFile ? undefined : (await api<{ query?: { pages?: { pageimage?: string }[] } }>(ENWIKI, { action: "query", titles: article, prop: "pageimages", piprop: "name" })).query?.pages?.[0]?.pageimage;
-      const file = infoboxFile ?? pageImage;
-      if (file) {
-        const info = await imageInfo(ENWIKI, file);
-        if (info?.thumb) got = { buf: await download(info.thumb), file, pageUrl: info.pageUrl, license: info.license, via: infoboxFile ? "enwiki-infobox-image" : "enwiki-page-image" };
+    type Got = { buf: Buffer; file: string; pageUrl: string; license: string; via: Crest["source"]["via"] };
+    const tryFile = async (base: string, file: string, via: Crest["source"]["via"]): Promise<Got | null> => {
+      const info = await imageInfo(base, file);
+      if (!info?.thumb) return null;
+      const buf = await download(info.thumb);
+      if (await looksLikeWordmark(buf)) {
+        log.info(`crest: ${club}: ${file} is a wordmark (much wider than tall), passed over`);
+        return null;
       }
+      return { buf, file, pageUrl: info.pageUrl, license: info.license, via };
+    };
+    let got: Got | null = null;
+    if (article) {
+      const rev = await api<{ query?: { pages?: { revisions?: { slots?: { main?: { content?: string } } }[] }[] } }>(ENWIKI, { action: "query", titles: article, prop: "revisions", rvprop: "content", rvslots: "main", rvsection: "0", redirects: "1" });
+      const infoboxFile = infoboxImageFile(rev.query?.pages?.[0]?.revisions?.[0]?.slots?.main?.content ?? "");
+      if (infoboxFile) got = await tryFile(ENWIKI, infoboxFile, "enwiki-infobox-image");
+    }
+    if (!got && logo) got = await tryFile(COMMONS, logo, "wikidata-P154");
+    if (!got && article) {
+      const pageImage = (await api<{ query?: { pages?: { pageimage?: string }[] } }>(ENWIKI, { action: "query", titles: article, prop: "pageimages", piprop: "name" })).query?.pages?.[0]?.pageimage;
+      if (pageImage) got = await tryFile(ENWIKI, pageImage, "enwiki-page-image");
     }
     if (!got) {
       log.warn(`crest: ${item.id} (${item.label}) has no logo image`);

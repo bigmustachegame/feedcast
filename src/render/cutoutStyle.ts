@@ -1,6 +1,7 @@
 // Colour treatment of the player cutout (cutout_style.py): one designed look for every card, whatever kit the photo shows.
 // Deterministic filters only (OpenCV, numpy, scipy), no generative model: the person keeps their exact shape and likeness.
-// TP_CUTOUT_STYLE = duotone | mono | natural | game selects the look; unset (or anything else) keeps the original cutout, untouched.
+// TP_CUTOUT_STYLE = duotone | mono | natural | game selects the look. Unset (or anything unknown) is "game", the one look every card shares;
+// "none" keeps the original cutout, untouched.
 
 import { execFile } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, renameSync } from "node:fs";
@@ -18,9 +19,12 @@ export const STYLED_ZOOM = 1.42;
 const here = new URL(".", import.meta.url).pathname;
 const styledDir = join(REPO_ROOT, ".cache/cutouts-styled");
 
+export const DEFAULT_CUTOUT_STYLE: CutoutStyle = "game";
+
 export function cutoutStyleFromEnv(env: NodeJS.ProcessEnv = process.env): CutoutStyle | null {
   const v = (env.TP_CUTOUT_STYLE ?? "").trim().toLowerCase();
-  return (CUTOUT_STYLES as string[]).includes(v) ? (v as CutoutStyle) : null;
+  if (v === "none" || v === "original") return null;
+  return (CUTOUT_STYLES as string[]).includes(v) ? (v as CutoutStyle) : DEFAULT_CUTOUT_STYLE;
 }
 
 export interface StyledCutout {

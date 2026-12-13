@@ -206,13 +206,31 @@ export interface WikidataFacts {
   heightCm?: number;
 }
 
+type WdClaim = { rank?: string; mainsnak?: { datavalue?: { value?: unknown } } };
+
+/** The claim Wikidata itself would show: preferred rank first, else the first normal one; deprecated values never. */
+export function bestClaim(claims: WdClaim[] | undefined): WdClaim | undefined {
+  const ok = (claims ?? []).filter((c) => c.rank !== "deprecated" && c.mainsnak?.datavalue?.value !== undefined);
+  return ok.find((c) => c.rank === "preferred") ?? ok[0];
+}
+
+/** Wikidata height quantity -> cm (metre or centimetre units only; anything else is ignored). */
+export function wikidataHeightCm(h: { amount?: string; unit?: string } | undefined): number | undefined {
+  if (!h?.amount) return undefined;
+  const v = Math.abs(Number(h.amount));
+  const unit = String(h.unit ?? "");
+  if (unit.endsWith("/Q11573")) return Math.round(v * 100);
+  if (unit.endsWith("/Q174728")) return Math.round(v);
+  return undefined;
+}
+
 const HOME_NATIONS: Record<string, string> = { england: "gb-eng", scotland: "gb-sct", wales: "gb-wls", "northern ireland": "gb-nir" };
 
 /** Date of birth (P569), citizenship (P27) with its ISO code (P297), playing position (P413) and height (P2048) from Wikidata (CC0). */
 export async function fetchWikidataFacts(id: string, f: Fetch = fetch): Promise<WikidataFacts> {
   const ent = (await getJson(`https://www.wikidata.org/w/api.php?action=wbgetentities&format=json&props=claims&ids=${id}`, f)).entities?.[id];
   const claims = ent?.claims ?? {};
-  const first = (p: string) => (claims[p] as any[] | undefined)?.find((c) => c.rank !== "deprecated")?.mainsnak?.datavalue?.value;
+  const first = (p: string) => bestClaim(claims[p] as WdClaim[] | undefined)?.mainsnak?.datavalue?.value as any;
   const birth: string | undefined = first("P569")?.time;
   const countryId: string | undefined = first("P27")?.id;
   const posId: string | undefined = first("P413")?.id;
@@ -228,12 +246,7 @@ export async function fetchWikidataFacts(id: string, f: Fetch = fetch): Promise<
     }
   }
   const nationality = countryId ? labels[countryId] : undefined;
-  const h = first("P2048");
-  let heightCm: number | undefined;
-  if (h?.amount) {
-    const v = Math.abs(Number(h.amount));
-    heightCm = String(h.unit ?? "").endsWith("Q11573") ? Math.round(v * 100) : String(h.unit ?? "").endsWith("Q174728") ? Math.round(v) : undefined;
-  }
+  const heightCm = wikidataHeightCm(first("P2048"));
   return {
     id,
     birthDate: birth ? /^\+?(\d{4}-\d{2}-\d{2})/.exec(birth)?.[1] : undefined,
@@ -251,6 +264,109 @@ export function ageOn(birthDate: string, today = new Date()): number {
   return age;
 }
 
+// --- age and height: Wikipedia infobox first, Wikidata as a check ---------------------------------------------------------
+
+/** Ages and heights outside these ranges are data errors (a wrong year, a wrong unit), never shown. */
+export const AGE_RANGE = [15, 45] as const;
+export const HEIGHT_RANGE_CM = [150, 215] as const;
+const inRange = (v: number | undefined, [lo, hi]: readonly [number, number]) => v !== undefined && Number.isFinite(v) && v >= lo && v <= hi;
+
+/** `{{birth date and age|1999|3|7|df=y}}`, `{{bda|1999|03|07}}`, `{{Birth date|df=yes|1999|3|7}}` -> "1999-03-07". */
+export function infoboxBirthDate(raw: string | undefined): string | undefined {
+  if (!raw) return undefined;
+  const m = /\{\{\s*(?:birth[ _]date(?:[ _]and[ _]age)?|bda|dob)\s*\|([^{}]*)\}\}/i.exec(raw);
+  if (!m) return undefined;
+  const nums = m[1]
+    .split("|")
+    .map((x) => x.trim())
+    .filter((x) => x && !x.includes("="))
+    .map(Number);
+  const [y, mo, d] = nums;
+  if (!(y > 1900 && y < 2100) || !(mo >= 1 && mo <= 12) || !(d >= 1 && d <= 31)) return undefined;
+  return `${y}-${String(mo).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
+}
+
+/** `{{height|m=1.91}}`, `{{height|cm=188}}`, `{{height|ft=6|in=2}}`, `{{convert|1.88|m|ftin}}`, `1.88 m`, `188 cm` -> cm. */
+export function infoboxHeightCm(raw: string | undefined): number | undefined {
+  if (!raw) return undefined;
+  const v = raw.replace(/<ref[^>]*\/>/gi, "").replace(/<ref[^>]*>[\s\S]*?<\/ref>/gi, "").replace(/<!--[\s\S]*?-->/g, "");
+  const tpl = /\{\{\s*height\s*\|([^{}]*)\}\}/i.exec(v);
+  if (tpl) {
+    const kv: Record<string, number> = {};
+    for (const part of tpl[1].split("|")) {
+      const m = /^\s*(m|cm|ft|in)\s*=\s*([\d.]+)/i.exec(part);
+      if (m) kv[m[1].toLowerCase()] = Number(m[2]);
+    }
+    if (kv.m) return Math.round(kv.m * 100);
+    if (kv.cm) return Math.round(kv.cm);
+    if (kv.ft) return Math.round((kv.ft * 12 + (kv.in ?? 0)) * 2.54);
+    return undefined;
+  }
+  const conv = /\{\{\s*convert\s*\|\s*([\d.]+)\s*\|\s*(m|cm)\b/i.exec(v);
+  if (conv) return Math.round(Number(conv[1]) * (conv[2].toLowerCase() === "m" ? 100 : 1));
+  const plain = /([\d.]+)\s*(m|cm)\b/i.exec(plainWikitext(v));
+  if (plain) return Math.round(Number(plain[1]) * (plain[2].toLowerCase() === "m" ? 100 : 1));
+  return undefined;
+}
+
+export interface Reconciled {
+  birthDate?: string;
+  age?: number;
+  heightCm?: number;
+  /** What was compared and what won, for post.json and the log. */
+  notes: string[];
+}
+
+/**
+ * Age and height for the card. The Wikipedia infobox is what readers see and is closely watched, so it wins; Wikidata is the fallback
+ * and the check. A value outside AGE_RANGE / HEIGHT_RANGE_CM is a data error and is dropped (the card then leaves that stat out rather
+ * than print a wrong number).
+ */
+export function reconcileAgeHeight(wp: { birthDate?: string; heightCm?: number }, wd: { birthDate?: string; heightCm?: number }, today: Date): Reconciled {
+  const notes: string[] = [];
+  const age = (b?: string) => (b ? ageOn(b, today) : undefined);
+  let birthDate: string | undefined;
+  for (const [src, b] of [["wikipedia", wp.birthDate], ["wikidata", wd.birthDate]] as const) {
+    if (!b) continue;
+    if (!inRange(age(b), AGE_RANGE)) {
+      notes.push(`birth date ${b} from ${src} gives age ${age(b)}: out of range, ignored`);
+      continue;
+    }
+    birthDate ??= b;
+  }
+  if (wp.birthDate && wd.birthDate && wp.birthDate !== wd.birthDate) notes.push(`birth date differs: wikipedia ${wp.birthDate}, wikidata ${wd.birthDate}; using ${birthDate ?? "none"}`);
+  let heightCm: number | undefined;
+  for (const [src, h] of [["wikipedia", wp.heightCm], ["wikidata", wd.heightCm]] as const) {
+    if (h === undefined) continue;
+    if (!inRange(h, HEIGHT_RANGE_CM)) {
+      notes.push(`height ${h} cm from ${src}: out of range, ignored`);
+      continue;
+    }
+    heightCm ??= h;
+  }
+  if (wp.heightCm && wd.heightCm && Math.abs(wp.heightCm - wd.heightCm) > 2) notes.push(`height differs: wikipedia ${wp.heightCm} cm, wikidata ${wd.heightCm} cm; using ${heightCm ?? "none"}`);
+  return { birthDate, age: age(birthDate), heightCm, notes };
+}
+
+/** Club league matches and goals are plausible: some matches, and not more goals than ~1.2 per match. */
+export function plausibleCareer(t: { apps: number; goals: number }): boolean {
+  return t.apps > 0 && t.apps <= 1500 && t.goals >= 0 && t.goals <= Math.ceil(t.apps * 1.2);
+}
+
+/** The stats row of the card, in order: matches and goals (club career, senior rows), age, height. A stat with no trustworthy value is left out. */
+export function cardStats(f: Pick<PlayerFacts, "career" | "age" | "heightCm">): { value: number; label: string }[] {
+  return [
+    ...(plausibleCareer(f.career)
+      ? [
+          { value: f.career.apps, label: "MATCHES" },
+          { value: f.career.goals, label: "GOALS" },
+        ]
+      : []),
+    ...(inRange(f.age, AGE_RANGE) ? [{ value: f.age!, label: "AGE" }] : []),
+    ...(inRange(f.heightCm, HEIGHT_RANGE_CM) ? [{ value: f.heightCm!, label: "CM" }] : []),
+  ];
+}
+
 export interface PlayerFacts {
   name: string;
   career: CareerTotals;
@@ -263,6 +379,8 @@ export interface PlayerFacts {
   /** The club the player is at now per the Wikipedia infobox (`current_club`), e.g. "Galatasaray". */
   currentClub?: string;
   wikidataPosition?: string;
+  /** How age and height were chosen (Wikipedia infobox vs Wikidata), for post.json. */
+  checks: string[];
   source: { wikipedia: string; wikidata?: string; fetchedAt: string };
 }
 
@@ -279,16 +397,19 @@ export async function fetchPlayerFacts(wikipediaTitle: string, opts: { throughCl
     }
   }
   const today = opts.today ?? new Date();
+  const box = infoboxParams(extractInfobox(page.wikitext));
+  const rec = reconcileAgeHeight({ birthDate: infoboxBirthDate(box.birth_date), heightCm: infoboxHeightCm(box.height) }, { birthDate: wd?.birthDate, heightCm: wd?.heightCm }, today);
   return {
     name: page.title,
     career: careerTotals(rows, { throughClub: opts.throughClub }),
     allRows: rows,
-    age: wd?.birthDate ? ageOn(wd.birthDate, today) : undefined,
-    birthDate: wd?.birthDate,
+    age: rec.age,
+    birthDate: rec.birthDate,
     nationality: wd?.nationality,
     countryCode: wd?.countryCode,
-    heightCm: wd?.heightCm,
-    currentClub: plainWikitext(infoboxParams(extractInfobox(page.wikitext)).current_club ?? "") || undefined,
+    heightCm: rec.heightCm,
+    checks: rec.notes,
+    currentClub: plainWikitext(box.current_club ?? "") || undefined,
     wikidataPosition: wd?.position,
     source: { wikipedia: page.permalink, wikidata: wd ? `https://www.wikidata.org/wiki/${wd.id}` : undefined, fetchedAt: today.toISOString() },
   };
