@@ -11,6 +11,7 @@ import { parseJsonText, ProviderError } from "../write/providers.js";
 import { sleep } from "../publish/http.js";
 import { DEAL_STAGES, STAGE_RULES, type DealStage } from "../render/dealStage.js";
 import { fold } from "../util/text.js";
+import { verifyMoney } from "./money.js";
 import { checkEvidence } from "./stage.js";
 import type { Candidate, Classification, ItemSnapshot, Position } from "./types.js";
 
@@ -26,6 +27,10 @@ const Row = z.object({
   nationality: z.string().nullable().optional(),
   stage: z.string().transform((s) => s.trim().toLowerCase()).pipe(z.enum(["cold", "warm", "hot", "sealed", "packed"])),
   quote: z.string().min(8),
+  // Money is checked apart (verifyMoney), so a malformed amount never costs the whole row.
+  bid: z.unknown().optional(),
+  asking: z.unknown().optional(),
+  fee: z.unknown().optional(),
 });
 const Answer = z.object({ items: z.array(z.unknown()) });
 
@@ -47,8 +52,20 @@ For every item you keep return:
 ${DEAL_STAGES.map((s) => `    ${s.toUpperCase()} = ${STAGE_RULES[s]}`).join("\n")}
   Pick the LOWEST stage the wording supports. Never round up.
 - quote: the exact words copied from the item that justify the stage (8 to 25 words, verbatim, no changes, no ellipsis)
+- bid, asking, fee: money, ONLY when the item itself states the number; otherwise null (leave it out). Never estimate, convert or infer an amount.
+    bid = an offer a club has made or is reported to have made for the player
+    asking = the selling club's valuation, asking price or release clause
+    fee = the transfer fee that is agreed or official (only at SEALED or PACKED)
+  Each is {"amount": number of millions, "currency": "EUR" | "GBP" | "USD", "addOns": number of millions or null}: "€80m" is {"amount":80,"currency":"EUR","addOns":null}, "£7.5 million" is {"amount":7.5,"currency":"GBP","addOns":null}, "80 milyon euro" is {"amount":80,"currency":"EUR","addOns":null}. Keep the currency the item uses. addOns only when the item states add-ons or bonuses as a number. For a range ("€80-100m") or "up to", use the number written, do not average.
 
 Return JSON only: {"items":[...]}.`;
+
+const MONEY_SCHEMA = {
+  type: "OBJECT",
+  nullable: true,
+  properties: { amount: { type: "NUMBER" }, currency: { type: "STRING", enum: ["EUR", "GBP", "USD"] }, addOns: { type: "NUMBER", nullable: true } },
+  required: ["amount", "currency"],
+};
 
 export const GEMINI_ANSWER_SCHEMA = {
   type: "OBJECT",
@@ -67,6 +84,9 @@ export const GEMINI_ANSWER_SCHEMA = {
           nationality: { type: "STRING", nullable: true },
           stage: { type: "STRING", enum: DEAL_STAGES.map((s) => s.toUpperCase()) },
           quote: { type: "STRING" },
+          bid: MONEY_SCHEMA,
+          asking: MONEY_SCHEMA,
+          fee: MONEY_SCHEMA,
         },
         required: ["index", "player", "toClub", "position", "stage", "quote"],
       },
@@ -182,6 +202,8 @@ export interface Dropped {
 export interface ClassifyResult {
   candidates: Candidate[];
   dropped: Dropped[];
+  /** Amounts the model gave that were not kept (not in the item text, implausible...); the row itself is kept. */
+  moneyNotes: Dropped[];
 }
 
 const named = (hay: string, name: string): boolean => {
@@ -194,7 +216,7 @@ const named = (hay: string, name: string): boolean => {
  * the buying club in the item text, the quote and the stage (stage.ts). Rows that fail are returned in `dropped` with the reason.
  */
 export function validateAnswer(answer: unknown, items: ItemSnapshot[], now = new Date()): ClassifyResult {
-  const out: ClassifyResult = { candidates: [], dropped: [] };
+  const out: ClassifyResult = { candidates: [], dropped: [], moneyNotes: [] };
   const rows = Answer.safeParse(answer);
   if (!rows.success) throw new ProviderError(`classifier answer has the wrong shape: ${rows.error.message.slice(0, 200)}`);
   for (const raw of rows.data.items) {
@@ -238,12 +260,14 @@ export function validateAnswer(answer: unknown, items: ItemSnapshot[], now = new
       stage: STAGE_FROM_MODEL(r.stage),
       quote: r.quote.trim(),
     };
-    out.candidates.push({ key: dealKey(cls.player, cls.toClub), item, cls, stage: verdict.stage!, stageNote: verdict.note, firstSeen: now.toISOString() });
+    const mc = verifyMoney({ bid: r.bid, asking: r.asking, fee: r.fee }, text, verdict.stage!);
+    for (const why of mc.notes) out.moneyNotes.push({ index: r.index, why });
+    out.candidates.push({ key: dealKey(cls.player, cls.toClub), item, cls, stage: verdict.stage!, stageNote: verdict.note, ...(mc.money ? { money: mc.money } : {}), firstSeen: now.toISOString() });
   }
   return out;
 }
 
 export async function classifyItems(items: ItemSnapshot[], classify: Classify, now = new Date()): Promise<ClassifyResult> {
-  if (!items.length) return { candidates: [], dropped: [] };
+  if (!items.length) return { candidates: [], dropped: [], moneyNotes: [] };
   return validateAnswer(await classify(items), items, now);
 }

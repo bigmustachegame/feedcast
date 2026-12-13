@@ -44,6 +44,7 @@ import {
   flashPng,
   litSteps,
   meterLayers,
+  moneyLayer,
   nameLayer,
   raysPng,
   shimmerFrames,
@@ -78,6 +79,8 @@ export const TT = {
   flag: 3.3,
   badge: 3.4,
   name: 3.5,
+  /** The money plate (only when the news states an amount): after the name, before the clubs. */
+  money: 3.75,
   clubFrom: 4.0,
   clubTo: 4.2,
   arrow: 4.4,
@@ -239,6 +242,8 @@ export interface TcAssets {
   pill: Layer;
   flag: Layer;
   name: Layer;
+  /** Money plate (bid / asking / fee); absent when the news states no amount. */
+  money?: Layer;
   stamp: Layer;
   meterBase: Layer;
   /** Lit meter steps, index = step (0 cold .. 4 packed); only the ones the stage uses are present. */
@@ -297,6 +302,7 @@ export function buildTransferArgs(p: TcPlan): string[] {
   still("pill", a.pill.path);
   still("flag", a.flag.path);
   still("name", a.name.path);
+  if (a.money) still("money", a.money.path);
   still("clubFrom", a.clubFrom.path);
   still("clubTo", a.clubTo.path);
   seq("arrow", a.arrowPattern);
@@ -405,6 +411,8 @@ export function buildTransferArgs(p: TcPlan): string[] {
   gf.layer("pill", a.pill, TT.pill, 0.45, -40, 0);
   gf.layer("flag", a.flag, TT.flag, 0.45, 40, 0);
   gf.layer("name", a.name, TT.name, 0.7, 0, 60);
+  // static text: it fades in and slides, the figures themselves never change, so any paused frame is right
+  if (a.money) gf.layer("money", a.money, TT.money, 0.5, 0, 26);
   gf.layer("clubFrom", a.clubFrom, TT.clubFrom, 0.65, -70, 0);
   gf.layer("clubTo", a.clubTo, TT.clubTo, 0.65, 70, 0);
   f.push(`[${names.arrow}:v]format=rgba,loop=loop=-1:size=${ARROW.frames}:start=0,setpts=N/(${TC_FPS}*TB)+${f2(TT.arrow)}/TB,fade=t=in:st=${f2(TT.arrow)}:d=0.35:alpha=1[arrf]`);
@@ -507,7 +515,7 @@ export async function prepareTransferCard(input: TransferCardInput, outDir: stri
   const lay = (name: string, l: { buf: Buffer; x: number; y: number; w: number; h: number }): Layer => ({ path: save(name, l.buf), x: l.x, y: l.y, w: l.w, h: l.h });
 
   const [crestFrom, crestTo] = await Promise.all([input.from.crestPath ? crestBadgePng(input.from.crestPath, LAY.xfer.crest) : undefined, input.to.crestPath ? crestBadgePng(input.to.crestPath, LAY.xfer.crest) : undefined]);
-  const [cutout, pill, flag, name, clubFrom, clubTo, stats, stamp] = await Promise.all([
+  const [cutout, pill, flag, name, clubFrom, clubTo, stats, stamp, money] = await Promise.all([
     cutoutLayer(input.cutoutPath, theme, input.cutoutZoom ?? 1, input.cutoutFace),
     positionLayer(input),
     flagLayer(input.countryCode, input.nationality),
@@ -516,6 +524,7 @@ export async function prepareTransferCard(input: TransferCardInput, outDir: stri
     clubCellLayer(input.to.name, "right", crestTo),
     statsFrames(input.stats, TT.statsFrames),
     stampLayer(theme),
+    moneyLayer(input, theme),
   ]);
   const emblem = input.to.crestPath ? await crestBadgePng(input.to.crestPath, { w: EMBLEM_BOX * 2, h: EMBLEM_BOX * 2 }) : undefined;
   const pack = await packLayers(undefined, emblem);
@@ -546,6 +555,7 @@ export async function prepareTransferCard(input: TransferCardInput, outDir: stri
     pill: lay("pill.png", pill),
     flag: lay("flag.png", flag),
     name: lay("name.png", name),
+    ...(money ? { money: lay("money.png", money) } : {}),
     stamp: lay("stamp.png", stamp),
     meterBase: lay("meter-base.png", meter.base),
     meterLit,
@@ -575,6 +585,7 @@ export async function compositeStill(a: TcAssets, fxFrame = 5, dy = 0, extra: { 
     { path: a.pill.path, l: a.pill },
     { path: a.flag.path, l: a.flag },
     { path: a.name.path, l: a.name },
+    ...(a.money ? [{ path: a.money.path, l: a.money }] : []),
     { path: a.clubFrom.path, l: a.clubFrom },
     { path: a.clubTo.path, l: a.clubTo },
     { path: arrowFile, l: { ...a.card, x: Math.round(ARROW.cx - ARROW.w / 2), y: ARROW.y } },

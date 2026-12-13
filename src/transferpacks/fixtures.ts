@@ -1,4 +1,4 @@
-// `--fixture` mode: three real items (plus three demo rows for the other stages, see below) recorded from the live feeds on 2026-12-13 (headline and snippet exactly as the feeds gave them) with the
+// `--fixture` mode: three real items (plus demo rows for the other stages and for the money line, see below) recorded from the live feeds on 2026-12-13 (headline and snippet exactly as the feeds gave them) with the
 // classifier answer that Gemini is expected to give for them, written by hand. The answer goes through the same validation as a live
 // answer (evidence quote must be verbatim, stage wording, names in the text), so the fixture exercises everything except the model call.
 
@@ -13,7 +13,7 @@ interface FixtureRow {
 const rows: FixtureRow[] = [
   {
     item: { feedId: "tp-romano", title: "Romano: Kevin De Bruyne plans to leave Napoli in January, PSV Eindhoven bid €3m", summary: "", link: "", source: "Google News", hoursAgo: 22, trust: 7, reporter: "Fabrizio Romano" },
-    answer: { player: "Kevin De Bruyne", fromClub: "Napoli", toClub: "PSV Eindhoven", position: "MID", role: "midfielder", nationality: "Belgium", stage: "HOT", quote: "Kevin De Bruyne plans to leave Napoli in January, PSV Eindhoven bid €3m" },
+    answer: { player: "Kevin De Bruyne", fromClub: "Napoli", toClub: "PSV Eindhoven", position: "MID", role: "midfielder", nationality: "Belgium", stage: "HOT", quote: "Kevin De Bruyne plans to leave Napoli in January, PSV Eindhoven bid €3m", bid: { amount: 3, currency: "EUR" } },
   },
   {
     item: { feedId: "tp-plettenberg", title: "David Raum: Man United eyeing left-footed genius who captains RB Leipzig", summary: "", link: "", source: "Google News", hoursAgo: 19, trust: 7, reporter: "Florian Plettenberg" },
@@ -34,8 +34,14 @@ const rows: FixtureRow[] = [
     answer: { player: "Rafael Leão", fromClub: "AC Milan", toClub: "Chelsea", position: "FWD", role: "winger", nationality: "Portugal", stage: "SEALED", quote: "agreement reached with Chelsea, medical booked" },
   },
   {
-    item: { feedId: "tp-demo-packed", title: "Official: Chelsea announce signing of Ronald Araújo", summary: "", link: "", source: "Demo", hoursAgo: 2, trust: 7, reporter: "David Ornstein" },
-    answer: { player: "Ronald Araújo", fromClub: "Barcelona", toClub: "Chelsea", position: "DEF", role: "centre-back", nationality: "Uruguay", stage: "PACKED", quote: "Official: Chelsea announce signing of Ronald Araújo" },
+    // PACKED with the agreed fee and add-ons: the card shows "FEE €80M (+€10M)".
+    item: { feedId: "tp-demo-packed", title: "Official: Chelsea announce signing of Ronald Araújo for €80m plus €10m in add-ons", summary: "", link: "", source: "Demo", hoursAgo: 2, trust: 7, reporter: "David Ornstein" },
+    answer: { player: "Ronald Araújo", fromClub: "Barcelona", toClub: "Chelsea", position: "DEF", role: "centre-back", nationality: "Uruguay", stage: "PACKED", quote: "Official: Chelsea announce signing of Ronald Araújo for €80m plus €10m in add-ons", fee: { amount: 80, currency: "EUR", addOns: 10 } },
+  },
+  {
+    // HOT with a bid and the selling club's asking price: "BID €80M · ASKING €100M". The model also invents a fee here; the stage rule drops it.
+    item: { feedId: "tp-demo-bid", title: "Real Madrid submit €80m bid for Galatasaray striker Victor Osimhen, club asking €100m", summary: "", link: "", source: "Demo", hoursAgo: 1, trust: 7, reporter: "Fabrizio Romano" },
+    answer: { player: "Victor Osimhen", fromClub: "Galatasaray", toClub: "Real Madrid", position: "FWD", role: "striker", nationality: "Nigeria", stage: "HOT", quote: "Real Madrid submit €80m bid for Galatasaray striker Victor Osimhen, club asking €100m", bid: { amount: 80, currency: "EUR" }, asking: { amount: 100, currency: "EUR" }, fee: { amount: 100, currency: "EUR" } },
   },
 ];
 

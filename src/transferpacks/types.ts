@@ -1,4 +1,5 @@
 import type { DealStage } from "../render/dealStage.js";
+import type { DealMoney } from "./money.js";
 
 export type Position = "GK" | "DEF" | "MID" | "FWD";
 
@@ -43,6 +44,8 @@ export interface Candidate {
   stage: DealStage;
   /** Why the stage differs from the model's claim, when it does. */
   stageNote?: string;
+  /** Bid / asking price / fee the item states, each checked against the item text (money.ts). Absent when the news names no amount. */
+  money?: DealMoney;
   firstSeen: string;
   /** Definitive reason this candidate can not be posted (no photo, not a footballer...). Never retried. */
   failed?: string;

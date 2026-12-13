@@ -44,6 +44,8 @@ export const LAY = {
   xfer: { y: 828, h: 196, cellW: 330, leftCx: 200, rightCx: 736, arrowCx: 468, crest: { w: 100, h: 120 }, crestTop: 32 },
   stats: { x: BORDER, y: 1048, w: CARD.w - 2 * BORDER, h: 114 },
   meter: { x: 46, y: 1180, w: 844, h: 36, cellW: 160, gap: 11 },
+  /** Money plate: bottom of the photo area, just above the name band, centred (it is drawn only when the news states an amount). */
+  money: { y: 520, h: 94 },
 };
 
 export interface Layer {
@@ -54,6 +56,13 @@ export interface Layer {
   h: number;
 }
 export type Drawn = Omit<Layer, "path"> & { buf: Buffer };
+
+/** One piece of the money line: label in gold, amount in white, optional add-ons in light gold. */
+export interface MoneySegment {
+  label: string;
+  value: string;
+  addOns?: string;
+}
 
 export interface CardContent {
   /** "Rafael Leão" */
@@ -70,6 +79,8 @@ export interface CardContent {
   /** Deal stage: colours, effects, stamp and heat meter follow it. */
   stage: DealStage;
   stats: { value: number; label: string }[];
+  /** The money of the deal as one static line on the front ("BID", "€80M", "(+€10M)"); absent or empty = nothing is drawn. */
+  money?: MoneySegment[];
   /** Short headline on the gold plate under the card (about 25 characters). */
   headline: string;
   brand: Brand;
@@ -653,6 +664,82 @@ export async function positionLayer(c: CardContent): Promise<Drawn> {
   <g filter="url(#d)"><rect x="${P}" y="${P}" width="${pw}" height="${LAY.pos.h}" rx="12" fill="${TP.gold}" stroke="#0A0A0A" stroke-width="4"/></g>
   <text x="${P + pw / 2 + ls / 2}" y="${P + LAY.pos.h / 2 + size * 0.35}" text-anchor="middle" ${SVG_FONT("Bebas Neue", size, `letter-spacing="${ls}"`)} fill="#0A0A0A">${text}</text></svg>`;
   return { buf: svgPng(svg), x: CARD.x + LAY.pos.x - P, y: CARD.y + LAY.pos.y - P, w: pw + 2 * P, h: LAY.pos.h + 2 * P };
+}
+
+/**
+ * The money line, one plate centred at the bottom of the photo area: "BID €80M  ·  ASKING €100M", or "FEE €80M (+€10M)". Bebas Neue, the
+ * label in gold, the amount big in white, the separator a small lit diamond in the stage colour. It is a still layer (no count-up), so a
+ * paused frame always shows the final figures. The text shrinks to fit the card; add-ons go first when even the smallest size is too wide.
+ * Null when there is no amount: no plate, no gap.
+ */
+export async function moneyLayer(c: CardContent, theme: StageTheme): Promise<Drawn | null> {
+  const segs = (c.money ?? []).filter((s) => s.value);
+  if (!segs.length) return null;
+  const M = LAY.money;
+  const PAD_X = 44;
+  const VALUE_SIZE = 72;
+  const SHADOW = 14;
+  const maxPlate = CARD.w - 2 * BORDER - 56;
+  type Piece = { text: string; size: number; ls: number; fill: string; gap: number; w: number };
+  const build = async (withAddOns: boolean, k: number): Promise<{ pieces: Piece[]; seps: number[]; total: number }> => {
+    const pieces: Piece[] = [];
+    const seps: number[] = [];
+    const add = async (text: string, size: number, ls: number, fill: string, gap: number) => {
+      const s = Math.round(size * k);
+      pieces.push({ text: esc(text), size: s, ls, fill, gap: Math.round(gap * k), w: await textWidth(esc(text), "Bebas Neue", s, ls) });
+    };
+    for (let i = 0; i < segs.length; i++) {
+      const g = segs[i];
+      if (i > 0) seps.push(pieces.length);
+      await add(g.label, 40, 5, TP.gold, i > 0 ? 64 : 0);
+      await add(g.value, VALUE_SIZE, 1, "#FFFFFF", 16);
+      if (withAddOns && g.addOns) await add(g.addOns, 46, 1, TP.goldLight, 12);
+    }
+    // separators sit in the gap before the first piece of every segment after the first (64 px wide)
+    const total = pieces.reduce((n, p) => n + p.gap + p.w, 0);
+    return { pieces, seps, total };
+  };
+  let withAdd = true;
+  let k = 1;
+  let b = await build(withAdd, k);
+  while (b.total + 2 * PAD_X > maxPlate && k > 0.6) {
+    k = +(k - 0.05).toFixed(2);
+    b = await build(withAdd, k);
+  }
+  if (b.total + 2 * PAD_X > maxPlate && segs.some((g) => g.addOns)) {
+    withAdd = false;
+    k = 1;
+    b = await build(withAdd, k);
+    while (b.total + 2 * PAD_X > maxPlate && k > 0.6) {
+      k = +(k - 0.05).toFixed(2);
+      b = await build(withAdd, k);
+    }
+  }
+  const pw = Math.round(b.total + 2 * PAD_X);
+  const W2 = pw + 2 * SHADOW;
+  const H2 = M.h + 2 * SHADOW;
+  const baseY = SHADOW + M.h / 2 + VALUE_SIZE * k * 0.35;
+  let x = SHADOW + PAD_X;
+  const out: string[] = [];
+  b.pieces.forEach((p, i) => {
+    if (b.seps.includes(i)) {
+      // diamond centred in the gap before this piece
+      const cx = x + p.gap / 2;
+      const cy = SHADOW + M.h / 2;
+      const r = 10 * k;
+      out.push(`<polygon points="${cx},${cy - r} ${cx + r},${cy} ${cx},${cy + r} ${cx - r},${cy}" fill="${theme.main}" stroke="#0A0A0A" stroke-width="2"/>`);
+    }
+    x += p.gap;
+    out.push(`<text x="${x + p.w / 2 + p.ls / 2}" y="${baseY}" text-anchor="middle" ${SVG_FONT("Bebas Neue", p.size, `letter-spacing="${p.ls}"`)} fill="${p.fill}">${p.text}</text>`);
+    x += p.w;
+  });
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W2}" height="${H2}" viewBox="0 0 ${W2} ${H2}">
+  <defs><linearGradient id="pl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1F1F1F"/><stop offset="1" stop-color="#0A0A0A"/></linearGradient>
+  <filter id="d" x="-10%" y="-30%" width="120%" height="190%"><feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#000" flood-opacity="0.7"/></filter></defs>
+  <g filter="url(#d)"><rect x="${SHADOW}" y="${SHADOW}" width="${pw}" height="${M.h}" rx="16" fill="url(#pl)" fill-opacity="0.94" stroke="${TP.gold}" stroke-width="5"/></g>
+  <rect x="${SHADOW + 9}" y="${SHADOW + 9}" width="${pw - 18}" height="${M.h - 18}" rx="9" fill="none" stroke="${TP.gold}" stroke-opacity="0.35" stroke-width="2"/>
+  ${out.join("\n  ")}</svg>`;
+  return { buf: svgPng(svg), x: Math.round(CARD.x + AXIS - W2 / 2), y: CARD.y + M.y - SHADOW, w: W2, h: H2 };
 }
 
 const FLAG_DIR = resolve(REPO_ROOT, "node_modules/flag-icons/flags/4x3");

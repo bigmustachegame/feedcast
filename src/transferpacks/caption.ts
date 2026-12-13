@@ -6,6 +6,7 @@ import { CAPTION_MAX, THREADS_TEXT_MAX } from "../config.js";
 import type { DealStage } from "../render/dealStage.js";
 import { fold } from "../util/text.js";
 import { STAGE_BLURB, headlineLine, type DealFacts } from "./lines.js";
+import { captionMoneyLine, type DealMoney } from "./money.js";
 
 export interface CaptionInput {
   facts: DealFacts;
@@ -15,6 +16,8 @@ export interface CaptionInput {
   nationality?: string;
   apps?: number;
   goals?: number;
+  /** Bid / asking price / fee the news states (checked against the item text); the caption gets one line for it. */
+  money?: DealMoney;
   photo: { author: string; license: string };
 }
 
@@ -62,16 +65,17 @@ export function contextLine(i: CaptionInput): string | null {
 const FOLLOW = "Follow @transferpacks";
 
 export function buildCaption(i: CaptionInput): string {
-  const parts = [headlineLine(i.facts), [stageLine(i.facts.stage), contextLine(i)].filter(Boolean).join("\n"), hashtags(i).join(" "), FOLLOW, photoLine(i.photo)];
+  const money = captionMoneyLine(i.money, i.facts.stage);
+  const parts = [headlineLine(i.facts), [stageLine(i.facts.stage), money, contextLine(i)].filter(Boolean).join("\n"), hashtags(i).join(" "), FOLLOW, photoLine(i.photo)];
   const text = parts.join("\n\n");
   if (text.length > CAPTION_MAX) throw new Error(`caption is ${text.length} chars (max ${CAPTION_MAX})`);
   return text;
 }
 
-/** Threads text, at most 500 chars: the context line and then the hashtags give way first; headline, stage, follow line and photo credit stay. */
+/** Threads text, at most 500 chars: the context line and then the hashtags give way first; headline, stage (with the money line), follow line and photo credit stay. */
 export function buildThreadsText(i: CaptionInput, max = THREADS_TEXT_MAX): string {
   const head = headlineLine(i.facts);
-  const stage = stageLine(i.facts.stage);
+  const stage = [stageLine(i.facts.stage), captionMoneyLine(i.money, i.facts.stage)].filter(Boolean).join("\n");
   const ctx = contextLine(i);
   const tags = hashtags(i);
   const credit = photoLine(i.photo);

@@ -13,6 +13,7 @@ import { TRANSFERPACKS } from "../render/transferPacksBrand.js";
 import { sha, utcDate } from "../util/text.js";
 import { buildCaption, buildThreadsText, type CaptionInput } from "./caption.js";
 import { classifyItems, type Classify } from "./classify.js";
+import { cardMoney, cardMoneyText } from "./money.js";
 import { ingest, MAX_ITEM_AGE_HOURS } from "./ingest.js";
 import { seedOf } from "../render/sfx.js";
 import { headlineLine, voiceLine, type DealFacts } from "./lines.js";
@@ -82,7 +83,8 @@ export async function runPipeline(o: RunOptions): Promise<RunSummary> {
     try {
       const res = await classifyItems(src.items, classify, now);
       for (const d of res.dropped) log.info(`classify: dropped [${d.index}] ${src.items[d.index]?.title.slice(0, 60) ?? "?"}: ${d.why}`);
-      for (const c of res.candidates) log.info(`classify: ${c.cls.player} ${c.cls.fromClub ?? "?"} -> ${c.cls.toClub} ${c.stage.toUpperCase()}${c.stageNote ? ` (${c.stageNote})` : ""}${c.item.reporter ? ` [${c.item.reporter}]` : ""} | "${c.cls.quote}"`);
+      for (const d of res.moneyNotes) log.info(`classify: money dropped [${d.index}] ${src.items[d.index]?.title.slice(0, 60) ?? "?"}: ${d.why}`);
+      for (const c of res.candidates) log.info(`classify: ${c.cls.player} ${c.cls.fromClub ?? "?"} -> ${c.cls.toClub} ${c.stage.toUpperCase()}${c.stageNote ? ` (${c.stageNote})` : ""}${c.money ? ` {${cardMoneyText(c.money)}}` : ""}${c.item.reporter ? ` [${c.item.reporter}]` : ""} | "${c.cls.quote}"`);
       store.addToPool(res.candidates);
       store.markSeen(src.items.map((i) => i.id), now);
     } catch (err) {
@@ -170,6 +172,7 @@ async function buildAndPublish(o: RunOptions, c: Candidate, deal: ResolvedDeal, 
       to: { name: deal.to, crestPath: deal.crests.to?.path },
       stage: c.stage,
       stats,
+      money: cardMoney(c.money),
       headline: headlineLine({ ...facts, fame: "" }).slice(0, 40),
       // no voice-over: the sound is synthesised effects plus a music bed, seeded by the post id (same id, same sound)
       voice: false,
@@ -184,7 +187,7 @@ async function buildAndPublish(o: RunOptions, c: Candidate, deal: ResolvedDeal, 
     log,
   );
   const shown = (label: string) => stats.find((x) => x.label === label)?.value;
-  const capIn: CaptionInput = { facts, fullName: deal.fullName, age: shown("AGE"), nationality: f.nationality, apps: shown("MATCHES"), goals: shown("GOALS"), photo: { author: deal.photo.author, license: deal.photo.license } };
+  const capIn: CaptionInput = { facts, fullName: deal.fullName, age: shown("AGE"), nationality: f.nationality, apps: shown("MATCHES"), goals: shown("GOALS"), money: c.money, photo: { author: deal.photo.author, license: deal.photo.license } };
   const caption = buildCaption(capIn);
   const threadsText = buildThreadsText(capIn);
   const reelPath = resolve(dir, "reel.mp4");
@@ -194,7 +197,7 @@ async function buildAndPublish(o: RunOptions, c: Candidate, deal: ResolvedDeal, 
   writeFileSync(resolve(dir, "threads.txt"), threadsText + "\n");
   const record = { postId, key: c.key, player: deal.fullName, from: deal.from, to: deal.to, stage: c.stage, evidence: c.cls.quote, voiceLine: line, caption, threadsText, dir };
   // Internal facts (reporter, item, evidence) stay in this JSON in the artifact / state, never in the caption.
-  writeFileSync(resolve(dir, "post.json"), JSON.stringify({ ...record, reporter: c.item.reporter ?? null, stageNote: c.stageNote ?? null, claimedStage: c.cls.stage, item: { title: c.item.title, feedId: c.item.feedId, publishedAt: c.item.publishedAt }, photo: deal.photo, photoTier: deal.photoTier, cutoutFace: deal.cutoutFace ?? null, cutoutStyle: deal.cutoutStyle, facts: { apps: f.career.apps, goals: f.career.goals, age: f.age, birthDate: f.birthDate, heightCm: f.heightCm, checks: f.checks, source: f.source, rows: f.career.rows }, crests: { from: deal.crests.from?.source ?? null, to: deal.crests.to?.source ?? null }, views: deal.views, voiced: render.voiced, durationSec: render.durationSec }, null, 2));
+  writeFileSync(resolve(dir, "post.json"), JSON.stringify({ ...record, reporter: c.item.reporter ?? null, stageNote: c.stageNote ?? null, claimedStage: c.cls.stage, item: { title: c.item.title, feedId: c.item.feedId, publishedAt: c.item.publishedAt }, money: c.money ?? null, photo: deal.photo, photoTier: deal.photoTier, cutoutFace: deal.cutoutFace ?? null, cutoutStyle: deal.cutoutStyle, facts: { apps: f.career.apps, goals: f.career.goals, age: f.age, birthDate: f.birthDate, heightCm: f.heightCm, checks: f.checks, source: f.source, rows: f.career.rows }, crests: { from: deal.crests.from?.source ?? null, to: deal.crests.to?.source ?? null }, views: deal.views, voiced: render.voiced, durationSec: render.durationSec }, null, 2));
   log.info(`reel: ${render.durationSec.toFixed(1)} s, ${(render.bytes / 1048576).toFixed(1)} MB, no voice-over, music bed`);
 
   const pending: Omit<PostRecord, "mediaId" | "permalink" | "postedAt"> = {
