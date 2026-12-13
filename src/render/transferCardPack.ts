@@ -3,7 +3,7 @@
 // its black background by scripts/make-transferpacks-brand.ts); the foil, the frames and the light are drawn here as SVG through resvg
 // (embossed foil uses feTurbulence + feDiffuseLighting/feSpecularLighting, so there is no texture file anywhere).
 
-import { BACK_ART, CARD, PACK, artCard, inkWidth, svgPng, type Drawn } from "./transferCardLayers.js";
+import { BACK_ART, PACK, artCard, svgPng, type Drawn } from "./transferCardLayers.js";
 import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import sharp from "sharp";
@@ -229,45 +229,3 @@ async function customPackLayers(files: { front: string; top: string }): Promise<
 export function cardBackLayer(): Promise<Drawn> {
   return artCard(BACK_ART, TP.gold);
 }
-
-// --- headline plate ---------------------------------------------------------------------------------------------------
-
-export const PLATE = { y: CARD.y + CARD.h + 30, h: 92 };
-
-/** Short headline engraved in gold foil on a dark chamfered plate, centred under the card on the card axis. */
-export async function headlinePlateLayer(headline: string): Promise<Drawn & { text: string }> {
-  const text = headline.toUpperCase().replace(/\s+/g, " ").trim();
-  const ls = 3;
-  let size = 58;
-  let tw = 0;
-  for (const s of [58, 54, 50, 46, 42, 38]) {
-    size = s;
-    const probe = svgPng(`<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="120"><text x="700" y="90" text-anchor="middle" font-family="Bebas Neue" font-size="${s}" letter-spacing="${ls}" fill="#fff">${text}</text></svg>`);
-    tw = await inkWidth(probe);
-    if (tw + 2 * 46 <= CARD.w - 24) break;
-  }
-  const pw = Math.min(CARD.w - 24, tw + 2 * 46);
-  const px = (CARD.w - pw) / 2;
-  const py = 6;
-  const ph = PLATE.h - 12;
-  const c = 16;
-  const plate = `M${px + c},${py} H${px + pw - c} L${px + pw},${py + c} V${py + ph - c} L${px + pw - c},${py + ph} H${px + c} L${px},${py + ph - c} V${py + c} Z`;
-  const ty = py + ph / 2 + size * 0.33;
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${CARD.w}" height="${PLATE.h}" viewBox="0 0 ${CARD.w} ${PLATE.h}">
-  <defs>
-    <linearGradient id="pf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#17120A"/><stop offset="1" stop-color="#070605"/></linearGradient>
-    <linearGradient id="pgd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8E5E06"/><stop offset="0.25" stop-color="#F8CC5E"/><stop offset="0.5" stop-color="#E09C0C"/><stop offset="0.75" stop-color="#FFE79E"/><stop offset="1" stop-color="#7A4C08"/></linearGradient>
-    <linearGradient id="tx" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFEBB2"/><stop offset="0.5" stop-color="#F4BE3A"/><stop offset="1" stop-color="#AA720E"/></linearGradient>
-    <filter id="ds" x="-10%" y="-30%" width="120%" height="170%"><feDropShadow dx="0" dy="6" stdDeviation="7" flood-color="#000" flood-opacity="0.7"/></filter>
-  </defs>
-  <g filter="url(#ds)"><path d="${plate}" fill="url(#pf)"/></g>
-  <path d="${plate}" fill="none" stroke="url(#pgd)" stroke-width="3.2" stroke-linejoin="round"/>
-  <path d="${plate}" fill="none" stroke="#FFE79E" stroke-width="1" opacity="0.35" transform="translate(0,1.5)" stroke-linejoin="round"/>
-  <polygon points="${px + 22},${py + ph / 2} ${px + 30},${py + ph / 2 - 6} ${px + 38},${py + ph / 2} ${px + 30},${py + ph / 2 + 6}" fill="url(#pgd)"/>
-  <polygon points="${px + pw - 22},${py + ph / 2} ${px + pw - 30},${py + ph / 2 - 6} ${px + pw - 38},${py + ph / 2} ${px + pw - 30},${py + ph / 2 + 6}" fill="url(#pgd)"/>
-  <text x="${CARD.w / 2 + 1}" y="${ty + 3}" text-anchor="middle" font-family="Bebas Neue" font-size="${size}" letter-spacing="${ls}" fill="#000" opacity="0.7">${text}</text>
-  <text x="${CARD.w / 2}" y="${ty}" text-anchor="middle" font-family="Bebas Neue" font-size="${size}" letter-spacing="${ls}" fill="url(#tx)">${text}</text>
-</svg>`;
-  return { buf: svgPng(svg), x: CARD.x, y: PLATE.y, w: CARD.w, h: PLATE.h, text };
-}
-

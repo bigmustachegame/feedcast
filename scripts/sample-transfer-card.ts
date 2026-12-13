@@ -106,8 +106,11 @@ if (doVideo) {
   if (result.sfxOnlyPath) copyFileSync(result.sfxOnlyPath, resolve(outDir, "sfx-only.wav"));
   await sharp(await compositePackStill(result.assets)).toFile(resolve(outDir, "pack-still.png"));
   await sharp(await compositeBackStill(result.assets)).toFile(resolve(outDir, "card-back.png"));
-  // the filled card on its own (final state, no headline plate): the card with a little of its glow, 1:1
-  await sharp(await compositeStill(result.assets)).extract({ left: CARD.x - 24, top: CARD.y - 24, width: CARD.w + 48, height: CARD.h + 48 }).toFile(resolve(outDir, "card-filled.png"));
+  // the filled card on its own (final state): the card with a little of its glow, 1:1
+  const filled = await compositeStill(result.assets);
+  await sharp(filled).extract({ left: CARD.x - 24, top: CARD.y - 24, width: CARD.w + 48, height: CARD.h + 48 }).toFile(resolve(outDir, "card-filled.png"));
+  // what a phone shows: the whole frame at 360 px wide
+  await sharp(filled).resize(360, 640, { kernel: "lanczos3" }).toFile(resolve(outDir, "phone-360.png"));
   const grid = await debugGridPng(result.assets, stats.length);
   await sharp(grid.png).toFile(resolve(outDir, "debug-grid.png"));
   gridReport = grid.report;
@@ -183,15 +186,14 @@ const notes = [
   `  Licence: ${credit.license} (${credit.licenseUrl ?? ""}). CC BY-SA needs attribution (above); the cutout/card is an adaptation, so keep the same licence notice in the caption.`,
   `  Cutout: rembg (${CUTOUT.model}), free offline model cached in .cache/rembg. The shirt in the photo shows the Portugal federation crest and a sponsor mark; the card fades the cutout out above them.`,
   "",
-  "ARTWORK AND SLOTS (the card, the card back and the pack are the page owner's own artwork, brand/transferpacks/*)",
-  "  Card front: card-front.jpeg (864x1152) is used 1:1 (no resampling), corners rounded to the card silhouette; the live parts sit in measured slots:",
-  "    photo window x 105-759, y 215-707 (frame lines at 101-104 / 760-762 and 211-214 / 708-711): cutout (may rise above the top only right of the emblem), stage chip top-left, stats row on its bottom edge",
-  "    name plate text box x 205-659, y 743-793 (given name small white + surname big in the stage colour); sub plate y 817-849: position + flag",
-  "    hexagon slot centre (350.5, 918.5) FROM crest, shield slot centre (512.5, 918.5) TO crest, club names on the two side plates (y 902-944); the artwork's swap glyph is lit cyan, pixel-exact (lifted from the artwork)",
-  "    hexagonal plate at the bottom (x 306-557, y 986-1045): the 5-cell stage meter. Stage effects (glow, flames, ice, sparkles) are clipped to the OUTSIDE of the card; inside the window there is only a faint stage tint.",
-  "  Card back: card-back.jpeg as it is (logo + TRANSFERPACKS), only a faint light sweep on top; no handle text (the logo is enough).",
+  "CARD DESIGN (front designed for this page; pack and card back are the page owner's own artwork in brand/transferpacks/)",
+  "  Front: 936x1248 (3:4, same shape as the owner's card back), centred, y 226-1474. Thick brushed-gold border, amber burst with diagonal stripes, halftone dots, a ghosted emblem and a wash in the FROM club's colour behind the player.",
+  "    Cutout: large, anchored to the photo area: it runs off the left, right and bottom (cut by the black name band, no fade) and the hair breaks out over the top edge.",
+  "    Type sizes: stage badge 104 px, position 46 px, given name 46 px, SURNAME up to 164 px (150 with an accent, shrunk to fit), club names ~42 px, stats numbers 84 px with 22 px labels, meter cells 160x36 with 30 px labels. No headline plate (the voice carries the story).",
+  "    Stage colour: badge, light in the photo area, glow/flames outside the card, meter. Stage effects are outside/behind the card. Front light sweep is faint (50 %).",
+  "  Card back: card-back.jpeg as it is (logo + TRANSFERPACKS), only a faint light sweep on top.",
   "  Pack: pack-src.jpeg (white background) keyed to pack.png by scripts/make-transferpacks-pack.ts (flood fill from the border, edge pixels un-mixed from white, crimp kept). Tears at 15.5 % of its height, just under the top corner marks.",
-  "  Right safe zone: the card is 864 px wide and centred, so its right notch tab (x 930-972) sits over the Instagram button column; nothing readable is there.",
+  "  Right safe zone: the card is 936 px wide and centred, so its right edge (x 1008) sits over the Instagram button column; the stats and club text stay left of x 930.",
   "",
   "CLUB CREST SOURCES (the real crests, used at the page owner's decision; crests are trademarks. Fetched with src/render/clubCrest.ts, cached in .cache/crests)",
   ...Object.entries(crests).flatMap(([club, c]) =>
@@ -209,7 +211,7 @@ const notes = [
   "SOUND (all synthesised in code: src/render/sfx.py with numpy + scipy, no samples, no third-party audio, nothing to license)",
   "  bed drone, pack-drop thud, riser (swept noise + rising tone + foil crinkle), foil tear (band-passed crackle), reveal impact (50 Hz sub boom, transient, reverb tail),",
   "  card whoosh + landing, holo chime run + sparkle sweep, stage-flavoured stamp (COLD icy crackle, WARM warm whoosh, HOT short heat whoosh + low thump, SEALED metal clank, PACKED celebration),",
-  "  meter ticks, FROM/TO slams, arrow blips, counter ticks + bell, headline swipe, flip whoosh, closing chord and gold chime. Voice ducks the effects (side-chain).",
+  "  meter ticks, FROM/TO slams, arrow blips, counter ticks + bell, flip whoosh, closing chord and gold chime. Voice ducks the effects (side-chain).",
   ...(result?.loudness ? [`  mix measured before normalising: ${result.loudness.integrated.toFixed(1)} LUFS, true peak ${result.loudness.truePeak.toFixed(1)} dBTP, range ${result.loudness.range.toFixed(1)} LU; two-pass loudnorm to -14 LUFS / -1.5 dBTP; sfx-only.wav is the effects alone at the same target`] : []),
   "",
   "RENDER TIME (Apple laptop, this run)",

@@ -17,7 +17,7 @@ export const MIX_TP = -1.5;
 export interface SfxEvents {
   duration: number;
   stage: string;
-  /** Moments of the animation, seconds: packDrop, tear, land, shimmer, stamp, meter, pill, flag, badge, name, clubFrom, clubTo, arrow, stats, statsDur, headline, flipAt, flipMid, flipEnd. */
+  /** Moments of the animation, seconds: packDrop, tear, land, shimmer, stamp, meter, pill, flag, badge, name, clubFrom, clubTo, arrow, stats, statsDur, flipAt, flipMid, flipEnd. */
   t: Record<string, number>;
   meterSteps: number[];
   glints: number[];

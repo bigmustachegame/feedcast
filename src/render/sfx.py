@@ -4,7 +4,7 @@
 usage: sfx.py <events.json> <out.wav>
 
 events.json (seconds): {"duration": 10.4, "stage": "hot", "t": {packDrop, tear, land, shimmer, stamp, meter, pill, flag, badge, name,
-clubFrom, clubTo, arrow, stats, statsDur, headline, flipAt, flipMid, flipEnd}, "meterSteps": [..], "glints": [..], "tickCount": 18}
+clubFrom, clubTo, arrow, stats, statsDur, flipAt, flipMid, flipEnd}, "meterSteps": [..], "glints": [..], "tickCount": 18}
 
 Layers: soft ambient bed, pack drop thud, building riser (swept noise + rising tone + foil crinkle), foil tear (band-passed crackle),
 reveal impact (sub boom + transient + reverb tail), card whoosh and landing, holo sparkle chimes, stage-flavoured stamp hit (icy crackle,
@@ -523,9 +523,6 @@ def compose(ev):
         bus.add(tick(1900 + 900 * q, 0.7 + 0.3 * q) * 1.0, T["stats"] + p * T["statsDur"], -25, 0.15)
     bus.add(pan_mono(bell(1567.98, 1.4, 0.55, **GLASS), 0.1), T["stats"] + T["statsDur"] + 0.02, -24, 0.55)
 
-    # the headline plate
-    bus.add(swipe(0.3, -0.3, 0.3, 1400, 6000, 0.6), T["headline"], -26, 0.3)
-    bus.add(pan_mono(bell(2349.3, 0.9, 0.35, **GLASS), 0.2), T["headline"] + 0.18, -29, 0.5)
 
     # glints (the visual light sweeps): short chime flickers
     for g in ev.get("glints", []):

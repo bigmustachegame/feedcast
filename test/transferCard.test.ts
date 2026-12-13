@@ -31,7 +31,7 @@ test("sound events follow the choreography in order, for every stage", () => {
   for (const stage of DEAL_STAGES) {
     const ev = sfxEvents(stage, transferTimeline(4)!);
     const t = ev.t;
-    const order = ["packDrop", "tear", "land", "stamp", "name", "clubFrom", "clubTo", "stats", "headline", "flipAt", "flipMid", "flipEnd"];
+    const order = ["packDrop", "tear", "land", "stamp", "name", "clubFrom", "clubTo", "stats", "flipAt", "flipMid", "flipEnd"];
     for (let i = 1; i < order.length; i++) assert.ok(t[order[i]] > t[order[i - 1]], `${stage}: ${order[i]} after ${order[i - 1]}`);
     assert.ok(t.flipEnd < ev.duration);
     assert.equal(ev.meterSteps.length, stage === "packed" ? 5 : DEAL_STAGES.indexOf(stage) + 1);
@@ -70,7 +70,6 @@ test("filter graph: pack and card groups are tilted with the perspective filter 
     clubTo: layer("ct"),
     arrowPattern: "/x/arrow/%03d.png",
     statsPattern: "/x/stats/%03d.png",
-    plate: layer("plate"),
   };
   const args = buildTransferArgs({ assets: a, tl: transferTimeline(4)!, audio: "/x/mix.wav", out: "/x/out.mp4" });
   const graph = args[args.indexOf("-filter_complex") + 1];
@@ -136,25 +135,20 @@ test("pack artwork: keyed to a clean transparent PNG (transparent corners and ba
   assert.ok(fringe < 40, `no white halo on the edge (${fringe} light semi-transparent pixels)`);
 });
 
-test("card slots: every live part sits inside the card, the cutout leaves the window only right of the emblem, art files exist", async () => {
+test("card layout: zones inside the card, card centred and inside the tilt group, clear of the safe zones, art files exist", async () => {
   const L = await import("../src/render/transferCardLayers.js");
   const { existsSync } = await import("node:fs");
   const { LOGO_DIR } = await import("../src/render/transferPacksBrand.js");
-  for (const f of ["card-front.jpeg", "card-back.jpeg", "pack-src.jpeg", "pack.png"]) assert.ok(existsSync(join(LOGO_DIR, f)), f);
-  const inside = (x: number, y: number, w: number, hh: number) => x >= 0 && y >= 0 && x + w <= L.CARD.w && y + hh <= L.CARD.h;
-  const S = L.SLOT;
-  assert.ok(inside(S.window.x, S.window.y, S.window.w, S.window.h));
-  assert.ok(inside(S.stats.x, S.stats.y, S.stats.w, S.stats.h));
-  assert.ok(inside(S.name.x, S.name.cy - 25, S.name.w, 50));
-  assert.ok(inside(S.fromText.x, S.fromText.cy - 20, S.fromText.w, 40) && inside(S.toText.x, S.toText.cy - 20, S.toText.w, 40));
-  assert.ok(inside(S.meter.x, S.meter.y, S.meter.w, 20));
-  // the break-out area is right of the emblem (its lower part ends at x 480) and above the window
-  assert.ok(S.breakout.x >= 484 && S.breakout.y + S.breakout.h <= S.window.y + 1);
-  // layout: card centred on the frame, the card layer (with its glow) fits the tilting group, the headline plate clears the bottom safe zone
+  for (const f of ["card-back.jpeg", "pack-src.jpeg", "pack.png"]) assert.ok(existsSync(join(LOGO_DIR, f)), f);
+  const Z = L.LAY;
+  assert.ok(Z.band.top > L.BORDER && Z.band.bottom < Z.xfer.y + 10 && Z.xfer.y + Z.xfer.h <= Z.stats.y + 6, "zones stack top to bottom");
+  assert.ok(Z.stats.y + Z.stats.h <= Z.meter.y && Z.meter.y + Z.meter.h <= L.CARD.h - L.BORDER, "stats and meter end inside the border");
+  assert.ok(Z.meter.x >= L.BORDER && Z.meter.x + Z.meter.w <= L.CARD.w - L.BORDER);
   assert.equal(L.CARD.x + L.CARD.w / 2, L.W / 2);
+  assert.ok(Math.abs(L.CARD.w / L.CARD.h - 0.75) < 0.001, "3:4 like the card back artwork");
+  assert.ok(L.CARD.w >= 930, "the card is big");
   const { GRP } = await import("../src/render/transferCard.js");
   assert.ok(L.CARD.x - L.GLOW_PAD >= GRP.x && L.CARD.x + L.CARD.w + L.GLOW_PAD <= GRP.x + GRP.w);
   assert.ok(L.CARD.y - L.GLOW_PAD >= GRP.y && L.CARD.y + L.CARD.h + L.GLOW_PAD <= GRP.y + GRP.h);
-  const { PLATE } = await import("../src/render/transferCardPack.js");
-  assert.ok(L.CARD.y >= L.SAFE.top && PLATE.y + PLATE.h <= L.H - L.SAFE.bottom + 4);
+  assert.ok(L.CARD.y >= L.SAFE.top && L.CARD.y + L.CARD.h <= L.H - L.SAFE.bottom);
 });
