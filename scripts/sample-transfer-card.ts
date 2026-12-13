@@ -1,8 +1,10 @@
-// Design sample for the @transferpacks transfer card: Rafael Leão as a HOT story (video + contact sheet) plus a still for every deal
-// stage (COLD, WARM, HOT, SEALED, PACKED) side by side in stages.png. Not part of the live pipeline. All story text is ILLUSTRATIVE;
-// the numbers come from Wikipedia/Wikidata (see notes.txt), the photo from Wikimedia Commons.
+// Design sample for the @transferpacks transfer card: Rafael Leão as a HOT story (video with synthesised sound, contact sheet, pack and
+// card-back stills) plus a still for every deal stage (COLD, WARM, HOT, SEALED, PACKED) side by side in stages.png. Not part of the live
+// pipeline. All story text is ILLUSTRATIVE; the numbers come from Wikipedia/Wikidata (see notes.txt), the photo from Wikimedia Commons,
+// the club crests from Wikimedia (clubCrest.ts).
 //   KOKORO_PYTHON=<python with kokoro-onnx + rembg> npx tsx scripts/sample-transfer-card.ts <outDir> [--silent] [--video-only|--stills-only]
-// Writes <outDir>/leao-card.mp4 (HOT), card.png, contact-sheet.jpg, stages.png, still-<stage>.png, notes.txt, cutout.png.
+// Writes <outDir>/leao-card.mp4 (HOT), sfx-only.wav, card.png, contact-sheet.jpg, pack-still.png, card-back.png, debug-grid.png,
+// stages.png, still-<stage>.png, notes.txt, cutout.png.
 
 import { copyFileSync, existsSync, mkdirSync, symlinkSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
@@ -12,10 +14,11 @@ import { fetchPlayerFacts } from "../src/data/playerStats.js";
 import { downloadPhoto, findPersonPhoto } from "../src/photo/commons.js";
 import { consoleLogger } from "../src/publish/http.js";
 import { h } from "../src/render/card.js";
+import { fetchCrest, type Crest } from "../src/render/clubCrest.js";
 import { CUTOUT, ensureCutout } from "../src/render/cutout.js";
 import { DEAL_STAGES, STAGE_RULES, type DealStage } from "../src/render/dealStage.js";
 import { runFfmpeg } from "../src/render/ffmpeg.js";
-import { debugGridPng, renderTransferCard, renderTransferStill, type TransferCardInput } from "../src/render/transferCard.js";
+import { compositeBackStill, compositePackStill, debugGridPng, renderTransferCard, renderTransferStill, TT, type TransferCardInput } from "../src/render/transferCard.js";
 import { png } from "../src/render/transferCardLayers.js";
 import { TRANSFERPACKS } from "../src/render/transferPacksBrand.js";
 
@@ -50,49 +53,24 @@ const facts = await fetchPlayerFacts("Rafael Leão");
 const fromClub = facts.currentClub ?? facts.allRows[facts.allRows.length - 1].club;
 const toClub = "Arsenal";
 console.log(`stats: ${facts.career.apps} apps, ${facts.career.goals} goals, age ${facts.age}, ${facts.nationality} (${facts.countryCode}), ${facts.heightCm} cm, current club ${fromClub}`);
+const crestDir = resolve(REPO_ROOT, ".cache/crests");
+const crests: Record<string, Crest | null> = {
+  [fromClub]: await fetchCrest(fromClub, crestDir, consoleLogger),
+  [toClub]: await fetchCrest(toClub, crestDir, consoleLogger),
+};
 const tFacts = Date.now();
 
 // 3. cutout (cached after the first run)
 const cut = await ensureCutout(credit.localPath, consoleLogger);
 copyFileSync(cut.path, resolve(outDir, "cutout.png"));
 
-// 4. stories (illustrative) per stage
-const ONES = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen"];
-const TENS = ["", "", "twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety"];
-/** 0-999 in words, so the voice never has to guess how to read a number. */
-function words(n: number): string {
-  if (n < 20) return ONES[n];
-  if (n < 100) return TENS[Math.floor(n / 10)] + (n % 10 ? ` ${ONES[n % 10]}` : "");
-  return `${ONES[Math.floor(n / 100)]} hundred${n % 100 ? ` and ${words(n % 100)}` : ""}`;
-}
-const career = `The Portugal international is ${words(facts.age ?? 27)}, with ${words(facts.career.goals)} goals in ${words(facts.career.apps)} club games.`;
-
-const STORIES: Record<DealStage, { headline: string; summary: string; voiceover: string }> = {
-  cold: {
-    headline: `${toClub} talks off for Rafael Leão`,
-    summary: `Talks have cooled and Leão stays at ${fromClub} for now.`,
-    voiceover: `${toClub} have cooled their interest in Rafael Leão. ${career} He stays at ${fromClub} for now.`,
-  },
-  warm: {
-    headline: `${toClub} monitor Rafael Leão`,
-    summary: `${toClub} are tracking the Portugal winger. First contact only.`,
-    voiceover: `${toClub} are monitoring Rafael Leão, the ${fromClub} winger. ${career} Only first contact so far.`,
-  },
-  hot: {
-    headline: `${toClub} in advanced talks for Rafael Leão`,
-    summary: `${toClub} are in advanced talks with ${fromClub}. Personal terms are next.`,
-    voiceover: `${toClub} are in advanced talks for Rafael Leão, the ${fromClub} winger. ${career} Personal terms are next.`,
-  },
-  sealed: {
-    headline: `${toClub} agree deal for Rafael Leão`,
-    summary: `The clubs have agreed a deal. Leão's medical is pending.`,
-    voiceover: `${toClub} and ${fromClub} have agreed a deal for Rafael Leão. ${career} The medical is next.`,
-  },
-  packed: {
-    headline: `${toClub} announce Rafael Leão`,
-    summary: `Official: ${toClub} have signed the Portugal winger from ${fromClub}.`,
-    voiceover: `${toClub} have announced Rafael Leão, from ${fromClub}. ${career} The deal is done.`,
-  },
+// 4. stories (illustrative) per stage: a short headline for the gold plate and the one voice line
+const STORIES: Record<DealStage, { headline: string; voiceover: string }> = {
+  cold: { headline: "Arsenal talks off", voiceover: `${toClub} have cooled their interest in ${fromClub}'s superstar winger, Rafa Leão.` },
+  warm: { headline: "Arsenal monitoring", voiceover: `${toClub} are monitoring ${fromClub}'s superstar winger, Rafa Leão.` },
+  hot: { headline: "Arsenal in advanced talks", voiceover: `${toClub} interested in ${fromClub}'s superstar winger, Rafa Leão.` },
+  sealed: { headline: "Arsenal agree a deal", voiceover: `${toClub} have agreed a deal with ${fromClub} for superstar winger, Rafa Leão.` },
+  packed: { headline: "Arsenal announce Leão", voiceover: `${toClub} announce superstar winger, Rafa Leão, from ${fromClub}.` },
 };
 
 const stats = [
@@ -106,15 +84,14 @@ const base = (stage: DealStage): TransferCardInput => ({
   position: "FWD",
   nationality: facts.nationality,
   countryCode: facts.countryCode,
-  from: { name: fromClub },
-  to: { name: toClub },
+  from: { name: fromClub, crestPath: crests[fromClub]?.path },
+  to: { name: toClub, crestPath: crests[toClub]?.path },
   stage,
   stats,
   ...STORIES[stage],
   voice: !args.includes("--silent"),
   cutoutPath: cut.path,
   brand: TRANSFERPACKS,
-  sampleMark: true,
 });
 const tCut = Date.now();
 
@@ -126,11 +103,14 @@ if (doVideo) {
   result = await renderTransferCard(base("hot"), resolve(work, "hot"), consoleLogger);
   copyFileSync(result.path, resolve(outDir, "leao-card.mp4"));
   copyFileSync(result.stillPath, resolve(outDir, "card.png"));
+  if (result.sfxOnlyPath) copyFileSync(result.sfxOnlyPath, resolve(outDir, "sfx-only.wav"));
+  await sharp(await compositePackStill(result.assets)).toFile(resolve(outDir, "pack-still.png"));
+  await sharp(await compositeBackStill(result.assets)).toFile(resolve(outDir, "card-back.png"));
   const grid = await debugGridPng(result.assets, stats.length);
   await sharp(grid.png).toFile(resolve(outDir, "debug-grid.png"));
   gridReport = grid.report;
   const T = result.timeline;
-  const times = [0.45, 0.95, 1.2, 1.7, 2.6, 3.5, 5.0, Math.min(T.endStart - 0.3, T.summaryAt + 1.2)];
+  const times = [0.9, 1.5, 1.75, 2.45, 3.4, 5.3, T.flipAt + 0.25, T.flipEnd + 0.9];
   const tiles: Buffer[] = [];
   for (const [i, t] of times.entries()) {
     const f = resolve(work, `frame-${i}.png`);
@@ -171,7 +151,7 @@ if (doStills) {
 const notes = [
   "TRANSFERPACKS CARD SAMPLE: Rafael Leão (design sample for @transferpacks, not wired into the pipeline)",
   "",
-  "ILLUSTRATIVE TEXT. Every headline, summary and voiceover here (the HOT story and the four stage stills) is invented to show the",
+  "ILLUSTRATIVE TEXT. Every headline and voice line here (the HOT story and the four stage stills) is invented to show the",
   "design. FROM is the player's current club read from Wikipedia (Galatasaray, per the infobox 'current_club'); the destination (Arsenal)",
   "is an arbitrary illustrative pick and the card says SAMPLE. The deal stage is an input; the writer will pick it from evidence rules.",
   "Do not publish these as news.",
@@ -191,7 +171,7 @@ const notes = [
   `  => ${facts.career.apps} matches, ${facts.career.goals} goals (club career, all senior rows incl. Sporting CP B; no national-team games)`,
   `  Current club (FROM): ${fromClub} (Wikipedia infobox current_club)`,
   `  Age ${facts.age} (born ${facts.birthDate}), nationality ${facts.nationality} -> flag "${facts.countryCode}" (flag-icons, MIT), height ${facts.heightCm ?? "n/a"} cm (Wikidata P2048), Wikidata position "${facts.wikidataPosition}" -> shown as FWD`,
-  "  Club badges: original shields (club colours + short code from src/render/clubBadge.ts), no crest images. Flags: flag-icons package (MIT), SVG rendered with a thin gold border.",
+  "  Flags: flag-icons package (MIT), SVG rendered with a thin gold border. Club crests: see CLUB CREST SOURCES below (the original shield badge, src/render/clubBadge.ts, is only the fallback).",
   "  Assists: not shown (no free, legal source assumed). Loan rule: a loan row is counted once, exact duplicate rows are skipped (no loans for this player).",
   "",
   "PHOTO",
@@ -201,20 +181,33 @@ const notes = [
   `  Licence: ${credit.license} (${credit.licenseUrl ?? ""}). CC BY-SA needs attribution (above); the cutout/card is an adaptation, so keep the same licence notice in the caption.`,
   `  Cutout: rembg (${CUTOUT.model}), free offline model cached in .cache/rembg. The shirt in the photo shows the Portugal federation crest and a sponsor mark; the card fades the cutout out above them.`,
   "",
+  "CLUB CREST SOURCES (the real crests, used at the page owner's decision; crests are trademarks. Fetched with src/render/clubCrest.ts, cached in .cache/crests)",
+  ...Object.entries(crests).flatMap(([club, c]) =>
+    c
+      ? [`  ${club}: ${c.source.file}  [${c.source.via}]`, `    file page: ${c.source.pageUrl}`, `    licence as stated by Wikimedia: ${c.source.license}`, `    Wikidata item: ${c.source.wikidata}${c.source.article ? `   article: ${c.source.article}` : ""}`]
+      : [`  ${club}: no crest found, the original shield badge is used`],
+  ),
+  "",
   "ALIGNMENT CHECK (debug-grid.png): measured ink centre vs the axis each block should sit on, in px (+ = right of the axis)",
   ...gridReport.map((c) => `  ${c.name.padEnd(18)} axis x=${c.axis.toFixed(1)}  ink centre x=${c.center.toFixed(1)}  deviation ${(c.center - c.axis).toFixed(1)}`),
   "",
-  "VOICE (Kokoro af_heart, existing src/render/voice.ts; end line 'Follow Transfer Packs for more.')",
+  `VOICE (Kokoro af_heart via src/render/voice.ts): one line, said once the card is revealed (starts ${TT.voice} s); no headline read-out, no follow line`,
   `  ${result?.voiced ? result.spokenText : "(silent or video not rendered)"}`,
+  "",
+  "SOUND (all synthesised in code: src/render/sfx.py with numpy + scipy, no samples, no third-party audio, nothing to license)",
+  "  bed drone, pack-drop thud, riser (swept noise + rising tone + foil crinkle), foil tear (band-passed crackle), reveal impact (50 Hz sub boom, transient, reverb tail),",
+  "  card whoosh + landing, holo chime run + sparkle sweep, stage-flavoured stamp (COLD icy crackle, WARM warm whoosh, HOT fire roar + pops, SEALED metal clank, PACKED celebration),",
+  "  meter ticks, FROM/TO slams, arrow blips, counter ticks + bell, headline swipe, flip whoosh, closing chord and gold chime. Voice ducks the effects (side-chain).",
+  ...(result?.loudness ? [`  mix measured before normalising: ${result.loudness.integrated.toFixed(1)} LUFS, true peak ${result.loudness.truePeak.toFixed(1)} dBTP, range ${result.loudness.range.toFixed(1)} LU; two-pass loudnorm to -14 LUFS / -1.5 dBTP; sfx-only.wav is the effects alone at the same target`] : []),
   "",
   "RENDER TIME (Apple laptop, this run)",
   `  facts + photo lookup ${f1(tFacts - t0)} s (network), cutout ${cut.cached ? "cached" : f1(cut.ms) + " s (first time for this photo; cached afterwards)"}`,
-  ...(result ? [`  HOT video render ${f1(result.timings.total)} s = layers ${f1(result.timings.layers)} s || voice ${f1(result.timings.voice)} s (parallel) then ffmpeg ${f1(result.timings.ffmpeg)} s; clip ${result.durationSec.toFixed(1)} s, ${(result.bytes / 1024 / 1024).toFixed(1)} MB, 1080x1920 @30 fps`] : []),
+  ...(result ? [`  HOT video render ${f1(result.timings.total)} s = layers ${f1(result.timings.layers)} s || audio ${f1(result.timings.audio)} s (parallel; voice ${f1(result.timings.voice)} s of it) then ffmpeg ${f1(result.timings.ffmpeg)} s (voice+sfx synthesis+mix ${f1(result.timings.audio)} s, runs in parallel with the layers); clip ${result.durationSec.toFixed(1)} s, ${(result.bytes / 1024 / 1024).toFixed(1)} MB, 1080x1920 @30 fps`] : []),
   ...(Object.keys(stillMs).length ? [`  stills (layers + composite, no ffmpeg, run in parallel): ${Object.entries(stillMs).map(([k, v]) => `${k} ${f1(v)} s`).join(", ")}`] : []),
   `  total script time ${f1(Date.now() - t0)} s (cutout ${f1(tCut - tFacts)} s, Wikipedia calls included)`,
   "",
   "SUGGESTED CAPTION (illustrative, HOT)",
-  `  ${STORIES.hot.headline}. ${facts.career.apps} club games, ${facts.career.goals} goals. Personal terms are next.`,
+  `  ${STORIES.hot.headline}. ${facts.career.apps} club games, ${facts.career.goals} goals.`,
   `  ${credit.creditLine}. Stats: Wikipedia/Wikidata.`,
   "",
 ].join("\n");

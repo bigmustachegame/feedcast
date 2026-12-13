@@ -1,8 +1,8 @@
-// Picture layers of the transfer card Reel for @transferpacks (see transferCard.ts for the animation). Everything is drawn ONCE as a
-// transparent PNG (satori + resvg for text, hand-written SVG through resvg for shapes, light and grain, sharp for the cutout) or as a
-// short PNG sequence (counter, arrow, foil shimmer, stage effects), so ffmpeg only has to move and fade pictures. Original design: a
-// collectible-style slab with two chamfered corners, an edge light and a foil sweep, coloured by the deal stage. No club crests, no league
-// logos, no EA FC / FUT layout.
+// Picture layers of the transfer card Reel for @transferpacks (see transferCard.ts for the animation; the pack, card back and headline
+// plate are in transferCardPack.ts). Everything is drawn ONCE as a transparent PNG (satori + resvg for text, hand-written SVG through
+// resvg for shapes, light and grain, sharp for the cutout) or as a short PNG sequence (counter, arrow, foil shimmer, stage effects), so
+// ffmpeg only has to move and fade pictures. Original layout: a collectible-style slab with chamfered corners, an edge light and a foil
+// sweep, coloured by the deal stage; not an EA FC / FUT layout. Club crests are the real ones when found (clubCrest.ts), else the shield.
 
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
@@ -73,17 +73,15 @@ export interface CardContent {
   nationality?: string;
   /** flag-icons name of the nationality ("pt", "gb-eng"). */
   countryCode?: string;
-  /** FROM = the player's current club (Wikipedia/Wikidata). */
-  from: { name: string };
-  to: { name: string };
+  /** FROM = the player's current club (Wikipedia/Wikidata). `crestPath`: crest PNG from clubCrest.ts, else the shield badge is drawn. */
+  from: { name: string; crestPath?: string };
+  to: { name: string; crestPath?: string };
   /** Deal stage: colours, effects, stamp and heat meter follow it. */
   stage: DealStage;
   stats: { value: number; label: string }[];
+  /** Short headline on the gold plate under the card (about 25 characters). */
   headline: string;
-  summary: string;
   brand: Brand;
-  /** Small "illustrative sample" mark in the top row (design samples only). */
-  sampleMark?: boolean;
 }
 
 // --- helpers ----------------------------------------------------------------------------------------------------------
@@ -95,14 +93,14 @@ export async function png(tree: El, width: number, height: number): Promise<Buff
 
 const FONT_FILES = ["BebasNeue-Regular.ttf", "Figtree-Bold.ttf"].map((f) => resolve(REPO_ROOT, "assets/fonts", f));
 /** SVG text uses the same two font files as the satori text. */
-const svgPng = (svg: string) => new Resvg(svg, { font: { fontFiles: FONT_FILES, loadSystemFonts: false, defaultFontFamily: "Figtree" } }).render().asPng();
+export const svgPng = (svg: string) => new Resvg(svg, { font: { fontFiles: FONT_FILES, loadSystemFonts: false, defaultFontFamily: "Figtree" } }).render().asPng();
 
-const BEBAS_EM = 0.43;
-const TAU = Math.PI * 2;
+export const BEBAS_EM = 0.43;
+export const TAU = Math.PI * 2;
 const ease3 = (p: number) => 1 - Math.pow(1 - p, 3);
 const txt = (extra: Record<string, string | number>) => ({ display: "flex", ...extra });
 
-async function inkWidth(buf: Buffer): Promise<number> {
+export async function inkWidth(buf: Buffer): Promise<number> {
   const { info } = await sharp(buf).trim().toBuffer({ resolveWithObject: true });
   return info.width;
 }
@@ -122,16 +120,8 @@ const cardPath = (w: number, hh: number, c = 84, r = 30) =>
   `M${r},0 H${w - c} L${w},${c} V${hh - r} Q${w},${hh} ${w - r},${hh} H${c} L0,${hh - c} V${r} Q0,0 ${r},0 Z`;
 
 /** Four-point sparkle centred on (x, y). */
-const star = (x: number, y: number, s: number, fill: string, o: number) =>
+export const star = (x: number, y: number, s: number, fill: string, o: number) =>
   `<path d="M${x},${y - s} Q${x},${y} ${x + s},${y} Q${x},${y} ${x},${y + s} Q${x},${y} ${x - s},${y} Q${x},${y} ${x},${y - s}Z" fill="${fill}" opacity="${o.toFixed(3)}"/>`;
-
-/** TRANSFER white + PACKS gold: the text wordmark. */
-export function wordmark(size: number, gold: string = TP.gold): El {
-  return h("div", { display: "flex", alignItems: "center", fontFamily: "Bebas Neue", fontSize: size, lineHeight: 1, letterSpacing: Math.round(size * 0.1) }, [
-    h("div", { display: "flex", color: "#FFFFFF" }, "TRANSFER"),
-    h("div", { display: "flex", color: gold, marginLeft: Math.round(size * 0.1) }, "PACKS"),
-  ]);
-}
 
 // --- background -------------------------------------------------------------------------------------------------------
 
@@ -193,65 +183,10 @@ export function raysPng(color: string): Buffer {
   <g mask="url(#mk)" filter="url(#b)">${tris}</g></svg>`);
 }
 
-// --- the pack ---------------------------------------------------------------------------------------------------------
+// --- the pack ---
 
-export const PACK = { canvasW: 760, canvasH: 1060, cx: 540, cy: 880, tearY: 330 };
-
-/** A sealed black-and-gold foil pack, split along a jagged tear line into the torn-off top strip and the rest. */
-export function packLayers(): { body: Drawn; strip: Drawn; aura: Drawn } {
-  const { canvasW: cw, canvasH: ch, tearY } = PACK;
-  const x0 = 120;
-  const x1 = 640;
-  const y0 = 130;
-  const y1 = 930;
-  const zig = (xa: number, xb: number, y: number, amp: number, step: number) => {
-    const pts: string[] = [];
-    for (let x = xa, k = 0; x <= xb; x += step, k++) pts.push(`${x},${y + (k % 2 ? amp : -amp)}`);
-    return pts;
-  };
-  const top = zig(x0, x1, y0 + 14, 9, 26).join(" L");
-  const bottom = zig(x0, x1, y1 - 14, 9, 26).reverse().join(" L");
-  const shape = `M${top} L${x1},${y1 - 14} L${bottom} L${x0},${y0 + 14} Z`;
-  const tear = zig(-10, cw + 10, tearY, 13, 22);
-  const stripClip = `M-10,-10 L${cw + 10},-10 L${tear.slice().reverse().join(" L")} Z`;
-  const bodyClip = `M-10,${ch + 10} L${cw + 10},${ch + 10} L${tear.slice().reverse().join(" L")} Z`;
-  const card = cardPath(170, 232, 40, 12);
-  const art = `
-    <path d="${shape}" fill="url(#pb)"/>
-    <g clip-path="url(#pclip)">
-      <polygon points="120,500 400,130 470,130 120,590" fill="${TP.goldLight}" opacity="0.10"/>
-      <polygon points="300,930 640,470 640,560 380,930" fill="${TP.goldLight}" opacity="0.12"/>
-      <polygon points="520,130 640,130 640,250 440,130" fill="${TP.gold}" opacity="0.16"/>
-    </g>
-    <path d="${shape}" fill="none" stroke="url(#pg)" stroke-width="6"/>
-    <path d="M${x0 + 18},${y0 + 40} H${x1 - 18} V${y1 - 40} H${x0 + 18} Z" fill="none" stroke="${TP.gold}" stroke-width="1.5" opacity="0.5"/>
-    <text x="380" y="214" text-anchor="middle" font-family="Figtree" font-weight="700" font-size="22" letter-spacing="9" fill="${TP.gold}">TRANSFERS ONLY</text>
-    <g transform="translate(295,404)">
-      <path d="${card}" fill="#101010" stroke="url(#pg)" stroke-width="5"/>
-      <circle cx="85" cy="92" r="34" fill="${TP.gold}" opacity="0.35"/>
-      <path d="M26,214 Q30,140 85,138 Q140,140 144,214 Z" fill="${TP.gold}" opacity="0.35"/>
-      ${star(142, 40, 14, TP.goldLight, 0.95)}
-    </g>
-    <text x="380" y="796" text-anchor="middle" font-family="Bebas Neue" font-size="86" letter-spacing="14" fill="#FFFFFF">TRANSFER</text>
-    <text x="380" y="898" text-anchor="middle" font-family="Bebas Neue" font-size="134" letter-spacing="10" fill="url(#pg)">PACKS</text>`;
-  const defs = `<defs>
-    <linearGradient id="pb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1B1B1B"/><stop offset="0.5" stop-color="#0C0C0C"/><stop offset="1" stop-color="#040404"/></linearGradient>
-    <linearGradient id="pg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${TP.goldLight}"/><stop offset="0.5" stop-color="${TP.gold}"/><stop offset="1" stop-color="${TP.goldDeep}"/></linearGradient>
-    <clipPath id="pclip"><path d="${shape}"/></clipPath>
-    <clipPath id="strip"><path d="${stripClip}"/></clipPath><clipPath id="body"><path d="${bodyClip}"/></clipPath>
-    <filter id="g1" x="-30%" y="-20%" width="160%" height="140%"><feGaussianBlur stdDeviation="26"/></filter>
-    <filter id="sh" x="-30%" y="-20%" width="160%" height="140%"><feGaussianBlur stdDeviation="22"/></filter>
-  </defs>`;
-  const glow = `<path d="${shape}" fill="none" stroke="${TP.gold}" stroke-width="16" opacity="0.75" filter="url(#g1)"/><path d="${shape}" fill="#000" opacity="0.7" filter="url(#sh)" transform="translate(0,30)"/>`;
-  const wrap = (clip: string, withGlow: boolean) => `<svg xmlns="http://www.w3.org/2000/svg" width="${cw}" height="${ch}" viewBox="0 0 ${cw} ${ch}">${defs}<g clip-path="url(#${clip})">${withGlow ? glow : ""}${art}</g></svg>`;
-  const pos = { x: PACK.cx - cw / 2, y: PACK.cy - ch / 2, w: cw, h: ch };
-  const aura = svgPng(`<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1200"><defs><radialGradient id="a" cx="500" cy="600" r="520" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="${TP.goldLight}" stop-opacity="0.55"/><stop offset="0.5" stop-color="${TP.gold}" stop-opacity="0.18"/><stop offset="1" stop-color="${TP.gold}" stop-opacity="0"/></radialGradient></defs><rect width="1000" height="1200" fill="url(#a)"/></svg>`);
-  return {
-    body: { ...pos, buf: svgPng(wrap("body", true)) },
-    strip: { ...pos, buf: svgPng(wrap("strip", false)) },
-    aura: { x: PACK.cx - 500, y: PACK.cy - 600, w: 1000, h: 1200, buf: aura },
-  };
-}
+/** Canvas of the pack layers (the pack itself is drawn in transferCardPack.ts); tearY is where the top seal tears off. */
+export const PACK = { canvasW: 760, canvasH: 1060, cx: 540, cy: 880, tearY: 194 };
 
 // --- the card ---------------------------------------------------------------------------------------------------------
 
@@ -268,9 +203,20 @@ function slab(w: number, hh: number, o: Slab, ox = 0, oy = 0): string {
   ];
   return `M${p.map(([x, y]) => `${x + ox},${y + oy}`).join(" L")} Z`;
 }
-const OUTER = slab(CARD.w, CARD.h, SL);
+export const OUTER = slab(CARD.w, CARD.h, SL);
 const INNER_SL: Slab = { tl: SL.tl - 13, tr: 11, br: SL.br - 13, bl: 11, notchY: SL.notchY - FR, notchD: 9 };
-const INNER = slab(CARD.w - 2 * FR, CARD.h - 2 * FR, INNER_SL, FR, FR);
+export const INNER = slab(CARD.w - 2 * FR, CARD.h - 2 * FR, INNER_SL, FR, FR);
+
+/** Shared by the card front and back: the gold foil gradient, brushed-metal grain, shadow/glow blurs and the frame clip paths. */
+export const FRAME_DEFS = `
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7A5C16"/><stop offset="0.14" stop-color="#F5D77A"/><stop offset="0.3" stop-color="#B8912C"/><stop offset="0.48" stop-color="#FFF1B8"/><stop offset="0.62" stop-color="#C79B2E"/><stop offset="0.8" stop-color="#F0CF6C"/><stop offset="1" stop-color="#6E5214"/></linearGradient>
+    <filter id="brush" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.006 0.75" numOctaves="2" seed="2"/><feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  1.8 0 0 0 -0.78"/></filter>
+    <filter id="sh" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="36"/></filter>
+    <filter id="gl" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="14"/></filter>
+    <clipPath id="outer"><path d="${OUTER}"/></clipPath>
+    <clipPath id="inner"><path d="${INNER}"/></clipPath>
+    <clipPath id="ring"><path clip-rule="evenodd" d="${OUTER} ${INNER}"/></clipPath>
+`;
 
 /** The empty card: metallic gold foil frame (bevel, brushed texture), stage-tinted body with a diamond lattice, shadow and stage glow. */
 export function cardLayer(theme: StageTheme, statCols: number): Drawn {
@@ -297,21 +243,15 @@ export function cardLayer(theme: StageTheme, statCols: number): Drawn {
   const dividers = Array.from({ length: statCols - 1 }, (_v, i) => `<rect x="${M + colW * (i + 1) - 1}" y="${REL.statsY + 6}" width="2" height="${REL.statsH - 12}" fill="${TP.gold}" opacity="0.28"/>`).join("");
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${cw}" height="${ch}" viewBox="0 0 ${cw} ${ch}">
   <defs>
-    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7A5C16"/><stop offset="0.14" stop-color="#F5D77A"/><stop offset="0.3" stop-color="#B8912C"/><stop offset="0.48" stop-color="#FFF1B8"/><stop offset="0.62" stop-color="#C79B2E"/><stop offset="0.8" stop-color="#F0CF6C"/><stop offset="1" stop-color="#6E5214"/></linearGradient>
+    ${FRAME_DEFS}
     <linearGradient id="body" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${theme.body[0]}"/><stop offset="0.5" stop-color="${theme.body[1]}"/><stop offset="1" stop-color="${theme.body[2]}"/></linearGradient>
     <radialGradient id="spot" cx="${w * 0.55}" cy="${hh * 0.18}" r="${w * 0.7}" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="${theme.main}" stop-opacity="0.3"/><stop offset="0.6" stop-color="${theme.main}" stop-opacity="0.06"/><stop offset="1" stop-color="${theme.main}" stop-opacity="0"/></radialGradient>
     <linearGradient id="holo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00E5FF" stop-opacity="0.07"/><stop offset="0.3" stop-color="#B26BFF" stop-opacity="0.05"/><stop offset="0.55" stop-color="#FFD24A" stop-opacity="0.07"/><stop offset="0.8" stop-color="#4DFFB0" stop-opacity="0.05"/><stop offset="1" stop-color="#FF5FA8" stop-opacity="0.06"/></linearGradient>
     <linearGradient id="plate" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#050505" stop-opacity="0"/><stop offset="0.1" stop-color="#050505" stop-opacity="0.8"/><stop offset="1" stop-color="#050505" stop-opacity="0.94"/></linearGradient>
     <pattern id="lattice" width="40" height="40" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="40" height="1.6" fill="#fff" opacity="0.05"/><rect width="1.6" height="40" fill="#fff" opacity="0.05"/></pattern>
-    <filter id="brush" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.006 0.75" numOctaves="2" seed="2"/><feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  1.8 0 0 0 -0.78"/></filter>
-    <filter id="sh" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="36"/></filter>
-    <filter id="gl" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="14"/></filter>
     <filter id="frost1" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur in="SourceGraphic" stdDeviation="12" result="b"/><feTurbulence type="fractalNoise" baseFrequency="0.05 0.07" numOctaves="4" seed="4" result="t"/><feColorMatrix in="t" type="matrix" values="0 0 0 0 0.86  0 0 0 0 0.96  0 0 0 0 1  2.6 0 0 0 -0.95" result="ice"/><feComposite in="ice" in2="b" operator="in"/></filter>
     <filter id="frost2" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur in="SourceGraphic" stdDeviation="9" result="b"/><feTurbulence type="fractalNoise" baseFrequency="0.14" numOctaves="3" seed="9" result="t"/><feColorMatrix in="t" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  3 0 0 0 -1.35" result="ice"/><feComposite in="ice" in2="b" operator="in"/></filter>
     <filter id="frost3" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="5"/></filter>
-    <clipPath id="outer"><path d="${OUTER}"/></clipPath>
-    <clipPath id="inner"><path d="${INNER}"/></clipPath>
-    <clipPath id="ring"><path clip-rule="evenodd" d="${OUTER} ${INNER}"/></clipPath>
   </defs>
   <g transform="translate(${GLOW_PAD},${GLOW_PAD})">
     <path d="${OUTER}" fill="#000" opacity="0.8" filter="url(#sh)" transform="translate(0,38)"/>
@@ -629,10 +569,11 @@ const badgePng = (club: string, id: string): Buffer => {
 };
 const dataUri = (b: Buffer) => `data:image/png;base64,${b.toString("base64")}`;
 
-/** The player's club badge (original shield, no crest), centred on the column axis. */
-export function badgeColumnLayer(club: string): Drawn {
+/** The player's club badge, centred on the column axis: the crest when one was found, else the original shield. */
+export function badgeColumnLayer(club: string, crest?: Buffer): Drawn {
   const { w, h: hh } = BADGE;
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${COL.w}" height="${hh + 6}" viewBox="0 0 ${COL.w} ${hh + 6}"><defs><filter id="d" x="-30%" y="-20%" width="160%" height="150%"><feDropShadow dx="0" dy="4" stdDeviation="3.5" flood-color="#000" flood-opacity="0.6"/></filter></defs><g transform="translate(${(COL.w - w) / 2},0)" filter="url(#d)">${badgeSvg(clubBadge(club), "c")}</g></svg>`;
+  const art = crest ? `<image x="0" y="0" width="${w}" height="${hh}" href="${dataUri(crest)}"/>` : badgeSvg(clubBadge(club), "c");
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${COL.w}" height="${hh + 6}" viewBox="0 0 ${COL.w} ${hh + 6}"><defs><filter id="d" x="-30%" y="-20%" width="160%" height="150%"><feDropShadow dx="0" dy="4" stdDeviation="3.5" flood-color="#000" flood-opacity="0.6"/></filter></defs><g transform="translate(${(COL.w - w) / 2},0)" filter="url(#d)">${art}</g></svg>`;
   return { buf: svgPng(svg), x: CARD.x + COL.axis - COL.w / 2, y: CARD.y + REL.badgeY, w: COL.w, h: hh + 6 };
 }
 
@@ -657,11 +598,11 @@ export async function nameLayer(c: CardContent, theme: StageTheme): Promise<Draw
   return { buf: await png(tree, CARD.w, hh), x: CARD.x, y: CARD.y + REL.nameBottom - hh, w: CARD.w, h: hh };
 }
 
-/** FROM or TO cell: label, original club badge and club name, stacked and centred on the cell's axis. */
-export async function clubCellLayer(club: string, label: string, side: "left" | "right"): Promise<Drawn> {
+/** FROM or TO cell: label, club crest (else the original shield badge) and club name, stacked and centred on the cell's axis. */
+export async function clubCellLayer(club: string, label: string, side: "left" | "right", crest?: Buffer): Promise<Drawn> {
   const w = XFER.cell;
   const hh = 160;
-  const uri = dataUri(badgePng(club, side));
+  const uri = dataUri(crest ?? badgePng(club, side));
   const name = club.toUpperCase();
   const fs = Math.min(40, Math.floor((w - 16) / (name.length * (BEBAS_EM + 0.02))));
   const tree = h("div", txt({ width: w, height: hh, flexDirection: "column", alignItems: "center" }), [
@@ -712,103 +653,6 @@ export async function statsFrames(stats: CardContent["stats"], frames: number): 
     out.push(await png(h("div", txt({ width: STATS.w, height: STATS.h, alignItems: "flex-end" }), cells), STATS.w, STATS.h));
   }
   return out;
-}
-
-export async function topBarLayer(c: CardContent): Promise<Drawn> {
-  const w = CARD.w;
-  const hh = 40;
-  const tree = h("div", txt({ width: w, height: hh, alignItems: "center", justifyContent: "space-between" }), [
-    wordmark(38),
-    ...(c.sampleMark ? [h("div", txt({ fontFamily: "Figtree", fontWeight: 700, fontSize: 15, letterSpacing: 3, color: TP.gold, opacity: 0.85 }), "SAMPLE")] : []),
-  ]);
-  return { buf: await png(tree, w, hh), x: CARD.x, y: SAFE.top + 6, w, h: hh };
-}
-
-// --- headline and summary ---------------------------------------------------------------------------------------------
-
-const HEAD_X = CARD.x;
-const HEAD_W = CARD.w;
-export const HEAD_TOP = CARD.y + CARD.h + 14;
-const TEXT_BOTTOM = H - SAFE.bottom - 18;
-
-function wrap(words: string[], size: number, maxW: number): string[] {
-  const lines: string[] = [];
-  let cur = "";
-  for (const w of words) {
-    const next = cur ? `${cur} ${w}` : w;
-    if (cur && next.length * (BEBAS_EM + 0.006) * size > maxW) {
-      lines.push(cur);
-      cur = w;
-    } else cur = next;
-  }
-  if (cur) lines.push(cur);
-  return lines;
-}
-
-/** Headline in Bebas, at most two lines, centred under the card, surname in the stage colour. */
-export async function headlineLayers(headline: string, theme: StageTheme, surname: string): Promise<{ layers: Layer[]; bufs: Buffer[]; size: number; bottom: number }> {
-  const words = headline.toUpperCase().split(/\s+/).filter(Boolean);
-  const sur = surname.toUpperCase().split(/\s+/);
-  for (const size of [52, 48, 44, 40, 36]) {
-    const lines = wrap(words, size, HEAD_W - 16);
-    if (lines.length > 2) continue;
-    const bufs: Buffer[] = [];
-    let ok = true;
-    for (const text of lines) {
-      const ws = text.split(" ");
-      const tree = (shadow: boolean) =>
-        h("div", txt({ width: HEAD_W, height: size, alignItems: "center", justifyContent: "center", fontFamily: "Bebas Neue", fontSize: size, lineHeight: 1, letterSpacing: 1, whiteSpace: "nowrap", ...(shadow ? { textShadow: "0 3px 18px rgba(0,0,0,0.7)" } : {}) }), ws.map((wd, i) => h("div", txt({ marginRight: i < ws.length - 1 ? Math.round(size * 0.2) : 0, color: sur.includes(wd.replace(/[^A-ZÀ-Ý]/g, "")) ? theme.text : "#FFFFFF" }), wd)));
-      // the fit is measured without the shadow, whose blur would count as ink
-      if ((await inkWidth(await png(tree(false), HEAD_W, size))) > HEAD_W - 8) ok = false;
-      bufs.push(await png(tree(true), HEAD_W, size));
-    }
-    if (!ok) continue;
-    const pitch = Math.round(size * 0.94);
-    return { layers: bufs.map((_b, i) => ({ path: "", x: HEAD_X, y: HEAD_TOP + i * pitch, w: HEAD_W, h: size })), bufs, size, bottom: HEAD_TOP + (bufs.length - 1) * pitch + size };
-  }
-  throw new Error("headline does not fit in two lines");
-}
-
-/** One line of summary under the headline, centred; the first sentence(s) that fit, else cut with an ellipsis. */
-export async function summaryLayer(summary: string, top: number): Promise<{ layer: Layer; buf: Buffer; text: string }> {
-  const size = 26;
-  const lh = 36;
-  const sentences = summary.replace(/\s+/g, " ").trim().match(/[^.!?]+[.!?]+(?:\s|$)|[^.!?]+$/g)?.map((x) => x.trim()) ?? [summary];
-  const render = async (text: string, clamp: boolean) => {
-    const hh = lh * (clamp ? 1 : 4);
-    const buf = await png(h("div", txt({ width: HEAD_W, height: hh, justifyContent: "center" }), h("div", { display: "block", width: HEAD_W, textAlign: "center", fontFamily: "Figtree", fontWeight: 500, fontSize: size, lineHeight: `${lh}px`, color: "#E8E8E8", textShadow: "0 2px 12px rgba(0,0,0,0.8)", ...(clamp ? { lineClamp: 1 } : {}) }, text)), HEAD_W, hh);
-    const { info } = await sharp(buf).trim().toBuffer({ resolveWithObject: true });
-    return { buf, inkH: info.height, hh };
-  };
-  let text = sentences[0] ?? summary;
-  for (let n = sentences.length; n >= 1; n--) {
-    const t = sentences.slice(0, n).join(" ");
-    if ((await render(t, false)).inkH <= lh - 4) {
-      text = t;
-      break;
-    }
-  }
-  const r = await render(text, true);
-  const y = Math.min(top, TEXT_BOTTOM - r.hh + 6);
-  return { layer: { path: "", x: HEAD_X, y, w: HEAD_W, h: r.hh }, buf: r.buf, text };
-}
-
-/** Closing beat: dimmed full canvas with the wordmark and FOLLOW @HANDLE. */
-export async function endLayer(brand: Brand): Promise<Buffer> {
-  const cx = (64 + (W - SAFE.right)) / 2;
-  return png(
-    h("div", { width: W, height: H, display: "flex", backgroundColor: "rgba(10,10,10,0.92)", position: "relative" }, [
-      h("div", { position: "absolute", left: cx - 390, width: 780, top: 660, display: "flex", flexDirection: "column", alignItems: "center" }, [
-        h("div", { display: "flex", marginBottom: 70 }, wordmark(92)),
-        h("div", { display: "flex", fontFamily: "Bebas Neue", fontSize: 112, lineHeight: 1, color: "#FFFFFF", letterSpacing: 8 }, "FOLLOW"),
-        h("div", { display: "flex", fontFamily: "Bebas Neue", fontSize: 118, lineHeight: 1, color: TP.gold, letterSpacing: 2, marginTop: 4 }, brand.handle.toUpperCase()),
-        h("div", { display: "flex", width: 120, height: 8, borderRadius: 4, backgroundColor: TP.gold, marginTop: 44, marginBottom: 44 }),
-        h("div", { display: "flex", fontFamily: "Figtree", fontWeight: 600, fontSize: 46, color: "rgba(255,255,255,0.88)" }, "for more"),
-      ]),
-    ]),
-    W,
-    H,
-  );
 }
 
 export function writeFile(dir: string, name: string, buf: Buffer): string {
