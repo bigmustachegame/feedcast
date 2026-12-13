@@ -53,6 +53,8 @@ export function speechText(text: string): string {
     .replace(/\s+/g, " ")
     .replace(/[#@]/g, "")
     .replace(/\bUtd\b/g, "United")
+    // Outlet names like "Turkish-football" or "Football-Italia" are read as two words.
+    .replace(/\b([A-Za-z]{3,})-([A-Za-z]{3,})\b/g, (_m, a: string, b: string) => `${a} ${b[0].toUpperCase()}${b.slice(1)}`)
     .replace(/\bvs\.?(?=\s)/gi, "versus")
     .replace(/\b(\d{1,2})\s?[-\u2013]\s?(\d{1,2})\b/g, (_m, a: string, b: string) => spokenScore(Number(a), Number(b)))
     .replace(/([£€$])(\d+(?:\.\d+)?)\s?(bn|m|k)\b/gi, (_m, cur: string, n: string, unit: string) => {
