@@ -10,7 +10,7 @@
 
 import { cpSync, existsSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
-import { REPO_ROOT, THREADS, TUNING } from "../src/config.js";
+import { REELS, REPO_ROOT, THREADS, TUNING } from "../src/config.js";
 import { CLUBS } from "../src/data/lexicon.js";
 import { FEEDS } from "../src/ingest/feeds.js";
 import { enrichStory, extraMaterialWords } from "../src/ingest/article.js";
@@ -24,6 +24,7 @@ import { loadBrand, renderCard } from "../src/render/card.js";
 import { consoleLogger } from "../src/publish/http.js";
 import { publishStory, reconcileInflight } from "../src/publish/publishStory.js";
 import { PublishSkipped } from "../src/publish/instagram.js";
+import { wantReel } from "../src/publish/reelMode.js";
 import { resolveThreadsToken } from "../src/publish/threadsToken.js";
 import { commitState } from "../src/state/commit.js";
 import { Store } from "../src/state/store.js";
@@ -54,6 +55,7 @@ async function main(): Promise<number> {
   const mock = has("--mock-llm");
   const commit = has("--commit") && !dryRun;
   const now = new Date();
+  const runStartedAt = Date.now();
   const tuning = {
     ...TUNING,
     maxPerRun: Number(arg("--max") ?? TUNING.maxPerRun),
@@ -73,6 +75,7 @@ async function main(): Promise<number> {
   const threadsToken = resolveThreadsToken(THREADS.token, THREADS.tokenKey, stateDir);
   const threads = THREADS.userId && threadsToken ? { userId: THREADS.userId, token: threadsToken } : null;
   if (!threads && !dryRun) log("threads: THREADS_USER_ID / THREADS_ACCESS_TOKEN not set, Threads cross-post is off");
+  if (REELS.mode !== "off") log(`reels: mode ${REELS.mode}, voiceover ${REELS.voice ? "on" : "off"}`);
   const published: PublishedStory[] = [];
   let failed = false;
   let articlesFetched = 0;
@@ -206,12 +209,17 @@ async function main(): Promise<number> {
       writeFileSync(resolve(outDir, "post.json"), JSON.stringify({ postId, card, caption, provider: w.provider, photo, story: { score: story.score, reasons: story.reasons, items: story.items } }, null, 2));
       log(`   card: ${cardPath} (${(jpg.length / 1024).toFixed(0)} KB)`);
 
+      const asReel = wantReel({ mode: REELS.mode, publishedInRun: published.length, elapsedMs: Date.now() - runStartedAt, startBudgetMs: REELS.startBudgetMs });
+      if (asReel) log("   format: Reel");
       try {
         const rec = await publishStory(
           {
             postId,
             cardPath,
             caption,
+            reel: asReel
+              ? { tag: card.tag, headline: card.headline, summary: card.summary, highlight: headlineSubject(card.headline, card.subjectPerson), photoPath: photo.localPath, brand, voice: REELS.voice }
+              : undefined,
             threadsText: buildThreadsText(card, story, photo),
             pending: {
               id: postId,

@@ -1,4 +1,4 @@
-// Instagram fetches media from a public HTTPS URL that returns image/jpeg. Cards are pushed into a SEPARATE small
+// Instagram fetches media from a public HTTPS URL that returns image/jpeg (or video/mp4 for Reels). Cards are pushed into a SEPARATE small
 // PUBLIC repo (MEDIA_REPO) right before the container is created and served through jsDelivr
 // (cdn.jsdelivr.net/gh/<owner>/<repo>@main/<path>). The code repo can stay private.
 // Instagram copies the image when it creates the container, so old files are not needed: every push replaces the
@@ -17,7 +17,7 @@ export interface MediaFile {
   localPath: string;
   /** Path inside the media repo, e.g. "20261211-ab12cd/card.jpg". The first folder starts with YYYYMMDD (used for pruning). */
   remotePath: string;
-  contentType: "image/jpeg";
+  contentType: "image/jpeg" | "video/mp4";
 }
 
 export interface MediaHost {
@@ -146,6 +146,9 @@ class GitHubMediaHost implements MediaHost {
 /** Folders older than this many days (by their YYYYMMDD prefix) are dropped from the media repo. */
 export const MEDIA_KEEP_DAYS = 3;
 
+/** Reel videos are big (a few MB each): only the last day keeps its reel.mp4, cards and covers follow MEDIA_KEEP_DAYS. */
+export const MEDIA_KEEP_VIDEO_DAYS = 1;
+
 /** Names of top-level folders to delete: dated folders older than the keep window. Exported for tests. */
 export function staleFolders(names: string[], today: Date, keepDays = MEDIA_KEEP_DAYS): string[] {
   const cutoff = today.getTime() - keepDays * 86_400_000;
@@ -171,7 +174,9 @@ function pushFiles(slug: RepoSlug, files: MediaFile[], log: Logger): void {
     if (hasBranch) git(["checkout", "-q", "-B", branch, "FETCH_HEAD"], tmp);
     else git(["checkout", "-q", "--orphan", branch], tmp);
 
-    for (const dir of staleFolders(readdirSync(tmp).filter((n) => n !== ".git"), new Date())) rmSync(join(tmp, dir), { recursive: true, force: true });
+    const names = readdirSync(tmp).filter((n) => n !== ".git");
+    for (const dir of staleFolders(names, new Date())) rmSync(join(tmp, dir), { recursive: true, force: true });
+    for (const dir of staleFolders(names, new Date(), MEDIA_KEEP_VIDEO_DAYS)) rmSync(join(tmp, dir, "reel.mp4"), { force: true });
     for (const f of files) {
       const dest = join(tmp, f.remotePath);
       mkdirSync(dirname(dest), { recursive: true });

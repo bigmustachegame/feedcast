@@ -42,7 +42,7 @@ const PHOTO_H = 880;
 const fontFile = (f: string) => readFileSync(resolve(REPO_ROOT, "assets/fonts", f));
 let fontsCache: { name: string; data: Buffer; weight: 400 | 500 | 600 | 700; style: "normal" }[] | undefined;
 // Bebas Neue (headline, wordmark) and Figtree (everything else), both SIL OFL, in assets/fonts with their licenses.
-const fonts = () =>
+export const fonts = () =>
   (fontsCache ??= [
     { name: "Bebas Neue", data: fontFile("BebasNeue-Regular.ttf"), weight: 400, style: "normal" },
     { name: "Figtree", data: fontFile("Figtree-Medium.ttf"), weight: 500, style: "normal" },
@@ -50,9 +50,9 @@ const fonts = () =>
     { name: "Figtree", data: fontFile("Figtree-Bold.ttf"), weight: 700, style: "normal" },
   ]);
 
-type Style = Record<string, string | number>;
-type El = { type: string; props: { style?: Style; children?: unknown; [k: string]: unknown } };
-const h = (type: string, style: Style, children?: unknown, extra: Record<string, unknown> = {}): El => ({ type, props: { style, children, ...extra } });
+export type Style = Record<string, string | number>;
+export type El = { type: string; props: { style?: Style; children?: unknown; [k: string]: unknown } };
+export const h = (type: string, style: Style, children?: unknown, extra: Record<string, unknown> = {}): El => ({ type, props: { style, children, ...extra } });
 
 const lum = (hex: string): number => {
   const n = parseInt(hex.slice(1), 16);
@@ -133,7 +133,7 @@ function typographicBackdrop(p: ReturnType<typeof palette>, big: string): El {
   );
 }
 
-const sameWord = (word: string, target: string) => {
+export const sameWord = (word: string, target: string) => {
   const w = fold(word).replace(/[^a-z0-9]/g, "");
   return target.split(/\s+/).some((part) => {
     const t = fold(part).replace(/[^a-z0-9]/g, "");

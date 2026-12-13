@@ -88,6 +88,8 @@ export interface PublishedStory {
   permalink: string;
   caption: string;
   photo?: { author: string; license: string; pageUrl: string };
+  /** How it went out. Absent on older records = "image". A Reel that failed before publishing falls back to "image". */
+  format?: "image" | "reel";
   /** Cross-post to Threads. Absent = not attempted (no credentials). A failure never affects the Instagram record. */
   threads?: { at: string; id?: string; permalink?: string; error?: string; skipped?: boolean };
 }

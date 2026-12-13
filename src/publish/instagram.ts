@@ -1,6 +1,7 @@
-// Instagram content publishing for single-image posts. Host is graph.facebook.com (system-user token) or
+// Instagram content publishing for single-image posts and Reels. Host is graph.facebook.com (system-user token) or
 // graph.instagram.com (Instagram Login token), picked in config.ts.
 //   image: container (image_url, caption) -> poll status_code -> media_publish
+//   reel:  container (media_type=REELS, video_url, cover_url, caption, share_to_feed) -> poll status_code (video processing) -> media_publish
 // Docs: https://developers.facebook.com/docs/instagram-platform/content-publishing
 // Every call goes through graphRequest, so --dry-run prints the exact request and sends nothing.
 
@@ -170,11 +171,8 @@ export interface ImageInput {
   beforePublish: () => void;
 }
 
-export async function publishImage(ctx: IgContext, input: ImageInput): Promise<PublishResult> {
-  requireCreds(ctx);
-  const container = await createContainer(ctx, { image_url: input.imageUrl, caption: input.caption }, "create-image-container");
-  await waitUntilFinished(ctx, container);
-  input.beforePublish();
+async function publishContainer(ctx: IgContext, container: string, beforePublish: () => void): Promise<PublishResult> {
+  beforePublish();
   const res = await graphRequest<{ id: string }>(
     {
       method: "POST",
@@ -188,4 +186,33 @@ export async function publishImage(ctx: IgContext, input: ImageInput): Promise<P
   );
   const permalink = await fetchPermalink(ctx, res.id);
   return { containerId: container, mediaId: res.id, permalink };
+}
+
+export async function publishImage(ctx: IgContext, input: ImageInput): Promise<PublishResult> {
+  requireCreds(ctx);
+  const container = await createContainer(ctx, { image_url: input.imageUrl, caption: input.caption }, "create-image-container");
+  await waitUntilFinished(ctx, container);
+  return publishContainer(ctx, container, input.beforePublish);
+}
+
+/** Video processing takes 30-120 s. Gives up after this long; the caller then falls back to the image post. */
+export const REEL_POLL_TIMEOUT_MS = 240_000;
+
+export interface ReelInput {
+  caption: string;
+  /** Public MP4 URL (H.264/AAC, 9:16, 3-90 s). */
+  videoUrl: string;
+  /** Public JPEG used as the Reel cover. */
+  coverUrl?: string;
+  /** Called right before media_publish. Once it ran, the post may be live and the caller must not fall back to an image. */
+  beforePublish: () => void;
+}
+
+export async function publishReel(ctx: IgContext, input: ReelInput): Promise<PublishResult> {
+  requireCreds(ctx);
+  const form: Record<string, string> = { media_type: "REELS", video_url: input.videoUrl, caption: input.caption, share_to_feed: "true" };
+  if (input.coverUrl) form.cover_url = input.coverUrl;
+  const container = await createContainer(ctx, form, "create-reel-container");
+  await waitUntilFinished({ ...ctx, pollTimeoutMs: ctx.pollTimeoutMs ?? REEL_POLL_TIMEOUT_MS }, container);
+  return publishContainer(ctx, container, input.beforePublish);
 }

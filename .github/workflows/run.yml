@@ -54,6 +54,11 @@ jobs:
       GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
       GEMINI_FALLBACK_MODEL: ${{ vars.GEMINI_FALLBACK_MODEL }}
       PHOTO_LICENSES: ${{ vars.PHOTO_LICENSES }}
+      # Reels (see README). Empty = off: images only. "top" = first story of a run, "all" = every story.
+      REELS_MODE: ${{ vars.REELS_MODE }}
+      # Voiceover with Piper TTS. Empty = off.
+      REEL_VOICE: ${{ vars.REEL_VOICE }}
+      PIPER_VOICE: ${{ vars.PIPER_VOICE }}
       DRY_INPUT: ${{ inputs.dry_run }}
       MAX_INPUT: ${{ inputs.max }}
     steps:
@@ -70,6 +75,21 @@ jobs:
 
       - name: Install dependencies
         run: npm ci
+
+      # Voiceover only: Piper (pip) and its voice model (~60 MB, cached). A failure here never blocks a post: the Reel is silent.
+      - name: Piper voice (REEL_VOICE=on)
+        if: ${{ vars.REEL_VOICE == 'on' }}
+        continue-on-error: true
+        run: |
+          pip install --quiet --user piper-tts
+          echo "PIPER_BIN=$(python3 -m site --user-base)/bin/piper" >> "$GITHUB_ENV"
+
+      - name: Cache Piper voice model
+        if: ${{ vars.REEL_VOICE == 'on' }}
+        uses: actions/cache@v4
+        with:
+          path: .cache/piper
+          key: piper-voice-${{ vars.PIPER_VOICE || 'en_GB-alan-medium' }}
 
       - name: Run pipeline
         run: |

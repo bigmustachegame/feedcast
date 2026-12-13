@@ -1,5 +1,5 @@
 // Cross-post of a published card to Threads (official API, graph.threads.net), single image:
-//   POST /{user}/threads (media_type=IMAGE, image_url, text) -> poll status until FINISHED -> POST /{user}/threads_publish -> permalink.
+//   POST /{user}/threads (media_type=IMAGE + image_url, or VIDEO + video_url for a Reel; text) -> poll status until FINISHED -> POST /{user}/threads_publish -> permalink.
 // Never fatal: crossPostToThreads catches everything and returns what happened, so Instagram and the state commit are never affected.
 // Docs: https://developers.facebook.com/docs/threads/posts
 
@@ -50,7 +50,7 @@ function dryReply(label: string): unknown {
 /** threads_publish is not idempotent: retry only when Meta rejected the call before processing (rate limit). */
 const publishShouldRetry = (err: unknown): boolean => err instanceof GraphError && (err.status === 429 || err.code === 4 || err.code === 17);
 
-async function pollFinished(ctx: ThreadsContext, creds: ThreadsCreds, containerId: string): Promise<void> {
+async function pollFinished(ctx: ThreadsContext, creds: ThreadsCreds, containerId: string, video = false): Promise<void> {
   const url = `${base()}/${containerId}?${new URLSearchParams({ fields: "status,error_message", access_token: creds.token })}`;
   const spec = { method: "GET" as const, url, token: creds.token, label: "threads-status" };
   if (ctx.dryRun) {
@@ -58,7 +58,7 @@ async function pollFinished(ctx: ThreadsContext, creds: ThreadsCreds, containerI
     return;
   }
   const interval = ctx.pollMs ?? 5_000;
-  const deadline = Date.now() + (ctx.pollTimeoutMs ?? 120_000);
+  const deadline = Date.now() + (ctx.pollTimeoutMs ?? (video ? 180_000 : 120_000));
   await sleep(interval); // a container is rarely ready instantly
   for (;;) {
     const res = await graphRequest<{ status: string; error_message?: string }>(spec, { dryRun: false, dryReply, log: ctx.log });
@@ -74,7 +74,7 @@ async function pollFinished(ctx: ThreadsContext, creds: ThreadsCreds, containerI
  * Posts `text` + the image to Threads. Returns the outcome (permalink or error); never throws.
  * Without credentials: one log line and undefined (dry runs still print the calls with placeholders).
  */
-export async function crossPostToThreads(ctx: ThreadsContext, input: { text: string; imageUrl: string }): Promise<ThreadsOutcome | undefined> {
+export async function crossPostToThreads(ctx: ThreadsContext, input: { text: string; imageUrl: string; /** Reel stories: post this video instead of the image. */ videoUrl?: string }): Promise<ThreadsOutcome | undefined> {
   const at = new Date().toISOString();
   const creds = ctx.creds ?? (ctx.dryRun ? { userId: "THREADS_USER_ID", token: "THREADS_ACCESS_TOKEN" } : null);
   if (!creds || !creds.userId || !creds.token) {
@@ -87,13 +87,15 @@ export async function crossPostToThreads(ctx: ThreadsContext, input: { text: str
       {
         method: "POST",
         url: `${base()}/${creds.userId}/threads`,
-        form: { media_type: "IMAGE", image_url: input.imageUrl, text: input.text, access_token: creds.token },
+        form: input.videoUrl
+          ? { media_type: "VIDEO", video_url: input.videoUrl, text: input.text, access_token: creds.token }
+          : { media_type: "IMAGE", image_url: input.imageUrl, text: input.text, access_token: creds.token },
         token: creds.token,
         label: "threads-create",
       },
       opts,
     );
-    await pollFinished(ctx, creds, container.id);
+    await pollFinished(ctx, creds, container.id, !!input.videoUrl);
     const pub = await graphRequest<{ id: string }>(
       {
         method: "POST",

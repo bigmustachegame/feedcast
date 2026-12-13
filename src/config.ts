@@ -66,6 +66,32 @@ export const GITHUB = {
   mediaUrlStyle: (process.env.MEDIA_URL_STYLE ?? "jsdelivr") as "raw" | "jsdelivr",
 };
 
+/**
+ * Reels. REELS_MODE: "off" (default: images only), "top" (the first story published in a run goes out as a Reel),
+ * "all" (every story). Anything else counts as "off". REEL_VOICE=on adds a Piper text-to-speech voiceover.
+ */
+export type ReelsMode = "off" | "top" | "all";
+export function parseReelsMode(raw: string | undefined): ReelsMode {
+  const v = (raw ?? "").trim().toLowerCase();
+  return v === "top" || v === "all" ? v : "off";
+}
+export const REELS = {
+  mode: parseReelsMode(process.env.REELS_MODE),
+  voice: (process.env.REEL_VOICE ?? "").trim().toLowerCase() === "on",
+  /** No new Reel is started once a run is this old, so a run with several Reels stays well under the workflow timeout. */
+  startBudgetMs: num("REELS_START_BUDGET_SEC", 270) * 1000,
+  /** Where the optional background music lives (any *.mp3 / *.m4a). Never commit copyrighted audio. */
+  audioDir: resolve(REPO_ROOT, "brand/audio"),
+};
+
+export const PIPER = {
+  /** Piper executable. Empty = "piper" from PATH. */
+  bin: process.env.PIPER_BIN ?? "",
+  voice: process.env.PIPER_VOICE || "en_GB-alan-medium",
+  /** Voice models are downloaded here on first use (gitignored, cached between CI runs). */
+  modelDir: process.env.PIPER_MODEL_DIR || resolve(REPO_ROOT, ".cache/piper"),
+};
+
 export const CAPTION_MAX = 2200;
 /** Threads text limit. */
 export const THREADS_TEXT_MAX = 500;
