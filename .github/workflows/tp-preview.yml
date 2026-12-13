@@ -1,0 +1,82 @@
+# @transferpacks preview: a DRY RUN on the transfer-card branch with real feeds and the real Gemini call.
+# Nothing is published or committed: no Instagram, Threads or Facebook secrets are passed to the job.
+# The reels, covers, captions and audit json are uploaded as an artifact for review.
+# Runs when this file changes on transfer-card (bump "rev" below to run it again).
+# rev: 1
+name: tp-preview
+
+on:
+  push:
+    branches: [transfer-card]
+    paths: [.github/workflows/tp-preview.yml]
+  workflow_dispatch:
+    inputs:
+      max:
+        description: "Max reels (empty = 3)."
+        required: false
+        type: string
+
+concurrency:
+  group: tp-preview
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      GEMINI_API_KEY: ${{ secrets.TP_GEMINI_API_KEY || secrets.GEMINI_API_KEY }}
+      GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+      GEMINI_FALLBACK_MODEL: ${{ vars.GEMINI_FALLBACK_MODEL }}
+      PHOTO_LICENSES: ${{ vars.PHOTO_LICENSES }}
+      TP_MIN_SCORE: ${{ vars.TP_MIN_SCORE }}
+      TP_CUTOUT_STYLE: ${{ vars.TP_CUTOUT_STYLE }}
+      MAX_INPUT: ${{ inputs.max }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/pip
+          key: tp-pip-${{ runner.os }}-v1
+      - name: Python packages
+        run: |
+          python3 -m pip install --quiet --user "rembg[cpu]" onnxruntime numpy scipy pillow opencv-python-headless
+
+      - name: Cache models
+        uses: actions/cache@v4
+        with:
+          path: |
+            .cache/rembg
+            .cache/crests
+          key: tp-models-u2net_human_seg-v2
+
+      - name: Dry run
+        run: |
+          npx tsx scripts/transferpacks-run.ts --dry-run --reset-dry --max "${MAX_INPUT:-3}"
+
+      - name: Upload preview reels
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: transferpacks-preview
+          retention-days: 7
+          path: |
+            out/transferpacks/*/reel.mp4
+            out/transferpacks/*/cover.png
+            out/transferpacks/*/cover.jpg
+            out/transferpacks/*/caption.txt
+            out/transferpacks/*/threads.txt
+            out/transferpacks/*/post.json
+          if-no-files-found: ignore
