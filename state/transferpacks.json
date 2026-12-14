@@ -240,7 +240,47 @@
     "b9e8d77b9e926894": "2026-12-14T19:48:44.999Z",
     "e44daf6d4de51199": "2026-12-14T19:48:44.999Z",
     "04daba26872ce2ff": "2026-12-14T19:48:44.999Z",
-    "e6dfab198a360818": "2026-12-14T19:48:44.999Z"
+    "e6dfab198a360818": "2026-12-14T19:48:44.999Z",
+    "e67df98c1ff51f89": "2026-12-14T21:18:50.841Z",
+    "1027f16dd19292ea": "2026-12-14T21:18:50.841Z",
+    "6731384209cfdd6c": "2026-12-14T21:18:50.841Z",
+    "c12a79f163de8dd6": "2026-12-14T21:18:50.841Z",
+    "12c5fd93a54a85d9": "2026-12-14T21:18:50.841Z",
+    "bb8394664469efe7": "2026-12-14T21:18:50.841Z",
+    "b1c0a2ead712657e": "2026-12-14T21:18:50.841Z",
+    "a848a505b86785f4": "2026-12-14T21:18:50.841Z",
+    "b08386ef0f40d348": "2026-12-14T21:18:50.841Z",
+    "0a35f3807440a68c": "2026-12-14T21:18:50.841Z",
+    "09dda72fb5b41dcb": "2026-12-14T21:18:50.841Z",
+    "ecd6c631dadb1588": "2026-12-14T21:18:50.841Z",
+    "a7566edcecd524dc": "2026-12-14T21:18:50.841Z",
+    "9cefdd681b4c98d5": "2026-12-14T21:18:50.841Z",
+    "105c339948f30ad2": "2026-12-14T21:18:50.841Z",
+    "3760864552291587": "2026-12-14T21:18:50.841Z",
+    "203d0815157dc533": "2026-12-14T21:18:50.841Z",
+    "c1b74a17fd5309f5": "2026-12-14T21:18:50.841Z",
+    "f25bcef71d0f7c7d": "2026-12-14T21:18:50.841Z",
+    "a68dd8582dc9481e": "2026-12-14T21:18:50.841Z",
+    "2545d22e0ce3e3af": "2026-12-14T21:18:50.841Z",
+    "5815efb404eb0666": "2026-12-14T21:18:50.841Z",
+    "f4a8d588285f5cb3": "2026-12-14T21:18:50.841Z",
+    "907a3fc238c1f366": "2026-12-14T21:18:50.841Z",
+    "e04d57cdfebfc505": "2026-12-14T21:18:50.841Z",
+    "a3456c10790abd48": "2026-12-14T21:18:50.841Z",
+    "edee83de90881860": "2026-12-14T21:18:50.841Z",
+    "cafaf39a155296eb": "2026-12-14T21:18:50.841Z",
+    "0fe53ada740b5bad": "2026-12-14T21:18:50.841Z",
+    "6e6d431a8843d3b3": "2026-12-14T21:18:50.841Z",
+    "04fe170bfecef334": "2026-12-14T21:18:50.841Z",
+    "966add27f941ae3c": "2026-12-14T21:18:50.841Z",
+    "a93afcc0eb5ca82d": "2026-12-14T21:18:50.841Z",
+    "d602a4acaccc3f96": "2026-12-14T21:18:50.841Z",
+    "22679350fbb44a23": "2026-12-14T21:18:50.841Z",
+    "13e20a17abac18c0": "2026-12-14T21:18:50.841Z",
+    "ccb9251854560438": "2026-12-14T21:18:50.841Z",
+    "ddbec8eb1f758739": "2026-12-14T21:18:50.841Z",
+    "89e136801ed574c4": "2026-12-14T21:18:50.841Z",
+    "aa40d75cb8476f29": "2026-12-14T21:18:50.841Z"
   },
   "pool": [
     {
@@ -452,38 +492,6 @@
       "failed": "the current club of the player is unknown"
     },
     {
-      "key": "f|balogun>juventus",
-      "item": {
-        "id": "3cefed8496b4858b",
-        "feedId": "tp-site-goal-com",
-        "title": "A fresh start in Serie A? Juventus target Monaco striker Folarin Balogun as USMNT star eyes January exit",
-        "summary": "",
-        "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNOFAyZ2tnWkFvMVFZU19iZ1g1T24zWi12U0hobkhYZ0VPZkFyclZKWmp5M1dOcnhaM1o2b0JWczY4RHZyOUVzdEc0TE1iLWNsZzQ0TEpBSWJPcFFWdllfaktBcDFTSEw4a1JfRHhyQS14bVQ4T1B2THZaSDhKOFF0dmU0cTJERTR0OVA1VXozMkM4NFdIQk5ZWGhkeUt5MVJ4VEdXQ2xqUVQ4QjBHTGh4WEhRSW9SNW1rX29DNEhMVnMydw?oc=5",
-        "source": "Goal.com",
-        "publishedAt": "2026-12-14T17:21:39.000Z",
-        "trust": 6,
-        "outlet": "GOAL"
-      },
-      "cls": {
-        "index": 2,
-        "player": "Folarin Balogun",
-        "fromClub": "Monaco",
-        "toClub": "Juventus",
-        "position": "FWD",
-        "role": "striker",
-        "nationality": "United States",
-        "stage": "warm",
-        "quote": "Juventus target Monaco striker Folarin Balogun as USMNT star eyes January exit"
-      },
-      "stage": "warm",
-      "firstSeen": "2026-12-14T18:19:16.388Z",
-      "deferred": {
-        "reason": "AI error: quota or rate limit (HTTP 429: 4006 AiError: AiError: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Workers )",
-        "at": "2026-12-14T19:48:44.999Z",
-        "tries": 0
-      }
-    },
-    {
       "key": "i|matanovic>juventus",
       "item": {
         "id": "070091d80a9677e2",
@@ -510,8 +518,8 @@
       "stage": "warm",
       "firstSeen": "2026-12-14T18:24:01.532Z",
       "deferred": {
-        "reason": "Cloudflare quota used up (answered earlier in this run)",
-        "at": "2026-12-14T18:24:01.532Z",
+        "reason": "daily AI budget used up (1 calls)",
+        "at": "2026-12-14T21:18:50.841Z",
         "tries": 0
       }
     },
@@ -661,6 +669,114 @@
         "at": "2026-12-14T19:48:44.999Z",
         "tries": 0
       }
+    },
+    {
+      "key": "a|garcia>fenerbahce",
+      "item": {
+        "id": "b1c0a2ead712657e",
+        "feedId": "tp-bulinews",
+        "title": "Fenerbahçe make shock approach for Leverkusen playmaker Aleix García",
+        "summary": "The Spanish midfielder from Bayer Leverkusen has been linked with a surprising move to Turkish Süper Lig giants Fenerbahçe.",
+        "link": "https://bulinews.com/fenerbahce-make-shock-approach-for-leverkusen-playmaker-aleix-garcia?bn_feed_preview=1797281880.54773e824a73d91690b011725f39fac568e2659cdb01077b06bf4abaa3b1b09b",
+        "source": "Bulinews",
+        "publishedAt": "2026-12-14T20:58:00.000Z",
+        "trust": 6,
+        "outlet": "Bulinews"
+      },
+      "cls": {
+        "index": 6,
+        "player": "Aleix García",
+        "fromClub": "Bayer Leverkusen",
+        "toClub": "Fenerbahçe",
+        "position": "MID",
+        "role": "midfielder",
+        "nationality": "Spanish",
+        "stage": "warm",
+        "quote": "Fenerbahçe make shock approach for Leverkusen playmaker Aleix García. The Spanish midfielder from Bayer Leverkusen has been linked with"
+      },
+      "stage": "warm",
+      "firstSeen": "2026-12-14T21:18:50.841Z"
+    },
+    {
+      "key": "c|gallagher>astonvilla",
+      "item": {
+        "id": "b08386ef0f40d348",
+        "feedId": "tp-site-goal-com",
+        "title": "Aston Villa rival Crystal Palace for Tottenham midfielder Conor Gallagher as Unai Emery eyes January swoop",
+        "summary": "",
+        "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOb2FRek15T254UU9OREVKaEx5eWhMYzlFM2UyNHhfbnZUSDQzZ18yaVkxOWU1SzRPNEJPaXFmNFhaeWl3bTBiMWdaREFxenNSNG1YQ08tXzhnVTFlUEVvT3N2c0RhMGNES2VPSUh6Um93SF9wb1JXSGNoNVFLX2hFM2x0LWhlejR1SkM2WFV5b1lVZWRESkNMbUk5X01QUEYyYTlBOTFSUFRfZTQ5NXBHd0NZU0Q0YTFl?oc=5",
+        "source": "Goal.com",
+        "publishedAt": "2026-12-14T20:44:09.000Z",
+        "trust": 6,
+        "outlet": "GOAL"
+      },
+      "cls": {
+        "index": 8,
+        "player": "Conor Gallagher",
+        "fromClub": "Tottenham",
+        "toClub": "Aston Villa",
+        "position": "MID",
+        "role": "midfielder",
+        "nationality": null,
+        "stage": "warm",
+        "quote": "Aston Villa rival Crystal Palace for Tottenham midfielder Conor Gallagher as Unai Emery eyes January swoop"
+      },
+      "stage": "warm",
+      "firstSeen": "2026-12-14T21:18:50.841Z"
+    },
+    {
+      "key": "a|vidal>barcelona",
+      "item": {
+        "id": "6e6d431a8843d3b3",
+        "feedId": "tp-site-footballtransfers-com",
+        "title": "CONFIRMED: Arturo Vidal signs for FC Barcelona",
+        "summary": "",
+        "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxNZm5JY2t1Y2U3T0J0cHZDYXRQQnpFN1FHbzg2WDI0dTBZYVpURkw5V2JhSFpreTZEbW0yLWh0am9wSG1XbHpLaVhVMmRXSEZLRzJhbW9HMjBxQWRDVGF2b3d1TE15WXczTEVORWMzbU1iTHlVOUczV21YRTVBQ3kyTzYya0NoSi1QZ0RhZkZOc0VSR3FnWlhkakVnMUVBUQ?oc=5",
+        "source": "www.footballtransfers.com",
+        "publishedAt": "2026-12-14T12:35:28.000Z",
+        "trust": 6,
+        "outlet": "Football Transfers"
+      },
+      "cls": {
+        "index": 5,
+        "player": "Arturo Vidal",
+        "fromClub": null,
+        "toClub": "Barcelona",
+        "position": "MID",
+        "role": "midfielder",
+        "nationality": null,
+        "stage": "packed",
+        "quote": "CONFIRMED: Arturo Vidal signs for FC Barcelona"
+      },
+      "stage": "packed",
+      "firstSeen": "2026-12-14T21:18:50.841Z"
+    },
+    {
+      "key": "paulinho>leverkusen",
+      "item": {
+        "id": "966add27f941ae3c",
+        "feedId": "tp-site-footballtransfers-com",
+        "title": "CONFIRMED: Paulinho signs for Bayer Leverkusen",
+        "summary": "",
+        "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNTW9QMTZPNGdXQlA3b01ERXBxYVNmWnFTYmtSbGJoa3doeVAtejlwWXdLLWFHTkNOWVJnRGZfc0VXM3FSaGo4Y2lIcjduYjBQY2hRZVZ2VEVwZk5vdjBscGUzejQ0TjVLdjRsMVItVEVjTmV0aWIzVng3aUtncUk4VVg4U0hVNW9tdjJVbDRxY3lfSFZtVFhNSmZUcDhqSDR3?oc=5",
+        "source": "www.footballtransfers.com",
+        "publishedAt": "2026-12-14T12:00:36.000Z",
+        "trust": 6,
+        "outlet": "Football Transfers"
+      },
+      "cls": {
+        "index": 7,
+        "player": "Paulinho",
+        "fromClub": null,
+        "toClub": "Bayer Leverkusen",
+        "position": "FWD",
+        "role": "forward",
+        "nationality": null,
+        "stage": "packed",
+        "quote": "CONFIRMED: Paulinho signs for Bayer Leverkusen"
+      },
+      "stage": "packed",
+      "firstSeen": "2026-12-14T21:18:50.841Z"
     }
   ],
   "posts": [
@@ -1242,6 +1358,33 @@
         "at": "2026-12-14T21:07:57.140Z",
         "messageId": 29
       }
+    },
+    {
+      "id": "20261214-tp0d1da9",
+      "key": "f|balogun>juventus",
+      "player": "Folarin Balogun",
+      "fromClub": "Monaco",
+      "toClub": "Juventus",
+      "stage": "warm",
+      "evidence": "Juventus target Monaco striker Folarin Balogun as USMNT star eyes January exit",
+      "source": "GOAL",
+      "caption": "🚨 Folarin Balogun is on Juventus' radar\n\nStage: WARM 🟡 (interest reported)\n25-year-old United States striker, 52 goals in 139 club games.\n\nWould Balogun fit at Juventus? 👇\nFollow @transferpacks for daily transfer packs 📦\n\n#FolarinBalogun #Monaco #Juventus #Transfer #TransferNews\n\nSource: GOAL",
+      "editorial": {
+        "angle": "",
+        "path": "template",
+        "notes": [
+          "llm rejected: names a source",
+          "llm-alt rejected: names not in the facts: January"
+        ]
+      },
+      "photo": {
+        "author": "",
+        "license": "",
+        "pageUrl": ""
+      },
+      "postedAt": "2026-12-14T21:18:50.841Z",
+      "mediaId": "",
+      "permalink": ""
     }
   ],
   "inflight": null,
