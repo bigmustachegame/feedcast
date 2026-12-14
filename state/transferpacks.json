@@ -2,12 +2,8 @@
   "version": 1,
   "seen": {},
   "pool": [],
-  "posts": [],
-  "inflight": {
-    "postId": "20261214-tp721132",
-    "startedAt": "2026-12-14T06:34:51.334Z",
-    "captionHead": "Bayern Munich interested in Galatasaray forward Victor Osimhen\n\nStage: WARM (int",
-    "pending": {
+  "posts": [
+    {
       "id": "20261214-tp721132",
       "key": "v|osimhen>bayern",
       "player": "Victor Osimhen",
@@ -20,9 +16,12 @@
         "author": "",
         "license": "",
         "pageUrl": ""
-      }
-    },
-    "stage": "publishing"
-  },
+      },
+      "postedAt": "2026-12-14T06:32:56.408Z",
+      "mediaId": "18112661716944568",
+      "permalink": "https://www.instagram.com/reel/Dg60jsXBsL3/"
+    }
+  ],
+  "inflight": null,
   "dryRuns": []
 }
