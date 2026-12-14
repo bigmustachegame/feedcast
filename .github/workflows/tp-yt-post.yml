@@ -31,6 +31,8 @@ jobs:
       TP_YT_CLIENT_SECRET: ${{ secrets.TP_YT_CLIENT_SECRET }}
       TP_YT_REFRESH_TOKEN: ${{ secrets.TP_YT_REFRESH_TOKEN }}
       TP_YT_PRIVACY: ${{ vars.TP_YT_PRIVACY }}
+      # TP_HOLD: "all" or network ids (instagram,threads,facebook,youtube,tiktok) rendered and recorded but not published; tp-tg-post sends them to the owner.
+      TP_HOLD: ${{ vars.TP_HOLD }}
       MEDIA_REPO: ${{ vars.MEDIA_REPO }}
       # Dispatch input goes through env, never into the shell command line; the schedule has no input.
       TP_YT_POST_IDS: ${{ inputs.post_ids || 'pending' }}

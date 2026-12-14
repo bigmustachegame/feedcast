@@ -101,6 +101,8 @@ jobs:
       # Optional tuning (repository variables). Empty = built-in default.
       TP_MIN_SCORE: ${{ vars.TP_MIN_SCORE }}
       TP_MAX_PER_DAY: ${{ vars.TP_MAX_PER_DAY }}
+      # TP_HOLD: "all" or network ids (instagram,threads,facebook,youtube,tiktok) rendered and recorded but not published; tp-tg-post sends them to the owner.
+      TP_HOLD: ${{ vars.TP_HOLD }}
       # Look of the player cutout: duotone | mono | natural | game | none. Empty = game, the one look every card shares.
       TP_CUTOUT_STYLE: ${{ vars.TP_CUTOUT_STYLE }}
       # National-team kit photos are skipped (the player must be shown in a club kit) unless this is "true".

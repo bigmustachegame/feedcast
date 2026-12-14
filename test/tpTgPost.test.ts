@@ -27,3 +27,11 @@ test("telegram: file name is players and buying club", () => {
   assert.equal(reelFileName(posts[0], posts), "victor-osimhen-ardon-jashari-manchester-united.mp4");
   assert.equal(reelFileName(rec("a", "x", { player: "Kim Min-jae", toClub: "Fenerbahçe" }), []), "kim-min-jae-fenerbahce.mp4");
 });
+
+test("TP_HOLD: all or listed networks are held", async () => {
+  const { held } = await import("../src/transferpacks/pipeline.js");
+  assert.equal(held("instagram", { TP_HOLD: "all" }), true);
+  assert.equal(held("threads", { TP_HOLD: "instagram, youtube" }), false);
+  assert.equal(held("youtube", { TP_HOLD: "instagram, youtube" }), true);
+  assert.equal(held("instagram", {}), false);
+});

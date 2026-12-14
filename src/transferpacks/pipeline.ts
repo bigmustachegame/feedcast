@@ -462,7 +462,10 @@ async function buildAndPublish(o: RunOptions, cards: PackCard[], postId: string,
       log.warn(`state checkpoint (${why}) failed: ${(err as Error).message}; the final commit will retry`);
     }
   };
-  if (live) await checkPublishingQuota({ dryRun, log });
+  // TP_HOLD: networks the run renders for but does not publish to ("all", or ids such as "instagram,threads"); the owner posts those by hand
+  // from what tp-tg-post sends them. The post is still recorded (dedupe, daily cap, Telegram).
+  const igManual = held("instagram");
+  if (live && !igManual) await checkPublishingQuota({ dryRun, log });
   const host = createMediaHost();
   const files: MediaFile[] = [
     { localPath: reelPath, remotePath: `${postId}/reel.mp4`, contentType: "video/mp4" },
@@ -490,7 +493,9 @@ async function buildAndPublish(o: RunOptions, cards: PackCard[], postId: string,
     const media: MediaUrls = { video: await reachable(`${postId}/reel.mp4`, "video/mp4"), cover: await reachable(`${postId}/cover.jpg`, "image/jpeg") };
     log.info(`media: ${GITHUB.mediaRepo || "(MEDIA_REPO unset)"} ${media.video}`);
     const payload = { postId, caption, threadsText, videoPath: reelPath, coverPath: resolve(dir, "cover-upload.jpg") };
-    const ig = await instagramPublisher.publish(payload, media, {
+    const ig = igManual
+      ? (log.info("instagram: held by TP_HOLD, not published"), { mediaId: "", permalink: "" })
+      : await instagramPublisher.publish(payload, media, {
       dryRun,
       log,
       beforePublish: () => {
@@ -511,6 +516,10 @@ async function buildAndPublish(o: RunOptions, cards: PackCard[], postId: string,
     } else for (const p of per) store.appendDryRun({ at: now.toISOString(), postId, key: p.c.key, player: p.deal.fullName, fromClub: p.deal.from, toClub: p.deal.to, stage: p.c.stage, evidence: p.c.cls.quote, voiceLine: p.line, caption });
     // Other networks: never fatal, the Instagram record stands.
     for (const p of PUBLISHERS.filter((x) => x.implemented && x.id !== "instagram")) {
+      if (!dryRun && held(p.id)) {
+        log.info(`${p.id}: held by TP_HOLD, not published`);
+        continue;
+      }
       if (!dryRun && !p.configured()) {
         log.info(`${p.id}: not configured, skipped`);
         continue;
@@ -534,11 +543,23 @@ async function buildAndPublish(o: RunOptions, cards: PackCard[], postId: string,
   }
 }
 
+/** TP_HOLD="all" or a list of network ids: rendered and recorded, but not published there. */
+export const held = (id: string, env: NodeJS.ProcessEnv = process.env): boolean => {
+  const hold = (env.TP_HOLD ?? "").toLowerCase().split(/[\s,]+/).filter(Boolean);
+  return hold.includes("all") || hold.includes(id);
+};
+
 /** A previous run may have died after media_publish: look for the post on the account and record it, else clear the marker. */
 export async function reconcileInflight(store: TpStore, log: Logger): Promise<void> {
   const inf = store.state.inflight;
   if (!inf) return;
   log.info(`reconcile: marker for ${inf.postId} (stage ${inf.stage}, started ${inf.startedAt})`);
+  if (held("instagram")) {
+    // nothing was sent to Instagram by the pipeline: a reel on the account was posted by hand, never this run's
+    log.info(`reconcile: Instagram held by TP_HOLD, ${inf.postId} marker cleared`);
+    store.setInflight(null);
+    return;
+  }
   const media = await listRecentMedia({ dryRun: false, log });
   const norm = (s: string) => s.replace(/\s+/g, " ").trim();
   const known = new Set(store.state.posts.map((p) => p.mediaId));

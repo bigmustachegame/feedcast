@@ -13,6 +13,7 @@ import { REPO_ROOT } from "../src/config.js";
 import { consoleLogger } from "../src/publish/http.js";
 import { MEDIA_KEEP_VIDEO_DAYS, publicMediaUrl } from "../src/publish/mediaHost.js";
 import { commitState } from "../src/state/commit.js";
+import { held } from "../src/transferpacks/pipeline.js";
 import { STATE_FILE, TpStore } from "../src/transferpacks/state.js";
 import type { PostRecord } from "../src/transferpacks/types.js";
 import { publishYoutubeShort, ytCredsFromEnv } from "../src/transferpacks/youtube.js";
@@ -44,6 +45,10 @@ export function pickPosts(posts: PostRecord[], input: string, now = new Date()):
 async function main(): Promise<number> {
   const input = (process.env.TP_YT_POST_IDS ?? "").trim();
   if (!input) throw new Error("TP_YT_POST_IDS is empty");
+  if (held("youtube") && input === "pending") {
+    log.info("youtube backfill: held by TP_HOLD, nothing uploaded");
+    return 0;
+  }
   const creds = ytCredsFromEnv();
   if (!creds) throw new Error("TP_YT_CLIENT_ID / TP_YT_CLIENT_SECRET / TP_YT_REFRESH_TOKEN not set");
   const store = new TpStore(resolve(REPO_ROOT, "state"));
