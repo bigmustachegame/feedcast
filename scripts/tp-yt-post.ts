@@ -58,7 +58,9 @@ async function main(): Promise<number> {
     }
     const base = rec.id.replace(/-c\d+$/, "");
     log.info(`${rec.id}: ${rec.player} ${rec.fromClub} -> ${rec.toClub}, YouTube only`);
-    const r = await publishYoutubeShort(rec.caption, { dryRun: false, log, creds, videoUrl: publicMediaUrl(`${base}/reel.mp4`), privacy: process.env.TP_YT_PRIVACY });
+    const r = await publishYoutubeShort(rec.caption, { dryRun: false, log, creds, videoUrl: publicMediaUrl(`${base}/reel.mp4`), privacy: process.env.TP_YT_PRIVACY }).catch(
+      (err: Error) => ({ id: undefined, permalink: undefined, error: err.message }),
+    );
     if (!r.id) {
       if (LIMIT.test(r.error ?? "")) {
         log.warn(`${rec.id}: ${r.error}; stopping, the rest waits for the next run`);
