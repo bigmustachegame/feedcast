@@ -1384,7 +1384,11 @@
       },
       "postedAt": "2026-12-14T21:18:50.841Z",
       "mediaId": "",
-      "permalink": ""
+      "permalink": "",
+      "tg": {
+        "at": "2026-12-14T21:26:49.310Z",
+        "messageId": 32
+      }
     }
   ],
   "inflight": null,
