@@ -57,7 +57,9 @@ permissions:
 
 jobs:
   publish:
-    runs-on: ubuntu-latest
+    # Pinned to 24.04: its distro ffmpeg is 6.1.1. ffmpeg 7.x (ffmpeg-static on newer images) buffers the looped still inputs of the k9 reveal graph
+    # until the 16 GB runner runs out of memory; 6.1.1 stays flat at ~3 GB.
+    runs-on: ubuntu-24.04
     timeout-minutes: 25
     env:
       # @transferpacks accounts (separate from the @swapsfootball secrets).
@@ -136,8 +138,15 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: ffmpeg 6.1 (distro package)
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+          ffmpeg -hide_banner -version | head -1
+          echo "FFMPEG_PATH=/usr/bin/ffmpeg" >> "$GITHUB_ENV"
+
       # Reel stack: rembg (player cutout, onnxruntime, free offline model), OpenCV + numpy + scipy (cutout styles, and the synthesised sound
-      # effects and music: no samples, no voice-over). ffmpeg is preinstalled on ubuntu-latest. A cutout failure skips the item.
+      # effects and music: no samples, no voice-over). ffmpeg comes from the step above. A cutout failure skips the item.
       - uses: actions/cache@v4
         with:
           path: ~/.cache/pip
