@@ -83,7 +83,22 @@
       },
       "postedAt": "2026-12-14T07:04:43.026Z",
       "mediaId": "18028861838956784",
-      "permalink": "https://www.instagram.com/reel/Dg64UjfpSDn/"
+      "permalink": "https://www.instagram.com/reel/Dg64UjfpSDn/",
+      "threads": {
+        "at": "2026-12-14T07:08:34.094Z",
+        "id": "18114710756352209",
+        "permalink": "https://www.threads.com/@transferpacks/post/Dg64ZS7SBUO"
+      },
+      "fb": {
+        "at": "2026-12-14T07:08:49.083Z",
+        "id": "4228545197444229",
+        "permalink": "https://www.facebook.com/reel/4228545197444229/"
+      },
+      "yt": {
+        "at": "2026-12-14T07:09:16.588Z",
+        "id": "unNQXos-U34",
+        "permalink": "https://youtube.com/shorts/unNQXos-U34"
+      }
     }
   ],
   "inflight": null,
