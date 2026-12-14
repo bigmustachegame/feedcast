@@ -672,13 +672,8 @@
         "at": "2026-12-14T14:02:32.838Z",
         "error": "tiktok token: refresh token rejected (invalid_grant: revoked, expired or already rotated). Re-run scripts/tp-tiktok-auth.ts and update TP_TT_REFRESH_TOKEN"
       }
-    }
-  ],
-  "inflight": {
-    "postId": "20261214-tpc57509",
-    "startedAt": "2026-12-14T15:12:01.021Z",
-    "captionHead": "👀 Is he turning back home?\n\nInterest is brewing around the Bayern Munich defend",
-    "pending": {
+    },
+    {
       "id": "20261214-tpc57509",
       "key": "k|jae>fenerbahce",
       "player": "Kim Min-jae",
@@ -699,10 +694,13 @@
         "author": "",
         "license": "",
         "pageUrl": ""
-      }
-    },
-    "stage": "publishing"
-  },
+      },
+      "postedAt": "2026-12-14T15:09:56.723Z",
+      "mediaId": "17966272505998813",
+      "permalink": "https://www.instagram.com/reel/Dg7vvnJCZ6f/"
+    }
+  ],
+  "inflight": null,
   "dryRuns": [],
   "aiUsage": {
     "day": "2026-12-14",
