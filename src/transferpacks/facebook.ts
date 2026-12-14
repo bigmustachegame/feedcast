@@ -2,7 +2,7 @@
 // mp4 from the CDN URL itself (the `file_url` header), so no bytes are streamed from here. Four steps, then the permalink:
 //   1. POST /{page}/video_reels   upload_phase=start                    -> video_id, upload_url
 //   2. POST rupload.facebook.com/video-upload/v27.0/{video_id}          headers Authorization: OAuth <token>, file_url: <mp4 URL>
-//   3. GET  /{video_id}?fields=status                                   until the uploading and processing phases are complete
+//   3. GET  /{video_id}?fields=status                                   until uploading_phase is complete (processing starts at finish)
 //   4. POST /{page}/video_reels   upload_phase=finish, video_state=PUBLISHED, description=<caption>
 //   5. GET  /{video_id}?fields=permalink_url
 // Nothing here touches the swapsfootball code paths. The caller isolates failures: a Facebook error never affects Instagram or Threads.
@@ -29,7 +29,7 @@ export interface FbOptions {
   creds: FbCreds | null;
   fetch?: typeof fetch;
   sleep?: (ms: number) => Promise<void>;
-  /** Poll interval and number of polls while Facebook fetches and processes the video (default 5 s x 60). */
+  /** Poll interval and number of polls while Facebook fetches and processes the video (default 5 s x 120). */
   pollMs?: number;
   maxPolls?: number;
 }
@@ -67,7 +67,7 @@ export async function publishFacebookReel(videoUrl: string, caption: string, o: 
     const page = o.creds?.pageId ?? "FB_PAGE_ID";
     log.info(`[dry-run] POST ${FB_GRAPH}/${page}/video_reels upload_phase=start`);
     log.info(`[dry-run] POST ${FB_RUPLOAD}/<video_id> Authorization: OAuth *** file_url: ${videoUrl}`);
-    log.info(`[dry-run] GET  ${FB_GRAPH}/<video_id>?fields=status (until uploading_phase and processing_phase are complete)`);
+    log.info(`[dry-run] GET  ${FB_GRAPH}/<video_id>?fields=status (until uploading_phase is complete)`);
     log.info(`[dry-run] POST ${FB_GRAPH}/${page}/video_reels upload_phase=finish video_state=PUBLISHED description=${JSON.stringify(clip(caption, 80))}`);
     log.info(`[dry-run] GET  ${FB_GRAPH}/<video_id>?fields=permalink_url`);
     return { id: "DRY_RUN", permalink: "https://www.facebook.com/reel/DRY_RUN" };
@@ -86,19 +86,27 @@ export async function publishFacebookReel(videoUrl: string, caption: string, o: 
   // 2. hosted-file upload: Facebook fetches file_url itself
   await json(await f(uploadUrl, { method: "POST", headers: { Authorization: `OAuth ${token}`, file_url: videoUrl } }), "upload");
 
-  // 3. wait until Facebook has fetched and processed the file
-  const maxPolls = o.maxPolls ?? 60;
+  // 3. wait until Facebook has fetched the file (uploading_phase complete). Processing does NOT start before the finish call for Reels, so
+  //    waiting for processing_phase here never ends (live run: 60 polls, then "not ready"). Meta: call finish once the upload is complete.
+  const maxPolls = o.maxPolls ?? 120;
   const pollMs = o.pollMs ?? 5000;
-  let ready = false;
-  for (let i = 0; i < maxPolls && !ready; i++) {
+  let uploaded = false;
+  let last: unknown = null;
+  for (let i = 0; i < maxPolls && !uploaded; i++) {
     const st = (await json(await f(`${FB_GRAPH}/${videoId}?${new URLSearchParams({ fields: "status", access_token: token })}`), "status")).status ?? {};
+    last = st;
     const up = st.uploading_phase?.status;
     const pr = st.processing_phase?.status;
     if (up === "error" || pr === "error") throw new Error(`facebook ${up === "error" ? "upload" : "processing"} failed: ${clip(JSON.stringify(up === "error" ? st.uploading_phase : st.processing_phase))}`);
-    ready = up === "complete" && pr === "complete";
-    if (!ready) await pause(pollMs);
+    uploaded = up === "complete";
+    if (!uploaded) await pause(pollMs);
   }
-  if (!ready) throw new Error(`facebook: video ${videoId} not ready after ${maxPolls} polls`);
+  if (!uploaded) {
+    const payload = clip(JSON.stringify(last), 600);
+    log.warn(`facebook: last status payload for ${videoId}: ${payload}`);
+    throw new Error(`facebook: video ${videoId} upload not complete after ${maxPolls} polls (last status: ${payload})`);
+  }
+  log.info(`facebook: reel ${videoId} upload complete, finishing`);
 
   // 4. publish
   await json(await f(`${FB_GRAPH}/${pageId}/video_reels`, { method: "POST", body: form({ upload_phase: "finish", video_id: videoId, video_state: "PUBLISHED", description: caption }) }), "finish");

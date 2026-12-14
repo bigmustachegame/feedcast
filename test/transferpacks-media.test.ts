@@ -43,7 +43,7 @@ test("facebook: start, hosted-file upload, poll until ready, finish as PUBLISHED
   const { f, calls } = mockFetch((c) => {
     if (c.url === `${FB_GRAPH}/PAGE/video_reels` && c.body?.get("upload_phase") === "start") return { body: { video_id: "V1", upload_url: `${FB_RUPLOAD}/V1` } };
     if (c.url === `${FB_RUPLOAD}/V1`) return { body: { success: true } };
-    if (c.url.startsWith(`${FB_GRAPH}/V1?fields=status`)) return { body: { status: polls++ < 1 ? { uploading_phase: { status: "in_progress" }, processing_phase: { status: "not_started" } } : { uploading_phase: { status: "complete" }, processing_phase: { status: "complete" } } } };
+    if (c.url.startsWith(`${FB_GRAPH}/V1?fields=status`)) return { body: { status: polls++ < 1 ? { uploading_phase: { status: "in_progress" }, processing_phase: { status: "not_started" } } : { uploading_phase: { status: "complete" }, processing_phase: { status: "not_started" } } } };
     if (c.url === `${FB_GRAPH}/PAGE/video_reels` && c.body?.get("upload_phase") === "finish") return { body: { success: true } };
     if (c.url.startsWith(`${FB_GRAPH}/V1?fields=permalink_url`)) return { body: { permalink_url: "/reel/V1" } };
     throw new Error(`unexpected ${c.method} ${c.url}`);
@@ -75,7 +75,10 @@ test("facebook: processing error is reported, a stuck video times out, a missing
   const bad = mockFetch((c) => (c.url.endsWith("video_reels") ? { body: { video_id: "V3" } } : c.url.startsWith(FB_RUPLOAD) ? { body: {} } : { body: { status: { uploading_phase: { status: "complete" }, processing_phase: { status: "error" } } } }));
   await assert.rejects(publishFacebookReel("u", "c", { dryRun: false, log: quiet().log, creds: { pageId: "P", token: "T" }, fetch: bad.f }), /processing failed/);
   const slow = mockFetch((c) => (c.url.endsWith("video_reels") ? { body: { video_id: "V4" } } : c.url.startsWith(FB_RUPLOAD) ? { body: {} } : { body: { status: { uploading_phase: { status: "in_progress" } } } }));
-  await assert.rejects(publishFacebookReel("u", "c", { dryRun: false, log: quiet().log, creds: { pageId: "P", token: "T" }, fetch: slow.f, sleep: async () => {}, maxPolls: 3 }), /not ready after 3 polls/);
+  const sq = quiet();
+  await assert.rejects(publishFacebookReel("u", "c", { dryRun: false, log: sq.log, creds: { pageId: "P", token: "T" }, fetch: slow.f, sleep: async () => {}, maxPolls: 3 }), /upload not complete after 3 polls \(last status: .*in_progress/);
+  assert.match(sq.lines.join("\n"), /last status payload for V4: .*in_progress/);
+  assert.ok(!slow.calls.some((c) => c.body?.get("upload_phase") === "finish"), "never finish an upload that did not complete");
   const q = quiet();
   const nolink = mockFetch((c) => {
     if (c.url.endsWith("video_reels")) return { body: c.body?.get("upload_phase") === "start" ? { video_id: "V5" } : { success: true } };
