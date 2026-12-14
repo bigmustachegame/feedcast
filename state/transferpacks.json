@@ -200,7 +200,47 @@
     "070091d80a9677e2": "2026-12-14T18:24:01.532Z",
     "e09741167958fa75": "2026-12-14T18:24:01.532Z",
     "56eb8dbc3146a94d": "2026-12-14T18:24:01.532Z",
-    "af04aaada02182a5": "2026-12-14T18:24:01.532Z"
+    "af04aaada02182a5": "2026-12-14T18:24:01.532Z",
+    "970054b72feb51c8": "2026-12-14T19:48:44.999Z",
+    "1219506617cb74da": "2026-12-14T19:48:44.999Z",
+    "5dc9d2ce6a361212": "2026-12-14T19:48:44.999Z",
+    "f391dac2668bf71c": "2026-12-14T19:48:44.999Z",
+    "7041ca9c96012c46": "2026-12-14T19:48:44.999Z",
+    "1843e1289502a3a9": "2026-12-14T19:48:44.999Z",
+    "43592ca8a550af60": "2026-12-14T19:48:44.999Z",
+    "755aece3124bd75a": "2026-12-14T19:48:44.999Z",
+    "ad2aca1b36324319": "2026-12-14T19:48:44.999Z",
+    "c5a0296924e64c2d": "2026-12-14T19:48:44.999Z",
+    "3cfb73763e5fa01d": "2026-12-14T19:48:44.999Z",
+    "7b36366ed559d22d": "2026-12-14T19:48:44.999Z",
+    "c36a06679d38473b": "2026-12-14T19:48:44.999Z",
+    "29f18307164d8a24": "2026-12-14T19:48:44.999Z",
+    "a1ddf2cca245f08d": "2026-12-14T19:48:44.999Z",
+    "2c36f97cf9d65923": "2026-12-14T19:48:44.999Z",
+    "060a6f5166ad39b5": "2026-12-14T19:48:44.999Z",
+    "794cd2b0962ee316": "2026-12-14T19:48:44.999Z",
+    "2f0340886cf63537": "2026-12-14T19:48:44.999Z",
+    "6dc91c7ceb102864": "2026-12-14T19:48:44.999Z",
+    "1e7162e52ed39a4e": "2026-12-14T19:48:44.999Z",
+    "1805e7dc44678db2": "2026-12-14T19:48:44.999Z",
+    "fff007e63ad3416f": "2026-12-14T19:48:44.999Z",
+    "3994c0978c9505a9": "2026-12-14T19:48:44.999Z",
+    "5fce4a257890e107": "2026-12-14T19:48:44.999Z",
+    "2a4390c440e5bf08": "2026-12-14T19:48:44.999Z",
+    "1011ece5b35f8e27": "2026-12-14T19:48:44.999Z",
+    "7b233ee67e23c319": "2026-12-14T19:48:44.999Z",
+    "56c2423929e17d2c": "2026-12-14T19:48:44.999Z",
+    "cd88f4cb611df17f": "2026-12-14T19:48:44.999Z",
+    "4bc3f8ff2e64a868": "2026-12-14T19:48:44.999Z",
+    "37306f4542591e01": "2026-12-14T19:48:44.999Z",
+    "a88f7dd341e7aa2d": "2026-12-14T19:48:44.999Z",
+    "fbe56487069aa847": "2026-12-14T19:48:44.999Z",
+    "9e183d975b5837da": "2026-12-14T19:48:44.999Z",
+    "f6c0366ee033627a": "2026-12-14T19:48:44.999Z",
+    "b9e8d77b9e926894": "2026-12-14T19:48:44.999Z",
+    "e44daf6d4de51199": "2026-12-14T19:48:44.999Z",
+    "04daba26872ce2ff": "2026-12-14T19:48:44.999Z",
+    "e6dfab198a360818": "2026-12-14T19:48:44.999Z"
   },
   "pool": [
     {
@@ -263,8 +303,8 @@
       "stage": "warm",
       "firstSeen": "2026-12-14T13:48:28.737Z",
       "deferred": {
-        "reason": "AI error: quota or rate limit (HTTP 429: 4006 AiError: AiError: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Workers )",
-        "at": "2026-12-14T18:24:01.532Z",
+        "reason": "Cloudflare quota used up (answered earlier in this run)",
+        "at": "2026-12-14T19:48:44.999Z",
         "tries": 0
       }
     },
@@ -438,8 +478,8 @@
       "stage": "warm",
       "firstSeen": "2026-12-14T18:19:16.388Z",
       "deferred": {
-        "reason": "Cloudflare quota used up (answered earlier in this run)",
-        "at": "2026-12-14T18:24:01.532Z",
+        "reason": "AI error: quota or rate limit (HTTP 429: 4006 AiError: AiError: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Workers )",
+        "at": "2026-12-14T19:48:44.999Z",
         "tries": 0
       }
     },
@@ -472,6 +512,153 @@
       "deferred": {
         "reason": "Cloudflare quota used up (answered earlier in this run)",
         "at": "2026-12-14T18:24:01.532Z",
+        "tries": 0
+      }
+    },
+    {
+      "key": "f|balogun>manutd",
+      "item": {
+        "id": "7b36366ed559d22d",
+        "feedId": "tp-site-onefootball-com",
+        "title": "Manchester United could move for Folarin Balogun to bolster their attack",
+        "summary": "",
+        "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNUEp3eGh6RkNEQ1BPZVZLSzRIMDF4ZWVTT0dTX0FybzBhMkh1dlFiZ050cURaQ2xxTjRNdDJqNnJwc09sbWpOTEYzVFdCU242Y3poT25kY1lOSmJnZ0xjOEM2dEVEcFJOTTRORFNKeUpJclcxeE52dF9sTloyVVFMYVZTelBQOWVFTFR5QXRGQWhXTld6Z19rckxTblBza3c1M3BxNmgtakJDcHVNS1BvZk1WNA?oc=5",
+        "source": "OneFootball",
+        "publishedAt": "2026-12-14T19:13:32.000Z",
+        "trust": 6,
+        "outlet": "OneFootball"
+      },
+      "cls": {
+        "index": 11,
+        "player": "Folarin Balogun",
+        "fromClub": null,
+        "toClub": "Manchester United",
+        "position": "FWD",
+        "role": "forward",
+        "nationality": null,
+        "stage": "warm",
+        "quote": "Manchester United could move for Folarin Balogun to bolster their attack"
+      },
+      "stage": "warm",
+      "firstSeen": "2026-12-14T19:48:44.999Z",
+      "deferred": {
+        "reason": "Cloudflare quota used up (answered earlier in this run)",
+        "at": "2026-12-14T19:48:44.999Z",
+        "tries": 0
+      }
+    },
+    {
+      "key": "m|missanga>leeds",
+      "item": {
+        "id": "c36a06679d38473b",
+        "feedId": "tp-site-onefootball-com",
+        "title": "Leeds eye Mo Missanga: Whites join Arsenal and Chelsea in race for teen outdoing Harry Gray",
+        "summary": "",
+        "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxPaXByOHhHMDJCM0hJaW5SZmxWYXZxTVRFNWRmTkE1Y2NTcjNRZHotSG9QSWhDVUl6UTBvX1lBZEtkRGRjN1ZYYm9rVXJqZ3ZtUUhBRDJMemFTUWdJbHlNTEpEaGt5cEZ6elZNMnExXzVoY1AwMjVJa3loVWk2emdXQVZXc2ZSc1JWMVJhS2oxcGtaYVZqRWE3RDF0LXhrb1A3SFhMampreVlNTHgwY1B6NlRsa3NKLS1fV25oRDBXQ1p6SUl0SDJ1SEdqcw?oc=5",
+        "source": "OneFootball",
+        "publishedAt": "2026-12-14T19:09:33.000Z",
+        "trust": 6,
+        "outlet": "OneFootball"
+      },
+      "cls": {
+        "index": 0,
+        "player": "Mo Missanga",
+        "fromClub": null,
+        "toClub": "Leeds",
+        "position": "FWD",
+        "role": "forward",
+        "nationality": null,
+        "stage": "warm",
+        "quote": "Leeds eye Mo Missanga: Whites join Arsenal and Chelsea in race for teen"
+      },
+      "stage": "warm",
+      "firstSeen": "2026-12-14T19:48:44.999Z",
+      "failed": "no English Wikipedia footballer article with a football infobox"
+    },
+    {
+      "key": "stones>manutd",
+      "item": {
+        "id": "2c36f97cf9d65923",
+        "feedId": "tp-site-footballtransfers-com",
+        "title": "Man Utd offered Stones signing - Pochettino's response will define his reign",
+        "summary": "",
+        "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxPWXNGUWVwSFRtVHE2ZjNKa1R3VjVEWDRDQWhLY3BlRUVab3YxUzJnd1BMLUI1MHlJUk9jZGJkYXZYZTdSTHVIakRWcnVNazV3NWc3dHlWbXpOM2NsTUtyRm0xSnFpaFNxUXlQQmVTQWdJa3RLd1YyRVNaWDg4UlIySWhocUJTaXYzU3hfMEZoVXhnOGJRTHo3QzAyUHFIa1ZlVENYUUlpWDVkOE5kVUFjaklNZVpDZV9hUWlKbXJESkpVLS10UHJBQTBwYw?oc=5",
+        "source": "FootballTransfers.com",
+        "publishedAt": "2026-12-14T19:02:00.000Z",
+        "trust": 6,
+        "outlet": "Football Transfers"
+      },
+      "cls": {
+        "index": 3,
+        "player": "Stones",
+        "fromClub": null,
+        "toClub": "Manchester United",
+        "position": "DEF",
+        "role": "defender",
+        "nationality": null,
+        "stage": "warm",
+        "quote": "Man Utd offered Stones signing - Pochettino's response will define his reign"
+      },
+      "stage": "warm",
+      "firstSeen": "2026-12-14T19:48:44.999Z"
+    },
+    {
+      "key": "v|osimhen>manutd",
+      "item": {
+        "id": "56c2423929e17d2c",
+        "feedId": "tp-standard-football",
+        "title": "Manchester United ‘open talks for Victor Osimhen’ as Bayern threaten transfer battle",
+        "summary": "Nigerian striker has been in free-scoring form this campaign",
+        "link": "https://www.standard.co.uk/sport/football/man-utd-osimhen-transfer-latest-january-b1309018.html",
+        "source": "Standard Sport",
+        "publishedAt": "2026-12-14T18:38:07.000Z",
+        "trust": 6,
+        "outlet": "Standard Sport"
+      },
+      "cls": {
+        "index": 4,
+        "player": "Victor Osimhen",
+        "fromClub": null,
+        "toClub": "Manchester United",
+        "position": "FWD",
+        "role": "striker",
+        "nationality": "Nigerian",
+        "stage": "hot",
+        "quote": "Manchester United ‘open talks for Victor Osimhen’ as Bayern threaten transfer battle."
+      },
+      "stage": "warm",
+      "stageNote": "claimed hot, evidence supports warm",
+      "firstSeen": "2026-12-14T19:48:44.999Z"
+    },
+    {
+      "key": "a|nusa>psg",
+      "item": {
+        "id": "4bc3f8ff2e64a868",
+        "feedId": "tp-standard-football",
+        "title": "Arsenal handed early transfer setback as ‘PSG enter race for January target’",
+        "summary": "Antonio Nusa has been linked with a number of top clubs after his stellar start to the campaign",
+        "link": "https://www.standard.co.uk/sport/football/arsenal-fc-psg-nusa-transfer-latest-b1309015.html",
+        "source": "Standard Sport",
+        "publishedAt": "2026-12-14T18:18:45.000Z",
+        "trust": 6,
+        "outlet": "Standard Sport"
+      },
+      "cls": {
+        "index": 6,
+        "player": "Antonio Nusa",
+        "fromClub": null,
+        "toClub": "Paris Saint-Germain",
+        "position": "FWD",
+        "role": "forward",
+        "nationality": null,
+        "stage": "warm",
+        "quote": "Arsenal handed early transfer setback as ‘PSG enter race for January target’."
+      },
+      "stage": "warm",
+      "firstSeen": "2026-12-14T19:48:44.999Z",
+      "deferred": {
+        "reason": "Cloudflare quota used up (answered earlier in this run)",
+        "at": "2026-12-14T19:48:44.999Z",
         "tries": 0
       }
     }
@@ -1028,6 +1215,29 @@
         "at": "2026-12-14T17:52:46.938Z",
         "messageId": 18
       }
+    },
+    {
+      "id": "20261214-tp0b2491",
+      "key": "k|havertz>bayern",
+      "player": "Kai Havertz",
+      "fromClub": "Arsenal",
+      "toClub": "Bayern Munich",
+      "stage": "warm",
+      "evidence": "Bayern Munich eye chance to snatch Kai Havertz!",
+      "source": "GOAL",
+      "caption": "👀 A potential Bundesliga return on the horizon for Kai Havertz\n\nBayern Munich is monitoring the Arsenal midfielder as an ambitious option. With 84 goals in 296 club matches under his belt, the German international emerges as a notable target back home.\n\nStage: WARM 🟡 (interest reported)\n\nWould this be the right move for him at this stage of his career? 👇\nFollow @transferpacks for daily transfer packs 📦\n\n#KaiHavertz #Arsenal #Bayern #Transfer #TransferNews\n\nSource: GOAL",
+      "editorial": {
+        "angle": "Career return",
+        "path": "llm"
+      },
+      "photo": {
+        "author": "",
+        "license": "",
+        "pageUrl": ""
+      },
+      "postedAt": "2026-12-14T19:48:44.999Z",
+      "mediaId": "",
+      "permalink": ""
     }
   ],
   "inflight": null,
