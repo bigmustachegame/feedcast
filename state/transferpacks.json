@@ -674,7 +674,35 @@
       }
     }
   ],
-  "inflight": null,
+  "inflight": {
+    "postId": "20261214-tpc57509",
+    "startedAt": "2026-12-14T15:12:01.021Z",
+    "captionHead": "👀 Is he turning back home?\n\nInterest is brewing around the Bayern Munich defend",
+    "pending": {
+      "id": "20261214-tpc57509",
+      "key": "k|jae>fenerbahce",
+      "player": "Kim Min-jae",
+      "fromClub": "Bayern Munich",
+      "toClub": "Fenerbahçe",
+      "stage": "warm",
+      "evidence": "manual warm",
+      "source": "Takvim",
+      "caption": "👀 Is he turning back home?\n\nInterest is brewing around the Bayern Munich defender as Fenerbahce monitors his situation. The South Korean centre-back currently carries a Transfermarkt valuation of 18 million euros.\n\nStage: WARM 🟡 (interest reported)\n\nFollow @transferpacks for daily transfer packs 📦\n\n#KimMinjae #Bayern #Fenerbahce #Transfer #TransferNews\n\nSource: Takvim",
+      "editorial": {
+        "angle": "Rumour",
+        "path": "llm",
+        "notes": [
+          "engagement dropped: names not in the facts: Istanbul"
+        ]
+      },
+      "photo": {
+        "author": "",
+        "license": "",
+        "pageUrl": ""
+      }
+    },
+    "stage": "publishing"
+  },
   "dryRuns": [],
   "aiUsage": {
     "day": "2026-12-14",
