@@ -697,7 +697,24 @@
       },
       "postedAt": "2026-12-14T15:09:56.723Z",
       "mediaId": "17966272505998813",
-      "permalink": "https://www.instagram.com/reel/Dg7vvnJCZ6f/"
+      "permalink": "https://www.instagram.com/reel/Dg7vvnJCZ6f/",
+      "threads": {
+        "at": "2026-12-14T15:12:45.386Z",
+        "id": "17956715373344054",
+        "permalink": "https://www.threads.com/@transferpacks/post/Dg7vz7RvQj6"
+      },
+      "fb": {
+        "at": "2026-12-14T15:12:50.231Z",
+        "error": "facebook upload: HTTP 422 {\"debug_info\":{\"retriable\":false,\"type\":\"FileUrlProcessingError\",\"message\":\"Unable to fetch media from URL, got status code: 403 Forbidden\"}}"
+      },
+      "yt": {
+        "at": "2026-12-14T15:12:50.652Z",
+        "error": "youtube upload start: upload limit exceeded (uploadLimitExceeded). The channel has reached its daily upload limit, try again later"
+      },
+      "tiktok": {
+        "at": "2026-12-14T15:12:51.047Z",
+        "error": "tiktok token: refresh token rejected (invalid_grant: revoked, expired or already rotated). Re-run scripts/tp-tiktok-auth.ts and update TP_TT_REFRESH_TOKEN"
+      }
     }
   ],
   "inflight": null,
