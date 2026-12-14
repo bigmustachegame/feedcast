@@ -198,7 +198,27 @@
       }
     }
   ],
-  "inflight": null,
+  "inflight": {
+    "postId": "20261214-tp1c79fb",
+    "startedAt": "2026-12-14T08:51:07.102Z",
+    "captionHead": "🚨 Real Madrid want Michael Olise\nMarket value: €200M.\n\nStage: WARM 🟡 (interest",
+    "pending": {
+      "id": "20261214-tp1c79fb",
+      "key": "m|olise>realmadrid",
+      "player": "Michael Olise",
+      "fromClub": "Bayern Munich",
+      "toClub": "Real Madrid",
+      "stage": "warm",
+      "evidence": "manual warm",
+      "caption": "🚨 Real Madrid want Michael Olise\nMarket value: €200M.\n\nStage: WARM 🟡 (interest reported)\n25 · France · 55 goals in 226 club games\n\nWould Olise fit at Real Madrid? 👇\nFollow @transferpacks for daily transfer packs 📦\n\n#MichaelOlise #FCBayern #RealMadrid #Transfer #TransferNews",
+      "photo": {
+        "author": "",
+        "license": "",
+        "pageUrl": ""
+      }
+    },
+    "stage": "publishing"
+  },
   "dryRuns": [],
   "aiUsage": {
     "day": "2026-12-14",
