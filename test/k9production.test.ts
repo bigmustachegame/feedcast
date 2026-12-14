@@ -370,9 +370,9 @@ test("captions: single card with an illustrated portrait has no photo credit; a 
   const cards = [capIn("Erling Haaland", "Manchester City", "hot", false), capIn("Lamine Yamal", "Barcelona", "warm", false), capIn("Éder Militão", "Real Madrid", "sealed", true)];
   const cap = buildPackCaption(cards);
   for (const n of ["Erling Haaland", "Lamine Yamal", "Éder Militão"]) assert.ok(cap.includes(n), n);
-  assert.match(cap, /Galatasaray are linked with three players/);
-  assert.match(cap, /Stage: HOT/);
-  assert.match(cap, /Stage: SEALED/);
+  assert.match(cap, /^🚨 Galatasaray chase 3 stars/);
+  assert.match(cap, /Erling Haaland \(Manchester City\) · HOT 🟠/);
+  assert.match(cap, /Éder Militão \(Real Madrid\) · SEALED 🟢/);
   assert.equal((cap.match(/Photo:/g) ?? []).length, 1, "only the card that shows a photo is credited");
   assert.ok(!/Romano|Ornstein|Sky|BBC|Fabrizio/.test(cap));
   const th = buildPackThreadsText(cards);

@@ -135,15 +135,15 @@ const capIn = (money?: DealMoney, stage: "hot" | "packed" = "hot"): CaptionInput
   photo: { author: "A. Photographer", license: "CC BY-SA 4.0" },
 });
 
-test("caption and Threads text carry the money line under the stage line, and nothing is added without an amount", () => {
+test("caption and Threads text carry the money line under the hook, and nothing is added without an amount", () => {
   for (const text of [buildCaption(capIn(BID_ASK)), buildThreadsText(capIn(BID_ASK))]) {
     const lines = text.split("\n");
-    const i = lines.findIndex((l) => l.startsWith("Stage: HOT"));
-    assert.equal(lines[i + 1], "Reported bid: €80M. Asking price: €100M.");
+    assert.equal(lines[0], "🚨 Chelsea bid for Federico Valverde");
+    assert.equal(lines[1], "Reported bid: €80M. Asking price: €100M. Real Madrid have not answered yet.");
     assert.doesNotMatch(text, /romano|ornstein|sky sports|\bsource\b/i);
   }
-  assert.match(buildCaption(capIn(FEE, "packed")), /Stage: PACKED \(officially announced\)\nFee: €80M \(\+€10M add-ons\)\./);
-  for (const text of [buildCaption(capIn()), buildThreadsText(capIn())]) assert.doesNotMatch(text, /Reported|Asking|Fee:/);
+  assert.match(buildCaption(capIn(FEE, "packed")), /🚨 Chelsea sign Federico Valverde\nFee: €80M \(\+€10M add-ons\)\.\n\nStage: PACKED ✅ \(officially announced\)/);
+  for (const text of [buildCaption(capIn()), buildThreadsText(capIn())]) assert.doesNotMatch(text, /Reported|Asking|Fee:|have not answered/);
   assert.equal(buildCaption(capIn()).split("\n").filter(Boolean).length, buildCaption(capIn(BID_ASK)).split("\n").filter(Boolean).length - 1, "exactly one extra line");
   assert.ok(buildThreadsText(capIn(BID_ASK)).length <= 500);
 });

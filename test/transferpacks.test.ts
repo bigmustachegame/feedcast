@@ -184,20 +184,20 @@ const capIn = (over: Partial<CaptionInput> = {}): CaptionInput => ({
   ...over,
 });
 
-test("caption: plain, stage, context, hashtags, follow line, photo credit last, no news-source credit", () => {
+test("caption: hook, stage, stats, question, follow line, 5 hashtags, photo credit last, no news-source credit", () => {
   const c = buildCaption(capIn());
   const lines = c.split("\n").filter(Boolean);
-  assert.equal(lines[0], "Arsenal have made a bid for Galatasaray winger Rafa Leão");
-  assert.match(c, /Stage: HOT \(bid or advanced talks reported\)/);
-  assert.match(c, /Rafael Leão \(27, Portugal\) has 280 club games and 70 goals\./);
-  assert.match(c, /Follow @transferpacks/);
+  assert.equal(lines[0], "🚨 Arsenal bid for Rafael Leão");
+  assert.match(c, /Stage: HOT 🟠 \(bid or advanced talks reported\)/);
+  assert.match(c, /\n27 · Portugal · 70 goals in 280 club games\n/);
+  assert.match(c, /Would Leão fit at Arsenal\? 👇\nFollow @transferpacks for daily transfer packs 📦/);
   assert.equal(lines[lines.length - 1], "Photo: Michał Pietrzak / CC BY-SA 4.0", "the licence credit is the last line");
   assert.ok(c.indexOf("Follow @transferpacks") < c.indexOf("Photo:"));
-  for (const banned of [/romano/i, /ornstein/i, /sky sports/i, /\bbbc\b/i, /guardian/i, /\bsource\b/i, /here we go/i, /\bvia\b/i, /\bexclusive\b/i]) assert.doesNotMatch(c, banned);
+  for (const banned of [/romano/i, /ornstein/i, /sky sports/i, /\bbbc\b/i, /guardian/i, /\bsource\b/i, /here we go/i, /\bvia\b/i, /\bexclusive\b/i, /—/]) assert.doesNotMatch(c, banned);
   const tags = hashtags(capIn());
-  assert.deepEqual(tags, ["#transfers", "#transfernews", "#RafaelLeao", "#Arsenal", "#Galatasaray"]);
-  assert.ok(tags.length <= 5);
-  assert.equal(hashtags(capIn({ facts: { ...facts("hot"), to: "PSV" } }))[3], "#PSV");
+  assert.deepEqual(tags, ["#Leao", "#Galatasaray", "#Arsenal", "#Transfer", "#TransferNews"]);
+  assert.equal(hashtags(capIn({ facts: { ...facts("hot"), to: "PSV" } }))[2], "#PSV");
+  assert.equal(hashtags(capIn({ fullName: "Some Newplayer" }))[0], "#SomeNewplayer", "unknown players fall back to the CamelCase name");
 });
 
 test("threads text: at most 500 chars, always keeps the photo credit and the follow line", () => {
