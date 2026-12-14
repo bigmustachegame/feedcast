@@ -20,10 +20,15 @@ export interface DealMoney {
   bid?: Amount;
   asking?: Amount;
   fee?: Amount;
+  /** Current market value (Transfermarkt), only from a manual post when the news names no amount; never read from news text. */
+  value?: Amount;
 }
 
+/** Amounts the news text can carry (classifier + verifyMoney). */
 export const MONEY_KINDS = ["bid", "asking", "fee"] as const;
-export type MoneyKind = (typeof MONEY_KINDS)[number];
+/** A manual post can also give the market value. */
+export const MANUAL_MONEY_KINDS = [...MONEY_KINDS, "value"] as const;
+export type MoneyKind = (typeof MANUAL_MONEY_KINDS)[number];
 
 const SYMBOL: Record<Currency, string> = { EUR: "€", GBP: "£", USD: "$" };
 /** Plausible range of one amount, in millions: below it is wages or noise, above it is a misread. */
@@ -166,6 +171,7 @@ export function shownMoney(m: DealMoney | undefined): MoneyPart[] {
   const out: MoneyPart[] = [];
   if (m.bid) out.push({ kind: "bid", amount: m.bid });
   if (m.asking) out.push({ kind: "asking", amount: m.asking });
+  if (!out.length && m.value) out.push({ kind: "value", amount: m.value });
   return out;
 }
 
@@ -181,6 +187,7 @@ export interface CardMoneySegment {
  * rumour must not look confirmed. Plain "FEE" only on sealed / packed; "ASKING" and a bid on a sealed / packed deal keep their own word.
  */
 export function moneyLabel(kind: MoneyKind, stage?: DealStage): string {
+  if (kind === "value") return "MARKET VALUE";
   const rumour = stage === "warm" || stage === "hot" || stage === "cold";
   return rumour && (kind === "fee" || kind === "bid") ? `REPORTED ${kind.toUpperCase()}` : kind.toUpperCase();
 }
@@ -200,7 +207,7 @@ export const cardMoneyText = (m: DealMoney | undefined): string => cardMoney(m).
 export function captionMoneyLine(m: DealMoney | undefined, stage: DealStage): string | null {
   const parts = shownMoney(m).map(({ kind, amount }) => {
     const add = amount.addOns ? ` (+${fmtAmount({ currency: amount.currency, millions: amount.addOns })} add-ons)` : "";
-    const label = kind === "bid" ? "Reported bid" : kind === "asking" ? "Asking price" : stage === "packed" ? "Fee" : "Reported fee";
+    const label = kind === "value" ? "Market value" : kind === "bid" ? "Reported bid" : kind === "asking" ? "Asking price" : stage === "packed" ? "Fee" : "Reported fee";
     return `${label}: ${fmtAmount(amount)}${add}.`;
   });
   return parts.length ? parts.join(" ") : null;

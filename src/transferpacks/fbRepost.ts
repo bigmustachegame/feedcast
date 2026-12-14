@@ -12,12 +12,12 @@ const CURRENCY: Record<string, Currency> = { "€": "EUR", "£": "GBP", $: "USD"
 /** The amount line of the stored caption ("Reported fee: €105M." / "Reported bid: £45M. Asking price: £60M.") back to a DealMoney (add-ons are not carried over). */
 export function moneyFromCaption(caption: string): DealMoney | undefined {
   const money: DealMoney = {};
-  for (const m of caption.matchAll(/(Reported fee|Fee|Reported bid|Asking price): ([€£$])([\d.]+)(K|M)\b/g)) {
+  for (const m of caption.matchAll(/(Reported fee|Fee|Reported bid|Asking price|Market value): ([€£$])([\d.]+)(K|M)\b/g)) {
     const millions = m[4] === "K" ? Number(m[3]) / 1000 : Number(m[3]);
     const amount: Amount = { currency: CURRENCY[m[2]], millions };
-    money[m[1].endsWith("fee") || m[1] === "Fee" ? "fee" : m[1] === "Asking price" ? "asking" : "bid"] = amount;
+    money[m[1].endsWith("fee") || m[1] === "Fee" ? "fee" : m[1] === "Asking price" ? "asking" : m[1] === "Market value" ? "value" : "bid"] = amount;
   }
-  return money.fee || money.bid || money.asking ? money : undefined;
+  return money.fee || money.bid || money.asking || money.value ? money : undefined;
 }
 
 /** The caption in the current layout, from what the record and its stored (older layout) caption hold: names, clubs, stage, age, nationality, games, goals, amount. */

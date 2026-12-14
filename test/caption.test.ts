@@ -114,3 +114,9 @@ test("pack caption: hook names the buying club and the count, one line per playe
   const th = buildPackThreadsText(pack());
   assert.ok(th.length <= 500 && th.startsWith("🚨 Galatasaray chase 3 stars"));
 });
+
+test("caption: a manual market value is labelled as such, without the 'have not answered' note", () => {
+  const value = { value: { currency: "EUR" as const, millions: 220 } };
+  assert.match(buildCaption(input({ money: value })), /^🚨 Bayern Munich want Victor Osimhen\nMarket value: €220M\.\n/);
+  assert.doesNotMatch(buildCaption(input({ money: value })), /have not answered/);
+});

@@ -6,7 +6,7 @@
 import { DEAL_STAGES, type DealStage } from "../render/dealStage.js";
 import { sha } from "../util/text.js";
 import { dealKey } from "./classify.js";
-import { MONEY_KINDS, type DealMoney, type MoneyKind } from "./money.js";
+import { MANUAL_MONEY_KINDS, type DealMoney, type MoneyKind } from "./money.js";
 import { MAX_PACK_CARDS } from "./pack.js";
 import type { Candidate } from "./types.js";
 
@@ -35,7 +35,7 @@ function parseStage(v: string | undefined, fallback: DealStage | undefined, what
 function parseMoney(fee: string | undefined, kind: string | undefined, fallbackKind: MoneyKind | undefined, what: string): { money?: DealMoney; kind?: MoneyKind } {
   const f = clean(fee).replace(",", ".");
   const k = clean(kind).toLowerCase();
-  if (k && !MONEY_KINDS.includes(k as MoneyKind)) throw new Error(`${what}: money_kind must be one of ${MONEY_KINDS.join(", ")}, got "${k}"`);
+  if (k && !MANUAL_MONEY_KINDS.includes(k as MoneyKind)) throw new Error(`${what}: money_kind must be one of ${MANUAL_MONEY_KINDS.join(", ")}, got "${k}"`);
   if (!f) return { kind: (k || fallbackKind) as MoneyKind | undefined };
   const millions = Number(f);
   if (!Number.isFinite(millions) || millions <= 0 || millions > MAX_MILLIONS) throw new Error(`${what}: fee_m must be a number of EUR millions between 0 and ${MAX_MILLIONS}, got "${f}"`);

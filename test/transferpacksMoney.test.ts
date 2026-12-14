@@ -244,3 +244,10 @@ test("filter graph: the money plate is an extra still input only when present, u
   for (let i = 0; i < inputs - 1; i++) assert.ok((withMoney.graph.match(new RegExp(`\\[${i}:v\\]`, "g")) ?? []).length <= 1, `input ${i} used once`);
   assert.equal((withMoney.graph.match(/perspective=/g) ?? []).length, 3);
 });
+
+test("money: a manual market value shows as MARKET VALUE and never beats a news amount", () => {
+  const v = { currency: "EUR" as const, millions: 220 };
+  assert.deepEqual(cardMoney({ value: v }, "warm").map((s) => `${s.label} ${s.value}`), ["MARKET VALUE €220M"]);
+  assert.equal(captionMoneyLine({ value: v }, "warm"), "Market value: €220M.");
+  assert.deepEqual(cardMoney({ value: v, fee: { currency: "EUR", millions: 105 } }, "warm").map((s) => s.label), ["REPORTED FEE"]);
+});

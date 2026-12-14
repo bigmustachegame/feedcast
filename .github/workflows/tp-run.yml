@@ -39,7 +39,7 @@ on:
         required: false
         type: string
       money_kind:
-        description: "Manual post: what the amount is: fee (default) | bid | asking."
+        description: "Manual post: what the amount is: fee (default) | bid | asking | value (Transfermarkt market value, when the news has no amount)."
         required: false
         type: string
       extra:

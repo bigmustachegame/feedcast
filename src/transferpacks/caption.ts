@@ -6,7 +6,7 @@ import { CAPTION_MAX, THREADS_TEXT_MAX } from "../config.js";
 import type { DealStage } from "../render/dealStage.js";
 import { fold } from "../util/text.js";
 import { STAGE_BLURB, hotKind, possessive, type DealFacts } from "./lines.js";
-import { captionMoneyLine, type DealMoney } from "./money.js";
+import { captionMoneyLine, shownMoney, type DealMoney } from "./money.js";
 
 export interface CaptionInput {
   facts: DealFacts;
@@ -106,7 +106,8 @@ export function hookLine(f: DealFacts, fullName: string): string {
 export function moneyLine(i: CaptionInput): string | null {
   const m = captionMoneyLine(i.money, i.facts.stage);
   if (!m) return null;
-  return i.facts.stage === "warm" || i.facts.stage === "hot" ? `${m} ${i.facts.from} have not answered yet.` : m;
+  const valueOnly = shownMoney(i.money).every((s) => s.kind === "value");
+  return (i.facts.stage === "warm" || i.facts.stage === "hot") && !valueOnly ? `${m} ${i.facts.from} have not answered yet.` : m;
 }
 
 /** "27 · Nigeria · 139 goals in 233 club games", only the parts that are known. */
