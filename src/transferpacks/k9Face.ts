@@ -248,65 +248,6 @@ async function aiCall(input: Buffer, prompt: string): Promise<Buffer> {
   return Buffer.from(b64.replace(/^data:image\/\w+;base64,/, ""), "base64");
 }
 
-// --- checking and finishing a generated portrait (shared by Cloudflare here and the Kaggle job, scripts/tp-faces-kaggle.ts) -----------------
-
-/** Skin reference of an FM face (the person pixels only, on the 512 input canvas). */
-export const fmSkinRef = async (fmFace: string): Promise<Lab> => skinLab(await faceInputRgba(fmFace), 1);
-
-/** A raw 768 model output with its skin shift against the reference. */
-async function scoreRawOutput(raw: Buffer, ref: Lab): Promise<{ out: Buffer; lab: Lab; dE: number }> {
-  const out = await sharp(raw).resize(768, 768).png().toBuffer();
-  const lab = await skinLab(out, 1.5);
-  return { out, lab, dE: dE76(ref, lab) };
-}
-
-/** Skin correction when the shift is above 3, then the trust limit (DE_FALLBACK): accepted = the keyed transparent portrait, rejected = no file at all. */
-async function finishPortrait(chosen: Buffer, chosenLab: Lab, best: number, ref: Lab): Promise<{ ok: true; png: Buffer; dE: number } | { ok: false; dE: number }> {
-  let dEfinal = best;
-  if (best > 3) {
-    chosen = await correctSkin(chosen, ref, chosenLab);
-    dEfinal = dE76(ref, await skinLab(chosen, 1.5));
-  }
-  if (dEfinal <= DE_FALLBACK) return { ok: true, png: await keyBackground(chosen), dE: +dEfinal.toFixed(1) };
-  return { ok: false, dE: +dEfinal.toFixed(1) };
-}
-
-/**
- * A portrait generated elsewhere (the Kaggle job): `raws` are the raw model outputs of one player (first try, then the stronger-wording try), `fmFace` the FM face
- * PNG they were made from. Same check as the Cloudflare path: the first output within DE_RETRY_LIMIT wins, else the best one; skin correction; the DE_FALLBACK limit.
- * Accepted -> the keyed transparent PNG (the only thing that may leave the machine); rejected -> no image, the caller logs it and never seeds it.
- */
-export async function acceptRawPortrait(raws: Buffer[], fmFace: string): Promise<{ ok: true; png: Buffer; dE: number; dERaw: number[] } | { ok: false; dE: number; dERaw: number[] }> {
-  const ref = await fmSkinRef(fmFace);
-  let chosen: Buffer | undefined;
-  let chosenLab: Lab | undefined;
-  let best = Infinity;
-  const dERaw: number[] = [];
-  for (const raw of raws) {
-    const t = await scoreRawOutput(raw, ref);
-    dERaw.push(+t.dE.toFixed(1));
-    if (t.dE < best) {
-      best = t.dE;
-      chosen = t.out;
-      chosenLab = t.lab;
-    }
-    if (t.dE <= DE_RETRY_LIMIT) break;
-  }
-  if (!chosen || !chosenLab) return { ok: false, dE: Infinity, dERaw };
-  return { ...(await finishPortrait(chosen, chosenLab, best, ref)), dERaw };
-}
-
-/** Is the generated portrait of this uid in the public media repo? One HEAD request, no download. Never throws (an unreachable CDN answers false). */
-export async function faceOnCdn(uid: string, fetchFn: typeof fetch = fetch): Promise<boolean> {
-  if (!process.env.MEDIA_REPO) return false;
-  try {
-    const res = await fetchFn(publicMediaUrl(k9RemotePath(uid), false, "raw"), { method: "HEAD", signal: AbortSignal.timeout(15_000) });
-    return res.ok;
-  } catch {
-    return false;
-  }
-}
-
 // --- the face -----------------------------------------------------------------------------------------------------------------------
 
 export interface K9Face {
@@ -376,7 +317,7 @@ export async function k9Face(uid: string, fmFace: string | null, log: Logger, o:
     if (aiState.off) return { status: "defer", reason: "Cloudflare quota used up (answered earlier in this run)", counts: false };
     if (aiState.calls >= aiState.budget) return { status: "defer", reason: `daily AI budget used up (${aiState.budget} calls)`, counts: false };
     const input = await faceInput(fmFace);
-    const ref = await fmSkinRef(fmFace);
+    const ref = await skinLab(await faceInputRgba(fmFace), 1);
     let chosen: Buffer | undefined;
     let chosenLab: Lab | undefined;
     let best = Infinity;
@@ -391,22 +332,28 @@ export async function k9Face(uid: string, fmFace: string | null, log: Logger, o:
         failure = { reason: e instanceof OutputFlagged ? "3030 output flagged" : `AI error: ${(e as Error).message}`, counts: !(e instanceof QuotaError) };
         break;
       }
-      const t = await scoreRawOutput(raw, ref);
-      log.info(`k9 face ${uid}: AI try, skin dE76 ${t.dE.toFixed(1)}`);
-      if (t.dE < best) {
-        best = t.dE;
-        chosen = t.out;
-        chosenLab = t.lab;
+      const out = await sharp(raw).resize(768, 768).png().toBuffer();
+      const lab = await skinLab(out, 1.5);
+      const dE = dE76(ref, lab);
+      log.info(`k9 face ${uid}: AI try, skin dE76 ${dE.toFixed(1)}`);
+      if (dE < best) {
+        best = dE;
+        chosen = out;
+        chosenLab = lab;
       }
-      if (t.dE <= DE_RETRY_LIMIT) break;
+      if (dE <= DE_RETRY_LIMIT) break;
     }
     if (chosen && chosenLab) {
-      const fin = await finishPortrait(chosen, chosenLab, best, ref);
-      if (fin.ok) {
-        writeFileSync(cut, fin.png);
-        return { status: "ready", face: { path: cut, mode: "ai", dE: fin.dE, upload: { localPath: cut, remotePath: k9RemotePath(uid) } } };
+      let dEfinal = best;
+      if (best > 3) {
+        chosen = await correctSkin(chosen, ref, chosenLab);
+        dEfinal = dE76(ref, await skinLab(chosen, 1.5));
       }
-      return { status: "defer", reason: `skin tone still off after the correction (dE ${fin.dE.toFixed(1)})`, counts: true };
+      if (dEfinal <= DE_FALLBACK) {
+        writeFileSync(cut, await keyBackground(chosen));
+        return { status: "ready", face: { path: cut, mode: "ai", dE: +dEfinal.toFixed(1), upload: { localPath: cut, remotePath: k9RemotePath(uid) } } };
+      }
+      return { status: "defer", reason: `skin tone still off after the correction (dE ${dEfinal.toFixed(1)})`, counts: true };
     }
     return { status: "defer", ...(failure ?? { reason: "daily AI budget used up mid-way", counts: false }) };
   } catch (e) {

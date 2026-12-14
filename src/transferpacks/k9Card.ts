@@ -20,7 +20,7 @@ export interface K9CardParts {
   audit: { uid: string; why: string; face: string; faceReason?: string; dE?: number; logoFrom: string; logoTo: string; foot: string | null; position: string };
 }
 
-export type K9CardOutcome = { status: "ready"; parts: K9CardParts } | { status: "defer"; reason: string; counts: boolean; uid?: string } | { status: "skip"; reason: string };
+export type K9CardOutcome = { status: "ready"; parts: K9CardParts } | { status: "defer"; reason: string; counts: boolean } | { status: "skip"; reason: string };
 
 /**
  * The portrait check handed to resolveDeal in the k9 theme: a player is "covered" when the FM face file (or an already generated portrait) is there to
@@ -58,7 +58,7 @@ export async function buildK9Card(a: K9CardArgs): Promise<K9CardOutcome> {
   const outcome = await k9Face(match.player.uid, facePathOf(assets, match.player.uid), log, { cacheDir: a.cacheDir, allowAi: a.allowAi });
   if (outcome.status !== "ready") {
     log.info(`k9: ${deal.fullName} = FM ${match.player.uid} ${match.player.name} (${match.why}); portrait ${outcome.status}: ${outcome.reason}`);
-    return outcome.status === "defer" ? { ...outcome, uid: match.player.uid } : outcome;
+    return outcome;
   }
   const face: K9Face = outcome.face;
   log.info(`k9: ${deal.fullName} = FM ${match.player.uid} ${match.player.name} (${match.why}); portrait ${face.mode}${face.reason ? ` (${face.reason})` : ""}`);

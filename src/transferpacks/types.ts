@@ -57,11 +57,9 @@ export interface Candidate {
   attempts?: number;
   /**
    * k9: the illustrated portrait could not be made yet (Cloudflare quota, output flagged, error, daily AI budget). The candidate stays in the pool and is tried
-   * again on later runs; `tries` counts only real Cloudflare failures (not quota / budget): after MAX_FACE_TRIES of them Cloudflare is not asked again for this
-   * rumour, but it keeps waiting (until the item expires) for the Kaggle portrait job (scripts/tp-faces-kaggle.ts) to put the portrait into the media repo.
-   * `uid`: the FM uid the pipeline resolved for the player (exact; the face queue uses it).
+   * again on later runs; `tries` counts only real failures (not quota / budget), after MAX_FACE_TRIES of them it is given up.
    */
-  deferred?: { reason: string; at: string; tries: number; uid?: string };
+  deferred?: { reason: string; at: string; tries: number };
 }
 
 export interface PostRecord {

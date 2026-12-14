@@ -17,14 +17,19 @@ export const buyerKey = (toClub: string): string => findClubs(toClub)[0] ?? fold
  */
 export function packMates<T extends { c: Candidate }>(lead: T, rest: T[], max = MAX_PACK_CARDS): T[] {
   const club = buyerKey(lead.c.cls.toClub);
-  // surname key: "Osimhen" and "Victor Osimhen" are one player (two items named him differently, the pack showed him twice)
-  const who = (name: string) => fold(name).replace(/\(.*?\)/g, " ").split(/[^a-z0-9]+/).filter(Boolean).pop() ?? "";
-  const players = new Set([who(lead.c.cls.player)]);
+  // same player = same surname and, when both names have a first name, the same initial ("Osimhen" and "Victor Osimhen" are one card, "A Player" and "B Player" two)
+  const toks = (name: string) => fold(name).replace(/\(.*?\)/g, " ").split(/[^a-z0-9]+/).filter(Boolean);
+  const same = (a: string, b: string) => {
+    const x = toks(a), y = toks(b);
+    if (!x.length || !y.length || x[x.length - 1] !== y[y.length - 1]) return false;
+    return x.length === 1 || y.length === 1 || x[0][0] === y[0][0];
+  };
+  const players = [lead.c.cls.player];
   const out = [lead];
   for (const r of rest) {
     if (out.length >= max) break;
-    if (r === lead || buyerKey(r.c.cls.toClub) !== club || players.has(who(r.c.cls.player))) continue;
-    players.add(who(r.c.cls.player));
+    if (r === lead || buyerKey(r.c.cls.toClub) !== club || players.some((p) => same(p, r.c.cls.player))) continue;
+    players.push(r.c.cls.player);
     out.push(r);
   }
   return out;

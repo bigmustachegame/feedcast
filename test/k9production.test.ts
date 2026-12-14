@@ -263,7 +263,7 @@ test("k9Card: no FM player -> skip; face file in the assets but AI off -> defer;
   assert.ok(ok.parts.upload, "a portrait found only in the local cache is pushed to the media repo");
 });
 
-test("pipeline: a deferred rumour stays in the pool and is retried; after MAX_FACE_TRIES real failures Cloudflare is not asked again but the rumour keeps waiting for the Kaggle face job; a player with no FM face is failed for good", async () => {
+test("pipeline: a deferred rumour stays in the pool and is retried; real failures give up after MAX_FACE_TRIES; a player with no FM face is failed for good", async () => {
   const dir = fixtureAssets();
   writeFileSync(join(dir, "faces/face_1.png"), await facePng());
   const a = loadK9Assets(dir)!;
@@ -288,25 +288,17 @@ test("pipeline: a deferred rumour stays in the pool and is retried; after MAX_FA
     const u = cand("Totally Unknown", "Galatasaray");
     assert.equal(await readyCard(o, u, fakeDeal({ fullName: "Totally Unknown", spokenName: "Totally Unknown" }), 1, a), null);
     assert.match(u.failed ?? "", /no FM player/);
-    // real failures: 3030 each time -> Cloudflare is not asked after the third, the rumour is NOT dropped (the Kaggle job can still make the portrait)
+    // real failures: 3030 each time -> given up on the third
     const f = cand("Erling Haaland", "Galatasaray", "hot");
     rmSync(join(cache, "1.png"));
-    await withCloudflare(() => json(200, { success: false, errors: [{ code: 3030, message: "output flagged" }] }), async (calls) => {
+    await withCloudflare(() => json(200, { success: false, errors: [{ code: 3030, message: "output flagged" }] }), async () => {
       resetK9Ai(6);
       const oo = { ...o, allowAi: true };
       for (let i = 1; i <= 3; i++) {
         assert.equal(await readyCard(oo, f, fakeDeal(), 1, a), null);
         assert.equal(f.deferred?.tries, i);
-        assert.equal(f.failed, undefined, "still waiting, not failed");
-        assert.equal(f.deferred?.uid, "1", "the exact FM uid is kept for the face queue");
+        assert.equal(f.failed !== undefined, i === MAX_FACE_TRIES);
       }
-      assert.equal(calls(), 3);
-      assert.equal(await readyCard(oo, f, fakeDeal(), 1, a), null);
-      assert.equal(calls(), 3, "no 4th Cloudflare call for this rumour");
-      assert.equal(f.deferred?.tries, MAX_FACE_TRIES);
-      // the Kaggle job seeds the portrait: the same rumour is ready on the next run
-      writeFileSync(join(cache, "1.png"), await facePng());
-      assert.ok((await readyCard(oo, f, fakeDeal(), 1, a))?.parts);
     });
     resetK9Ai();
   } finally {
