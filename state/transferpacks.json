@@ -68,7 +68,27 @@
       }
     }
   ],
-  "inflight": null,
+  "inflight": {
+    "postId": "20261214-tp8cd6bb",
+    "startedAt": "2026-12-14T07:07:44.582Z",
+    "captionHead": "Paris Saint-Germain interested in Galatasaray forward Rafael Leão\n\nStage: WARM (",
+    "pending": {
+      "id": "20261214-tp8cd6bb",
+      "key": "r|leao>psg",
+      "player": "Rafael Leão",
+      "fromClub": "Galatasaray",
+      "toClub": "Paris Saint-Germain",
+      "stage": "warm",
+      "evidence": "manual warm",
+      "caption": "Paris Saint-Germain interested in Galatasaray forward Rafael Leão\n\nStage: WARM (interest reported)\nRafael Leão (27, Portugal) has 277 club games and 82 goals.\n\n#transfers #transfernews #RafaelLeao #ParisSaintgermain #Galatasaray\n\nFollow @transferpacks",
+      "photo": {
+        "author": "",
+        "license": "",
+        "pageUrl": ""
+      }
+    },
+    "stage": "publishing"
+  },
   "dryRuns": [],
   "aiUsage": {
     "day": "2026-12-14",
