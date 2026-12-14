@@ -17,12 +17,14 @@ export const buyerKey = (toClub: string): string => findClubs(toClub)[0] ?? fold
  */
 export function packMates<T extends { c: Candidate }>(lead: T, rest: T[], max = MAX_PACK_CARDS): T[] {
   const club = buyerKey(lead.c.cls.toClub);
-  const players = new Set([fold(lead.c.cls.player)]);
+  // surname key: "Osimhen" and "Victor Osimhen" are one player (two items named him differently, the pack showed him twice)
+  const who = (name: string) => fold(name).replace(/\(.*?\)/g, " ").split(/[^a-z0-9]+/).filter(Boolean).pop() ?? "";
+  const players = new Set([who(lead.c.cls.player)]);
   const out = [lead];
   for (const r of rest) {
     if (out.length >= max) break;
-    if (r === lead || buyerKey(r.c.cls.toClub) !== club || players.has(fold(r.c.cls.player))) continue;
-    players.add(fold(r.c.cls.player));
+    if (r === lead || buyerKey(r.c.cls.toClub) !== club || players.has(who(r.c.cls.player))) continue;
+    players.add(who(r.c.cls.player));
     out.push(r);
   }
   return out;
