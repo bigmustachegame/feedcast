@@ -303,6 +303,10 @@
         "at": "2026-12-14T06:41:07.643Z",
         "id": "SNnK5LJ7Xio",
         "permalink": "https://youtube.com/shorts/SNnK5LJ7Xio"
+      },
+      "tg": {
+        "at": "2026-12-14T17:52:32.961Z",
+        "messageId": 2
       }
     },
     {
@@ -336,6 +340,10 @@
         "at": "2026-12-14T06:51:50.503Z",
         "id": "R-_iy93WBtk",
         "permalink": "https://youtube.com/shorts/R-_iy93WBtk"
+      },
+      "tg": {
+        "at": "2026-12-14T17:52:34.848Z",
+        "messageId": 4
       }
     },
     {
@@ -431,6 +439,10 @@
         "at": "2026-12-14T07:55:06.017Z",
         "id": "wQmSw5rw0Co",
         "permalink": "https://youtube.com/shorts/wQmSw5rw0Co"
+      },
+      "tg": {
+        "at": "2026-12-14T17:52:36.410Z",
+        "messageId": 6
       }
     },
     {
@@ -469,6 +481,10 @@
         "at": "2026-12-14T09:39:42.758Z",
         "publishId": "v_pub_file~v2-1.7719091619277867014",
         "privacy": "SELF_ONLY"
+      },
+      "tg": {
+        "at": "2026-12-14T17:52:38.610Z",
+        "messageId": 8
       }
     },
     {
@@ -507,6 +523,10 @@
         "at": "2026-12-14T10:02:09.290Z",
         "publishId": "v_pub_file~v2-1.7719097755054114868",
         "privacy": "SELF_ONLY"
+      },
+      "tg": {
+        "at": "2026-12-14T17:52:40.398Z",
+        "messageId": 10
       }
     },
     {
@@ -552,6 +572,10 @@
         "at": "2026-12-14T09:43:55.198Z",
         "publishId": "v_pub_file~v2-1.7719092812259624968",
         "privacy": "SELF_ONLY"
+      },
+      "tg": {
+        "at": "2026-12-14T17:52:42.429Z",
+        "messageId": 12
       }
     },
     {
@@ -599,6 +623,10 @@
         "at": "2026-12-14T11:32:39.284Z",
         "publishId": "v_pub_file~v2-1.7719121062143723538",
         "privacy": "SELF_ONLY"
+      },
+      "tg": {
+        "at": "2026-12-14T17:52:44.090Z",
+        "messageId": 14
       }
     },
     {
@@ -647,6 +675,10 @@
         "at": "2026-12-14T11:41:59.222Z",
         "publishId": "v_pub_file~v2-1.7719123447511336966",
         "privacy": "SELF_ONLY"
+      },
+      "tg": {
+        "at": "2026-12-14T17:52:45.690Z",
+        "messageId": 16
       }
     },
     {
@@ -695,6 +727,10 @@
         "at": "2026-12-14T11:41:59.222Z",
         "publishId": "v_pub_file~v2-1.7719123447511336966",
         "privacy": "SELF_ONLY"
+      },
+      "tg": {
+        "at": "2026-12-14T17:52:45.690Z",
+        "messageId": 16
       }
     },
     {
@@ -782,6 +818,10 @@
       "tiktok": {
         "at": "2026-12-14T15:12:51.047Z",
         "error": "tiktok token: refresh token rejected (invalid_grant: revoked, expired or already rotated). Re-run scripts/tp-tiktok-auth.ts and update TP_TT_REFRESH_TOKEN"
+      },
+      "tg": {
+        "at": "2026-12-14T17:52:46.938Z",
+        "messageId": 18
       }
     }
   ],
