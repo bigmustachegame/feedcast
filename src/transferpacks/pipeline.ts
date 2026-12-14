@@ -34,6 +34,8 @@ export const MAX_PER_RUN = Number(process.env.TP_MAX_PER_RUN || 1);
 /** A rumour whose portrait failed this many times (real failures, not quota / budget) is given up. */
 export const MAX_FACE_TRIES = 3;
 export const MAX_PER_DAY = Number(process.env.TP_MAX_PER_DAY || 6);
+/** Automatic runs post only deals with a named reporter of the owner's list (TP_REQUIRE_REPORTER=off disables). Manual posts are not affected. */
+export const REQUIRE_REPORTER = !/^(0|off|false|no)$/i.test(process.env.TP_REQUIRE_REPORTER ?? "");
 /** The `--max` / max input: an integer from 1 to the daily cap. undefined when not given; anything else (NaN, 0, 2.5, over the cap) throws, so a typo never silently posts nothing or too much. */
 export function parseMaxPosts(raw: string | undefined, cap: number = MAX_PER_DAY): number | undefined {
   if (raw === undefined || raw.trim() === "") return undefined;
@@ -158,7 +160,10 @@ async function runCore(o: RunOptions, aiToday: number): Promise<RunSummary> {
       for (const d of res.dropped) log.info(`classify: dropped [${d.index}] ${src.items[d.index]?.title.slice(0, 60) ?? "?"}: ${d.why}`);
       for (const d of res.moneyNotes) log.info(`classify: money dropped [${d.index}] ${src.items[d.index]?.title.slice(0, 60) ?? "?"}: ${d.why}`);
       for (const c of res.candidates) log.info(`classify: ${c.cls.player} ${c.cls.fromClub ?? "?"} -> ${c.cls.toClub} ${c.stage.toUpperCase()}${c.stageNote ? ` (${c.stageNote})` : ""}${c.money ? ` {${cardMoneyText(c.money)}}` : ""}${c.item.reporter ? ` [${c.item.reporter}]` : ""} | "${c.cls.quote}"`);
-      store.addToPool(res.candidates);
+      // owner rule: only deals reported by the reporters of feeds.ts (Fabrizio Romano and the list) are posted; aggregator-only items are dropped
+      const kept = REQUIRE_REPORTER ? res.candidates.filter((c) => c.item.reporter) : res.candidates;
+      for (const c of res.candidates) if (!kept.includes(c)) log.info(`skip (no reporter): ${c.cls.player} ${c.cls.fromClub ?? "?"} -> ${c.cls.toClub} | ${c.item.feedId}`);
+      store.addToPool(kept);
       store.markSeen(src.items.map((i) => i.id), now);
     } catch (err) {
       log.warn(`classify failed, the items stay unseen for the next run: ${(err as Error).message}`);
@@ -167,7 +172,7 @@ async function runCore(o: RunOptions, aiToday: number): Promise<RunSummary> {
 
   // 4. rank: cheap score, then the Wikipedia page + pageviews of the best few
   // manual: the typed deals in the order typed (the first opens the pack), no score gate and no dedupe against earlier posts
-  const allEligible = manual ? [] : eligible(store.state.pool, store, now, dryRun);
+  const allEligible = manual ? [] : eligible(store.state.pool, store, now, dryRun).filter((e) => !REQUIRE_REPORTER || e.c.item.reporter);
   const ranked = manual ? manual.map((c, i) => ({ c, score: 1000 - i })) : allEligible.slice(0, LOOKUPS);
   if (!manual) log.info(`pool: ${store.state.pool.length} candidates, ${allEligible.length} eligible (score >= ${MIN_SCORE})`);
   const looked: { c: Candidate; page: PlayerPage; views: number; score: number }[] = [];
