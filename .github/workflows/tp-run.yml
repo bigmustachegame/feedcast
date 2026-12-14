@@ -50,6 +50,10 @@ on:
         description: "Manual pack: up to 2 more players of the same to_club, `Name | From club | stage | fee_m | money_kind` separated by ; (only the name is required)."
         required: false
         type: string
+      headline:
+        description: "Manual post: the caption's first line, as typed (empty = the editorial writer picks it)."
+        required: false
+        type: string
 
 # Never two runs at once: they share state/ and the media repo.
 concurrency:
@@ -122,6 +126,7 @@ jobs:
       MANUAL_MONEY_KIND: ${{ inputs.money_kind }}
       MANUAL_EXTRA: ${{ inputs.extra }}
       MANUAL_SOURCE: ${{ inputs.source }}
+      MANUAL_HEADLINE: ${{ inputs.headline }}
       DRY_INPUT: ${{ inputs.dry_run }}
       MAX_INPUT: ${{ inputs.max }}
     steps:

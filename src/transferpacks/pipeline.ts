@@ -415,6 +415,10 @@ async function buildAndPublish(o: RunOptions, cards: PackCard[], postId: string,
   // one editorial call per post (a pack = one call); anything the fact guard rejects, or a quota error, falls back to the templates
   const written = await writeEditorial(editorialFacts(capIns, per.map((p) => p.c.cls.quote)), o.editorial, log);
   if (written.editorial) capIns[0].editorial = written.editorial;
+  // manual post: a headline typed in the dispatch (MANUAL_HEADLINE) replaces the written one; the body stays the editorial one
+  const typedHeadline = o.manual?.length ? (process.env.MANUAL_HEADLINE ?? "").trim().replace(/\s+/g, " ") : "";
+  if (typedHeadline && capIns[0].editorial) capIns[0].editorial = { ...capIns[0].editorial, headline: typedHeadline };
+  else if (typedHeadline) log.warn(`manual headline "${typedHeadline}" not used: the editorial writer fell back to the templates`);
   const editorial = { angle: written.editorial?.angle ?? "", path: written.path, ...(written.notes.length ? { notes: written.notes } : {}) };
   const caption = pack ? buildPackCaption(capIns) : buildCaption(capIns[0]);
   const threadsText = pack ? buildPackThreadsText(capIns) : buildThreadsText(capIns[0]);
