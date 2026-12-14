@@ -1,0 +1,75 @@
+# @transferpacks face generator: makes the k9 portraits of the players that are waiting for one, on Kaggle's free GPU (FLUX.2 klein 4B), and seeds the accepted
+# ones into the public media repo (k9faces/<uid>.png) so the next tp-run finds them. Every 2 hours + manual. Nothing queued = no kernel, no push, a green run.
+# Queue: pool rumours that need a portrait (waiting ones first) + the optional `uids` input. See scripts/tp-faces-kaggle.ts.
+# Privacy: the FM source faces (private assets repo, copyrighted) only go into a PRIVATE Kaggle dataset that is emptied after the run; the kernel is private; only the
+# generated illustrations that pass the skin check are pushed to the public media repo. If Kaggle refuses (quota, GPU unavailable) the run logs it and ends green.
+name: tp-faces
+
+on:
+  schedule:
+    - cron: "17 */2 * * *"
+  workflow_dispatch:
+    inputs:
+      uids:
+        description: "FM uids to generate first (comma or space separated, e.g. 2000241381, 37079279). Empty = only what the pool needs."
+        required: false
+        type: string
+      dry_run:
+        description: "Dry run: only print the queue, call nothing on Kaggle and push nothing."
+        required: false
+        type: boolean
+        default: false
+
+# Own group: never two face jobs at once (one private dataset, one kernel). It does not block tp-run, which only READS k9faces/ from the media repo.
+concurrency:
+  group: tp-faces
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  faces:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      # Kaggle: KGAT_ API token (secret) + user name (variable). The GPU quota is 30 hours a week; a job without a queue costs none.
+      KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+      KAGGLE_USERNAME: ${{ vars.KAGGLE_USERNAME }}
+      # Public media repo (CDN) the portraits are seeded into, and the write deploy key.
+      MEDIA_REPO: ${{ vars.MEDIA_REPO }}
+      MEDIA_REPO_DEPLOY_KEY: ${{ secrets.MEDIA_REPO_DEPLOY_KEY }}
+      TP_ASSETS_DIR: ${{ github.workspace }}/tp-assets
+      TP_FACES_CAP: ${{ vars.TP_FACES_CAP }}
+      # Manual inputs go through env, never into the shell command line.
+      TP_FACES_UIDS: ${{ inputs.uids }}
+      DRY_INPUT: ${{ inputs.dry_run }}
+    steps:
+      # Default credentials: the run pushes state/tp-faces.json (reject memory) back to main.
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      # Private FM assets (copyrighted): read-only deploy key, never copied into this repo, never uploaded except into the private Kaggle dataset.
+      - name: Checkout k9 assets (private)
+        uses: actions/checkout@v4
+        with:
+          repository: bigmustachegame/transferpacks-assets
+          path: tp-assets
+          ssh-key: ${{ secrets.TP_ASSETS_DEPLOY_KEY }}
+          persist-credentials: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Generate faces
+        run: |
+          args=(--commit)
+          if [ "$DRY_INPUT" = "true" ]; then args=(--dry-run); fi
+          npx tsx scripts/tp-faces-kaggle.ts "${args[@]}"

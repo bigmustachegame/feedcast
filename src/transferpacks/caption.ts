@@ -77,6 +77,7 @@ const CLUB_TAGS: Record<string, string> = {
   "inter milan": "Inter", "internazionale": "Inter", "inter": "Inter", "ac milan": "Milan", "milan": "Milan", "napoli": "Napoli", "ssc napoli": "Napoli", "as roma": "Roma", "roma": "Roma",
   "atletico madrid": "Atletico", "borussia dortmund": "Dortmund", "bayer leverkusen": "Leverkusen", "galatasaray": "Galatasaray", "fenerbahce": "Fenerbahce", "besiktas": "Besiktas",
   "besiktas a s": "Besiktas", "besiktas jk": "Besiktas", "trabzonspor": "Trabzonspor", "benfica": "Benfica", "sl benfica": "Benfica", "porto": "Porto", "fc porto": "Porto", "sporting cp": "Sporting",
+  "cska moscow": "CSKA", "cska moskva": "CSKA", "spartak moscow": "Spartak", "zenit": "Zenit", "zenit st petersburg": "Zenit", "lokomotiv moscow": "Lokomotiv", "dynamo moscow": "Dynamo",
   "ajax": "Ajax", "al-hilal": "AlHilal", "al hilal": "AlHilal", "al-nassr": "AlNassr", "al nassr": "AlNassr", "real betis": "Betis", "real hispalis": "Betis", "sevilla": "Sevilla",
   "villarreal": "Villarreal", "real sociedad": "RealSociedad", "athletic club": "Athletic", "rb leipzig": "Leipzig", "eintracht frankfurt": "Frankfurt", "olympique de marseille": "Marseille",
   "marseille": "Marseille", "olympique lyonnais": "Lyon", "lyon": "Lyon", "as monaco": "Monaco", "monaco": "Monaco", "lille": "Lille", "losc": "Lille", "psv": "PSV", "psv eindhoven": "PSV",
