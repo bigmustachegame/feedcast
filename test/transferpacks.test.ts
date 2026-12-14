@@ -222,7 +222,7 @@ test("headline is plain: no fame word, no punctuation tricks", () => {
 
 // --- sources, ingest ------------------------------------------------------------------------------------------------------
 
-test("feeds: one Google News query per reporter, the Turkish one in Turkish", () => {
+test("feeds: one Google News query per reporter, the Turkish one in Turkish and in English", () => {
   const names = ["Fabrizio Romano", "David Ornstein", "Gianluca Di Marzio", "Florian Plettenberg", "Simon Stone", "Gerard Romero", "Guillem Balagué", "Christian Falk", "Ben Jacobs", "Yağız Sabuncuoğlu"];
   for (const n of names) assert.ok(TP_FEEDS.some((f) => f.reporter === n && f.url.startsWith("https://news.google.com/rss/search?q=") && decodeURIComponent(f.url).includes("when:1d")), n);
   const tr = TP_FEEDS.find((f) => f.reporter === "Yağız Sabuncuoğlu")!;

@@ -20,6 +20,8 @@ import { ingest, MAX_ITEM_AGE_HOURS } from "./ingest.js";
 import { seedOf } from "../render/sfx.js";
 import { headlineLine, voiceLine, type DealFacts } from "./lines.js";
 import { fameWord, MIN_SCORE, popularityBonus, preScore } from "./rank.js";
+import { regionBonus, regionGate } from "./region.js";
+import { candidateSource, sourceLine } from "./source.js";
 import { averageViews, findPlayerPage, resolveDeal, SkipDefinitive, type PlayerPage, type ResolvedDeal } from "./resolve.js";
 import { facebookPublisher, instagramPublisher, PUBLISHERS, threadsPublisher, tiktokPublisher, youtubePublisher, type MediaUrls } from "./publishers.js";
 import { ageHours, canPost, MAX_ATTEMPTS, type TpStore } from "./state.js";
@@ -34,8 +36,16 @@ export const MAX_PER_RUN = Number(process.env.TP_MAX_PER_RUN || 1);
 /** A rumour whose portrait failed this many times (real failures, not quota / budget) is given up. */
 export const MAX_FACE_TRIES = 3;
 export const MAX_PER_DAY = Number(process.env.TP_MAX_PER_DAY || 6);
-/** Automatic runs post only deals with a named reporter of the owner's list (TP_REQUIRE_REPORTER=off disables). Manual posts are not affected. */
-export const REQUIRE_REPORTER = !/^(0|off|false|no)$/i.test(process.env.TP_REQUIRE_REPORTER ?? "");
+/**
+ * Automatic runs post only deals of a known source: a reporter of the owner's list or an approved outlet (feeds.ts, source.ts). TP_REQUIRE_SOURCE=off disables;
+ * the old name TP_REQUIRE_REPORTER still works (the new one wins when both are set). Manual posts are not affected.
+ */
+export const requireSourceFrom = (env: NodeJS.ProcessEnv = process.env): boolean => !/^(0|off|false|no)$/i.test(env.TP_REQUIRE_SOURCE ?? env.TP_REQUIRE_REPORTER ?? "");
+export const REQUIRE_SOURCE = requireSourceFrom();
+/** The source gate: with `require`, only candidates of a known source (reporter of the list or approved outlet, or a manual source) stay. */
+export const sourceGate = <T extends Pick<Candidate, "item" | "source">>(list: T[], require = REQUIRE_SOURCE): T[] => (require ? list.filter((c) => candidateSource(c)) : list);
+/** @deprecated old name of REQUIRE_SOURCE (the rule used to be "a reporter of the list"). */
+export const REQUIRE_REPORTER = REQUIRE_SOURCE;
 /** The `--max` / max input: an integer from 1 to the daily cap. undefined when not given; anything else (NaN, 0, 2.5, over the cap) throws, so a typo never silently posts nothing or too much. */
 export function parseMaxPosts(raw: string | undefined, cap: number = MAX_PER_DAY): number | undefined {
   if (raw === undefined || raw.trim() === "") return undefined;
@@ -89,6 +99,8 @@ export function eligible(pool: Candidate[], store: TpStore, now: Date, dryRun: b
     })
     .map((c) => ({ c, score: preScore(c, now) }))
     .filter((x) => x.score >= MIN_SCORE)
+    // Europe (Turkey included) is preferred: a small bonus after the threshold, so it orders the deals but never lets a weak one in
+    .map((x) => ({ c: x.c, score: x.score + regionBonus(x.c.cls.toClub, `${x.c.item.title} ${x.c.item.summary}`) }))
     // rumours waiting for their k9 portrait go behind fresh ones: they must not crowd the lookups out while the AI budget is used up
     .sort((a, b) => Number(!!a.c.deferred) - Number(!!b.c.deferred) || b.score - a.score);
 }
@@ -151,18 +163,18 @@ async function runCore(o: RunOptions, aiToday: number): Promise<RunSummary> {
 
   // 1-3. ingest, classify once, evidence rules, pool
   if (manual) log.info(`manual post: ${manual.map((c) => `${c.cls.player} (${c.cls.fromClub ?? "?"} -> ${c.cls.toClub}, ${c.stage})`).join("; ")}`);
-  const src = manual ? { items: [], stats: null } : o.fixture ? { items: o.fixture.items, stats: null } : await ingest(now, store.seen(), (m) => log.warn(m));
-  if (src.stats) log.info(`ingest: feeds ${src.stats.feeds}, ${src.stats.fetched} items, ${src.stats.afterFilter} after filters, ${src.stats.looksLikeMove} look like a move, ${src.stats.unseen} unseen, ${src.stats.sent} to classify`);
+  const src = manual ? { items: [], stats: null } : o.fixture ? { items: o.fixture.items, stats: null } : await ingest(now, store.seen(), (m) => log.warn(m), { requireSource: REQUIRE_SOURCE });
+  if (src.stats) log.info(`ingest: feeds ${src.stats.feeds}, ${src.stats.fetched} items, ${src.stats.afterFilter} after filters, ${src.stats.notMoves} not transfers (injury, statement, roundup ...), ${src.stats.looksLikeMove} look like a move, ${src.stats.unseen} unseen, ${src.stats.unknownSource} of no known source, ${src.stats.sent} to classify`);
   const classify = o.fixture?.classify ?? o.classify;
   if (src.items.length && classify) {
     try {
       const res = await classifyItems(src.items, classify, now);
       for (const d of res.dropped) log.info(`classify: dropped [${d.index}] ${src.items[d.index]?.title.slice(0, 60) ?? "?"}: ${d.why}`);
       for (const d of res.moneyNotes) log.info(`classify: money dropped [${d.index}] ${src.items[d.index]?.title.slice(0, 60) ?? "?"}: ${d.why}`);
-      for (const c of res.candidates) log.info(`classify: ${c.cls.player} ${c.cls.fromClub ?? "?"} -> ${c.cls.toClub} ${c.stage.toUpperCase()}${c.stageNote ? ` (${c.stageNote})` : ""}${c.money ? ` {${cardMoneyText(c.money)}}` : ""}${c.item.reporter ? ` [${c.item.reporter}]` : ""} | "${c.cls.quote}"`);
-      // owner rule: only deals reported by the reporters of feeds.ts (Fabrizio Romano and the list) are posted; aggregator-only items are dropped
-      const kept = REQUIRE_REPORTER ? res.candidates.filter((c) => c.item.reporter) : res.candidates;
-      for (const c of res.candidates) if (!kept.includes(c)) log.info(`skip (no reporter): ${c.cls.player} ${c.cls.fromClub ?? "?"} -> ${c.cls.toClub} | ${c.item.feedId}`);
+      for (const c of res.candidates) log.info(`classify: ${c.cls.player} ${c.cls.fromClub ?? "?"} -> ${c.cls.toClub} ${c.stage.toUpperCase()}${c.stageNote ? ` (${c.stageNote})` : ""}${c.money ? ` {${cardMoneyText(c.money)}}` : ""}${candidateSource(c) ? ` [${candidateSource(c)}]` : ""} | "${c.cls.quote}"`);
+      // owner rule: only deals of a known source are posted (a reporter of the list, or an approved outlet, see feeds.ts); anything else is dropped
+      const kept = sourceGate(res.candidates);
+      for (const c of res.candidates) if (!kept.includes(c)) log.info(`skip (no known source): ${c.cls.player} ${c.cls.fromClub ?? "?"} -> ${c.cls.toClub} | ${c.item.feedId} / ${c.item.source}`);
       store.addToPool(kept);
       store.markSeen(src.items.map((i) => i.id), now);
     } catch (err) {
@@ -172,7 +184,7 @@ async function runCore(o: RunOptions, aiToday: number): Promise<RunSummary> {
 
   // 4. rank: cheap score, then the Wikipedia page + pageviews of the best few
   // manual: the typed deals in the order typed (the first opens the pack), no score gate and no dedupe against earlier posts
-  const allEligible = manual ? [] : eligible(store.state.pool, store, now, dryRun).filter((e) => !REQUIRE_REPORTER || e.c.item.reporter);
+  const allEligible = manual ? [] : eligible(store.state.pool, store, now, dryRun).filter((e) => sourceGate([e.c]).length > 0);
   const ranked = manual ? manual.map((c, i) => ({ c, score: 1000 - i })) : allEligible.slice(0, LOOKUPS);
   if (!manual) log.info(`pool: ${store.state.pool.length} candidates, ${allEligible.length} eligible (score >= ${MIN_SCORE})`);
   const looked: { c: Candidate; page: PlayerPage; views: number; score: number }[] = [];
@@ -185,6 +197,16 @@ async function runCore(o: RunOptions, aiToday: number): Promise<RunSummary> {
         return;
       }
       const views = await averageViews(page.title, now);
+      // region rule: a buying club outside Europe (or on no list) only for a big player; a manual post is an explicit request and is not gated
+      if (!manual) {
+        const g = regionGate(c, views);
+        if (!g.ok) {
+          c.failed = `${g.why}`;
+          log.info(`skip ${c.cls.player} -> ${c.cls.toClub}: ${g.why}`);
+          return;
+        }
+        if (g.region !== "europe") log.info(`region: ${c.cls.player} -> ${c.cls.toClub}: ${g.why}`);
+      }
       looked.push({ c, page, views, score: score + popularityBonus(views) });
     } catch (err) {
       c.attempts = (c.attempts ?? 0) + 1;
@@ -388,7 +410,7 @@ async function buildAndPublish(o: RunOptions, cards: PackCard[], postId: string,
     const shown = (label: string) => p.stats.find((x) => x.label === label)?.value;
     // an illustrated portrait is not the Commons photo: nothing to credit for it
     const photo = k9 ? undefined : { author: p.deal.photo.author, license: p.deal.photo.license };
-    return { facts: p.facts, fullName: p.deal.fullName, age: shown("AGE"), nationality: p.f.nationality, apps: shown("MATCHES"), goals: shown("GOALS"), money: p.c.money, photo, seed: `${p.c.key}|${new Date().toISOString().slice(0, 10)}` };
+    return { facts: p.facts, fullName: p.deal.fullName, age: shown("AGE"), nationality: p.f.nationality, apps: shown("MATCHES"), goals: shown("GOALS"), money: p.c.money, photo, source: candidateSource(p.c), seed: `${p.c.key}|${new Date().toISOString().slice(0, 10)}` };
   });
   // one editorial call per post (a pack = one call); anything the fact guard rejects, or a quota error, falls back to the templates
   const written = await writeEditorial(editorialFacts(capIns, per.map((p) => p.c.cls.quote)), o.editorial, log);
@@ -403,9 +425,9 @@ async function buildAndPublish(o: RunOptions, cards: PackCard[], postId: string,
   writeFileSync(resolve(dir, "threads.txt"), threadsText + "\n");
   const names = per.map((p) => p.deal.fullName).join(" + ");
   const record = { postId, key: lead.c.key, player: names, from: pack ? [...new Set(per.map((p) => p.deal.from))].join(" / ") : lead.deal.from, to: lead.deal.to, stage: lead.c.stage, evidence: lead.c.cls.quote, voiceLine: per[0].line, caption, threadsText, editorial, dir };
-  // Internal facts (reporter, item, evidence) stay in this JSON in the artifact / state, never in the caption.
-  const detail = (p: (typeof per)[number], i: number) => ({ key: p.c.key, player: p.deal.fullName, from: p.deal.from, to: p.deal.to, stage: p.c.stage, reporter: p.c.item.reporter ?? null, stageNote: p.c.stageNote ?? null, claimedStage: p.c.cls.stage, evidence: p.c.cls.quote, item: { title: p.c.item.title, feedId: p.c.item.feedId, publishedAt: p.c.item.publishedAt }, money: p.c.money ?? null, photo: p.deal.photo, photoTier: p.deal.photoTier, cutoutFace: p.deal.cutoutFace ?? null, cutoutStyle: p.deal.cutoutStyle, facts: { apps: p.f.career.apps, goals: p.f.career.goals, age: p.f.age, birthDate: p.f.birthDate, heightCm: p.f.heightCm, checks: p.f.checks, source: p.f.source, rows: p.f.career.rows }, crests: { from: p.deal.crests.from?.source ?? null, to: p.deal.crests.to?.source ?? null }, views: p.deal.views, k9: k9Parts[i]?.audit ?? null });
-  writeFileSync(resolve(dir, "post.json"), JSON.stringify({ ...record, theme: k9 ? "k9" : "classic", cards: per.map(detail), reporter: lead.c.item.reporter ?? null, stageNote: lead.c.stageNote ?? null, claimedStage: lead.c.cls.stage, voiced: render.voiced, durationSec: render.durationSec }, null, 2));
+  // Internal facts (item, evidence) stay in this JSON in the artifact / state, never in the caption; the caption only carries the source line.
+  const detail = (p: (typeof per)[number], i: number) => ({ key: p.c.key, player: p.deal.fullName, from: p.deal.from, to: p.deal.to, stage: p.c.stage, reporter: p.c.item.reporter ?? null, source: candidateSource(p.c) ?? null, stageNote: p.c.stageNote ?? null, claimedStage: p.c.cls.stage, evidence: p.c.cls.quote, item: { title: p.c.item.title, feedId: p.c.item.feedId, publishedAt: p.c.item.publishedAt }, money: p.c.money ?? null, photo: p.deal.photo, photoTier: p.deal.photoTier, cutoutFace: p.deal.cutoutFace ?? null, cutoutStyle: p.deal.cutoutStyle, facts: { apps: p.f.career.apps, goals: p.f.career.goals, age: p.f.age, birthDate: p.f.birthDate, heightCm: p.f.heightCm, checks: p.f.checks, source: p.f.source, rows: p.f.career.rows }, crests: { from: p.deal.crests.from?.source ?? null, to: p.deal.crests.to?.source ?? null }, views: p.deal.views, k9: k9Parts[i]?.audit ?? null });
+  writeFileSync(resolve(dir, "post.json"), JSON.stringify({ ...record, theme: k9 ? "k9" : "classic", cards: per.map(detail), reporter: lead.c.item.reporter ?? null, source: sourceLine(cards.map((x) => candidateSource(x.c))).replace(/^Source: /, "") || null, stageNote: lead.c.stageNote ?? null, claimedStage: lead.c.cls.stage, voiced: render.voiced, durationSec: render.durationSec }, null, 2));
   log.info(`reel: ${pack ? `pack of ${cards.length} cards, ` : ""}${render.durationSec.toFixed(1)} s, ${(render.bytes / 1048576).toFixed(1)} MB, no voice-over, music bed`);
 
   const pendings: Omit<PostRecord, "mediaId" | "permalink" | "postedAt">[] = per.map((p, i) => ({
@@ -417,6 +439,7 @@ async function buildAndPublish(o: RunOptions, cards: PackCard[], postId: string,
     stage: p.c.stage,
     evidence: p.c.cls.quote,
     reporter: p.c.item.reporter,
+    ...(candidateSource(p.c) ? { source: candidateSource(p.c) } : {}),
     caption,
     editorial,
     photo: { author: p.deal.photo.author, license: p.deal.photo.license, pageUrl: p.deal.photo.pageUrl },

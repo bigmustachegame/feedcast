@@ -36,9 +36,17 @@ const Answer = z.object({ items: z.array(z.unknown()) });
 
 export const SYSTEM_PROMPT = `You extract football transfer facts from news items. You only read what is written; you never add facts.
 
-Items are English or Turkish. Read Turkish items as they are written; the quote stays in the item's own language; names are given in their usual Latin spelling.
+Items are in English, Turkish, Spanish, Italian, German, French, Portuguese or Dutch. Read each item in its own language; the quote stays in the item's own language, copied exactly; player names are given in their usual Latin spelling; club names as the item writes them.
 
-For each numbered item decide whether it is about ONE named player moving, or possibly moving, from one club to another (a transfer, loan, free signing or contract-free move). Skip the item (leave it out of the answer) when it is about a manager or coach, several players at once, a contract extension at the same club, a match report, injuries, a generic round-up, or anything where the player or the buying club is not named.
+Keep ONLY transfer news: an item about ONE named player moving, or possibly moving, from one club to another (a transfer, loan, free signing or contract-free move). Skip the item (leave it out of the answer) when it is about anything else, in particular:
+- injuries, injury updates, fitness news, return dates
+- press-conference quotes, statements, interviews, reactions
+- match reports, previews, results, line-ups
+- a contract extension at the same club with no move
+- a manager or coach being hired, sacked or linked
+- several players at once, a generic round-up, a live blog
+- anything where the player or the buying club is not named
+An item that mentions an injury or a statement but is clearly about a move (a bid, an agreement, a signing) is kept.
 
 For every item you keep return:
 - index: the item number

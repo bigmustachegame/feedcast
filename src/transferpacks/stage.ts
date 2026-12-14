@@ -33,10 +33,26 @@ const STAGE_TR: Record<DealStage, RegExp> = {
   packed: /\b(resmen|resmi (olarak|aciklama|aciklamayi|duyuru)|kap'?a bildir\w*|kap'?ta (aciklama|bildirim)|kamuyu aydinlatma|duyurdu|acikladi|imzaladi|imza atti|transfer(i)? (tamamlandi|gerceklesti)|tanitti|tanitildi|aramiza katildi|kadrosuna kattigini)\b/,
 };
 
+/**
+ * The same levels for the other languages of the approved outlets (Spanish, Italian, German, French, Portuguese, Dutch). Folded text (no accents, no ß/ñ).
+ * Narrower than English on purpose: a word that is also a common English word or a noun ("firma", "bod", "signe") only counts where it reads as the verb.
+ * The hedges below (HEDGE_INTL) keep "could / might / close to / not" in those languages from lifting a rumour to sealed or packed.
+ */
+const STAGE_INTL: Record<DealStage, RegExp> = {
+  cold: /\b(rechaz\w+|descart\w+|se cae|se rompe|ruptura|se retira|rifiut\w+|salta|sfuma|tramonta|si ritira|abgelehnt|lehnt ab|platzt|geplatzt|gescheitert|zieht sich zurueck|kein interesse mehr|refuse|rejette|capote|echec des negociations|abandonne|piste (abandonnee|close)|recusa\w*|rejeit\w+|desistiu|cai por terra|negocio caiu|afgewezen|wijst af|ketst af|afgeketst|trekt zich terug)\b/,
+  warm: /\b(interesad\w+|interes\w+ (en|por)|esta interesado|sigue a|seguimiento|en el radar|pretende|apunta a|candidato|interessa|interessato|interesse (per|di)|nel mirino|piace|vuole|segue|sondaggio|monitora|obiettivo|interessiert|beobachtet|im visier|will|moechte|auf dem zettel|kandidat|interesse an|surveille|dans le viseur|veut|cible|candidat|souhaite|cherche|interesse em|interessad\w+|acompanha|monitora|quer|de olho|na mira|sonda|geinteresseerd|volgt|op het oog|doelwit|kandidaat)\b/,
+  hot: /\b(oferta|ofrece\w*|ofreci\w*|propuesta|puja|negociaci\w+|negocia(n|ndo|r)?|conversaciones avanzadas|contactos avanzados|ha presentado|offerta|offre|proposta|propost\w+|trattativ\w+|negoziat\w+|avanzat\w+|ha presentato|rilancio|contatti avanzati|angebot|bietet|verhandl\w+|fortgeschritten|offre|propose\w*|proposition|negoci\w+|discussions avancees|a depose|oferta|propoe|conversas avancadas|apresentou|bod|biedt|voorstel|onderhandel\w+|vergevorderd)\b/,
+  sealed: /\b(acuerdo (total|cerrado|verbal|de principio)|principio de acuerdo|acuerdan|acordado|reconocimiento medico|pasa(ra)? (el )?reconocimiento|todo cerrado|cerrado|accordo (raggiunto|totale|trovato|verbale|di massima)|intesa (raggiunta|trovata)|visite mediche|ha dato l ok|affare fatto|e fatta|einigung|einig|medizincheck|handelseinig|deal ist perfekt|perfekt|accord (total|trouve|verbal|de principe|conclu)|entente trouvee|visite medicale|c est fait|accord entre les clubs|acordo (total|fechado|verbal|entre os clubes)|exames medicos|negocio fechado|fechado|fechou|acertaram|akkoord (bereikt|tussen)|overeenstemming|medische keuring|deal is rond|rond)\b/,
+  packed: /\b(oficial|oficialmente|hace oficial|oficializa\w*|presentado|ya es (nuevo )?jugador|nuevo fichaje|se convierte en nuevo jugador|ufficiale|ufficializ\w+|e un nuovo giocatore|presentato|e ufficiale|offiziell|ist offiziell|unterschreibt bis|unterzeichnet|vorgestellt|verkuendet|officiel|officiellement|officialise|c est officiel|signe (a|au|chez|pour)|rejoint officiellement|oficializa|oficializou|e oficial|apresentado|assinou|officieel|presenteert|tekent|ondertekend|gepresenteerd|maakt bekend)\b/,
+};
+
+/** Hedges of the other languages: "could / might / close to / expected / not / without" right before a sealed or packed word make it a hope, not a fact. */
+const HEDGE_INTL = /\b(podria|podrian|cerca de|esperado|se espera|sin|ni|no|potrebbe|potrebbero|vicino|vicina|atteso|attesa|senza|non|koennte|koennten|nahe|naehe|erwartet|ohne|nicht|kein|keine|pourrait|pourraient|proche|attendu|sans|pas|poderia|poderiam|perto de|esperado|sem|nao|zou|zouden|dicht bij|verwacht|zonder|niet|geen)\b/;
+
 /** "Is expected", "will be" and the Turkish "bekleniyor / aciklanacak / henuz" right after a sealed or packed keyword voids it. */
 const AFTER_HEDGE = /^[^.]{0,30}\b(bekleniyor|bekleniyordu|beklenen|aciklanacak|olabilir|degil|henuz|yok|expected|due|awaited|pending|imminent|yet to (be|come)|will be)\b/;
 
-export const STAGE_KEYWORDS = Object.fromEntries(DEAL_STAGES.map((st) => [st, new RegExp(`${STAGE_EN[st].source}|${STAGE_TR[st].source}`)])) as Record<DealStage, RegExp>;
+export const STAGE_KEYWORDS = Object.fromEntries(DEAL_STAGES.map((st) => [st, new RegExp(`${STAGE_EN[st].source}|${STAGE_TR[st].source}|${STAGE_INTL[st].source}`)])) as Record<DealStage, RegExp>;
 
 /** Words just before a keyword that make it a hope, a plan or a denial instead of a fact (used for sealed and packed). */
 const HEDGE = /\b(close to|closing in|failed|fails?|set to|expected to|expects? to|could|would|will|may|might|hope|hopes|hoping|yet to|not yet|failed to|fail to|no|not|without|until|unless|if|whether|pending|awaiting|nears?|near|aim|aims|aiming|want|wants|wanting|try|tries|trying|attempt|attempts|plan|plans|planning|prepar\w+|ahead of|before|rumou?rs?|speculation|unconfirmed|unofficial|denies|denied|henuz|belki|olabilir|yakinda|ihtimal\w*|iddia\w*)\b/;
@@ -76,7 +92,8 @@ function matches(re: RegExp, text: string, hedged: boolean): boolean {
     const before = text.slice(Math.max(0, (m.index ?? 0) - 40), m.index ?? 0).trim().split(/\s+/).slice(-3);
     const end = (m.index ?? 0) + m[0].length;
     const after = hedged ? text.slice(end, end + 50) : "";
-    if (!HEDGE.test(before.join(" ").replace(/[,;:.]/g, "")) && !AFTER_HEDGE.test(after.trimStart())) return true;
+    const lead = before.join(" ").replace(/[,;:.]/g, "");
+    if (!HEDGE.test(lead) && !HEDGE_INTL.test(lead) && !AFTER_HEDGE.test(after.trimStart())) return true;
   }
   return false;
 }

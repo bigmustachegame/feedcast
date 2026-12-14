@@ -1,13 +1,15 @@
 // Captions for Instagram, Threads, Facebook and YouTube: a hook line (emoji, buying club, singular verb, player), the amount, the stage with its emoji, one stats line from
 // Wikipedia facts, a question, the follow line, exactly 5 hashtags. The hook, the "has not answered" note, the stats line and the question each have several wordings; one is
-// picked by a hash of the seed (deal key + UTC date), so two posts rarely read alike and the same post always reads the same. No news-source credit anywhere (the owner's rule), no clickbait, no "here we go". The one required attribution is the
-// Commons photo licence (CC BY / BY-SA), kept as the small last line.
+// picked by a hash of the seed (deal key + UTC date), so two posts rarely read alike and the same post always reads the same. The caption ends with one source line,
+// "Source: @FabrizioRomano" (a reporter of the owner's list) or "Source: Sky Sports" (an approved outlet), appended by this file from the data of the item (source.ts), never written by a model; the
+// editorial body itself still names no source. No clickbait, no "here we go". The Commons photo licence (CC BY / BY-SA), when the card shows a photo, is the line just above the source line.
 
 import { CAPTION_MAX, THREADS_TEXT_MAX } from "../config.js";
 import type { DealStage } from "../render/dealStage.js";
 import { fold } from "../util/text.js";
 import { STAGE_BLURB, hotKind, possessive, type DealFacts } from "./lines.js";
 import type { Editorial } from "./editorial.js";
+import { sourceLine } from "./source.js";
 import { captionMoneyLine, fmtAmount, shownMoney, VALUE_WORDINGS, type Currency, type DealMoney } from "./money.js";
 
 export interface CaptionInput {
@@ -22,6 +24,8 @@ export interface CaptionInput {
   money?: DealMoney;
   /** Commons photo credit. Absent when the card shows an illustration instead of the photo (k9 theme with an FM-based portrait): nothing to credit. */
   photo?: { author: string; license: string };
+  /** The source label ("@FabrizioRomano", "Sky Sports", see source.ts): the caption's very last line is "Source: <label>". Absent: no source line. */
+  source?: string;
   /** Picks the wording of the variable lines (hook, money note, stats, question). Pipeline: deal key + UTC date. Absent: player + buying club + today's UTC date. */
   seed?: string;
   /**
@@ -122,7 +126,7 @@ export const stageLine = (s: DealStage): string => `Stage: ${STAGE_NAME[s]} ${ST
 const HOOK_MAX = 90;
 
 /** Millions at which a market value or a fee makes a player a "star" in the hook (about EUR 50M in each currency). */
-const STAR_MILLIONS: Record<Currency, number> = { EUR: 50, GBP: 43, USD: 55 };
+export const STAR_MILLIONS: Record<Currency, number> = { EUR: 50, GBP: 43, USD: 55 };
 const isStar = (m: DealMoney | undefined): boolean => [m?.value, m?.fee].some((a) => a && a.millions >= STAR_MILLIONS[a.currency]);
 
 interface HookCtx {
@@ -306,7 +310,7 @@ function parts(i: CaptionInput) {
   const money = ed && statesAmount(`${ed.headline} ${ed.body}`, i.money) ? null : moneyLine(i);
   const bare = ed ? `${hook}\n\n${ed.body}` : hook;
   const head = ed ? `${hook}\n\n${[ed.body, money].filter(Boolean).join("\n")}` : [hook, money].filter(Boolean).join("\n");
-  return { hook, money, head, bare, stage: stageLine(i.facts.stage), stats: ed ? null : statsLine(i), ask: ed ? ed.engagement : questionLine(i), tags: hashtags(i), credit: i.photo ? photoLine(i.photo) : "" };
+  return { hook, money, head, bare, stage: stageLine(i.facts.stage), stats: ed ? null : statsLine(i), ask: ed ? ed.engagement : questionLine(i), tags: hashtags(i), credit: i.photo ? photoLine(i.photo) : "", source: sourceLine([i.source]) };
 }
 
 /**
@@ -321,19 +325,25 @@ function parts(i: CaptionInput) {
  *   Follow @transferpacks for daily transfer packs 📦
  *
  *   #Osimhen #Galatasaray #Bayern #Transfer #TransferNews
+ *
+ *   Source: @FabrizioRomano
  * The editorial layout: the headline, a blank line, the body (and the money line unless the body states the amount), the stage line, the engagement line when
- * there is one, the follow line, the hashtags. In both, only when the card shows a Commons photo, its licence credit as the last line.
+ * there is one, the follow line, the hashtags. In both, only when the card shows a Commons photo, its licence credit; and, as the very last line, the source
+ * ("Source: @FabrizioRomano" / "Source: Sky Sports"), when the post has one.
  */
 export function buildCaption(i: CaptionInput): string {
   const p = parts(i);
-  const text = [p.head, [p.stage, p.stats].filter(Boolean).join("\n"), [p.ask, FOLLOW].filter(Boolean).join("\n"), p.tags.join(" "), p.credit].filter(Boolean).join("\n\n");
+  const text = [p.head, [p.stage, p.stats].filter(Boolean).join("\n"), [p.ask, FOLLOW].filter(Boolean).join("\n"), p.tags.join(" "), p.credit, p.source].filter(Boolean).join("\n\n");
   if (text.length > CAPTION_MAX) throw new Error(`caption is ${text.length} chars (max ${CAPTION_MAX})`);
   return text;
 }
 
+/** `text` cut so that `text` + the source line (always kept whole, as the last line) fit in `max`. */
+const clip = (text: string, source: string, max: number): string => (source ? `${text.slice(0, Math.max(0, max - source.length - 2)).trimEnd()}\n\n${source}` : text.slice(0, max));
+
 const fits = (variants: string[][], max: number): string | undefined => variants.map((v) => v.filter(Boolean).join("\n\n")).find((t) => t.length <= max);
 
-/** Threads text, at most 500 chars: the same text; the stats line, the question and then hashtags give way first, then the money line; hook (and body), stage, follow line and photo credit stay. */
+/** Threads text, at most 500 chars: the same text; the stats line, the question and then hashtags give way first, then the money line; hook (and body), stage, follow line, photo credit and the source line stay. */
 export function buildThreadsText(i: CaptionInput, max = THREADS_TEXT_MAX): string {
   const p = parts(i);
   const head = p.head;
@@ -341,17 +351,17 @@ export function buildThreadsText(i: CaptionInput, max = THREADS_TEXT_MAX): strin
   const ask = [p.ask, FOLLOW].filter(Boolean).join("\n");
   const found = fits(
     [
-      [head, stage, ask, p.tags.join(" "), p.credit],
-      [head, stage, ask, p.tags.slice(0, 3).join(" "), p.credit],
-      [head, p.stage, FOLLOW, p.tags.slice(0, 3).join(" "), p.credit],
-      [head, p.stage, FOLLOW, p.tags.slice(0, 1).join(" "), p.credit],
-      [head, p.stage, FOLLOW, p.credit],
-      [p.bare, p.stage, FOLLOW, p.tags.slice(0, 1).join(" "), p.credit],
-      [p.bare, p.stage, FOLLOW, p.credit],
+      [head, stage, ask, p.tags.join(" "), p.credit, p.source],
+      [head, stage, ask, p.tags.slice(0, 3).join(" "), p.credit, p.source],
+      [head, p.stage, FOLLOW, p.tags.slice(0, 3).join(" "), p.credit, p.source],
+      [head, p.stage, FOLLOW, p.tags.slice(0, 1).join(" "), p.credit, p.source],
+      [head, p.stage, FOLLOW, p.credit, p.source],
+      [p.bare, p.stage, FOLLOW, p.tags.slice(0, 1).join(" "), p.credit, p.source],
+      [p.bare, p.stage, FOLLOW, p.credit, p.source],
     ],
     max,
   );
-  return found ?? [p.hook, p.stage, FOLLOW, i.photo ? photoLine(i.photo, 60) : ""].filter(Boolean).join("\n\n").slice(0, max);
+  return found ?? clip([p.hook, p.stage, FOLLOW, i.photo ? photoLine(i.photo, 60) : ""].filter(Boolean).join("\n\n"), p.source, max);
 }
 
 // --- multi-card pack: one buying club, 2-3 players, one caption ---------------------------------------------------------------------------
@@ -360,6 +370,9 @@ export function buildThreadsText(i: CaptionInput, max = THREADS_TEXT_MAX): strin
 export function packHashtags(cards: CaptionInput[]): string[] {
   return uniqueTags([clubTag(cards[0].facts.to), ...cards.slice(0, 2).map((c) => playerTag(c.fullName)), "#Transfer", "#TransferNews"]);
 }
+
+/** The source line of a pack: every distinct source of its cards, once. */
+const packSource = (cards: CaptionInput[]): string => sourceLine(cards.map((c) => c.source));
 
 /** The photo credits of the cards whose photo is shown (a card with an illustrated portrait has none). */
 const packCredits = (cards: CaptionInput[], max?: number) => [...new Set(cards.flatMap((c) => (c.photo ? [photoLine(c.photo, max)] : [])))];
@@ -396,7 +409,7 @@ const packLine = (c: CaptionInput): string => [`${c.fullName} (${c.facts.from})`
 /** Caption of a pack reel ("N CARDS INSIDE"): the hook names the buying club and the count, one line per player, the question, the follow line, the hashtags and the photo credits that apply. */
 export function buildPackCaption(cards: CaptionInput[]): string {
   const { hook, body, ask } = packText(cards);
-  const text = [hook, body, cards.map(packLine).join("\n"), [ask, FOLLOW].filter(Boolean).join("\n"), packHashtags(cards).join(" "), ...packCredits(cards)].filter(Boolean).join("\n\n");
+  const text = [hook, body, cards.map(packLine).join("\n"), [ask, FOLLOW].filter(Boolean).join("\n"), packHashtags(cards).join(" "), ...packCredits(cards), packSource(cards)].filter(Boolean).join("\n\n");
   if (text.length > CAPTION_MAX) throw new Error(`caption is ${text.length} chars (max ${CAPTION_MAX})`);
   return text;
 }
@@ -407,7 +420,7 @@ export function buildPackThreadsText(cards: CaptionInput[], max = THREADS_TEXT_M
   const lines = cards.map(packLine).join("\n");
   const short = cards.map((c) => `${c.fullName} · ${STAGE_NAME[c.facts.stage]} ${STAGE_EMOJI[c.facts.stage]}`).join("\n");
   const tags = packHashtags(cards);
-  const credits = packCredits(cards, 60).join("\n");
+  const credits = [...packCredits(cards, 60), packSource(cards)].filter(Boolean).join("\n\n");
   const ask = [closing, FOLLOW].filter(Boolean).join("\n");
   const found = fits(
     [
@@ -420,5 +433,5 @@ export function buildPackThreadsText(cards: CaptionInput[], max = THREADS_TEXT_M
     ],
     max,
   );
-  return found ?? [hook, FOLLOW].join("\n\n").slice(0, max);
+  return found ?? clip([hook, FOLLOW].join("\n\n"), packSource(cards), max);
 }

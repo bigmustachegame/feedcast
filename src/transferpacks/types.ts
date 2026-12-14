@@ -30,8 +30,10 @@ export interface ItemSnapshot {
   source: string;
   publishedAt: string;
   trust: number;
-  /** Reporter the item came from (the feed's query, else a name found in the text). Internal only: never printed. */
+  /** Reporter of the owner's list the item came from (the feed's query, else a name found in the text). Printed as "Source: @Handle" (source.ts). */
   reporter?: string;
+  /** Approved outlet (display name) the item came from: the outlet feed it was read from, else the publisher name mapped to the list. Used when there is no reporter. */
+  outlet?: string;
 }
 
 /** A classified item that passed the evidence rules and waits in the pool until it is posted, fails or expires. */
@@ -47,6 +49,8 @@ export interface Candidate {
   /** Bid / asking price / fee the item states, each checked against the item text (money.ts). Absent when the news names no amount. */
   money?: DealMoney;
   firstSeen: string;
+  /** Source line label ("@FabrizioRomano" / "Sky Sports") fixed for this candidate. Manual posts: what the operator typed (absent = no Source line). News candidates derive it from the item (source.ts candidateSource). */
+  source?: string;
   /** Definitive reason this candidate can not be posted (no photo, not a footballer...). Never retried. */
   failed?: string;
   /** Transient failures so far (network, cutout). Given up after MAX_ATTEMPTS. */
@@ -68,8 +72,10 @@ export interface PostRecord {
   postedAt: string;
   /** The words of the item that carried the stage (kept for audit, never published). */
   evidence: string;
-  /** Reporter the source item came from (internal analysis only; never in a caption). */
+  /** Reporter the source item came from (the list of feeds.ts). */
   reporter?: string;
+  /** The label printed in the caption as "Source: <source>" ("@FabrizioRomano", "Sky Sports"); absent when no Source line was printed. */
+  source?: string;
   caption: string;
   /** How the caption was written: the angle the editorial writer took and the path (llm / llm-alt = Gemini text that passed the fact guard, template = the deterministic wording). For review; absent on older posts. */
   editorial?: { angle: string; path: "llm" | "llm-alt" | "template"; notes?: string[] };

@@ -1,13 +1,15 @@
 // Manual post: the workflow_dispatch inputs of tp-run.yml (player, from_club, to_club, fee_m, money_kind, stage, extra) become candidates directly,
 // with no news discovery and no classifier. The stage and the amount are what the operator typed, so they skip the evidence rules; everything after
 // that (Wikipedia facts, photo, FM face and logos, card, caption, publish) is the normal pipeline. The caption is built from the same fields as for
-// a news post and never names a source. Several players (up to 3) of the one buying club make a pack.
+// a news post. The only source named is the optional `source` input (MANUAL_SOURCE; empty = no Source line): "Fabrizio Romano" / "@FabrizioRomano" become the handle,
+// an approved outlet gets its display name, anything else ("Daily Mail") is printed as typed. Several players (up to 3) of the one buying club make a pack.
 
 import { DEAL_STAGES, type DealStage } from "../render/dealStage.js";
 import { sha } from "../util/text.js";
 import { dealKey } from "./classify.js";
 import { MANUAL_MONEY_KINDS, type DealMoney, type MoneyKind } from "./money.js";
 import { MAX_PACK_CARDS } from "./pack.js";
+import { manualSource } from "./source.js";
 import type { Candidate } from "./types.js";
 
 export interface ManualDeal {
@@ -17,6 +19,8 @@ export interface ManualDeal {
   toClub: string;
   stage: DealStage;
   money?: DealMoney;
+  /** Source line label (see source.ts manualSource); absent = no Source line. Applies to every player of the run. */
+  source?: string;
 }
 
 /** Stages an operator may set (a cold, "move is off" post is news, not something to type in). */
@@ -55,14 +59,15 @@ export function parseManual(env: NodeJS.ProcessEnv = process.env): ManualDeal[] 
   if (!toClub) throw new Error("manual post: to_club is required with player");
   const stage = parseStage(env.MANUAL_STAGE, "warm", "manual post");
   const main = parseMoney(env.MANUAL_FEE_M, env.MANUAL_MONEY_KIND, undefined, "manual post");
-  const deals: ManualDeal[] = [{ player, fromClub: clean(env.MANUAL_FROM_CLUB) || undefined, toClub, stage, money: main.money }];
+  const source = manualSource(env.MANUAL_SOURCE);
+  const deals: ManualDeal[] = [{ player, fromClub: clean(env.MANUAL_FROM_CLUB) || undefined, toClub, stage, money: main.money, ...(source ? { source } : {}) }];
   for (const raw of (env.MANUAL_EXTRA ?? "").split(/[;\n]/)) {
     if (!clean(raw)) continue;
     const [name, from, st, fee, kind] = raw.split("|").map(clean);
     const what = `manual post extra "${name}"`;
     if (!name) throw new Error(`${what}: the player name is empty`);
     const m = parseMoney(fee, kind, main.kind, what);
-    deals.push({ player: name, fromClub: from || undefined, toClub, stage: parseStage(st, stage, what), money: m.money });
+    deals.push({ player: name, fromClub: from || undefined, toClub, stage: parseStage(st, stage, what), money: m.money, ...(source ? { source } : {}) });
   }
   if (deals.length > MAX_PACK_CARDS) throw new Error(`manual post: a pack holds ${MAX_PACK_CARDS} cards, got ${deals.length} players`);
   const seen = new Set<string>();
@@ -85,6 +90,8 @@ export function manualCandidates(deals: ManualDeal[], now: Date): Candidate[] {
       cls: { index: i, player: d.player, fromClub: d.fromClub ?? null, toClub: d.toClub, position: "MID", role: "", nationality: null, stage: d.stage, quote },
       stage: d.stage,
       money: d.money,
+      // "" = typed nothing: no Source line, and the item (feed "manual") is never asked
+      source: d.source ?? "",
       firstSeen: now.toISOString(),
     };
   });

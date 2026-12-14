@@ -1,4 +1,4 @@
-# @transferpacks run: transfer-rumour "pack opening" Reels. Feeds (reporter queries + publishers) -> one Gemini call -> evidence rules ->
+# @transferpacks run: transfer-rumour "pack opening" Reels. Feeds (reporter queries + approved outlets) -> one Gemini call -> evidence rules ->
 # Wikipedia / Commons -> reel + grid cover (ffmpeg, rembg cutout, synthesised sound and music, no voice-over) -> Instagram Reel + Threads video -> state/transferpacks.json.
 # Manual dispatch only (a pacer can dispatch it later, like run.yml). Max 1 post per run, 6 per UTC day.
 # Without the TP_IG_* secrets the run is a DRY RUN: the reel, cover and caption are uploaded as an artifact, nothing is published or committed.
@@ -17,7 +17,7 @@ on:
         required: false
         type: string
       # Manual post: when `player` is set the run skips the news feeds and builds this post directly (Wikipedia facts, FM face and logos by name + from club).
-      # The caption is written from these fields only and names no source. Leave all of them empty for the normal news run.
+      # The caption is written from these fields only; its last line names the `source` input (empty = no Source line). Leave all of them empty for the normal news run.
       player:
         description: "Manual post: player name (e.g. Erling Haaland). Empty = normal news run."
         required: false
@@ -40,6 +40,10 @@ on:
         type: string
       money_kind:
         description: "Manual post: what the amount is: fee (default) | bid | asking | value (Transfermarkt market value, when the news has no amount)."
+        required: false
+        type: string
+      source:
+        description: "Manual post: the source printed as the last caption line, e.g. @FabrizioRomano, Fabrizio Romano (becomes the handle), Sky Sports or Daily Mail. Empty = no Source line."
         required: false
         type: string
       extra:
@@ -117,6 +121,7 @@ jobs:
       MANUAL_FEE_M: ${{ inputs.fee_m }}
       MANUAL_MONEY_KIND: ${{ inputs.money_kind }}
       MANUAL_EXTRA: ${{ inputs.extra }}
+      MANUAL_SOURCE: ${{ inputs.source }}
       DRY_INPUT: ${{ inputs.dry_run }}
       MAX_INPUT: ${{ inputs.max }}
     steps:

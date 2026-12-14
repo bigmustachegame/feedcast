@@ -21,7 +21,10 @@ export function moneyFromCaption(caption: string): DealMoney | undefined {
   return money.fee || money.bid || money.asking || money.value ? money : undefined;
 }
 
-/** The caption in the current layout, from what the record and its stored (older layout) caption hold: names, clubs, stage, age, nationality, games, goals, amount. */
+/** The source label of a stored caption: the record's own, else the "Source: ..." last line of the caption (older records have neither). */
+export const sourceFromRecord = (rec: PostRecord): string | undefined => rec.source ?? /(?:^|\n)Source: ([^\n]+)\s*$/.exec(rec.caption)?.[1]?.trim();
+
+/** The caption in the current layout, from what the record and its stored (older layout) caption hold: names, clubs, stage, age, nationality, games, goals, amount, source. */
 export function captionFromRecord(rec: PostRecord): string {
   // a post with an editorial record already carries the current layout (an LLM text is never written again: no second call, same words as on Instagram)
   if (rec.editorial) return rec.caption;
@@ -36,6 +39,7 @@ export function captionFromRecord(rec: PostRecord): string {
     apps: stats ? Number(stats[3]) : undefined,
     goals: stats?.[4] ? Number(stats[4]) : undefined,
     money: moneyFromCaption(rec.caption),
+    source: sourceFromRecord(rec),
     // an illustrated k9 portrait has no photo credit; a Commons photo (classic theme) keeps its licence line
     photo: rec.photo.author && rec.photo.license ? { author: rec.photo.author, license: rec.photo.license } : undefined,
   };
