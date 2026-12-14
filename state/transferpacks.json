@@ -163,13 +163,8 @@
         "id": "wQmSw5rw0Co",
         "permalink": "https://youtube.com/shorts/wQmSw5rw0Co"
       }
-    }
-  ],
-  "inflight": {
-    "postId": "20261214-tp0be90c",
-    "startedAt": "2026-12-14T08:41:53.471Z",
-    "captionHead": "🚨 Barcelona want Erling Haaland\nMarket value: €220M.\n\nStage: WARM 🟡 (interest ",
-    "pending": {
+    },
+    {
       "id": "20261214-tp0be90c",
       "key": "e|haaland>barcelona",
       "player": "Erling Haaland",
@@ -182,10 +177,13 @@
         "author": "",
         "license": "",
         "pageUrl": ""
-      }
-    },
-    "stage": "publishing"
-  },
+      },
+      "postedAt": "2026-12-14T08:39:34.726Z",
+      "mediaId": "17971536117210964",
+      "permalink": "https://www.instagram.com/reel/Dg7DFqBxftr/"
+    }
+  ],
+  "inflight": null,
   "dryRuns": [],
   "aiUsage": {
     "day": "2026-12-14",
