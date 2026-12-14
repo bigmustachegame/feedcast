@@ -229,13 +229,8 @@
         "id": "iShcNJ9XH2g",
         "permalink": "https://youtube.com/shorts/iShcNJ9XH2g"
       }
-    }
-  ],
-  "inflight": {
-    "postId": "20261214-tp7a142c",
-    "startedAt": "2026-12-14T09:28:20.018Z",
-    "captionHead": "🔥 Beşiktaş is pushing hard for Betis's Antony\nValued at €40M by Transfermarkt.\n",
-    "pending": {
+    },
+    {
       "id": "20261214-tp7a142c",
       "key": "antony>besiktas",
       "player": "Antony",
@@ -255,10 +250,13 @@
         "author": "",
         "license": "",
         "pageUrl": ""
-      }
-    },
-    "stage": "publishing"
-  },
+      },
+      "postedAt": "2026-12-14T09:24:30.226Z",
+      "mediaId": "17979568983170329",
+      "permalink": "https://www.instagram.com/reel/Dg7IaMWBKgp/"
+    }
+  ],
+  "inflight": null,
   "dryRuns": [],
   "aiUsage": {
     "day": "2026-12-14",
