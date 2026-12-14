@@ -280,7 +280,47 @@
     "ccb9251854560438": "2026-12-14T21:18:50.841Z",
     "ddbec8eb1f758739": "2026-12-14T21:18:50.841Z",
     "89e136801ed574c4": "2026-12-14T21:18:50.841Z",
-    "aa40d75cb8476f29": "2026-12-14T21:18:50.841Z"
+    "aa40d75cb8476f29": "2026-12-14T21:18:50.841Z",
+    "ab9981a5baae2951": "2026-12-14T22:49:01.318Z",
+    "e45ddb63f8943cc0": "2026-12-14T22:49:01.318Z",
+    "9cc66b84dff97cb4": "2026-12-14T22:49:01.318Z",
+    "7a0b07055402e3a8": "2026-12-14T22:49:01.318Z",
+    "29e2c718ba1c7f56": "2026-12-14T22:49:01.318Z",
+    "bd88b3c38aca2274": "2026-12-14T22:49:01.318Z",
+    "b315e7b4f66a86dd": "2026-12-14T22:49:01.318Z",
+    "02b6b39cddd8de40": "2026-12-14T22:49:01.318Z",
+    "491c225c6ec0d6c7": "2026-12-14T22:49:01.318Z",
+    "8dadbfd40b6f2070": "2026-12-14T22:49:01.318Z",
+    "e8cf80ebda377413": "2026-12-14T22:49:01.318Z",
+    "f7ce865501a39e53": "2026-12-14T22:49:01.318Z",
+    "8a9c3c47f9e65efb": "2026-12-14T22:49:01.318Z",
+    "c605d660bad30540": "2026-12-14T22:49:01.318Z",
+    "8a7d8e7eda4d9afc": "2026-12-14T22:49:01.318Z",
+    "93d589d33b85a8bf": "2026-12-14T22:49:01.318Z",
+    "34d2648e850af3ba": "2026-12-14T22:49:01.318Z",
+    "0abec84cf160405a": "2026-12-14T22:49:01.318Z",
+    "4901084778121dce": "2026-12-14T22:49:01.318Z",
+    "68ade78b6ec6e017": "2026-12-14T22:49:01.318Z",
+    "e126a7aa0f09739b": "2026-12-14T22:49:01.318Z",
+    "4e5856a5f5764e09": "2026-12-14T22:49:01.318Z",
+    "fec8efa8e1e99795": "2026-12-14T22:49:01.318Z",
+    "961782417f717bd2": "2026-12-14T22:49:01.318Z",
+    "f4070fb6562d97cc": "2026-12-14T22:49:01.318Z",
+    "25043d54816e1d5a": "2026-12-14T22:49:01.318Z",
+    "c5a47b118fa68429": "2026-12-14T22:49:01.318Z",
+    "60ca468fb875f452": "2026-12-14T22:49:01.318Z",
+    "74cf1a457645406e": "2026-12-14T22:49:01.318Z",
+    "da234b79c541d8b7": "2026-12-14T22:49:01.318Z",
+    "740aab2c39457082": "2026-12-14T22:49:01.318Z",
+    "e3fca4bb4078f8ab": "2026-12-14T22:49:01.318Z",
+    "a85251bdce1a320c": "2026-12-14T22:49:01.318Z",
+    "9187cd34f53006d2": "2026-12-14T22:49:01.318Z",
+    "ab25626a3acf2503": "2026-12-14T22:49:01.318Z",
+    "218154b56d3f166b": "2026-12-14T22:49:01.318Z",
+    "527de65159db185c": "2026-12-14T22:49:01.318Z",
+    "e2ff499d6f540120": "2026-12-14T22:49:01.318Z",
+    "831cecd6f9173114": "2026-12-14T22:49:01.318Z",
+    "322974896ae2b9db": "2026-12-14T22:49:01.318Z"
   },
   "pool": [
     {
@@ -343,8 +383,8 @@
       "stage": "warm",
       "firstSeen": "2026-12-14T13:48:28.737Z",
       "deferred": {
-        "reason": "Cloudflare quota used up (answered earlier in this run)",
-        "at": "2026-12-14T19:48:44.999Z",
+        "reason": "daily AI budget used up (0 calls)",
+        "at": "2026-12-14T22:49:01.318Z",
         "tries": 0
       }
     },
@@ -584,33 +624,6 @@
       "failed": "no English Wikipedia footballer article with a football infobox"
     },
     {
-      "key": "stones>manutd",
-      "item": {
-        "id": "2c36f97cf9d65923",
-        "feedId": "tp-site-footballtransfers-com",
-        "title": "Man Utd offered Stones signing - Pochettino's response will define his reign",
-        "summary": "",
-        "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxPWXNGUWVwSFRtVHE2ZjNKa1R3VjVEWDRDQWhLY3BlRUVab3YxUzJnd1BMLUI1MHlJUk9jZGJkYXZYZTdSTHVIakRWcnVNazV3NWc3dHlWbXpOM2NsTUtyRm0xSnFpaFNxUXlQQmVTQWdJa3RLd1YyRVNaWDg4UlIySWhocUJTaXYzU3hfMEZoVXhnOGJRTHo3QzAyUHFIa1ZlVENYUUlpWDVkOE5kVUFjaklNZVpDZV9hUWlKbXJESkpVLS10UHJBQTBwYw?oc=5",
-        "source": "FootballTransfers.com",
-        "publishedAt": "2026-12-14T19:02:00.000Z",
-        "trust": 6,
-        "outlet": "Football Transfers"
-      },
-      "cls": {
-        "index": 3,
-        "player": "Stones",
-        "fromClub": null,
-        "toClub": "Manchester United",
-        "position": "DEF",
-        "role": "defender",
-        "nationality": null,
-        "stage": "warm",
-        "quote": "Man Utd offered Stones signing - Pochettino's response will define his reign"
-      },
-      "stage": "warm",
-      "firstSeen": "2026-12-14T19:48:44.999Z"
-    },
-    {
       "key": "v|osimhen>manutd",
       "item": {
         "id": "56c2423929e17d2c",
@@ -722,7 +735,12 @@
         "quote": "Aston Villa rival Crystal Palace for Tottenham midfielder Conor Gallagher as Unai Emery eyes January swoop"
       },
       "stage": "warm",
-      "firstSeen": "2026-12-14T21:18:50.841Z"
+      "firstSeen": "2026-12-14T21:18:50.841Z",
+      "deferred": {
+        "reason": "daily AI budget used up (0 calls)",
+        "at": "2026-12-14T22:49:01.318Z",
+        "tries": 0
+      }
     },
     {
       "key": "a|vidal>barcelona",
@@ -777,6 +795,66 @@
       },
       "stage": "packed",
       "firstSeen": "2026-12-14T21:18:50.841Z"
+    },
+    {
+      "key": "j|zirkzee>nottinghamforest",
+      "item": {
+        "id": "8a9c3c47f9e65efb",
+        "feedId": "tp-bailey",
+        "title": "Joshua Zirkzee reacts after Nottingham Forest enquire about signing him from Man Utd in January",
+        "summary": "",
+        "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOOXpuVFE2WTctRFRMaWdTWlgyMUFLOVFMM2dfOFlWUFh3T0pNRjdBbWVpTkJ2X091R0JJZHF5cnV2SUd6LVVWU2ZVd0twb3d1dnNlMmh3THlGdzdlWng5T2xVMU9jdm1ZREdFUmI3ZWZKQzI5ZzNyUXV4OVZlOHMxT1dwbFBaQWc3dHlrVnVEWjNSUjAyUk91LWR6QlltbXhvMDZSeU91OFdmWnBxS0E?oc=5",
+        "source": "TEAMtalk",
+        "publishedAt": "2026-12-14T21:20:09.000Z",
+        "trust": 6,
+        "reporter": "Graeme Bailey",
+        "outlet": "TEAMtalk"
+      },
+      "cls": {
+        "index": 0,
+        "player": "Joshua Zirkzee",
+        "fromClub": "Man Utd",
+        "toClub": "Nottingham Forest",
+        "position": "FWD",
+        "role": "striker",
+        "nationality": null,
+        "stage": "warm",
+        "quote": "Nottingham Forest enquire about signing him from Man Utd in January"
+      },
+      "stage": "warm",
+      "firstSeen": "2026-12-14T22:49:01.318Z",
+      "deferred": {
+        "reason": "daily AI budget used up (0 calls)",
+        "at": "2026-12-14T22:49:01.318Z",
+        "tries": 0
+      }
+    },
+    {
+      "key": "g|moreno>espanyol",
+      "item": {
+        "id": "527de65159db185c",
+        "feedId": "tp-site-footballtransfers-com",
+        "title": "CONFIRMED: Gerard Moreno signs for Espanyol",
+        "summary": "",
+        "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOV2ZfUHUzcjdZMmRicmt2bzR4SVBiTmJrUndlQk9KNUs4MWpXOUtlalc2NmVNYm1QUnNOcVlKTHNwNWw5cmxScUo5Qm5Rd0padnBrRFBGQjRuUXJ5SUNiSk1hamIydGF3VDJpSk9xRXFSWVVKa0k0R19IRkhVX01uQWdPQ3pjTWlENEg1SFFIVjh4Z0UxQmx4OXA1YTdSQi1scWdB?oc=5",
+        "source": "www.footballtransfers.com",
+        "publishedAt": "2026-12-14T10:30:49.000Z",
+        "trust": 6,
+        "outlet": "Football Transfers"
+      },
+      "cls": {
+        "index": 0,
+        "player": "Gerard Moreno",
+        "fromClub": null,
+        "toClub": "Espanyol",
+        "position": "FWD",
+        "role": "striker",
+        "nationality": null,
+        "stage": "packed",
+        "quote": "CONFIRMED: Gerard Moreno signs for Espanyol"
+      },
+      "stage": "packed",
+      "firstSeen": "2026-12-14T22:49:01.318Z"
     }
   ],
   "posts": [
@@ -1389,6 +1467,29 @@
         "at": "2026-12-14T21:26:49.310Z",
         "messageId": 32
       }
+    },
+    {
+      "id": "20261214-tp83330d",
+      "key": "stones>manutd",
+      "player": "John Stones",
+      "fromClub": "Inter Milan",
+      "toClub": "Manchester United",
+      "stage": "warm",
+      "evidence": "Man Utd offered Stones signing - Pochettino's response will define his reign",
+      "source": "Football Transfers",
+      "caption": "🚨 A defining defensive decision looms for Manchester United\n\nManchester United has been linked with an unexpected move for John Stones. Bringing the 32-year-old defender in from Inter Milan would inject proven quality into the backline, though reports suggest the club is weighing up its stance carefully.\n\nStage: WARM 🟡 (interest reported)\n\nWould this be the right profile for Manchester United's defence? 👇\nFollow @transferpacks for daily transfer packs 📦\n\n#JohnStones #Inter #ManUtd #Transfer #TransferNews\n\nSource: Football Transfers",
+      "editorial": {
+        "angle": "Strategic dilemma",
+        "path": "llm"
+      },
+      "photo": {
+        "author": "",
+        "license": "",
+        "pageUrl": ""
+      },
+      "postedAt": "2026-12-14T22:49:01.318Z",
+      "mediaId": "",
+      "permalink": ""
     }
   ],
   "inflight": null,
