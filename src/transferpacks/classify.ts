@@ -114,7 +114,10 @@ export type Classify = (items: ItemSnapshot[]) => Promise<unknown>;
 
 /** Gemini JSON-mode call: the configured model, one retry after an overload, then the fallback model on the same key. */
 export function geminiClassifier(f: typeof fetch = fetch, cfg = GEMINI): Classify {
+  let items: ItemSnapshot[] = [];
+  let t0 = 0;
   const call = async (model: string, user: string): Promise<unknown> => {
+    t0 = Date.now();
     const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`;
     const body = (strict: boolean) => ({
       systemInstruction: { parts: [{ text: SYSTEM_PROMPT }] },
@@ -142,21 +145,27 @@ export function geminiClassifier(f: typeof fetch = fetch, cfg = GEMINI): Classif
     const cand = json.candidates?.[0];
     const text = (cand?.content?.parts ?? []).filter((p: any) => !p.thought).map((p: any) => p.text ?? "").join("");
     if (!text) throw new ProviderError(`gemini returned no text (finishReason ${cand?.finishReason ?? "?"})`);
-    return parseJsonText(text, cand?.finishReason);
+    const parsed = parseJsonText(text, cand?.finishReason);
+    console.log(`classify: ${model} answered ${(parsed as any)?.items?.length ?? "?"} row(s) for ${items.length} item(s) in ${Math.round((Date.now() - t0) / 1000)} s (finish ${cand?.finishReason ?? "?"})`);
+    return parsed;
   };
   // a network error or timeout (no status) counts as overload too: retry once, then the faster fallback model
   const overloaded = (err: unknown) => err instanceof ProviderError && (err.status === undefined || [429, 500, 502, 503, 504].includes(err.status));
-  return async (items) => {
-    const user = buildUserPrompt(items);
+  const note = (model: string, err: unknown) => console.log(`classify: ${model} failed after ${Math.round((Date.now() - t0) / 1000)} s: ${(err as Error).message.slice(0, 200)}`);
+  return async (batch) => {
+    items = batch;
+    const user = buildUserPrompt(batch);
     try {
       return await call(cfg.model, user);
     } catch (err) {
+      note(cfg.model, err);
       if (!overloaded(err)) throw err;
     }
     await sleep(cfg.retryDelayMs);
     try {
       return await call(cfg.model, user);
     } catch (err) {
+      note(cfg.model, err);
       if (!overloaded(err) || !cfg.fallbackModel || cfg.fallbackModel === cfg.model) throw err;
     }
     return call(cfg.fallbackModel, user);
