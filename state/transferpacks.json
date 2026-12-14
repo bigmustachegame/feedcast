@@ -130,7 +130,27 @@
       }
     }
   ],
-  "inflight": null,
+  "inflight": {
+    "postId": "20261214-tpcfebb0",
+    "startedAt": "2026-12-14T07:53:47.269Z",
+    "captionHead": "🚨 Paris Saint-Germain want Rafael Leão\n\nStage: WARM 🟡 (interest reported)\n27 ·",
+    "pending": {
+      "id": "20261214-tpcfebb0",
+      "key": "r|leao>psg",
+      "player": "Rafael Leão",
+      "fromClub": "Galatasaray",
+      "toClub": "Paris Saint-Germain",
+      "stage": "warm",
+      "evidence": "manual warm",
+      "caption": "🚨 Paris Saint-Germain want Rafael Leão\n\nStage: WARM 🟡 (interest reported)\n27 · Portugal · 82 goals in 277 club games\n\nWould Leão fit at PSG? 👇\nFollow @transferpacks for daily transfer packs 📦\n\n#Leao #Galatasaray #PSG #Transfer #TransferNews",
+      "photo": {
+        "author": "",
+        "license": "",
+        "pageUrl": ""
+      }
+    },
+    "stage": "publishing"
+  },
   "dryRuns": [],
   "aiUsage": {
     "day": "2026-12-14",
