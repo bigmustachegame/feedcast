@@ -1,0 +1,50 @@
+# @transferpacks: takes a published post down on Instagram, Threads, Facebook and YouTube and marks it deleted in state/transferpacks.json (so the deal can be posted again).
+# Manual dispatch only. Each platform is tried on its own and verified afterwards; the log lists what could not be deleted through the API (Instagram has no media delete; YouTube needs
+# the `youtube` scope, ours is upload + readonly) and must be removed by hand.
+name: tp-delete
+
+on:
+  workflow_dispatch:
+    inputs:
+      post_id:
+        description: "Post id in state/transferpacks.json (e.g. 20261214-tp8cd6bb)."
+        required: true
+        type: string
+
+# Shares state/ with tp-run: never two at once.
+concurrency:
+  group: tp-run
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  delete:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      TP_IG_USER_ID: ${{ secrets.TP_IG_USER_ID }}
+      TP_IG_ACCESS_TOKEN: ${{ secrets.TP_IG_ACCESS_TOKEN }}
+      TP_THREADS_USER_ID: ${{ secrets.TP_THREADS_USER_ID }}
+      TP_THREADS_ACCESS_TOKEN: ${{ secrets.TP_THREADS_ACCESS_TOKEN }}
+      TP_FB_PAGE_ID: ${{ secrets.TP_FB_PAGE_ID || vars.TP_FB_PAGE_ID }}
+      TP_FB_PAGE_TOKEN: ${{ secrets.TP_FB_PAGE_TOKEN }}
+      TP_YT_CLIENT_ID: ${{ secrets.TP_YT_CLIENT_ID }}
+      TP_YT_CLIENT_SECRET: ${{ secrets.TP_YT_CLIENT_SECRET }}
+      TP_YT_REFRESH_TOKEN: ${{ secrets.TP_YT_REFRESH_TOKEN }}
+      # Dispatch input goes through env, never into the shell command line.
+      TP_DELETE_POST_ID: ${{ inputs.post_id }}
+    steps:
+      # Keep the default credentials: the run pushes state/ back to main. Full history so the push can rebase.
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Delete the post
+        run: npx tsx scripts/tp-delete.ts

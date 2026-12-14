@@ -59,8 +59,9 @@ export class TpStore {
     this.state.pool = this.state.pool.filter((c) => ageHours(c, now) <= MAX_ITEM_AGE_HOURS && (c.attempts ?? 0) < MAX_ATTEMPTS);
   }
 
+  /** The last post of a deal that is still up (a deleted post does not block posting the deal again). */
   lastPost(key: string): PostRecord | undefined {
-    return [...this.state.posts].reverse().find((p) => p.key === key);
+    return [...this.state.posts].reverse().find((p) => p.key === key && !p.deleted);
   }
 
   /** The last dry run of a deal (dry runs dedupe against each other so a local re-run shows the next candidate). */
@@ -69,7 +70,23 @@ export class TpStore {
   }
 
   postsOn(day: string): number {
-    return this.state.posts.filter((p) => utcDate(new Date(p.postedAt)) === day).length;
+    return this.state.posts.filter((p) => !p.deleted && utcDate(new Date(p.postedAt)) === day).length;
+  }
+
+  /** `base` when no record uses it (or its pack cards), else base-r2, base-r3 ...: a re-post of a deleted post gets fresh media paths (the CDN would serve the old reel under the old one) and a free record id. */
+  freePostId(base: string): string {
+    const used = (id: string) => this.state.posts.some((p) => p.id === id || p.id.startsWith(`${id}-c`));
+    if (!used(base)) return base;
+    for (let n = 2; ; n++) if (!used(`${base}-r${n}`)) return `${base}-r${n}`;
+  }
+
+  /** Marks every record of a reel (its pack cards share the media id) as deleted. Returns the records. */
+  markDeleted(id: string, deleted: NonNullable<PostRecord["deleted"]>): PostRecord[] {
+    const rec = this.state.posts.find((p) => p.id === id);
+    if (!rec) throw new Error(`no post ${id} in state/${STATE_FILE}`);
+    const same = this.state.posts.filter((p) => p.id === id || (rec.mediaId && p.mediaId === rec.mediaId));
+    for (const p of same) p.deleted = deleted;
+    return same;
   }
 
   appendPost(rec: PostRecord): void {

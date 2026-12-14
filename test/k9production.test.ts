@@ -452,6 +452,23 @@ test("silhouette: plain black figure, no red question mark or text", async () =>
   assert.notDeepEqual(sil.buf, real.buf);
 });
 
+test("figure layer: wide, narrow and very wide portraits all reach the name-band cut line (no gap under the neck)", async () => {
+  // The band's top edge runs from y 716 (left) to y 658 (right) of the 936 px layer; the figure is cut along it, 5 px higher, so a portrait that reaches the band
+  // ends at about y 690-705. A wide portrait fitted by width used to stop at ~y 560 and left a gap between the neck and the band.
+  const lowestOpaqueRow = async (w: number, h: number): Promise<number> => {
+    const face = await sharp({ create: { width: w, height: h, channels: 4, background: { r: 200, g: 150, b: 120, alpha: 1 } } }).png().toBuffer();
+    const layer = await k9FigureLayer(face);
+    const { data, info } = await sharp(layer.buf).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+    let low = -1;
+    for (let y = 0; y < info.height; y++) for (let x = 0; x < info.width; x++) if (data[(y * info.width + x) * 4 + 3] > 200) low = Math.max(low, y);
+    return low;
+  };
+  for (const [w, h, what] of [[700, 660, "wide"], [400, 700, "narrow"], [1000, 500, "very wide"]] as const) {
+    const low = await lowestOpaqueRow(w, h);
+    assert.ok(low >= 685 && low <= 715, `${what} ${w}x${h}: lowest opaque row ${low} is not at the band cut line (685-715)`);
+  }
+});
+
 // --- review fixes -------------------------------------------------------------------------------------------------------------------------------
 
 test("max input: a whole number from 1 to the daily cap, anything else throws", () => {

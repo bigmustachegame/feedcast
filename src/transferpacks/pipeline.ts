@@ -206,7 +206,7 @@ async function runCore(o: RunOptions, aiToday: number): Promise<RunSummary> {
     if (consumed.has(l.c.key)) continue;
     consumed.add(l.c.key);
     const { c } = l;
-    const postId = `${day.replaceAll("-", "")}-tp${sha(`${c.key}:${c.stage}`, 6)}`;
+    const postId = store.freePostId(`${day.replaceAll("-", "")}-tp${sha(`${c.key}:${c.stage}`, 6)}`);
     const dir = resolve(o.outRoot, postId);
     mkdirSync(dir, { recursive: true });
     log.info(`\n== ${c.cls.player} -> ${c.cls.toClub} ${c.stage.toUpperCase()} (score ${l.score.toFixed(1)}, ${Math.round(l.views)} views/day)`);
