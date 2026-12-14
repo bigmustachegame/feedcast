@@ -133,17 +133,18 @@ const capIn = (money?: DealMoney, stage: "hot" | "packed" = "hot"): CaptionInput
   goals: 30,
   money,
   photo: { author: "A. Photographer", license: "CC BY-SA 4.0" },
+  seed: "m1",
 });
 
 test("caption and Threads text carry the money line under the hook, and nothing is added without an amount", () => {
   for (const text of [buildCaption(capIn(BID_ASK)), buildThreadsText(capIn(BID_ASK))]) {
     const lines = text.split("\n");
-    assert.equal(lines[0], "🚨 Chelsea bid for Federico Valverde");
-    assert.equal(lines[1], "Reported bid: €80M. Asking price: €100M. Real Madrid have not answered yet.");
+    assert.equal(lines[0], "🔥 Chelsea has bid for Real Madrid midfielder Federico Valverde");
+    assert.equal(lines[1], "Reported bid: €80M. Asking price: €100M. Real Madrid hasn't replied yet.");
     assert.doesNotMatch(text, /romano|ornstein|sky sports|\bsource\b/i);
   }
-  assert.match(buildCaption(capIn(FEE, "packed")), /🚨 Chelsea sign Federico Valverde\nFee: €80M \(\+€10M add-ons\)\.\n\nStage: PACKED ✅ \(officially announced\)/);
-  for (const text of [buildCaption(capIn()), buildThreadsText(capIn())]) assert.doesNotMatch(text, /Reported|Asking|Fee:|have not answered/);
+  assert.match(buildCaption(capIn(FEE, "packed")), /^✅ (?=.*Chelsea)(?=.*Federico Valverde).*\nFee: €80M \(\+€10M add-ons\)\.\n\nStage: PACKED ✅ \(officially announced\)/);
+  for (const text of [buildCaption(capIn()), buildThreadsText(capIn())]) assert.doesNotMatch(text, /Reported|Asking|Fee:|answered|respond|replied/);
   assert.equal(buildCaption(capIn()).split("\n").filter(Boolean).length, buildCaption(capIn(BID_ASK)).split("\n").filter(Boolean).length - 1, "exactly one extra line");
   assert.ok(buildThreadsText(capIn(BID_ASK)).length <= 500);
 });
@@ -249,5 +250,8 @@ test("money: a manual market value shows as MARKET VALUE and never beats a news 
   const v = { currency: "EUR" as const, millions: 220 };
   assert.deepEqual(cardMoney({ value: v }, "warm").map((s) => `${s.label} ${s.value}`), ["MARKET VALUE €220M"]);
   assert.equal(captionMoneyLine({ value: v }, "warm"), "Market value: €220M.");
+  assert.equal(captionMoneyLine({ value: v }, "warm", 1), "Valued at €220M by Transfermarkt.");
+  assert.equal(captionMoneyLine({ value: v }, "warm", 2), "Transfermarkt value: €220M.");
+  assert.equal(captionMoneyLine({ fee: { currency: "EUR", millions: 80 } }, "sealed", 2), "Reported fee: €80M.", "only the market value varies");
   assert.deepEqual(cardMoney({ value: v, fee: { currency: "EUR", millions: 105 } }, "warm").map((s) => s.label), ["REPORTED FEE"]);
 });

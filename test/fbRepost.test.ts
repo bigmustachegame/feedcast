@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { captionFromRecord, moneyFromCaption, repostToFacebook } from "../src/transferpacks/fbRepost.js";
+import { captionMoneyLine, type DealMoney } from "../src/transferpacks/money.js";
 import type { PostRecord } from "../src/transferpacks/types.js";
 
 const rec = (over: Partial<PostRecord> = {}): PostRecord => ({
@@ -25,13 +26,23 @@ const rec = (over: Partial<PostRecord> = {}): PostRecord => ({
 test("old stored caption is rebuilt in the current layout", () => {
   assert.equal(
     captionFromRecord(rec()),
-    "🚨 Bayern Munich want Victor Osimhen\nReported fee: €105M. Galatasaray have not answered yet.\n\nStage: WARM 🟡 (interest reported)\n27 · Nigeria · 139 goals in 233 club games\n\nWould Osimhen fit at Bayern? 👇\nFollow @transferpacks for daily transfer packs 📦\n\n#Osimhen #Galatasaray #FCBayern #Transfer #TransferNews",
+    "👀 Bayern Munich is interested in Galatasaray's star Victor Osimhen\nReported fee: €105M. Galatasaray hasn't answered yet.\n\nStage: WARM 🟡 (interest reported)\n27-year-old Nigeria, 139 goals in 233 club games.\n\nIs €105M worth it for Osimhen? 👇\nFollow @transferpacks for daily transfer packs 📦\n\n#Osimhen #Galatasaray #FCBayern #Transfer #TransferNews",
   );
   const noMoney = captionFromRecord(rec({ caption: "x\n\nStage: WARM (interest reported)\nVinícius Júnior (26, Brazil) has 310 club games and 95 goals.\n\n#a", player: "Vinícius Júnior" }));
   assert.doesNotMatch(noMoney, /Reported/);
-  assert.match(noMoney, /26 · Brazil · 95 goals in 310 club games/);
+  assert.match(noMoney, /\n(26-year-old Brazil, 95 goals in 310 club games\.|95 goals in 310 club games at 26\.)\n/);
+  assert.equal(captionFromRecord(rec()), captionFromRecord(rec()), "the same record always rebuilds the same caption");
   assert.deepEqual(moneyFromCaption("Reported bid: £45M. Asking price: £60M."), { bid: { currency: "GBP", millions: 45 }, asking: { currency: "GBP", millions: 60 } });
   assert.equal(moneyFromCaption("nothing"), undefined);
+  // every wording captionMoneyLine can emit reads back
+  const money: DealMoney[] = [{ fee: { currency: "EUR", millions: 105 } }, { bid: { currency: "GBP", millions: 45 } }, { asking: { currency: "USD", millions: 7.5 } }, { value: { currency: "EUR", millions: 200 } }, { value: { currency: "EUR", millions: 0.5 } }];
+  for (const m of money) {
+    for (const stage of ["warm", "hot", "sealed", "packed"] as const) {
+      for (let v = 0; v < 3; v++) assert.deepEqual(moneyFromCaption(`x\n${captionMoneyLine(m, stage, v)} Galatasaray hasn't answered yet.\n\n#a`), m, `${stage} ${v}`);
+    }
+  }
+  assert.deepEqual(moneyFromCaption("Valued at €200M by Transfermarkt."), { value: { currency: "EUR", millions: 200 } });
+  assert.deepEqual(moneyFromCaption("Transfermarkt value: €200M."), { value: { currency: "EUR", millions: 200 } });
 });
 
 test("repostToFacebook: publishes the served reel with the new caption; refuses a post already on Facebook or a reel that is gone", async () => {
@@ -43,7 +54,7 @@ test("repostToFacebook: publishes the served reel with the new caption; refuses 
   const r = await repostToFacebook(rec(), { log, creds, urlOf: (p) => `https://cdn/${p}`, fetch: ok, publish });
   assert.equal(r.id, "FB9");
   assert.equal(calls[0], "https://cdn/20261214-tp721132/reel.mp4");
-  assert.match(calls[1], /^🚨 Bayern Munich want Victor Osimhen/);
+  assert.match(calls[1], /^(🚨|👀) .*Victor Osimhen/);
   await assert.rejects(repostToFacebook(rec({ fb: { at: "t", id: "X" } }), { log, creds, urlOf: (p) => p, fetch: ok, publish }), /already on Facebook/);
   const gone = (async () => new Response(null, { status: 404 })) as typeof fetch;
   await assert.rejects(repostToFacebook(rec(), { log, creds, urlOf: (p) => p, fetch: gone, publish }), /reel not served/);

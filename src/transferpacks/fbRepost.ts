@@ -9,13 +9,14 @@ import type { PostRecord } from "./types.js";
 
 const CURRENCY: Record<string, Currency> = { "€": "EUR", "£": "GBP", $: "USD" };
 
-/** The amount line of the stored caption ("Reported fee: €105M." / "Reported bid: £45M. Asking price: £60M.") back to a DealMoney (add-ons are not carried over). */
+/** The amount line of the stored caption ("Reported fee: €105M." / "Reported bid: £45M. Asking price: £60M." / "Valued at €200M by Transfermarkt.") back to a DealMoney (add-ons are not carried over). */
 export function moneyFromCaption(caption: string): DealMoney | undefined {
   const money: DealMoney = {};
-  for (const m of caption.matchAll(/(Reported fee|Fee|Reported bid|Asking price|Market value): ([€£$])([\d.]+)(K|M)\b/g)) {
-    const millions = m[4] === "K" ? Number(m[3]) / 1000 : Number(m[3]);
-    const amount: Amount = { currency: CURRENCY[m[2]], millions };
-    money[m[1].endsWith("fee") || m[1] === "Fee" ? "fee" : m[1] === "Asking price" ? "asking" : m[1] === "Market value" ? "value" : "bid"] = amount;
+  for (const m of caption.matchAll(/(?:(Reported fee|Fee|Reported bid|Asking price|Market value|Transfermarkt value): |(Valued at) )([€£$])([\d.]+)(K|M)\b/g)) {
+    const label = m[1] ?? m[2];
+    const millions = m[5] === "K" ? Number(m[4]) / 1000 : Number(m[4]);
+    const amount: Amount = { currency: CURRENCY[m[3]], millions };
+    money[label.endsWith("fee") || label === "Fee" ? "fee" : label === "Asking price" ? "asking" : label === "Reported bid" ? "bid" : "value"] = amount;
   }
   return money.fee || money.bid || money.asking || money.value ? money : undefined;
 }
@@ -25,6 +26,8 @@ export function captionFromRecord(rec: PostRecord): string {
   const stats = /\((\d+)(?:, ([^)]+))?\) has (\d+) club games(?: and (\d+) goals)?/.exec(rec.caption);
   const input: CaptionInput = {
     facts: { stage: rec.stage, from: rec.fromClub, to: rec.toClub, name: rec.player, role: "", quote: rec.evidence },
+    // same seed the pipeline used (deal key + UTC day of the post), so the rebuilt text keeps the hook the post had
+    seed: `${rec.key}|${rec.postedAt.slice(0, 10)}`,
     fullName: rec.player,
     age: stats ? Number(stats[1]) : undefined,
     nationality: stats?.[2],

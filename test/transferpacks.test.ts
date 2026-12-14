@@ -181,16 +181,17 @@ const capIn = (over: Partial<CaptionInput> = {}): CaptionInput => ({
   apps: 280,
   goals: 70,
   photo: { author: "Michał Pietrzak", license: "CC BY-SA 4.0" },
+  seed: "t1",
   ...over,
 });
 
 test("caption: hook, stage, stats, question, follow line, 5 hashtags, photo credit last, no news-source credit", () => {
   const c = buildCaption(capIn());
   const lines = c.split("\n").filter(Boolean);
-  assert.equal(lines[0], "🚨 Arsenal bid for Rafael Leão");
+  assert.equal(lines[0], "🔥 Arsenal has made a bid for Galatasaray winger Rafael Leão");
   assert.match(c, /Stage: HOT 🟠 \(bid or advanced talks reported\)/);
-  assert.match(c, /\n27 · Portugal · 70 goals in 280 club games\n/);
-  assert.match(c, /Would Leão fit at Arsenal\? 👇\nFollow @transferpacks for daily transfer packs 📦/);
+  assert.match(c, /\n(27-year-old Portugal winger, 70 goals in 280 club games\.|70 goals in 280 club games at 27\.)\n/);
+  assert.match(c, /(Would Leão fit at Arsenal\?|Good move for Leão\?|Should Galatasaray sell\?) 👇\nFollow @transferpacks for daily transfer packs 📦/);
   assert.equal(lines[lines.length - 1], "Photo: Michał Pietrzak / CC BY-SA 4.0", "the licence credit is the last line");
   assert.ok(c.indexOf("Follow @transferpacks") < c.indexOf("Photo:"));
   for (const banned of [/romano/i, /ornstein/i, /sky sports/i, /\bbbc\b/i, /guardian/i, /\bsource\b/i, /here we go/i, /\bvia\b/i, /\bexclusive\b/i, /—/]) assert.doesNotMatch(c, banned);

@@ -380,7 +380,7 @@ async function buildAndPublish(o: RunOptions, cards: PackCard[], postId: string,
     const shown = (label: string) => p.stats.find((x) => x.label === label)?.value;
     // an illustrated portrait is not the Commons photo: nothing to credit for it
     const photo = k9 ? undefined : { author: p.deal.photo.author, license: p.deal.photo.license };
-    return { facts: p.facts, fullName: p.deal.fullName, age: shown("AGE"), nationality: p.f.nationality, apps: shown("MATCHES"), goals: shown("GOALS"), money: p.c.money, photo };
+    return { facts: p.facts, fullName: p.deal.fullName, age: shown("AGE"), nationality: p.f.nationality, apps: shown("MATCHES"), goals: shown("GOALS"), money: p.c.money, photo, seed: `${p.c.key}|${new Date().toISOString().slice(0, 10)}` };
   });
   const caption = pack ? buildPackCaption(capIns) : buildCaption(capIns[0]);
   const threadsText = pack ? buildPackThreadsText(capIns) : buildThreadsText(capIns[0]);

@@ -1,12 +1,13 @@
-// Captions for Instagram, Threads, Facebook and YouTube: a hook line (emoji, buying club, verb, player), the amount, the stage with its emoji, one stats line from
-// Wikipedia facts, a question, the follow line, exactly 5 hashtags. No news-source credit anywhere (the owner's rule), no clickbait, no "here we go". The one required attribution is the
+// Captions for Instagram, Threads, Facebook and YouTube: a hook line (emoji, buying club, singular verb, player), the amount, the stage with its emoji, one stats line from
+// Wikipedia facts, a question, the follow line, exactly 5 hashtags. The hook, the "has not answered" note, the stats line and the question each have several wordings; one is
+// picked by a hash of the seed (deal key + UTC date), so two posts rarely read alike and the same post always reads the same. No news-source credit anywhere (the owner's rule), no clickbait, no "here we go". The one required attribution is the
 // Commons photo licence (CC BY / BY-SA), kept as the small last line.
 
 import { CAPTION_MAX, THREADS_TEXT_MAX } from "../config.js";
 import type { DealStage } from "../render/dealStage.js";
 import { fold } from "../util/text.js";
 import { STAGE_BLURB, hotKind, possessive, type DealFacts } from "./lines.js";
-import { captionMoneyLine, shownMoney, type DealMoney } from "./money.js";
+import { captionMoneyLine, fmtAmount, shownMoney, VALUE_WORDINGS, type Currency, type DealMoney } from "./money.js";
 
 export interface CaptionInput {
   facts: DealFacts;
@@ -20,7 +21,22 @@ export interface CaptionInput {
   money?: DealMoney;
   /** Commons photo credit. Absent when the card shows an illustration instead of the photo (k9 theme with an FM-based portrait): nothing to credit. */
   photo?: { author: string; license: string };
+  /** Picks the wording of the variable lines (hook, money note, stats, question). Pipeline: deal key + UTC date. Absent: player + buying club + today's UTC date. */
+  seed?: string;
 }
+
+/** FNV-1a, 32 bit: small, stable across runs and platforms. */
+function hash32(s: string): number {
+  let h = 0x811c9dc5;
+  for (let k = 0; k < s.length; k++) h = Math.imul(h ^ s.charCodeAt(k), 0x01000193);
+  return h >>> 0;
+}
+
+/** The seed of a caption: the given one, else player + buying club + today (UTC). */
+export const seedOf = (i: CaptionInput): string => i.seed ?? `${i.fullName}|${i.facts.to}|${new Date().toISOString().slice(0, 10)}`;
+
+/** Index in [0, n) for this seed and line (`salt`); the same input always gives the same index. */
+export const pickIndex = (seed: string, salt: string, n: number): number => (n > 0 ? hash32(`${seed}|${salt}`) % n : 0);
 
 /** "Rafael Leão" -> "#RafaelLeao" (accents dropped, searchable). */
 export function tag(words: string): string | null {
@@ -85,36 +101,142 @@ const STAGE_EMOJI: Record<DealStage, string> = { cold: "🔵", warm: "🟡", hot
 /** "Stage: WARM 🟡 (interest reported)" */
 export const stageLine = (s: DealStage): string => `Stage: ${STAGE_NAME[s]} ${STAGE_EMOJI[s]} (${STAGE_BLURB[s]})`;
 
-/** Line 1: emoji, the buying club, a verb that fits the stage, the player. Built from the classified fields only; no source is named. */
-export function hookLine(f: DealFacts, fullName: string): string {
-  const who = fullName;
-  switch (f.stage) {
-    case "cold":
-      return `🚨 ${possessive(f.to)} move for ${who} is off`;
-    case "warm":
-      return `🚨 ${f.to} want ${who}`;
-    case "hot":
-      return hotKind(f.quote) === "bid" ? `🚨 ${f.to} bid for ${who}` : `🚨 ${f.to} close in on ${who}`;
-    case "sealed":
-      return `🚨 ${f.to} agree a deal for ${who}`;
-    case "packed":
-      return `🚨 ${f.to} sign ${who}`;
-  }
+/** Hooks stay short: the YouTube title is the first line plus " #Shorts". */
+const HOOK_MAX = 90;
+
+/** Millions at which a market value or a fee makes a player a "star" in the hook (about EUR 50M in each currency). */
+const STAR_MILLIONS: Record<Currency, number> = { EUR: 50, GBP: 43, USD: 55 };
+const isStar = (m: DealMoney | undefined): boolean => [m?.value, m?.fee].some((a) => a && a.millions >= STAR_MILLIONS[a.currency]);
+
+interface HookCtx {
+  to: string;
+  toShort: string;
+  from: string;
+  fromShort: string;
+  name: string;
+  role: string;
+  age: number | undefined;
+  /** "Bayern star winger Michael Olise", or "Bayern's Michael Olise" when there is nothing to describe him with. Only what the data supports: "star" needs a market value or fee of about EUR 50M. */
+  fromDesc: string;
+  /** "Bayern's star winger Michael Olise" / "Bayern's Michael Olise". */
+  owned: string;
 }
+type Tpl = (c: HookCtx) => string | null;
+/** A template that needs the selling club. */
+const withFrom = (f: Tpl): Tpl => (c) => (c.from ? f(c) : null);
+
+const HOOKS: Record<"cold" | "warm" | "hotTalks" | "hotBid" | "sealed" | "packed", Tpl[]> = {
+  warm: [
+    (c) => (c.from ? `🚨 ${c.to} wants to sign ${c.owned}` : `🚨 ${c.to} wants ${c.name}`),
+    (c) => `👀 ${c.to} is eyeing ${c.fromDesc}`,
+    (c) => `🚨 ${c.name} is on ${possessive(c.toShort)} radar`,
+    (c) => (c.age ? `🚨 ${c.to} wants ${c.age}-year-old ${c.name}` : null),
+    withFrom((c) => `👀 ${c.to} is interested in ${c.owned}`),
+    withFrom((c) => `🚨 ${c.to} wants ${c.name} from ${c.fromShort}`),
+    (c) => (c.age && c.role ? `👀 ${c.to} is eyeing ${c.age}-year-old ${c.role} ${c.name}` : null),
+  ],
+  hotTalks: [
+    (c) => `🔥 ${c.to} is closing in on ${c.name}`,
+    withFrom((c) => `🔥 ${c.to} is pushing hard for ${c.fromShort}'s ${c.name}`),
+    (c) => `🔥 ${c.to} is closing in on ${c.fromDesc}`,
+    (c) => `🔥 ${c.to} is in advanced talks for ${c.fromDesc}`,
+    (c) => `🔥 ${c.to} is moving fast for ${c.name}`,
+  ],
+  hotBid: [
+    (c) => `🔥 ${c.to} has made a bid for ${c.name}`,
+    withFrom((c) => `🔥 ${c.to} is pushing hard for ${c.fromShort}'s ${c.name}`),
+    (c) => `🔥 ${c.to} has bid for ${c.fromDesc}`,
+    (c) => `🔥 ${c.to} puts in a bid for ${c.name}`,
+    (c) => `🔥 ${c.to} has made a bid for ${c.fromDesc}`,
+  ],
+  sealed: [
+    (c) => `🤝 ${c.to} agrees a deal for ${c.name}`,
+    (c) => `🤝 ${c.name} is set to join ${c.to}`,
+    withFrom((c) => `🤝 ${c.to} agrees a deal with ${c.fromShort} for ${c.name}`),
+    (c) => `🤝 ${c.to} is set to land ${c.fromDesc}`,
+  ],
+  packed: [
+    (c) => `✅ ${c.to} signs ${c.name}`,
+    (c) => `✅ Official: ${c.name} joins ${c.to}`,
+    withFrom((c) => `✅ ${c.name} joins ${c.to} from ${c.fromShort}`),
+    (c) => `✅ Official: ${c.to} signs ${c.fromDesc}`,
+  ],
+  cold: [
+    (c) => `❄️ ${possessive(c.to)} move for ${c.name} is off`,
+    (c) => `❄️ ${c.to} pulls out of the race for ${c.name}`,
+    (c) => `❄️ ${c.to} backs away from ${c.fromDesc}`,
+    (c) => `❄️ ${possessive(c.to)} move for ${c.fromDesc} is off`,
+  ],
+};
+
+function hookCtx(i: CaptionInput): HookCtx {
+  const f = i.facts;
+  const desc = [isStar(i.money) ? "star" : "", f.role].filter(Boolean).join(" ");
+  const fromShort = f.from ? clubShort(f.from) : "";
+  const name = i.fullName;
+  return {
+    to: f.to,
+    toShort: clubShort(f.to),
+    from: f.from,
+    fromShort,
+    name,
+    role: f.role,
+    age: i.age ? Number(i.age) : undefined,
+    fromDesc: !fromShort ? (desc ? `${desc} ${name}` : name) : desc ? `${fromShort} ${desc} ${name}` : `${possessive(fromShort)} ${name}`,
+    owned: !fromShort ? name : desc ? `${possessive(fromShort)} ${desc} ${name}` : `${possessive(fromShort)} ${name}`,
+  };
+}
+
+/** Every hook wording that fits this deal (needed facts known, at most HOOK_MAX chars); never empty. */
+export function hookCandidates(i: CaptionInput): string[] {
+  const f = i.facts;
+  const set = f.stage === "hot" ? (hotKind(f.quote) === "bid" ? HOOKS.hotBid : HOOKS.hotTalks) : HOOKS[f.stage];
+  const c = hookCtx(i);
+  const all = [...new Set(set.map((t) => t(c)).filter((t): t is string => !!t))];
+  const fits = all.filter((t) => [...t].length <= HOOK_MAX);
+  if (fits.length) return fits;
+  // a very long club or player name: the plainest wording with the short club name
+  const verb = { cold: "", warm: "wants", hot: "is closing in on", sealed: "agrees a deal for", packed: "signs" }[f.stage];
+  return [f.stage === "cold" ? `❄️ ${possessive(c.toShort)} move for ${c.name} is off` : `${all[0]?.split(" ")[0] ?? "🚨"} ${c.toShort} ${verb} ${c.name}`];
+}
+
+/** Line 1: emoji, the buying club, a singular verb that fits the stage, the player (and, when known, the selling club, the role and the age). Built from the classified fields only; no source is named. */
+export function hookLine(i: CaptionInput): string {
+  const list = hookCandidates(i);
+  return list[pickIndex(seedOf(i), "hook", list.length)];
+}
+
+/** "Galatasaray hasn't answered yet." in three wordings. */
+const NOT_ANSWERED: ((club: string) => string)[] = [(c) => `${c} hasn't answered yet.`, (c) => `${c} has yet to respond.`, (c) => `${c} hasn't replied yet.`];
 
 /** The amount line. While the deal is open the selling club has not said anything yet, so warm and hot say that. No amount, no line. */
 export function moneyLine(i: CaptionInput): string | null {
-  const m = captionMoneyLine(i.money, i.facts.stage);
-  if (!m) return null;
+  const seed = seedOf(i);
   const valueOnly = shownMoney(i.money).every((s) => s.kind === "value");
-  return (i.facts.stage === "warm" || i.facts.stage === "hot") && !valueOnly ? `${m} ${i.facts.from} have not answered yet.` : m;
+  const m = captionMoneyLine(i.money, i.facts.stage, valueOnly ? pickIndex(seed, "value", VALUE_WORDINGS) : 0);
+  if (!m) return null;
+  const note = NOT_ANSWERED[pickIndex(seed, "note", NOT_ANSWERED.length)];
+  return (i.facts.stage === "warm" || i.facts.stage === "hot") && !valueOnly && i.facts.from ? `${m} ${note(i.facts.from)}` : m;
 }
 
-/** "27 · Nigeria · 139 goals in 233 club games", only the parts that are known. */
+const plural = (n: number, one: string) => `${n} ${n === 1 ? one : `${one}s`}`;
+const upFirst = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+
+/** One factual sentence: "26-year-old Norway striker, 238 goals in 307 club games." / "238 goals in 307 club games at 26." / "Only 18 and already 30 goals in 90 club games." Only the parts that are known; nothing known, no line. */
 export function statsLine(i: CaptionInput): string | null {
-  const rec = i.apps ? `${i.goals ? `${i.goals} goals in ` : ""}${i.apps} club games` : "";
-  const parts = [i.age ? `${i.age}` : "", i.nationality ?? "", rec].filter(Boolean);
-  return parts.length ? parts.join(" · ") : null;
+  const age = i.age ? Number(i.age) : 0;
+  const apps = i.apps ? Number(i.apps) : 0;
+  const goals = i.goals ? Number(i.goals) : 0;
+  const rec = apps ? `${goals ? `${plural(goals, "goal")} in ` : ""}${plural(apps, "club game")}` : "";
+  const who = [age ? `${age}-year-old` : "", i.nationality ?? "", i.facts.role].filter(Boolean).join(" ");
+  if (!age && !i.nationality && !rec) return null; // the role alone is not a stats line
+  if (!rec) return `${upFirst(who)}.`;
+  const pool: string[] = [];
+  if (age && age <= 21 && goals) pool.push(`Only ${age} and already ${rec}.`);
+  if (who) pool.push(`${upFirst(who)}, ${rec}.`);
+  if (age) pool.push(`${upFirst(rec)} at ${age}.`);
+  if (!pool.length) pool.push(`${upFirst(rec)}.`);
+  return pool[pickIndex(seedOf(i), "stats", pool.length)];
 }
 
 /** Name people use for the player in the question: the surname ("Júnior" and "Jr" take the name before it). */
@@ -127,23 +249,39 @@ function shortName(fullName: string): string {
 const CLUB_SHORT: Record<string, string> = { "bayern munich": "Bayern", "paris saint-germain": "PSG", "paris saint germain": "PSG", "manchester united": "Man United", "manchester city": "Man City", "tottenham hotspur": "Spurs", "newcastle united": "Newcastle", "atletico madrid": "Atletico" };
 const clubShort = (club: string) => CLUB_SHORT[foldKey(club)] ?? club;
 
-/** The question that asks for the comment. */
-export const questionLine = (i: CaptionInput): string => `Would ${shortName(i.fullName)} fit at ${clubShort(i.facts.to)}? 👇`;
+/** The question that asks for the comment, in a wording that fits the stage ("Should Galatasaray sell?" only while the deal is open; the amount when there is one). */
+export function questionLine(i: CaptionInput): string {
+  const f = i.facts;
+  const short = shortName(i.fullName);
+  const toShort = clubShort(f.to);
+  const open = f.stage === "warm" || f.stage === "hot";
+  const pool: string[] = [];
+  if (f.stage === "cold") {
+    pool.push(`Who ends up signing ${short}? 👇`, `Was ${toShort} right to walk away? 👇`);
+    if (f.from) pool.push(`Does ${short} stay at ${clubShort(f.from)}? 👇`);
+  } else {
+    pool.push(`Would ${short} fit at ${toShort}? 👇`, `Good move for ${short}? 👇`);
+    if (open && f.from) pool.push(`Should ${clubShort(f.from)} sell? 👇`);
+    const first = shownMoney(i.money)[0];
+    if (first) pool.push(`Is ${fmtAmount(first.amount)} worth it for ${short}? 👇`);
+  }
+  return pool[pickIndex(seedOf(i), "question", pool.length)];
+}
 
 const FOLLOW = "Follow @transferpacks for daily transfer packs 📦";
 
 /** The parts of a single-card caption, in order. */
 function parts(i: CaptionInput) {
-  return { hook: hookLine(i.facts, i.fullName), money: moneyLine(i), stage: stageLine(i.facts.stage), stats: statsLine(i), question: questionLine(i), tags: hashtags(i), credit: i.photo ? photoLine(i.photo) : "" };
+  return { hook: hookLine(i), money: moneyLine(i), stage: stageLine(i.facts.stage), stats: statsLine(i), question: questionLine(i), tags: hashtags(i), credit: i.photo ? photoLine(i.photo) : "" };
 }
 
 /**
  * Instagram caption (also the Facebook and YouTube text):
- *   🚨 Bayern Munich want Victor Osimhen
- *   Reported fee: €105M. Galatasaray have not answered yet.
+ *   🚨 Bayern Munich wants to sign Galatasaray's striker Victor Osimhen
+ *   Reported fee: €105M. Galatasaray hasn't answered yet.
  *
  *   Stage: WARM 🟡 (interest reported)
- *   27 · Nigeria · 139 goals in 233 club games
+ *   27-year-old Nigeria striker, 139 goals in 233 club games.
  *
  *   Would Osimhen fit at Bayern? 👇
  *   Follow @transferpacks for daily transfer packs 📦
@@ -188,15 +326,32 @@ export function packHashtags(cards: CaptionInput[]): string[] {
 /** The photo credits of the cards whose photo is shown (a card with an illustrated portrait has none). */
 const packCredits = (cards: CaptionInput[], max?: number) => [...new Set(cards.flatMap((c) => (c.photo ? [photoLine(c.photo, max)] : [])))];
 
-/** "🚨 Galatasaray chase 3 stars" */
-const packHook = (cards: CaptionInput[]): string => `🚨 ${cards[0].facts.to} chase ${cards.length} stars`;
+/** Seed of a pack: the first card's seed. */
+const packSeed = (cards: CaptionInput[]): string => seedOf(cards[0]);
+
+/** "🚨 Galatasaray chases 3 stars": "stars" only when every card has a market value or fee of about EUR 50M or more, else "targets". */
+function packHook(cards: CaptionInput[]): string {
+  const to = cards[0].facts.to;
+  const n = cards.length;
+  const noun = cards.every((c) => isStar(c.money)) ? "stars" : "targets";
+  const pool = [`🚨 ${to} chases ${n} ${noun}`, `🚨 ${to} is chasing ${n} ${noun}`, `🔥 ${to} has ${n} ${noun} on the list`, `👀 ${to} is eyeing ${n} ${noun}`];
+  const fit = pool.filter((t) => [...t].length <= HOOK_MAX);
+  const list = fit.length ? fit : [`🚨 ${clubShort(to)} chases ${n} ${noun}`];
+  return list[pickIndex(packSeed(cards), "hook", list.length)];
+}
+
+/** "Which one lands first? 👇" and two other ways to ask. */
+const packQuestion = (cards: CaptionInput[]): string => {
+  const pool = ["Which one lands first? 👇", "Who signs first? 👇", "Which deal gets done first? 👇"];
+  return pool[pickIndex(packSeed(cards), "question", pool.length)];
+};
 
 /** One line per player: "Erling Haaland (Manchester City) · HOT 🟠 · Reported bid: €180M." */
 const packLine = (c: CaptionInput): string => [`${c.fullName} (${c.facts.from})`, `${STAGE_NAME[c.facts.stage]} ${STAGE_EMOJI[c.facts.stage]}`, captionMoneyLine(c.money, c.facts.stage)].filter(Boolean).join(" · ");
 
 /** Caption of a pack reel ("N CARDS INSIDE"): the hook names the buying club and the count, one line per player, the question, the follow line, the hashtags and the photo credits that apply. */
 export function buildPackCaption(cards: CaptionInput[]): string {
-  const text = [packHook(cards), cards.map(packLine).join("\n"), `Which one lands first? 👇\n${FOLLOW}`, packHashtags(cards).join(" "), ...packCredits(cards)].join("\n\n");
+  const text = [packHook(cards), cards.map(packLine).join("\n"), `${packQuestion(cards)}\n${FOLLOW}`, packHashtags(cards).join(" "), ...packCredits(cards)].join("\n\n");
   if (text.length > CAPTION_MAX) throw new Error(`caption is ${text.length} chars (max ${CAPTION_MAX})`);
   return text;
 }
@@ -208,7 +363,7 @@ export function buildPackThreadsText(cards: CaptionInput[], max = THREADS_TEXT_M
   const short = cards.map((c) => `${c.fullName} · ${STAGE_NAME[c.facts.stage]} ${STAGE_EMOJI[c.facts.stage]}`).join("\n");
   const tags = packHashtags(cards);
   const credits = packCredits(cards, 60).join("\n");
-  const ask = `Which one lands first? 👇\n${FOLLOW}`;
+  const ask = `${packQuestion(cards)}\n${FOLLOW}`;
   const found = fits(
     [
       [hook, lines, ask, tags.join(" "), credits],

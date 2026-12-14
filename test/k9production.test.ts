@@ -370,7 +370,7 @@ test("captions: single card with an illustrated portrait has no photo credit; a 
   const cards = [capIn("Erling Haaland", "Manchester City", "hot", false), capIn("Lamine Yamal", "Barcelona", "warm", false), capIn("Éder Militão", "Real Madrid", "sealed", true)];
   const cap = buildPackCaption(cards);
   for (const n of ["Erling Haaland", "Lamine Yamal", "Éder Militão"]) assert.ok(cap.includes(n), n);
-  assert.match(cap, /^🚨 Galatasaray chase 3 stars/);
+  assert.match(cap, /^(🚨|🔥|👀) Galatasaray (chases 3 targets|is chasing 3 targets|has 3 targets on the list|is eyeing 3 targets)\n/);
   assert.match(cap, /Erling Haaland \(Manchester City\) · HOT 🟠/);
   assert.match(cap, /Éder Militão \(Real Madrid\) · SEALED 🟢/);
   assert.equal((cap.match(/Photo:/g) ?? []).length, 1, "only the card that shows a photo is credited");
@@ -378,6 +378,7 @@ test("captions: single card with an illustrated portrait has no photo credit; a 
   const th = buildPackThreadsText(cards);
   assert.ok(th.length <= 500);
   assert.ok(th.includes("Galatasaray"));
+  assert.ok(!/ (chase|are|have) /.test(cap.split("\n")[0]), "singular verbs");
 });
 
 // --- manual post -------------------------------------------------------------------------------------------------------------------------------------

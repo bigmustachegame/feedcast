@@ -203,11 +203,21 @@ export function cardMoney(m: DealMoney | undefined, stage?: DealStage): CardMone
 /** Plain text of the card line, for logs and tests: "BID €80M  ·  ASKING €100M". */
 export const cardMoneyText = (m: DealMoney | undefined): string => cardMoney(m).map((s) => [s.label, s.value, s.addOns].filter(Boolean).join(" ")).join("  ·  ");
 
-/** The caption line: "Reported bid: €80M. Asking price: €100M." / "Fee: €80M (+€10M add-ons)." No source is named. */
-export function captionMoneyLine(m: DealMoney | undefined, stage: DealStage): string | null {
+/** How many wordings a market value has in the caption (see captionMoneyLine). */
+export const VALUE_WORDINGS = 3;
+
+/**
+ * The caption line: "Reported bid: €80M. Asking price: €100M." / "Fee: €80M (+€10M add-ons)." No source is named. A market value has three wordings,
+ * picked by `variant`: "Market value: €200M." / "Valued at €200M by Transfermarkt." / "Transfermarkt value: €200M." (fbRepost.moneyFromCaption reads all of them back).
+ */
+export function captionMoneyLine(m: DealMoney | undefined, stage: DealStage, variant = 0): string | null {
   const parts = shownMoney(m).map(({ kind, amount }) => {
     const add = amount.addOns ? ` (+${fmtAmount({ currency: amount.currency, millions: amount.addOns })} add-ons)` : "";
-    const label = kind === "value" ? "Market value" : kind === "bid" ? "Reported bid" : kind === "asking" ? "Asking price" : stage === "packed" ? "Fee" : "Reported fee";
+    if (kind === "value") {
+      const v = fmtAmount(amount);
+      return [`Market value: ${v}.`, `Valued at ${v} by Transfermarkt.`, `Transfermarkt value: ${v}.`][((variant % VALUE_WORDINGS) + VALUE_WORDINGS) % VALUE_WORDINGS];
+    }
+    const label = kind === "bid" ? "Reported bid" : kind === "asking" ? "Asking price" : stage === "packed" ? "Fee" : "Reported fee";
     return `${label}: ${fmtAmount(amount)}${add}.`;
   });
   return parts.length ? parts.join(" ") : null;
