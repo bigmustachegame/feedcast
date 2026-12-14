@@ -128,13 +128,8 @@
           }
         ]
       }
-    }
-  ],
-  "inflight": {
-    "postId": "20261214-tpcfebb0",
-    "startedAt": "2026-12-14T07:53:47.269Z",
-    "captionHead": "🚨 Paris Saint-Germain want Rafael Leão\n\nStage: WARM 🟡 (interest reported)\n27 ·",
-    "pending": {
+    },
+    {
       "id": "20261214-tpcfebb0",
       "key": "r|leao>psg",
       "player": "Rafael Leão",
@@ -147,10 +142,13 @@
         "author": "",
         "license": "",
         "pageUrl": ""
-      }
-    },
-    "stage": "publishing"
-  },
+      },
+      "postedAt": "2026-12-14T07:51:48.750Z",
+      "mediaId": "18167742394497640",
+      "permalink": "https://www.instagram.com/reel/Dg69lkahB-l/"
+    }
+  ],
+  "inflight": null,
   "dryRuns": [],
   "aiUsage": {
     "day": "2026-12-14",
