@@ -76,6 +76,13 @@ jobs:
       TP_YT_CLIENT_SECRET: ${{ secrets.TP_YT_CLIENT_SECRET }}
       TP_YT_REFRESH_TOKEN: ${{ secrets.TP_YT_REFRESH_TOKEN }}
       TP_YT_PRIVACY: ${{ vars.TP_YT_PRIVACY }}
+      # TikTok (Content Posting API, Direct Post; Login Kit refresh token, 365 days). TP_TT_PRIVACY: a level the account offers, else SELF_ONLY (the only one an unaudited app may use).
+      # TP_SECRETS_TOKEN: a PAT with secrets write on this repo, used to store a rotated refresh token back into TP_TT_REFRESH_TOKEN.
+      TP_TT_CLIENT_KEY: ${{ vars.TP_TT_CLIENT_KEY }}
+      TP_TT_CLIENT_SECRET: ${{ secrets.TP_TT_CLIENT_SECRET }}
+      TP_TT_REFRESH_TOKEN: ${{ secrets.TP_TT_REFRESH_TOKEN }}
+      TP_SECRETS_TOKEN: ${{ secrets.TP_SECRETS_TOKEN }}
+      TP_TT_PRIVACY: ${{ vars.TP_TT_PRIVACY }}
       # Shared with the news pipeline: the public media repo (CDN) and the Gemini key (free quota: one call per run).
       MEDIA_REPO: ${{ vars.MEDIA_REPO }}
       MEDIA_REPO_DEPLOY_KEY: ${{ secrets.MEDIA_REPO_DEPLOY_KEY }}

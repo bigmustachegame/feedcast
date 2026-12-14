@@ -21,7 +21,7 @@ import { seedOf } from "../render/sfx.js";
 import { headlineLine, voiceLine, type DealFacts } from "./lines.js";
 import { fameWord, MIN_SCORE, popularityBonus, preScore } from "./rank.js";
 import { averageViews, findPlayerPage, resolveDeal, SkipDefinitive, type PlayerPage, type ResolvedDeal } from "./resolve.js";
-import { facebookPublisher, instagramPublisher, PUBLISHERS, threadsPublisher, youtubePublisher, type MediaUrls } from "./publishers.js";
+import { facebookPublisher, instagramPublisher, PUBLISHERS, threadsPublisher, tiktokPublisher, youtubePublisher, type MediaUrls } from "./publishers.js";
 import { ageHours, canPost, MAX_ATTEMPTS, type TpStore } from "./state.js";
 import { loadK9Assets } from "./k9Assets.js";
 import { AI_CALLS_PER_DAY, k9AiCalls, resetK9Ai } from "./k9Face.js";
@@ -488,6 +488,7 @@ async function buildAndPublish(o: RunOptions, cards: PackCard[], postId: string,
         if (p === threadsPublisher && live) for (const x of recs) x.threads = { at: new Date().toISOString(), id: r.mediaId, permalink: r.permalink, error: r.error };
         if (p === facebookPublisher && live) for (const x of recs) x.fb = { at: new Date().toISOString(), id: r.mediaId, permalink: r.permalink, error: r.error };
         if (p === youtubePublisher && live) for (const x of recs) x.yt = { at: new Date().toISOString(), id: r.mediaId, permalink: r.permalink, error: r.error };
+        if (p === tiktokPublisher && live) for (const x of recs) x.tiktok = { at: new Date().toISOString(), id: r.mediaId, publishId: r.publishId, privacy: r.privacy, permalink: r.permalink, error: r.error };
       } catch (err) {
         log.warn(`${p.id}: failed (Instagram is unaffected): ${(err as Error).message}`);
       }

@@ -1,13 +1,15 @@
 // Publishers of @transferpacks. Instagram (Reel) and Threads (video) are implemented on top of the shared publishers in src/publish/ (the
-// credentials come from TP_IG_* / TP_THREADS_* / TP_FB_* / TP_YT_*: env.ts maps the Instagram ones before config.ts loads). TikTok and X are
-// declared here as stubs with the same interface so the pipeline can list them; they have no implementation and are never run.
+// credentials come from TP_IG_* / TP_THREADS_* / TP_FB_* / TP_YT_*: env.ts maps the Instagram ones before config.ts loads). X is
+// declared here as a stub with the same interface so the pipeline can list them; they have no implementation and are never run.
 // YouTube Shorts (TP_YT_CLIENT_ID / TP_YT_CLIENT_SECRET / TP_YT_REFRESH_TOKEN, optional TP_YT_PRIVACY) is implemented in youtube.ts.
+// TikTok (TP_TT_CLIENT_KEY / TP_TT_CLIENT_SECRET / TP_TT_REFRESH_TOKEN, optional TP_TT_PRIVACY and TP_SECRETS_TOKEN) is implemented in tiktok.ts.
 
 import { IG } from "../config.js";
 import type { Logger } from "../publish/http.js";
 import { publishReel } from "../publish/instagram.js";
 import { crossPostToThreads } from "../publish/threads.js";
 import { fbCredsFromEnv, publishFacebookReel } from "./facebook.js";
+import { publishTiktokVideo, ttCredsFromEnv } from "./tiktok.js";
 import { publishYoutubeShort, ytCredsFromEnv } from "./youtube.js";
 
 export interface PublishPayload {
@@ -38,6 +40,9 @@ export interface PublishOutcome {
   mediaId?: string;
   permalink?: string;
   error?: string;
+  /** TikTok: the publish id and the privacy level the post went out with. */
+  publishId?: string;
+  privacy?: string;
 }
 
 export interface SocialPublisher {
@@ -103,9 +108,25 @@ export const youtubePublisher: SocialPublisher = {
   },
 };
 
+/** TikTok (Content Posting API, Direct Post of the same mp4 and caption). Without TP_TT_* it is skipped with an info line. An error is returned, not thrown: it must never undo another platform. */
+export const tiktokPublisher: SocialPublisher = {
+  id: "tiktok",
+  implemented: true,
+  configured: () => !!ttCredsFromEnv(),
+  async publish(post, urls, ctx) {
+    try {
+      const r = await publishTiktokVideo(post.caption, { dryRun: ctx.dryRun, log: ctx.log, creds: ttCredsFromEnv(), videoPath: post.videoPath, videoUrl: urls.video, privacy: process.env.TP_TT_PRIVACY });
+      return { mediaId: r.id, permalink: r.permalink, publishId: r.publishId, privacy: r.privacy };
+    } catch (err) {
+      ctx.log.warn(`tiktok: failed (the other platforms are unaffected): ${(err as Error).message}`);
+      return { error: (err as Error).message };
+    }
+  },
+};
+
 class Stub implements SocialPublisher {
   readonly implemented = false;
-  constructor(readonly id: "tiktok" | "x") {}
+  constructor(readonly id: "x") {}
   configured() {
     return false;
   }
@@ -114,8 +135,7 @@ class Stub implements SocialPublisher {
   }
 }
 
-/** Not implemented yet: TikTok, X. */
-export const tiktokPublisher = new Stub("tiktok");
+/** Not implemented yet: X. */
 export const xPublisher = new Stub("x");
 
 /** Every publisher the pipeline knows; only the implemented and configured ones run. Instagram is the primary: its record is the post. */

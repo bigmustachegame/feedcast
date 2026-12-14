@@ -79,6 +79,8 @@ export interface PostRecord {
   threads?: { at: string; id?: string; permalink?: string; error?: string };
   fb?: { at: string; id?: string; permalink?: string; error?: string };
   yt?: { at: string; id?: string; permalink?: string; error?: string };
+  /** `id` = the public post id (absent for a SELF_ONLY post), `publishId` = the Content Posting API id. */
+  tiktok?: { at: string; id?: string; publishId?: string; privacy?: string; permalink?: string; error?: string };
   /** Set by tp-delete when the post was taken down by hand. A deleted post no longer counts for the dedupe or the daily cap, so the deal can be posted again. */
   deleted?: { at: string; results: { platform: string; id?: string; status: string; detail: string }[] };
 }
