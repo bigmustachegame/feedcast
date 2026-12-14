@@ -1,5 +1,5 @@
-// Where a post's news came from, as the line the caption ends with: "Source: @FabrizioRomano" for a reporter of the owner's list (feeds.ts
-// REPORTERS, the X handle), else "Source: Sky Sports" for an approved outlet (feeds.ts OUTLETS, the display name). Neither = no known source:
+// Where a post's news came from, as the line the caption ends with: "Source: @FabrizioRomano" for a reporter of the owner's list named in the item (feeds.ts
+// REPORTERS, the X handle), else "Source: Sky Sports" for an approved outlet (feeds.ts OUTLETS, the display name), else the reporter whose query found it (see sourceOf). Neither = no known source:
 // automatic posts skip the candidate (pipeline.ts REQUIRE_SOURCE) and a manual post without a `source` input has no Source line.
 // The label is plain code output (a handle or a name from the lists, or what the operator typed): nothing here is written by a model.
 
@@ -34,11 +34,29 @@ export function reporterByName(name: string | undefined): Reporter | undefined {
 /** "@FabrizioRomano" for a reporter of the list. */
 export const handleOf = (r: Reporter): string => `@${r.handle}`;
 
-/** The label of an item: the reporter's handle, else the approved outlet (the feed it came from, else its publisher name). undefined = not a known source. */
-export function sourceOf(item: Pick<ItemSnapshot, "reporter" | "outlet" | "source">): string | undefined {
+/** The reporter is named in the headline or summary: his full name (accents and case ignored) or, from 5 letters, his capitalised surname ("Romano: ..."). */
+export function namesReporter(r: Reporter, text: string): boolean {
+  const f = fold(text).replace(/[^a-z0-9]+/g, " ");
+  const full = fold(r.name).replace(/[^a-z0-9]+/g, " ");
+  if (new RegExp(`\\b${full}\\b`).test(f)) return true;
+  const sur = r.name.split(/\s+/).at(-1) ?? "";
+  return sur.length >= 5 && new RegExp(`(^|[^\\p{L}])${sur}([^\\p{L}]|$)`, "u").test(text);
+}
+
+/**
+ * The label of an item. Credit precedence:
+ *   1. the reporter of the list when his name is in the title or summary ("@FabrizioRomano");
+ *   2. else the approved outlet (the feed it was read from, else the publisher name): a reporter query also returns articles that only mention him in the
+ *      body, and the outlet verifiably published the item;
+ *   3. else, the publisher not being approved and the item coming from that reporter's query, the reporter;
+ *   4. else undefined (no known source).
+ */
+export function sourceOf(item: Pick<ItemSnapshot, "reporter" | "outlet" | "source"> & { title?: string; summary?: string }): string | undefined {
   const r = reporterByName(item.reporter);
-  if (r) return handleOf(r);
-  return item.outlet ?? outletFromName(item.source);
+  if (r && namesReporter(r, `${item.title ?? ""} ${item.summary ?? ""}`)) return handleOf(r);
+  const outlet = item.outlet ?? outletFromName(item.source);
+  if (outlet) return outlet;
+  return r ? handleOf(r) : undefined;
 }
 
 /** The label of a candidate: fixed on it (manual post) or derived from its item. */

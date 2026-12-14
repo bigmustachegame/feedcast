@@ -77,7 +77,16 @@ const item = (over: Partial<ItemSnapshot> = {}): ItemSnapshot => ({ id: "a1", fe
 test("source: reporter handle first, then the approved outlet (feed or publisher name), else none", () => {
   assert.equal(sourceOf(item({ reporter: "Fabrizio Romano" })), "@FabrizioRomano");
   assert.equal(sourceOf(item({ reporter: "Yağız Sabuncuoğlu" })), "@yagosabuncuoglu");
-  assert.equal(sourceOf(item({ reporter: "Fabrizio Romano", outlet: "Sky Sports" })), "@FabrizioRomano", "reporter wins over outlet");
+  // credit precedence: the reporter only when he is named in the title or summary, else the approved outlet, else the reporter of the query
+  const athletic = { reporter: "Fabrizio Romano", feedId: "tp-romano", outlet: "The Athletic", source: "The Athletic", title: "Man City appeal against financial breaches verdict set to start", summary: "" };
+  assert.equal(sourceOf(item(athletic)), "The Athletic", "an Athletic item from a reporter query that does not name him");
+  assert.equal(sourceOf(item({ ...athletic, source: "The Athletic", outlet: undefined })), "The Athletic", "outlet from the publisher name");
+  assert.equal(sourceOf(item({ ...athletic, title: "Romano: Arsenal agree fee for Yildiz" })), "@FabrizioRomano", "title names Romano");
+  assert.equal(sourceOf(item({ ...athletic, title: "Arsenal agree fee for Yildiz", summary: "Fabrizio Romano reports the clubs are close." })), "@FabrizioRomano", "summary names him");
+  assert.equal(sourceOf(item({ reporter: "Fabrizio Romano", outlet: undefined, source: "Lente Desportiva", title: "Vinicius Jr exit ruled out" })), "@FabrizioRomano", "unapproved publisher, Romano query");
+  assert.equal(sourceOf(item({ reporter: "Matt Law", outlet: undefined, source: "Yahoo Sports", title: "Chelsea set to sign defender", summary: "" })), "@Matt_Law_DT");
+  assert.equal(sourceOf(item({ reporter: "Matt Law", outlet: undefined, source: "Yahoo Sports", title: "New law firm hired by Chelsea" })), "@Matt_Law_DT", "unapproved publisher: still the reporter of the query");
+  assert.equal(sourceOf(item({ reporter: "Matt Law", outlet: "Sky Sports", source: "Sky Sports", title: "New law firm hired by Chelsea" })), "Sky Sports", "a common surname alone does not name him");
   assert.equal(sourceOf(item({ feedId: "tp-site-marca-com", outlet: "Marca", source: "Marca" })), "Marca");
   assert.equal(sourceOf(item({ source: "AS.com" })), "AS");
   assert.equal(sourceOf(item({ source: "Sky Sports Football" })), "Sky Sports");
