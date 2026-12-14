@@ -33,6 +33,8 @@ export interface CaptionInput {
    * of the templates. Absent: the templates. For a pack only the first card carries it (one text for the whole pack).
    */
   editorial?: Editorial;
+  /** A headline typed for a manual post: the first line when the editorial writer fell back to the templates (with an editorial it is already the headline). */
+  headline?: string;
 }
 
 /** FNV-1a, 32 bit: small, stable across runs and platforms. */
@@ -262,8 +264,10 @@ export function statsLine(i: CaptionInput): string | null {
 }
 
 /** Name people use for the player in the question: the surname ("Júnior" and "Jr" take the name before it). */
-function shortName(fullName: string): string {
+function shortName(fullName: string, nationality?: string): string {
   const words = fullName.trim().split(/\s+/);
+  // Korean and Chinese names put the family name first ("Kim Min-jae" -> "Kim")
+  if (words.length > 1 && /\b(korea|china)\b/i.test(nationality ?? "")) return words[0];
   const last = words.at(-1) ?? fullName;
   return /^(jr\.?|j[uú]nior|junior)$/i.test(last) && words.length > 1 ? words.at(-2)! : last;
 }
@@ -274,7 +278,7 @@ export const clubShort = (club: string) => CLUB_SHORT[foldKey(club)] ?? club;
 /** The question that asks for the comment, in a wording that fits the stage ("Should Galatasaray sell?" only while the deal is open; the amount when there is one). */
 export function questionLine(i: CaptionInput): string {
   const f = i.facts;
-  const short = shortName(i.fullName);
+  const short = shortName(i.fullName, i.nationality);
   const toShort = clubShort(f.to);
   const open = f.stage === "warm" || f.stage === "hot";
   const pool: string[] = [];
@@ -307,7 +311,7 @@ const statesAmount = (text: string, money: DealMoney | undefined): boolean => sh
  */
 function parts(i: CaptionInput) {
   const ed = i.editorial;
-  const hook = ed ? `${editorialEmoji(i)} ${ed.headline}` : hookLine(i);
+  const hook = ed ? `${editorialEmoji(i)} ${ed.headline}` : i.headline ? `${editorialEmoji(i)} ${i.headline}` : hookLine(i);
   const money = ed && statesAmount(`${ed.headline} ${ed.body}`, i.money) ? null : moneyLine(i);
   const bare = ed ? `${hook}\n\n${ed.body}` : hook;
   const head = ed ? `${hook}\n\n${[ed.body, money].filter(Boolean).join("\n")}` : [hook, money].filter(Boolean).join("\n");

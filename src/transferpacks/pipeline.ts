@@ -418,7 +418,7 @@ async function buildAndPublish(o: RunOptions, cards: PackCard[], postId: string,
   // manual post: a headline typed in the dispatch (MANUAL_HEADLINE) replaces the written one; the body stays the editorial one
   const typedHeadline = o.manual?.length ? (process.env.MANUAL_HEADLINE ?? "").trim().replace(/\s+/g, " ") : "";
   if (typedHeadline && capIns[0].editorial) capIns[0].editorial = { ...capIns[0].editorial, headline: typedHeadline };
-  else if (typedHeadline) log.warn(`manual headline "${typedHeadline}" not used: the editorial writer fell back to the templates`);
+  else if (typedHeadline) capIns[0].headline = typedHeadline;
   const editorial = { angle: written.editorial?.angle ?? "", path: written.path, ...(written.notes.length ? { notes: written.notes } : {}) };
   const caption = pack ? buildPackCaption(capIns) : buildCaption(capIns[0]);
   const threadsText = pack ? buildPackThreadsText(capIns) : buildThreadsText(capIns[0]);

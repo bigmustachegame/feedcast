@@ -187,3 +187,9 @@ test("facebook repost keeps the stored text of a post with an editorial record (
   assert.equal(captionFromRecord(rec), "👀 Stored headline\n\nStored body.");
   assert.equal(editorialFacts([{ fullName: "A B", age: 20, facts: { stage: "hot", from: "X", to: "Y", role: "winger" } }], ["manual hot"])[0].evidence, "manual hot");
 });
+
+test("guard: the player's demonym and the buying club's country word pass, others do not", () => {
+  const KIM: EditorialFact = { name: "Kim Min-jae", nationality: "South Korea", role: "defender", from: "Bayern Munich", to: "Fenerbahçe", stage: "warm" };
+  assert.equal(guardEditorial(draft("A Korean return to the Turkish capital of passion", "Fenerbahçe have Kim Min-jae on their list as the German side weighs its options."), [KIM]), null);
+  assert.match(guardEditorial(draft("A Brazilian twist for Fenerbahçe", "Kim Min-jae is on the list."), [KIM]) ?? "", /Brazilian/);
+});

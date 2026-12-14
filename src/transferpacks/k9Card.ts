@@ -71,6 +71,7 @@ export async function buildK9Card(a: K9CardArgs): Promise<K9CardOutcome> {
   const position = positionName(match.extra?.position, deal.position);
   const input: TransferCardInput = {
     name: deal.fullName,
+    ...(familyNameFirst(deal.fullName, deal.facts.countryCode, deal.facts.nationality) ? { surname: deal.fullName.trim().split(/\s+/)[0] } : {}),
     position,
     foot: match.extra?.foot,
     nationality: deal.facts.nationality,
@@ -95,4 +96,13 @@ export async function buildK9Card(a: K9CardArgs): Promise<K9CardOutcome> {
       audit: { uid: match.player.uid, why: match.why, face: face.mode, faceReason: face.reason, dE: face.dE, logoFrom: logoFrom ? "fm" : deal.crests.from ? "wikipedia" : "shield", logoTo: logoTo ? "fm" : deal.crests.to ? "wikipedia" : "shield", foot: match.extra?.foot ?? null, position },
     },
   };
+}
+
+/** Korean and Chinese names are written family name first ("Kim Min-jae", "Son Heung-min"): the card's big line is the first word, not the last. */
+export function familyNameFirst(fullName: string, countryCode?: string, nationality?: string): boolean {
+  const words = fullName.trim().split(/\s+/);
+  if (words.length < 2) return false;
+  const cc = (countryCode ?? "").toLowerCase();
+  const nat = (nationality ?? "").toLowerCase();
+  return ["kr", "kp", "cn"].includes(cc) || /\b(korea|china)\b/.test(nat);
 }

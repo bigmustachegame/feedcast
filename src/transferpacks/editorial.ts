@@ -6,7 +6,7 @@
 
 import { z } from "zod";
 import { GEMINI } from "../config.js";
-import { CLUBS } from "../data/lexicon.js";
+import { CLUB_LEAGUE_TAG, CLUBS } from "../data/lexicon.js";
 import { findClubs, findReporter } from "../ingest/score.js";
 import { sleep, type Logger } from "../publish/http.js";
 import type { DealStage } from "../render/dealStage.js";
@@ -211,7 +211,9 @@ const CLUB_EXTRAS: Record<string, string[]> = {
 const GENERIC_PROPER = ["premier", "league", "laliga", "liga", "serie", "bundesliga", "ligue", "champions", "europa", "conference", "europe", "european", "uefa", "fifa", "world", "cup"];
 
 /** Nationality -> demonym where the first four letters do not already match ("Spain" / "Spanish" do). */
-const DEMONYM: Record<string, string[]> = { spain: ["spanish", "spaniard"], france: ["french"], netherlands: ["dutch"], england: ["english"], wales: ["welsh"], ireland: ["irish"], denmark: ["danish"], sweden: ["swedish"], finland: ["finnish"], poland: ["polish"], switzerland: ["swiss"], scotland: ["scottish", "scot"], greece: ["greek"], "ivory coast": ["ivorian"], "cote d'ivoire": ["ivorian"], turkey: ["turkish", "turk"], "united states": ["american"], usa: ["american"], "czech republic": ["czech"], morocco: ["moroccan"], egypt: ["egyptian"], algeria: ["algerian"] };
+const DEMONYM: Record<string, string[]> = { spain: ["spanish", "spaniard"], france: ["french"], netherlands: ["dutch"], england: ["english"], wales: ["welsh"], ireland: ["irish"], denmark: ["danish"], sweden: ["swedish"], finland: ["finnish"], poland: ["polish"], switzerland: ["swiss"], scotland: ["scottish", "scot"], greece: ["greek"], "ivory coast": ["ivorian"], "cote d'ivoire": ["ivorian"], turkey: ["turkish", "turk"], "united states": ["american"], usa: ["american"], "czech republic": ["czech"], morocco: ["moroccan"], egypt: ["egyptian"], algeria: ["algerian"], "south korea": ["korean", "south korean"], "korea republic": ["korean", "south korean"], japan: ["japanese"], china: ["chinese"], "saudi arabia": ["saudi"], germany: ["german"], italy: ["italian"], portugal: ["portuguese"], brazil: ["brazilian"], argentina: ["argentine", "argentinian"], belgium: ["belgian"], croatia: ["croatian"], serbia: ["serbian"], norway: ["norwegian"], austria: ["austrian"], nigeria: ["nigerian"], senegal: ["senegalese"], ghana: ["ghanaian"], cameroon: ["cameroonian"], ukraine: ["ukrainian"], russia: ["russian"], georgia: ["georgian"], uruguay: ["uruguayan"], colombia: ["colombian"] };
+/** League hashtag of a club (lexicon) -> the country words a caption may use for it ("Turkish giants" for Fenerbahçe). */
+const LEAGUE_DEMONYM: Record<string, string[]> = { "#PremierLeague": ["english"], "#LaLiga": ["spanish"], "#SerieA": ["italian"], "#Bundesliga": ["german"], "#Ligue1": ["french"], "#PrimeiraLiga": ["portuguese"], "#Eredivisie": ["dutch"], "#SaudiProLeague": ["saudi"], "#MLS": ["american"], "#SuperLig": ["turkish", "turk"], "#ScottishPremiership": ["scottish"] };
 
 const SOURCE_WORDS = /\b(according to|sources?|reportedly|exclusive|insiders?|reporters?|journalists?|the athletic|bbc|sky sports?|guardian|espn|marca|gazzetta|l'equipe|transfer news live)\b/i;
 const OVERSTATED: Record<DealStage, RegExp | null> = {
@@ -247,6 +249,7 @@ function allowedWords(facts: EditorialFact[]): Set<string> {
       club?.aliases.forEach(add);
       add(club?.name);
       (CLUB_EXTRAS[id] ?? []).forEach(add);
+      (LEAGUE_DEMONYM[CLUB_LEAGUE_TAG[id] ?? ""] ?? []).forEach((d) => out.add(d));
     }
   }
   return out;
