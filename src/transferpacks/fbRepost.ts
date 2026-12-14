@@ -23,6 +23,8 @@ export function moneyFromCaption(caption: string): DealMoney | undefined {
 
 /** The caption in the current layout, from what the record and its stored (older layout) caption hold: names, clubs, stage, age, nationality, games, goals, amount. */
 export function captionFromRecord(rec: PostRecord): string {
+  // a post with an editorial record already carries the current layout (an LLM text is never written again: no second call, same words as on Instagram)
+  if (rec.editorial) return rec.caption;
   const stats = /\((\d+)(?:, ([^)]+))?\) has (\d+) club games(?: and (\d+) goals)?/.exec(rec.caption);
   const input: CaptionInput = {
     facts: { stage: rec.stage, from: rec.fromClub, to: rec.toClub, name: rec.player, role: "", quote: rec.evidence },

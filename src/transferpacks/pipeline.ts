@@ -13,6 +13,7 @@ import { isK9Theme } from "../render/k9Theme.js";
 import { TRANSFERPACKS } from "../render/transferPacksBrand.js";
 import { sha, utcDate } from "../util/text.js";
 import { buildCaption, buildPackCaption, buildPackThreadsText, buildThreadsText, type CaptionInput } from "./caption.js";
+import { editorialFacts, writeEditorial, type EditorialCall } from "./editorial.js";
 import { classifyItems, type Classify } from "./classify.js";
 import { cardMoney, cardMoneyText } from "./money.js";
 import { ingest, MAX_ITEM_AGE_HOURS } from "./ingest.js";
@@ -56,6 +57,8 @@ export interface RunOptions {
   fixture?: { items: ItemSnapshot[]; classify: Classify };
   /** Classifier for live runs (Gemini); absent = no key, the run still renders from the pool. */
   classify?: Classify;
+  /** The editorial caption writer (Gemini, one call per post); absent = the deterministic templates. */
+  editorial?: EditorialCall;
   /**
    * Persists the state NOW (live runs only; the script saves state/ and commits + pushes it to main). Called with the in-flight marker right before
    * media_publish and again right after the post is recorded, so a run killed at any point leaves a state the next run can reconcile from.
@@ -382,6 +385,10 @@ async function buildAndPublish(o: RunOptions, cards: PackCard[], postId: string,
     const photo = k9 ? undefined : { author: p.deal.photo.author, license: p.deal.photo.license };
     return { facts: p.facts, fullName: p.deal.fullName, age: shown("AGE"), nationality: p.f.nationality, apps: shown("MATCHES"), goals: shown("GOALS"), money: p.c.money, photo, seed: `${p.c.key}|${new Date().toISOString().slice(0, 10)}` };
   });
+  // one editorial call per post (a pack = one call); anything the fact guard rejects, or a quota error, falls back to the templates
+  const written = await writeEditorial(editorialFacts(capIns, per.map((p) => p.c.cls.quote)), o.editorial, log);
+  if (written.editorial) capIns[0].editorial = written.editorial;
+  const editorial = { angle: written.editorial?.angle ?? "", path: written.path, ...(written.notes.length ? { notes: written.notes } : {}) };
   const caption = pack ? buildPackCaption(capIns) : buildCaption(capIns[0]);
   const threadsText = pack ? buildPackThreadsText(capIns) : buildThreadsText(capIns[0]);
   const reelPath = resolve(dir, "reel.mp4");
@@ -390,7 +397,7 @@ async function buildAndPublish(o: RunOptions, cards: PackCard[], postId: string,
   writeFileSync(resolve(dir, "caption.txt"), caption + "\n");
   writeFileSync(resolve(dir, "threads.txt"), threadsText + "\n");
   const names = per.map((p) => p.deal.fullName).join(" + ");
-  const record = { postId, key: lead.c.key, player: names, from: pack ? [...new Set(per.map((p) => p.deal.from))].join(" / ") : lead.deal.from, to: lead.deal.to, stage: lead.c.stage, evidence: lead.c.cls.quote, voiceLine: per[0].line, caption, threadsText, dir };
+  const record = { postId, key: lead.c.key, player: names, from: pack ? [...new Set(per.map((p) => p.deal.from))].join(" / ") : lead.deal.from, to: lead.deal.to, stage: lead.c.stage, evidence: lead.c.cls.quote, voiceLine: per[0].line, caption, threadsText, editorial, dir };
   // Internal facts (reporter, item, evidence) stay in this JSON in the artifact / state, never in the caption.
   const detail = (p: (typeof per)[number], i: number) => ({ key: p.c.key, player: p.deal.fullName, from: p.deal.from, to: p.deal.to, stage: p.c.stage, reporter: p.c.item.reporter ?? null, stageNote: p.c.stageNote ?? null, claimedStage: p.c.cls.stage, evidence: p.c.cls.quote, item: { title: p.c.item.title, feedId: p.c.item.feedId, publishedAt: p.c.item.publishedAt }, money: p.c.money ?? null, photo: p.deal.photo, photoTier: p.deal.photoTier, cutoutFace: p.deal.cutoutFace ?? null, cutoutStyle: p.deal.cutoutStyle, facts: { apps: p.f.career.apps, goals: p.f.career.goals, age: p.f.age, birthDate: p.f.birthDate, heightCm: p.f.heightCm, checks: p.f.checks, source: p.f.source, rows: p.f.career.rows }, crests: { from: p.deal.crests.from?.source ?? null, to: p.deal.crests.to?.source ?? null }, views: p.deal.views, k9: k9Parts[i]?.audit ?? null });
   writeFileSync(resolve(dir, "post.json"), JSON.stringify({ ...record, theme: k9 ? "k9" : "classic", cards: per.map(detail), reporter: lead.c.item.reporter ?? null, stageNote: lead.c.stageNote ?? null, claimedStage: lead.c.cls.stage, voiced: render.voiced, durationSec: render.durationSec }, null, 2));
@@ -406,6 +413,7 @@ async function buildAndPublish(o: RunOptions, cards: PackCard[], postId: string,
     evidence: p.c.cls.quote,
     reporter: p.c.item.reporter,
     caption,
+    editorial,
     photo: { author: p.deal.photo.author, license: p.deal.photo.license, pageUrl: p.deal.photo.pageUrl },
   }));
   const pending = pendings[0];

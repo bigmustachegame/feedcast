@@ -7,6 +7,7 @@ import { CAPTION_MAX, THREADS_TEXT_MAX } from "../config.js";
 import type { DealStage } from "../render/dealStage.js";
 import { fold } from "../util/text.js";
 import { STAGE_BLURB, hotKind, possessive, type DealFacts } from "./lines.js";
+import type { Editorial } from "./editorial.js";
 import { captionMoneyLine, fmtAmount, shownMoney, VALUE_WORDINGS, type Currency, type DealMoney } from "./money.js";
 
 export interface CaptionInput {
@@ -23,6 +24,11 @@ export interface CaptionInput {
   photo?: { author: string; license: string };
   /** Picks the wording of the variable lines (hook, money note, stats, question). Pipeline: deal key + UTC date. Absent: player + buying club + today's UTC date. */
   seed?: string;
+  /**
+   * The editorially written headline + body (editorial.ts, already checked against the facts). Present: it replaces the hook, the stats line and the question
+   * of the templates. Absent: the templates. For a pack only the first card carries it (one text for the whole pack).
+   */
+  editorial?: Editorial;
 }
 
 /** FNV-1a, 32 bit: small, stable across runs and platforms. */
@@ -247,7 +253,7 @@ function shortName(fullName: string): string {
 }
 
 const CLUB_SHORT: Record<string, string> = { "bayern munich": "Bayern", "paris saint-germain": "PSG", "paris saint germain": "PSG", "manchester united": "Man United", "manchester city": "Man City", "tottenham hotspur": "Spurs", "newcastle united": "Newcastle", "atletico madrid": "Atletico" };
-const clubShort = (club: string) => CLUB_SHORT[foldKey(club)] ?? club;
+export const clubShort = (club: string) => CLUB_SHORT[foldKey(club)] ?? club;
 
 /** The question that asks for the comment, in a wording that fits the stage ("Should Galatasaray sell?" only while the deal is open; the amount when there is one). */
 export function questionLine(i: CaptionInput): string {
@@ -270,13 +276,30 @@ export function questionLine(i: CaptionInput): string {
 
 const FOLLOW = "Follow @transferpacks for daily transfer packs 📦";
 
-/** The parts of a single-card caption, in order. */
+/** Emoji in front of an editorial headline: by stage ("🚨" or "👀" for a rumour, picked by the seed). */
+function editorialEmoji(i: CaptionInput): string {
+  const st = i.facts.stage;
+  return st === "warm" ? ["🚨", "👀"][pickIndex(seedOf(i), "emoji", 2)] : { cold: "❄️", hot: "🔥", sealed: "🤝", packed: "✅" }[st];
+}
+
+/** True when the text already says the amount ("€200M", "200 million"): the money line would repeat it. */
+const statesAmount = (text: string, money: DealMoney | undefined): boolean => shownMoney(money).some(({ amount }) => new RegExp(`(^|[^\\d.])${amount.millions < 1 ? +(amount.millions * 1000).toFixed(0) : +amount.millions.toFixed(2)}(?![\\d])`).test(text));
+
+/**
+ * The parts of a single-card caption, in order. `head` is the hook (or the editorial headline + body) with the money line; `bare` the same without the money line;
+ * `ask` is the question (templates) or the editorial engagement line, empty when there is none.
+ */
 function parts(i: CaptionInput) {
-  return { hook: hookLine(i), money: moneyLine(i), stage: stageLine(i.facts.stage), stats: statsLine(i), question: questionLine(i), tags: hashtags(i), credit: i.photo ? photoLine(i.photo) : "" };
+  const ed = i.editorial;
+  const hook = ed ? `${editorialEmoji(i)} ${ed.headline}` : hookLine(i);
+  const money = ed && statesAmount(`${ed.headline} ${ed.body}`, i.money) ? null : moneyLine(i);
+  const bare = ed ? `${hook}\n\n${ed.body}` : hook;
+  const head = ed ? `${hook}\n\n${[ed.body, money].filter(Boolean).join("\n")}` : [hook, money].filter(Boolean).join("\n");
+  return { hook, money, head, bare, stage: stageLine(i.facts.stage), stats: ed ? null : statsLine(i), ask: ed ? ed.engagement : questionLine(i), tags: hashtags(i), credit: i.photo ? photoLine(i.photo) : "" };
 }
 
 /**
- * Instagram caption (also the Facebook and YouTube text):
+ * Instagram caption (also the Facebook and YouTube text), the template layout:
  *   🚨 Bayern Munich wants to sign Galatasaray's striker Victor Osimhen
  *   Reported fee: €105M. Galatasaray hasn't answered yet.
  *
@@ -287,29 +310,33 @@ function parts(i: CaptionInput) {
  *   Follow @transferpacks for daily transfer packs 📦
  *
  *   #Osimhen #Galatasaray #FCBayern #Transfer #TransferNews
- * and, only when the card shows a Commons photo, its licence credit as the last line.
+ * The editorial layout: the headline, a blank line, the body (and the money line unless the body states the amount), the stage line, the engagement line when
+ * there is one, the follow line, the hashtags. In both, only when the card shows a Commons photo, its licence credit as the last line.
  */
 export function buildCaption(i: CaptionInput): string {
   const p = parts(i);
-  const text = [[p.hook, p.money].filter(Boolean).join("\n"), [p.stage, p.stats].filter(Boolean).join("\n"), [p.question, FOLLOW].join("\n"), p.tags.join(" "), p.credit].filter(Boolean).join("\n\n");
+  const text = [p.head, [p.stage, p.stats].filter(Boolean).join("\n"), [p.ask, FOLLOW].filter(Boolean).join("\n"), p.tags.join(" "), p.credit].filter(Boolean).join("\n\n");
   if (text.length > CAPTION_MAX) throw new Error(`caption is ${text.length} chars (max ${CAPTION_MAX})`);
   return text;
 }
 
 const fits = (variants: string[][], max: number): string | undefined => variants.map((v) => v.filter(Boolean).join("\n\n")).find((t) => t.length <= max);
 
-/** Threads text, at most 500 chars: the same text; the stats line, the question and then hashtags give way first; hook, stage (with the money line), follow line and photo credit stay. */
+/** Threads text, at most 500 chars: the same text; the stats line, the question and then hashtags give way first, then the money line; hook (and body), stage, follow line and photo credit stay. */
 export function buildThreadsText(i: CaptionInput, max = THREADS_TEXT_MAX): string {
   const p = parts(i);
-  const head = [p.hook, p.money].filter(Boolean).join("\n");
+  const head = p.head;
   const stage = [p.stage, p.stats].filter(Boolean).join("\n");
+  const ask = [p.ask, FOLLOW].filter(Boolean).join("\n");
   const found = fits(
     [
-      [head, stage, [p.question, FOLLOW].join("\n"), p.tags.join(" "), p.credit],
-      [head, stage, [p.question, FOLLOW].join("\n"), p.tags.slice(0, 3).join(" "), p.credit],
+      [head, stage, ask, p.tags.join(" "), p.credit],
+      [head, stage, ask, p.tags.slice(0, 3).join(" "), p.credit],
       [head, p.stage, FOLLOW, p.tags.slice(0, 3).join(" "), p.credit],
       [head, p.stage, FOLLOW, p.tags.slice(0, 1).join(" "), p.credit],
       [head, p.stage, FOLLOW, p.credit],
+      [p.bare, p.stage, FOLLOW, p.tags.slice(0, 1).join(" "), p.credit],
+      [p.bare, p.stage, FOLLOW, p.credit],
     ],
     max,
   );
@@ -346,28 +373,36 @@ const packQuestion = (cards: CaptionInput[]): string => {
   return pool[pickIndex(packSeed(cards), "question", pool.length)];
 };
 
+/** The hook, the body and the closing line of a pack: the editorial text of the first card, else the templates ("🚨 Galatasaray chases 3 stars", the pack question). */
+function packText(cards: CaptionInput[]): { hook: string; body: string; ask: string } {
+  const ed = cards[0].editorial;
+  return ed ? { hook: `🚨 ${ed.headline}`, body: ed.body, ask: ed.engagement } : { hook: packHook(cards), body: "", ask: packQuestion(cards) };
+}
+
 /** One line per player: "Erling Haaland (Manchester City) · HOT 🟠 · Reported bid: €180M." */
 const packLine = (c: CaptionInput): string => [`${c.fullName} (${c.facts.from})`, `${STAGE_NAME[c.facts.stage]} ${STAGE_EMOJI[c.facts.stage]}`, captionMoneyLine(c.money, c.facts.stage)].filter(Boolean).join(" · ");
 
 /** Caption of a pack reel ("N CARDS INSIDE"): the hook names the buying club and the count, one line per player, the question, the follow line, the hashtags and the photo credits that apply. */
 export function buildPackCaption(cards: CaptionInput[]): string {
-  const text = [packHook(cards), cards.map(packLine).join("\n"), `${packQuestion(cards)}\n${FOLLOW}`, packHashtags(cards).join(" "), ...packCredits(cards)].join("\n\n");
+  const { hook, body, ask } = packText(cards);
+  const text = [hook, body, cards.map(packLine).join("\n"), [ask, FOLLOW].filter(Boolean).join("\n"), packHashtags(cards).join(" "), ...packCredits(cards)].filter(Boolean).join("\n\n");
   if (text.length > CAPTION_MAX) throw new Error(`caption is ${text.length} chars (max ${CAPTION_MAX})`);
   return text;
 }
 
 /** Threads text of a pack, at most 500 chars: the money in the player lines gives way first, then the question and the hashtags. */
 export function buildPackThreadsText(cards: CaptionInput[], max = THREADS_TEXT_MAX): string {
-  const hook = packHook(cards);
+  const { hook, body, ask: closing } = packText(cards);
   const lines = cards.map(packLine).join("\n");
   const short = cards.map((c) => `${c.fullName} · ${STAGE_NAME[c.facts.stage]} ${STAGE_EMOJI[c.facts.stage]}`).join("\n");
   const tags = packHashtags(cards);
   const credits = packCredits(cards, 60).join("\n");
-  const ask = `${packQuestion(cards)}\n${FOLLOW}`;
+  const ask = [closing, FOLLOW].filter(Boolean).join("\n");
   const found = fits(
     [
-      [hook, lines, ask, tags.join(" "), credits],
-      [hook, short, ask, tags.join(" "), credits],
+      [hook, body, lines, ask, tags.join(" "), credits],
+      [hook, body, short, ask, tags.join(" "), credits],
+      [hook, body, short, FOLLOW, tags.slice(0, 3).join(" "), credits],
       [hook, short, FOLLOW, tags.slice(0, 3).join(" "), credits],
       [hook, short, FOLLOW, credits],
       [hook, short, FOLLOW],

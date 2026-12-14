@@ -71,6 +71,8 @@ export interface PostRecord {
   /** Reporter the source item came from (internal analysis only; never in a caption). */
   reporter?: string;
   caption: string;
+  /** How the caption was written: the angle the editorial writer took and the path (llm / llm-alt = Gemini text that passed the fact guard, template = the deterministic wording). For review; absent on older posts. */
+  editorial?: { angle: string; path: "llm" | "llm-alt" | "template"; notes?: string[] };
   mediaId: string;
   permalink: string;
   photo: { author: string; license: string; pageUrl: string };

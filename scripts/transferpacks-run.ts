@@ -18,6 +18,7 @@ import { GEMINI, REPO_ROOT } from "../src/config.js";
 import { consoleLogger } from "../src/publish/http.js";
 import { commitState } from "../src/state/commit.js";
 import { geminiClassifier } from "../src/transferpacks/classify.js";
+import { geminiEditorial } from "../src/transferpacks/editorial.js";
 import { fixtureClassify, fixtureItems } from "../src/transferpacks/fixtures.js";
 import { parseManual } from "../src/transferpacks/manual.js";
 import { parseMaxPosts, runPipeline } from "../src/transferpacks/pipeline.js";
@@ -71,6 +72,7 @@ async function main(): Promise<number> {
           }
         : undefined,
       classify: GEMINI.key ? geminiClassifier() : undefined,
+      editorial: GEMINI.key && !fixture ? geminiEditorial() : undefined,
     });
     consoleLogger.info(`done: ${summary.note}`);
     for (const p of summary.posted) consoleLogger.info(`  ${p.postId}  ${p.player}  ${p.from} -> ${p.to}  ${p.stage.toUpperCase()}\n    "${p.voiceLine}"\n    ${p.dir}`);
