@@ -165,7 +165,27 @@
       }
     }
   ],
-  "inflight": null,
+  "inflight": {
+    "postId": "20261214-tp0be90c",
+    "startedAt": "2026-12-14T08:41:53.471Z",
+    "captionHead": "🚨 Barcelona want Erling Haaland\nMarket value: €220M.\n\nStage: WARM 🟡 (interest ",
+    "pending": {
+      "id": "20261214-tp0be90c",
+      "key": "e|haaland>barcelona",
+      "player": "Erling Haaland",
+      "fromClub": "Manchester City",
+      "toClub": "Barcelona",
+      "stage": "warm",
+      "evidence": "manual warm",
+      "caption": "🚨 Barcelona want Erling Haaland\nMarket value: €220M.\n\nStage: WARM 🟡 (interest reported)\n26 · Norway · 238 goals in 307 club games\n\nWould Haaland fit at Barcelona? 👇\nFollow @transferpacks for daily transfer packs 📦\n\n#Haaland #ManCity #FCBarcelona #Transfer #TransferNews",
+      "photo": {
+        "author": "",
+        "license": "",
+        "pageUrl": ""
+      }
+    },
+    "stage": "publishing"
+  },
   "dryRuns": [],
   "aiUsage": {
     "day": "2026-12-14",
