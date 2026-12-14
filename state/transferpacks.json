@@ -1,7 +1,160 @@
 {
   "version": 1,
-  "seen": {},
-  "pool": [],
+  "seen": {
+    "c3f41f857ea6bc2f": "2026-12-14T11:33:44.562Z",
+    "5f8b6e2852536bee": "2026-12-14T11:33:44.562Z",
+    "1c68ad55e7b03131": "2026-12-14T11:33:44.562Z",
+    "afd0154ba00f440a": "2026-12-14T11:33:44.562Z",
+    "2ab4fa07b95be20e": "2026-12-14T11:33:44.562Z",
+    "ae4c743edf8dc9b0": "2026-12-14T11:33:44.562Z",
+    "4dc50c1ee06839dc": "2026-12-14T11:33:44.562Z",
+    "3762cf705766f5b7": "2026-12-14T11:33:44.562Z",
+    "1ab7a7292b3280c5": "2026-12-14T11:33:44.562Z",
+    "d832b89873a43b90": "2026-12-14T11:33:44.562Z",
+    "2f987afc356ea0d3": "2026-12-14T11:33:44.562Z",
+    "e42027ce7460ef6d": "2026-12-14T11:33:44.562Z",
+    "d8910959640a248c": "2026-12-14T11:33:44.562Z",
+    "d1624e253cfef4d1": "2026-12-14T11:33:44.562Z",
+    "3aed62ab616b36a8": "2026-12-14T11:33:44.562Z",
+    "4bc40f874237ca53": "2026-12-14T11:33:44.562Z",
+    "d130f86fcdcc219c": "2026-12-14T11:33:44.562Z",
+    "52889e3fc95f506a": "2026-12-14T11:33:44.562Z",
+    "661dea69f3f96c09": "2026-12-14T11:33:44.562Z",
+    "0541de213ab03070": "2026-12-14T11:33:44.562Z",
+    "b393b7574a8689c8": "2026-12-14T11:33:44.562Z",
+    "37e8a60d3e56ab39": "2026-12-14T11:33:44.562Z",
+    "811079f54a66c0e6": "2026-12-14T11:33:44.562Z",
+    "32ec8fa08dad2826": "2026-12-14T11:33:44.562Z",
+    "89e15334ad9893b0": "2026-12-14T11:33:44.562Z",
+    "b9f20f2b54b02eb2": "2026-12-14T11:33:44.562Z",
+    "1eaf81d657c16f9e": "2026-12-14T11:33:44.562Z",
+    "14d3994532e73622": "2026-12-14T11:33:44.562Z",
+    "2579203f6e4f724b": "2026-12-14T11:33:44.562Z",
+    "694c316a9cab3bbc": "2026-12-14T11:33:44.562Z",
+    "59270e8f666fd5e7": "2026-12-14T11:33:44.562Z",
+    "1dc2e9d929dee934": "2026-12-14T11:33:44.562Z",
+    "2c373f51ae22c9ba": "2026-12-14T11:33:44.562Z",
+    "b278284c51a38840": "2026-12-14T11:33:44.562Z",
+    "644d5a58ceb60a48": "2026-12-14T11:33:44.562Z",
+    "896680f946165289": "2026-12-14T11:33:44.562Z",
+    "d112e332e6d5f6c2": "2026-12-14T11:33:44.562Z",
+    "579df4375135e818": "2026-12-14T11:33:44.562Z",
+    "38c5489338550629": "2026-12-14T11:33:44.562Z",
+    "750c7eada3369e06": "2026-12-14T11:33:44.562Z"
+  },
+  "pool": [
+    {
+      "key": "v|osimhen>manutd",
+      "item": {
+        "id": "afd0154ba00f440a",
+        "feedId": "tp-romano",
+        "title": "Galatasaray star Victor Osimhen January stance revealed as Man Utd eyes striker reinforcement",
+        "summary": "",
+        "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOdzZBNnExbm5BaWktSWNYOHVWNFFpOGJ2aDBVRXdyZ1JOMG1xYlZaN2dma09mQ2NKenctYVJtelluVFVvWXdwNHRNUDVFUFJxWThHNXl2ZXRvVlk1SnNtN1pHNUpCby1oOVBNcFlTeGpnemZvX1NtcDFLWm9ZbWhYcGQ0VjZlblE3N3lIcGdaRTNWT3NHRWNBVEFLei0yZHFrSlpjZTVhcFlydlp6bF9XWXUwU0pOYlRJNmhZ?oc=5",
+        "source": "Goal.com",
+        "publishedAt": "2026-12-14T11:05:53.000Z",
+        "trust": 8,
+        "reporter": "Fabrizio Romano",
+        "outlet": "GOAL"
+      },
+      "cls": {
+        "index": 3,
+        "player": "Victor Osimhen",
+        "fromClub": "Galatasaray",
+        "toClub": "Manchester United",
+        "position": "FWD",
+        "role": "striker",
+        "nationality": null,
+        "stage": "warm",
+        "quote": "Galatasaray star Victor Osimhen January stance revealed as Man Utd eyes striker reinforcement"
+      },
+      "stage": "warm",
+      "firstSeen": "2026-12-14T11:33:44.562Z"
+    },
+    {
+      "key": "a|jashari>manutd",
+      "item": {
+        "id": "ae4c743edf8dc9b0",
+        "feedId": "tp-tavolieri",
+        "title": "Ardon Jashari: Manchester United make first enquiries",
+        "summary": "",
+        "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOQkZMbkQyVnUxd1BoUW1fcnFFMVRPYnlRQm1nOGhhS21zblV1VjlBXzhQWjV4Zmh2Y3Ntb0I2MktGZi1aWFQ3S1Z5Nmw1dG1fRFpsdkNhX2FVbElMLUdJaUlqdmJQV3plWktJMnFrTmxSZ1BpUThnSy1ORS10enBYVUtCeWVjejQwNXJJMWtWWW5ia0c4WTNPbGUzcw?oc=5",
+        "source": "Tu Futbolero",
+        "publishedAt": "2026-12-14T10:44:46.000Z",
+        "trust": 8,
+        "reporter": "Sacha Tavolieri"
+      },
+      "cls": {
+        "index": 5,
+        "player": "Ardon Jashari",
+        "fromClub": null,
+        "toClub": "Manchester United",
+        "position": "MID",
+        "role": "midfielder",
+        "nationality": null,
+        "stage": "warm",
+        "quote": "Ardon Jashari: Manchester United make first enquiries"
+      },
+      "stage": "warm",
+      "firstSeen": "2026-12-14T11:33:44.562Z"
+    },
+    {
+      "key": "osimhen>manutd",
+      "item": {
+        "id": "37e8a60d3e56ab39",
+        "feedId": "tp-tavolieri",
+        "title": "Osimhen to Man Utd ignites as transfer talks are confirmed by reliable journalist",
+        "summary": "",
+        "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxPOVc4V3JpZVkxNmhPbjQ5VzFhalpBd2xWMFNxdHp1b2xZY2xTUlBnbVo1d3JjVUY4eGxldDVmLTluWVJ6YWx0OUx2QjdUYTQ4ZERMMlctUkkteFBoR0F4a2tuZV84X25HZzhuU1BISV9PaEhIdTBvV0M0VldYdHBSazBmZzBqX0VYanc?oc=5",
+        "source": "Football365",
+        "publishedAt": "2026-12-13T22:07:48.000Z",
+        "trust": 8,
+        "reporter": "Sacha Tavolieri"
+      },
+      "cls": {
+        "index": 9,
+        "player": "Osimhen",
+        "fromClub": null,
+        "toClub": "Manchester United",
+        "position": "FWD",
+        "role": "forward",
+        "nationality": null,
+        "stage": "hot",
+        "quote": "Osimhen to Man Utd ignites as transfer talks are confirmed by reliable journalist"
+      },
+      "stage": "warm",
+      "stageNote": "claimed hot, evidence supports warm",
+      "firstSeen": "2026-12-14T11:33:44.562Z"
+    },
+    {
+      "key": "balogun>juventus",
+      "item": {
+        "id": "b9f20f2b54b02eb2",
+        "feedId": "tp-konur",
+        "title": "Transfer rumors, news: Juventus want USMNT's Balogun on loan",
+        "summary": "",
+        "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNQTR5VElRbGY3b1QwR2FDQ0wwODVkbVc3aXJjbjNVQ0JqXzJacF9HdTVpaDFhTmp2M3pyWFhfZVdiNXBpdEpNTmFTN1U0ZnVlUWM1cjhQWTZUZDdRSXpaMXZfMzJNVkkyUGVOWm5FVWFFWWNTRjNnYmVmWUhkaElHNl9oSy1PWlVDUV9RbTRsTGtIeDVHV2Y5MnhKRUdGdVdv?oc=5",
+        "source": "ESPN",
+        "publishedAt": "2026-12-14T08:22:00.000Z",
+        "trust": 7,
+        "reporter": "Ekrem Konur",
+        "outlet": "ESPN FC"
+      },
+      "cls": {
+        "index": 1,
+        "player": "Balogun",
+        "fromClub": null,
+        "toClub": "Juventus",
+        "position": "FWD",
+        "role": "forward",
+        "nationality": "American",
+        "stage": "warm",
+        "quote": "Juventus want USMNT's Balogun on loan"
+      },
+      "stage": "warm",
+      "firstSeen": "2026-12-14T11:33:44.562Z"
+    }
+  ],
   "posts": [
     {
       "id": "20261214-tp721132",
@@ -333,7 +486,64 @@
       }
     }
   ],
-  "inflight": null,
+  "inflight": {
+    "postId": "20261214-tp76800a",
+    "startedAt": "2026-12-14T11:40:19.451Z",
+    "captionHead": "🚨 Osimhen and Jashari emerge on United radar\n\nManchester United is weighing up ",
+    "pending": {
+      "id": "20261214-tp76800a",
+      "key": "v|osimhen>manutd",
+      "player": "Victor Osimhen",
+      "fromClub": "Galatasaray",
+      "toClub": "Manchester United",
+      "stage": "warm",
+      "evidence": "Galatasaray star Victor Osimhen January stance revealed as Man Utd eyes striker reinforcement",
+      "reporter": "Fabrizio Romano",
+      "source": "GOAL",
+      "caption": "🚨 Osimhen and Jashari emerge on United radar\n\nManchester United is weighing up moves for 27-year-old striker Victor Osimhen and 24-year-old midfielder Ardon Jashari. Initial groundwork is underway with enquiries made as the club seeks fresh options for both departments.\n\nVictor Osimhen (Galatasaray) · WARM 🟡\nArdon Jashari (AC Milan) · WARM 🟡\n\nFollow @transferpacks for daily transfer packs 📦\n\n#ManUtd #Osimhen #ArdonJashari #Transfer #TransferNews\n\nSource: GOAL, @sachatavolieri",
+      "editorial": {
+        "angle": "Strategic recruitment",
+        "path": "llm-alt",
+        "notes": [
+          "llm rejected: names not in the facts: January, XI",
+          "engagement dropped: names not in the facts: XI"
+        ]
+      },
+      "photo": {
+        "author": "",
+        "license": "",
+        "pageUrl": ""
+      }
+    },
+    "more": [
+      {
+        "id": "20261214-tp76800a-c2",
+        "key": "a|jashari>manutd",
+        "player": "Ardon Jashari",
+        "fromClub": "AC Milan",
+        "toClub": "Manchester United",
+        "stage": "warm",
+        "evidence": "Ardon Jashari: Manchester United make first enquiries",
+        "reporter": "Sacha Tavolieri",
+        "source": "@sachatavolieri",
+        "caption": "🚨 Osimhen and Jashari emerge on United radar\n\nManchester United is weighing up moves for 27-year-old striker Victor Osimhen and 24-year-old midfielder Ardon Jashari. Initial groundwork is underway with enquiries made as the club seeks fresh options for both departments.\n\nVictor Osimhen (Galatasaray) · WARM 🟡\nArdon Jashari (AC Milan) · WARM 🟡\n\nFollow @transferpacks for daily transfer packs 📦\n\n#ManUtd #Osimhen #ArdonJashari #Transfer #TransferNews\n\nSource: GOAL, @sachatavolieri",
+        "editorial": {
+          "angle": "Strategic recruitment",
+          "path": "llm-alt",
+          "notes": [
+            "llm rejected: names not in the facts: January, XI",
+            "engagement dropped: names not in the facts: XI"
+          ]
+        },
+        "photo": {
+          "author": "",
+          "license": "",
+          "pageUrl": ""
+        }
+      }
+    ],
+    "stage": "publishing"
+  },
   "dryRuns": [],
   "aiUsage": {
     "day": "2026-12-14",
