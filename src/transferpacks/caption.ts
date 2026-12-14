@@ -65,13 +65,21 @@ const PLAYER_TAGS: Record<string, string> = {
   "jamal musiala": "Musiala", "viktor gyokeres": "Gyokeres", "bruno fernandes": "BrunoFernandes", "federico valverde": "Valverde", "kenan yildiz": "Yildiz", "victor boniface": "Boniface",
   "alexander isak": "Isak", "marcus rashford": "Rashford", "declan rice": "Rice", "rodri": "Rodri", "pedri": "Pedri", "gavi": "Gavi", "raphinha": "Raphinha", "lautaro martinez": "Lautaro",
 };
+/** One plain word people search for each club (owner rule: no FC / AC / CF prefixes): #Barcelona, #Besiktas, #Madrid, #Bayern, #PSG. */
 const CLUB_TAGS: Record<string, string> = {
-  "bayern munich": "FCBayern", "bayern": "FCBayern", "paris saint-germain": "PSG", "paris saint germain": "PSG", "psg": "PSG", "real madrid": "RealMadrid", "barcelona": "FCBarcelona",
-  "manchester united": "ManUtd", "manchester city": "ManCity", "arsenal": "Arsenal", "chelsea": "Chelsea", "liverpool": "LFC", "tottenham hotspur": "Spurs", "tottenham": "Spurs",
-  "newcastle united": "NUFC", "aston villa": "AVFC", "west ham united": "WestHam", "juventus": "Juventus", "inter milan": "InterMilan", "inter": "InterMilan", "ac milan": "ACMilan", "milan": "ACMilan",
-  "napoli": "Napoli", "as roma": "ASRoma", "roma": "ASRoma", "atletico madrid": "Atletico", "borussia dortmund": "BVB", "bayer leverkusen": "Leverkusen", "galatasaray": "Galatasaray",
-  "fenerbahce": "Fenerbahce", "besiktas": "Besiktas", "benfica": "Benfica", "porto": "FCPorto", "sporting cp": "Sporting", "ajax": "Ajax", "al-hilal": "AlHilal", "al hilal": "AlHilal", "al-nassr": "AlNassr", "al nassr": "AlNassr",
+  "bayern munich": "Bayern", "fc bayern munchen": "Bayern", "bayern munchen": "Bayern", "bayern": "Bayern", "paris saint-germain": "PSG", "paris saint germain": "PSG", "psg": "PSG",
+  "real madrid": "Madrid", "barcelona": "Barcelona", "manchester united": "ManUtd", "manchester city": "ManCity", "arsenal": "Arsenal", "chelsea": "Chelsea", "liverpool": "Liverpool",
+  "tottenham hotspur": "Tottenham", "tottenham": "Tottenham", "newcastle united": "Newcastle", "aston villa": "Villa", "west ham united": "WestHam", "juventus": "Juventus",
+  "inter milan": "Inter", "internazionale": "Inter", "inter": "Inter", "ac milan": "Milan", "milan": "Milan", "napoli": "Napoli", "ssc napoli": "Napoli", "as roma": "Roma", "roma": "Roma",
+  "atletico madrid": "Atletico", "borussia dortmund": "Dortmund", "bayer leverkusen": "Leverkusen", "galatasaray": "Galatasaray", "fenerbahce": "Fenerbahce", "besiktas": "Besiktas",
+  "besiktas a s": "Besiktas", "besiktas jk": "Besiktas", "trabzonspor": "Trabzonspor", "benfica": "Benfica", "sl benfica": "Benfica", "porto": "Porto", "fc porto": "Porto", "sporting cp": "Sporting",
+  "ajax": "Ajax", "al-hilal": "AlHilal", "al hilal": "AlHilal", "al-nassr": "AlNassr", "al nassr": "AlNassr", "real betis": "Betis", "real hispalis": "Betis", "sevilla": "Sevilla",
+  "villarreal": "Villarreal", "real sociedad": "RealSociedad", "athletic club": "Athletic", "rb leipzig": "Leipzig", "eintracht frankfurt": "Frankfurt", "olympique de marseille": "Marseille",
+  "marseille": "Marseille", "olympique lyonnais": "Lyon", "lyon": "Lyon", "as monaco": "Monaco", "monaco": "Monaco", "lille": "Lille", "losc": "Lille", "psv": "PSV", "psv eindhoven": "PSV",
+  "celtic": "Celtic", "rangers": "Rangers", "brighton": "Brighton", "brighton & hove albion": "Brighton", "brighton hove albion": "Brighton", "crystal palace": "Palace", "everton": "Everton",
 };
+/** Words that never go into a club hashtag: "AC Milan" -> "Milan", "Sevilla FC" -> "Sevilla". */
+const CLUB_NOISE = /\b(fc|ac|cf|sc|afc|ssc|as|ss|sl|cd|ud|rc|rcd|sv|vfb|vfl|tsg|bv|jk|sk|a s|a\.s\.|club|calcio|futbol|football)\b/gi;
 const foldKey = (s: string) => fold(s).replace(/[^a-z0-9]+/g, " ").trim();
 const mappedTag = (map: Record<string, string>, name: string): string | null => {
   const hit = map[foldKey(name)] ?? map[foldKey(name).replace(/^fc /, "")];
@@ -79,8 +87,11 @@ const mappedTag = (map: Record<string, string>, name: string): string | null => 
 };
 /** "#Osimhen" for the players we know, else "#RafaelLeao" style. */
 export const playerTag = (fullName: string): string | null => mappedTag(PLAYER_TAGS, fullName);
-/** "#FCBayern" for the clubs we know, else the CamelCase ASCII of the name. */
-export const clubTag = (club: string): string | null => mappedTag(CLUB_TAGS, club);
+/** "#Bayern" for the clubs we know, else the CamelCase ASCII of the name. */
+export const clubTag = (club: string): string | null => {
+  const hit = CLUB_TAGS[foldKey(club)] ?? CLUB_TAGS[foldKey(club.replace(CLUB_NOISE, " "))];
+  return hit ? `#${hit}` : tag(club.replace(CLUB_NOISE, " ").replace(/\s+/g, " ").trim() || club);
+};
 
 const uniqueTags = (list: (string | null)[]): string[] => {
   const out: string[] = [];
@@ -309,7 +320,7 @@ function parts(i: CaptionInput) {
  *   Would Osimhen fit at Bayern? 👇
  *   Follow @transferpacks for daily transfer packs 📦
  *
- *   #Osimhen #Galatasaray #FCBayern #Transfer #TransferNews
+ *   #Osimhen #Galatasaray #Bayern #Transfer #TransferNews
  * The editorial layout: the headline, a blank line, the body (and the money line unless the body states the amount), the stage line, the engagement line when
  * there is one, the follow line, the hashtags. In both, only when the card shows a Commons photo, its licence credit as the last line.
  */

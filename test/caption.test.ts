@@ -31,7 +31,7 @@ test("caption: the approved layout, exactly (seeded)", () => {
       "Is €105M worth it for Osimhen? 👇",
       "Follow @transferpacks for daily transfer packs 📦",
       "",
-      "#Osimhen #Galatasaray #FCBayern #Transfer #TransferNews",
+      "#Osimhen #Galatasaray #Bayern #Transfer #TransferNews",
     ].join("\n"),
   );
   assert.equal(buildCaption(input({ money: FEE })), buildCaption(input({ money: FEE })), "same seed, same caption");
@@ -143,11 +143,16 @@ test("caption: no em dash, no source names, no 'here we go'; a Commons photo cre
 });
 
 test("hashtags: exactly 5 for a known deal, player / selling club / buying club first, ASCII", () => {
-  assert.deepEqual(hashtags(input()), ["#Osimhen", "#Galatasaray", "#FCBayern", "#Transfer", "#TransferNews"]);
-  assert.deepEqual(hashtags(input({ fullName: "Vinícius Júnior", from: "Real Madrid", to: "Arsenal" })), ["#ViniJr", "#RealMadrid", "#Arsenal", "#Transfer", "#TransferNews"]);
+  assert.deepEqual(hashtags(input()), ["#Osimhen", "#Galatasaray", "#Bayern", "#Transfer", "#TransferNews"]);
+  assert.deepEqual(hashtags(input({ fullName: "Vinícius Júnior", from: "Real Madrid", to: "Arsenal" })), ["#ViniJr", "#Madrid", "#Arsenal", "#Transfer", "#TransferNews"]);
   assert.deepEqual(hashtags(input({ fullName: "Rafael Leão", to: "Paris Saint-Germain" })), ["#Leao", "#Galatasaray", "#PSG", "#Transfer", "#TransferNews"]);
   assert.equal(playerTag("Some Newplayer"), "#SomeNewplayer");
-  assert.equal(clubTag("Örebro SK"), "#OrebroSK");
+  assert.equal(clubTag("Örebro SK"), "#Orebro");
+  assert.equal(clubTag("AC Milan"), "#Milan");
+  assert.equal(clubTag("Beşiktaş A.Ş."), "#Besiktas");
+  assert.equal(clubTag("Sevilla FC"), "#Sevilla");
+  assert.equal(clubTag("FC Bayern München"), "#Bayern");
+  assert.equal(clubTag("Real Betis"), "#Betis");
   for (const t of hashtags(input({ fullName: "Éder Militão", to: "Fenerbahçe" }))) assert.match(t, /^#[A-Za-z0-9]+$/);
 });
 

@@ -26,7 +26,7 @@ const rec = (over: Partial<PostRecord> = {}): PostRecord => ({
 test("old stored caption is rebuilt in the current layout", () => {
   assert.equal(
     captionFromRecord(rec()),
-    "👀 Bayern Munich is interested in Galatasaray's star Victor Osimhen\nReported fee: €105M. Galatasaray hasn't answered yet.\n\nStage: WARM 🟡 (interest reported)\n27-year-old Nigeria, 139 goals in 233 club games.\n\nIs €105M worth it for Osimhen? 👇\nFollow @transferpacks for daily transfer packs 📦\n\n#Osimhen #Galatasaray #FCBayern #Transfer #TransferNews",
+    "👀 Bayern Munich is interested in Galatasaray's star Victor Osimhen\nReported fee: €105M. Galatasaray hasn't answered yet.\n\nStage: WARM 🟡 (interest reported)\n27-year-old Nigeria, 139 goals in 233 club games.\n\nIs €105M worth it for Osimhen? 👇\nFollow @transferpacks for daily transfer packs 📦\n\n#Osimhen #Galatasaray #Bayern #Transfer #TransferNews",
   );
   const noMoney = captionFromRecord(rec({ caption: "x\n\nStage: WARM (interest reported)\nVinícius Júnior (26, Brazil) has 310 club games and 95 goals.\n\n#a", player: "Vinícius Júnior" }));
   assert.doesNotMatch(noMoney, /Reported/);
