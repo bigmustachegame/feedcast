@@ -43,6 +43,14 @@ async function main(): Promise<number> {
   if (!creds) throw new Error("TP_YT_CLIENT_ID / TP_YT_CLIENT_SECRET / TP_YT_REFRESH_TOKEN not set");
   const posts = new TpStore(resolve(REPO_ROOT, "state")).state.posts;
   const token = await ytAccessToken({ creds, log });
+  // channel state: longUploadsStatus "allowed" = phone-verified (custom thumbnails need it); "eligible" / "disallowed" = not verified
+  try {
+    const res = await fetch("https://www.googleapis.com/youtube/v3/channels?part=status&mine=true", { headers: { Authorization: `Bearer ${token}` }, signal: AbortSignal.timeout(YT_TIMEOUT.api) });
+    const st = ((await res.json().catch(() => ({}))) as any)?.items?.[0]?.status;
+    log.info(`channel status: HTTP ${res.status} longUploadsStatus=${st?.longUploadsStatus ?? "?"} isLinked=${st?.isLinked ?? "?"} privacyStatus=${st?.privacyStatus ?? "?"}`);
+  } catch (err) {
+    log.warn(`channel status check failed: ${(err as Error).message}`);
+  }
   let failed = 0;
   for (const j of jobs) {
     try {

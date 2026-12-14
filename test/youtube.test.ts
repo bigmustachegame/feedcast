@@ -70,6 +70,8 @@ test("youtube errors: clear messages for the API errors that need a human", () =
   assert.match(ytErrorMessage("token", 400, JSON.stringify({ error: "invalid_grant", error_description: "Token has been expired or revoked." })), /invalid_grant.*Re-run the YouTube auth/);
   assert.match(ytErrorMessage("token", 401, JSON.stringify({ error: "invalid_client" })), /invalid_client/);
   assert.match(ytErrorMessage("upload", 500, "oops"), /HTTP 500 oops/);
+  assert.match(ytErrorMessage("thumbnail", 403, JSON.stringify({ error: { code: 403, message: "no thumbs", errors: [{ reason: "forbidden" }] } })), /cannot set custom thumbnails.*youtube\.com\/verify/);
+  assert.match(ytErrorMessage("thumbnail", 403, JSON.stringify({ error: { code: 403, errors: [{ reason: "insufficientPermissions" }] } })), /lacks the youtube.upload scope/);
 });
 
 test("youtube publisher: any TP_YT_* missing means not configured (the pipeline skips it)", () => {
