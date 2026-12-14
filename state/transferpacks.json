@@ -66,13 +66,8 @@
         "id": "R-_iy93WBtk",
         "permalink": "https://youtube.com/shorts/R-_iy93WBtk"
       }
-    }
-  ],
-  "inflight": {
-    "postId": "20261214-tp8cd6bb",
-    "startedAt": "2026-12-14T07:07:44.582Z",
-    "captionHead": "Paris Saint-Germain interested in Galatasaray forward Rafael Leão\n\nStage: WARM (",
-    "pending": {
+    },
+    {
       "id": "20261214-tp8cd6bb",
       "key": "r|leao>psg",
       "player": "Rafael Leão",
@@ -85,10 +80,13 @@
         "author": "",
         "license": "",
         "pageUrl": ""
-      }
-    },
-    "stage": "publishing"
-  },
+      },
+      "postedAt": "2026-12-14T07:04:43.026Z",
+      "mediaId": "18028861838956784",
+      "permalink": "https://www.instagram.com/reel/Dg64UjfpSDn/"
+    }
+  ],
+  "inflight": null,
   "dryRuns": [],
   "aiUsage": {
     "day": "2026-12-14",
