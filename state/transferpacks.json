@@ -456,7 +456,27 @@
       },
       "postedAt": "2026-12-14T11:33:44.562Z",
       "mediaId": "18119903777331773",
-      "permalink": "https://www.instagram.com/reel/Dg7XgmNAYVz/"
+      "permalink": "https://www.instagram.com/reel/Dg7XgmNAYVz/",
+      "threads": {
+        "at": "2026-12-14T11:41:06.098Z",
+        "id": "17888456556628520",
+        "permalink": "https://www.threads.com/@transferpacks/post/Dg7XleWNDzc"
+      },
+      "fb": {
+        "at": "2026-12-14T11:41:15.793Z",
+        "id": "1559336242778497",
+        "permalink": "https://www.facebook.com/reel/1559336242778497/"
+      },
+      "yt": {
+        "at": "2026-12-14T11:41:41.152Z",
+        "id": "bTxtnofl9zY",
+        "permalink": "https://youtube.com/shorts/bTxtnofl9zY"
+      },
+      "tiktok": {
+        "at": "2026-12-14T11:41:59.222Z",
+        "publishId": "v_pub_file~v2-1.7719123447511336966",
+        "privacy": "SELF_ONLY"
+      }
     },
     {
       "id": "20261214-tp76800a-c2",
@@ -484,7 +504,27 @@
       },
       "postedAt": "2026-12-14T11:33:44.562Z",
       "mediaId": "18119903777331773",
-      "permalink": "https://www.instagram.com/reel/Dg7XgmNAYVz/"
+      "permalink": "https://www.instagram.com/reel/Dg7XgmNAYVz/",
+      "threads": {
+        "at": "2026-12-14T11:41:06.098Z",
+        "id": "17888456556628520",
+        "permalink": "https://www.threads.com/@transferpacks/post/Dg7XleWNDzc"
+      },
+      "fb": {
+        "at": "2026-12-14T11:41:15.793Z",
+        "id": "1559336242778497",
+        "permalink": "https://www.facebook.com/reel/1559336242778497/"
+      },
+      "yt": {
+        "at": "2026-12-14T11:41:41.152Z",
+        "id": "bTxtnofl9zY",
+        "permalink": "https://youtube.com/shorts/bTxtnofl9zY"
+      },
+      "tiktok": {
+        "at": "2026-12-14T11:41:59.222Z",
+        "publishId": "v_pub_file~v2-1.7719123447511336966",
+        "privacy": "SELF_ONLY"
+      }
     }
   ],
   "inflight": null,
