@@ -144,7 +144,8 @@ export function geminiClassifier(f: typeof fetch = fetch, cfg = GEMINI): Classif
     if (!text) throw new ProviderError(`gemini returned no text (finishReason ${cand?.finishReason ?? "?"})`);
     return parseJsonText(text, cand?.finishReason);
   };
-  const overloaded = (err: unknown) => err instanceof ProviderError && err.status !== undefined && [429, 500, 502, 503, 504].includes(err.status);
+  // a network error or timeout (no status) counts as overload too: retry once, then the faster fallback model
+  const overloaded = (err: unknown) => err instanceof ProviderError && (err.status === undefined || [429, 500, 502, 503, 504].includes(err.status));
   return async (items) => {
     const user = buildUserPrompt(items);
     try {
