@@ -1,0 +1,56 @@
+# @transferpacks: sends each finished reel and its caption to the owner's Telegram (their own bot) for posting by hand on Instagram.
+# Runs after every tp-run and every 30 minutes; a reel is sent once (the Telegram message id is recorded in state/transferpacks.json).
+# Setup: TP_TG_BOT_TOKEN secret (from @BotFather), TP_TG_CHAT_ID variable (printed by the first run after the owner sends /start to the bot).
+name: tp-tg-post
+
+on:
+  workflow_run:
+    workflows: [tp-run]
+    types: [completed]
+  schedule:
+    - cron: "7,37 * * * *"
+  workflow_dispatch:
+    inputs:
+      post_ids:
+        description: "Post ids to send (again), separated by spaces, or pending (every reel of the last 3 days not sent yet)."
+        required: false
+        default: pending
+        type: string
+
+# Shares state/ with tp-run: never two at once.
+concurrency:
+  group: tp-run
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  telegram:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      TP_TG_BOT_TOKEN: ${{ secrets.TP_TG_BOT_TOKEN }}
+      TP_TG_CHAT_ID: ${{ vars.TP_TG_CHAT_ID }}
+      MEDIA_REPO: ${{ vars.MEDIA_REPO }}
+      # Dispatch input goes through env, never into the shell command line.
+      TP_TG_POST_IDS: ${{ inputs.post_ids || 'pending' }}
+    steps:
+      - name: Skip without a bot
+        id: gate
+        run: if [ -n "$TP_TG_BOT_TOKEN" ]; then echo "on=1" >> "$GITHUB_OUTPUT"; else echo "TP_TG_BOT_TOKEN not set, nothing to do"; fi
+      - uses: actions/checkout@v4
+        if: steps.gate.outputs.on == '1'
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        if: steps.gate.outputs.on == '1'
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+        if: steps.gate.outputs.on == '1'
+      - name: Send to Telegram
+        if: steps.gate.outputs.on == '1'
+        run: npx tsx scripts/tp-tg-post.ts
