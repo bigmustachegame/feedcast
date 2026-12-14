@@ -47,7 +47,7 @@ test("youtube metadata: description without < >, 5000 bytes at most, Sports, syn
   assert.ok(!m.snippet.description.includes("�"), "cut on a character boundary");
   assert.equal(m.snippet.categoryId, "17");
   assert.equal(m.status.selfDeclaredMadeForKids, false);
-  assert.equal(m.status.containsSyntheticMedia, true);
+  assert.equal(m.status.containsSyntheticMedia, false);
   const plain = buildYoutubeMetadata(caption);
   assert.equal(plain.snippet.description, caption.trim());
   assert.equal(plain.status.privacyStatus, "private");
@@ -140,7 +140,7 @@ test("youtube: token refresh, resumable init (Location), PUT the bytes, returns 
   assert.equal(body.snippet.categoryId, "17");
   assert.equal(body.status.privacyStatus, "private");
   assert.equal(body.status.selfDeclaredMadeForKids, false);
-  assert.equal(body.status.containsSyntheticMedia, true);
+  assert.equal(body.status.containsSyntheticMedia, false);
 
   assert.equal(calls[2].init.method, "PUT");
   assert.deepEqual(Buffer.from(await (calls[2].init.body as Blob).arrayBuffer()), mp4);

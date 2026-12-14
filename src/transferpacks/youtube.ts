@@ -133,8 +133,8 @@ export function buildYoutubeMetadata(caption: string, privacy?: string): YtMetad
       tags: ytTags(caption),
       categoryId: "17", // Sports
     },
-    // The cards are AI-illustrated: declared as synthetic media.
-    status: { privacyStatus: ytPrivacy(privacy), selfDeclaredMadeForKids: false, containsSyntheticMedia: true },
+    // Stylized illustrations, not realistic altered media: no synthetic-media disclosure (owner decision).
+    status: { privacyStatus: ytPrivacy(privacy), selfDeclaredMadeForKids: false, containsSyntheticMedia: false },
   };
 }
 

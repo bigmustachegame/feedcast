@@ -1,0 +1,42 @@
+# @transferpacks: clears the "altered or synthetic content" disclosure on Shorts that were uploaded with it.
+# Manual dispatch only. The refresh token exists only as the TP_YT_* secrets, so this runs scripts/tp-yt-unflag.ts with them.
+name: tp-yt-unflag
+
+on:
+  workflow_dispatch:
+    inputs:
+      videos:
+        description: "YouTube video ids separated by spaces or commas. Empty = every upload of the channel."
+        required: false
+        type: string
+      dry_run:
+        description: "Only list the flagged videos"
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  unflag:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      TP_YT_CLIENT_ID: ${{ secrets.TP_YT_CLIENT_ID }}
+      TP_YT_CLIENT_SECRET: ${{ secrets.TP_YT_CLIENT_SECRET }}
+      TP_YT_REFRESH_TOKEN: ${{ secrets.TP_YT_REFRESH_TOKEN }}
+      # Dispatch inputs go through env, never into the shell command line.
+      YT_UNFLAG_VIDEOS: ${{ inputs.videos }}
+      YT_UNFLAG_DRY: ${{ inputs.dry_run }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Clear the synthetic-media disclosure
+        run: npx tsx scripts/tp-yt-unflag.ts

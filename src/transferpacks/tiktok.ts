@@ -320,8 +320,8 @@ export async function publishTiktokVideo(caption: string, o: TtOptions): Promise
           disable_duet: false,
           disable_stitch: false,
           video_cover_timestamp_ms: coverMs,
-          // the cards are AI-illustrated: declared as AI-generated content
-          is_aigc: true,
+          // stylized illustrations, not realistic AI media: no AI-generated label unless TP_TT_AIGC=on
+          is_aigc: /^(1|on|true|yes)$/i.test(process.env.TP_TT_AIGC ?? ""),
         },
         source_info: { source: "FILE_UPLOAD", video_size: size, chunk_size: chunkSize, total_chunk_count: total },
       }),
