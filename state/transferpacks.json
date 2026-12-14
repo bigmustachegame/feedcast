@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "seen": {},
+  "pool": [],
+  "posts": [],
+  "inflight": {
+    "postId": "20261214-tp721132",
+    "startedAt": "2026-12-14T06:34:51.334Z",
+    "captionHead": "Bayern Munich interested in Galatasaray forward Victor Osimhen\n\nStage: WARM (int",
+    "pending": {
+      "id": "20261214-tp721132",
+      "key": "v|osimhen>bayern",
+      "player": "Victor Osimhen",
+      "fromClub": "Galatasaray",
+      "toClub": "Bayern Munich",
+      "stage": "warm",
+      "evidence": "manual warm",
+      "caption": "Bayern Munich interested in Galatasaray forward Victor Osimhen\n\nStage: WARM (interest reported)\nReported fee: €105M.\nVictor Osimhen (27, Nigeria) has 233 club games and 139 goals.\n\n#transfers #transfernews #VictorOsimhen #BayernMunich #Galatasaray\n\nFollow @transferpacks",
+      "photo": {
+        "author": "",
+        "license": "",
+        "pageUrl": ""
+      }
+    },
+    "stage": "publishing"
+  },
+  "dryRuns": []
+}
