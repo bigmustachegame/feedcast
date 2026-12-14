@@ -285,7 +285,25 @@ export function validateAnswer(answer: unknown, items: ItemSnapshot[], now = new
   return out;
 }
 
-export async function classifyItems(items: ItemSnapshot[], classify: Classify, now = new Date()): Promise<ClassifyResult> {
-  if (!items.length) return { candidates: [], dropped: [], moneyNotes: [] };
-  return validateAnswer(await classify(items), items, now);
+/** Items per model call: a large batch made the main model time out and the fallback model kept too few rows. */
+export const CLASSIFY_CHUNK = Number(process.env.TP_CLASSIFY_CHUNK || 12);
+
+export async function classifyItems(items: ItemSnapshot[], classify: Classify, now = new Date(), chunk = CLASSIFY_CHUNK): Promise<ClassifyResult> {
+  const out: ClassifyResult = { candidates: [], dropped: [], moneyNotes: [] };
+  let failed: unknown = null;
+  for (let off = 0; off < items.length; off += chunk) {
+    const part = items.slice(off, off + chunk);
+    try {
+      const r = validateAnswer(await classify(part), part, now);
+      out.candidates.push(...r.candidates);
+      out.dropped.push(...r.dropped.map((d) => ({ ...d, index: d.index + off })));
+      out.moneyNotes.push(...r.moneyNotes.map((d) => ({ ...d, index: d.index + off })));
+    } catch (err) {
+      // one failed chunk does not lose the others; if every chunk failed the caller sees the error
+      failed = err;
+      console.log(`classify: items ${off}-${off + part.length - 1} failed: ${(err as Error).message.slice(0, 200)}`);
+    }
+  }
+  if (failed && !out.candidates.length && !out.dropped.length) throw failed;
+  return out;
 }
