@@ -1,5 +1,6 @@
 // Sends finished @transferpacks reels to the owner's Telegram (Bot API, a private chat with the owner's own bot) so they can be posted by hand
-// on Instagram: one video message (tap, Save to Photos) followed by the caption as its own text message (long-press, Copy). Nothing is
+// on Instagram: one video message (tap, Save to Photos), the cover image (set it in Instagram's Edit cover), then the caption as its own text
+// message (long-press, Copy). Nothing is
 // published anywhere; the Telegram message id is recorded in state/transferpacks.json so a reel is sent once (tp-tg-post.yml runs this).
 //
 //   TP_TG_BOT_TOKEN=... TP_TG_CHAT_ID=... npx tsx scripts/tp-tg-post.ts [--no-commit]
@@ -88,6 +89,15 @@ async function main(): Promise<number> {
       form.set("supports_streaming", "true");
       form.set("video", new Blob([await res.arrayBuffer()], { type: "video/mp4" }), reelFileName(rec, posts));
       const msg = await tg(token, "sendVideo", form);
+      // the reel's cover (the pack): Instagram picks a mid-video frame (the silhouette) unless the cover is set from the camera roll
+      const cover = await fetch(publicMediaUrl(`${base}/cover.jpg`), { signal: AbortSignal.timeout(60_000) });
+      if (cover.ok) {
+        const pf = new FormData();
+        pf.set("chat_id", chatId);
+        pf.set("caption", "Kapak: Instagram'da Kapağı düzenle, Film rulosundan ekle");
+        pf.set("photo", new Blob([await cover.arrayBuffer()], { type: "image/jpeg" }), reelFileName(rec, posts).replace(/\.mp4$/, "-kapak.jpg"));
+        await tg(token, "sendPhoto", pf);
+      } else log.warn(`${rec.id}: cover download HTTP ${cover.status}, video sent without it`);
       await tg(token, "sendMessage", { chat_id: chatId, text: rec.caption, reply_to_message_id: msg.message_id });
       for (const p of posts) if (p.id === rec.id || p.id.startsWith(`${base}-c`)) p.tg = { at: new Date().toISOString(), messageId: msg.message_id };
       store.save();
