@@ -164,7 +164,8 @@ test("caption: question uses the surname and a short club name", () => {
 
 test("threads text: the same text within 500 chars; long input drops optional lines first", () => {
   const t = buildThreadsText(input({ money: FEE }));
-  assert.equal(t, buildCaption(input({ money: FEE })), "short enough: identical to the caption");
+  // short enough: the caption, with the buying club's hashtag moved first (Threads topic)
+  assert.equal(t, buildCaption(input({ money: FEE })).replace("#Osimhen #Galatasaray #Bayern", "#Bayern #Osimhen #Galatasaray"));
   const long = buildThreadsText(input({ money: FEE, photo: { author: "A very long photographer name ".repeat(8), license: "CC BY-SA 4.0" } }));
   assert.ok(long.length <= 500);
   assert.match(long, /^👀 Bayern Munich is eyeing Galatasaray star striker Victor Osimhen\nReported fee/);
@@ -217,4 +218,11 @@ test("caption: a manual market value has three wordings, none with the 'has not 
   }
   assert.deepEqual([...lines].sort(), ["Market value: €220M.", "Transfermarkt value: €220M.", "Valued at €220M by Transfermarkt."]);
   for (let v = 0; v < 3; v++) assert.deepEqual(moneyFromCaption(captionMoneyLine(value, "warm", v) ?? ""), value);
+});
+
+test("threads: the buying club's hashtag comes first (Threads makes it the topic)", async () => {
+  const { threadsTags } = await import("../src/transferpacks/caption.js");
+  const tags = threadsTags({ fullName: "Kim Min-jae", facts: { from: "Bayern Munich", to: "Fenerbahçe", stage: "warm" } } as never);
+  assert.equal(tags[0], "#Fenerbahce");
+  assert.ok(tags.includes("#KimMinjae"));
 });

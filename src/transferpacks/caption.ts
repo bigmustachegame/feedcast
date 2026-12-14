@@ -351,17 +351,19 @@ const fits = (variants: string[][], max: number): string | undefined => variants
 /** Threads text, at most 500 chars: the same text; the stats line, the question and then hashtags give way first, then the money line; hook (and body), stage, follow line, photo credit and the source line stay. */
 export function buildThreadsText(i: CaptionInput, max = THREADS_TEXT_MAX): string {
   const p = parts(i);
+  // Threads makes the first hashtag the post's topic: the buying club's topic is where its fans are (owner decision), so its tag goes first
+  const tags = threadsTags(i);
   const head = p.head;
   const stage = [p.stage, p.stats].filter(Boolean).join("\n");
   const ask = [p.ask, FOLLOW].filter(Boolean).join("\n");
   const found = fits(
     [
-      [head, stage, ask, p.tags.join(" "), p.credit, p.source],
-      [head, stage, ask, p.tags.slice(0, 3).join(" "), p.credit, p.source],
-      [head, p.stage, FOLLOW, p.tags.slice(0, 3).join(" "), p.credit, p.source],
-      [head, p.stage, FOLLOW, p.tags.slice(0, 1).join(" "), p.credit, p.source],
+      [head, stage, ask, tags.join(" "), p.credit, p.source],
+      [head, stage, ask, tags.slice(0, 3).join(" "), p.credit, p.source],
+      [head, p.stage, FOLLOW, tags.slice(0, 3).join(" "), p.credit, p.source],
+      [head, p.stage, FOLLOW, tags.slice(0, 1).join(" "), p.credit, p.source],
       [head, p.stage, FOLLOW, p.credit, p.source],
-      [p.bare, p.stage, FOLLOW, p.tags.slice(0, 1).join(" "), p.credit, p.source],
+      [p.bare, p.stage, FOLLOW, tags.slice(0, 1).join(" "), p.credit, p.source],
       [p.bare, p.stage, FOLLOW, p.credit, p.source],
     ],
     max,
@@ -372,6 +374,9 @@ export function buildThreadsText(i: CaptionInput, max = THREADS_TEXT_MAX): strin
 // --- multi-card pack: one buying club, 2-3 players, one caption ---------------------------------------------------------------------------
 
 /** 5 hashtags for a pack: the buying club, up to 2 players, #Transfer, #TransferNews. */
+/** Hashtags of a Threads post: the buying club first (it becomes the post's topic), then the Instagram ones. */
+export const threadsTags = (i: CaptionInput): string[] => uniqueTags([clubTag(i.facts.to), ...hashtags(i)]);
+
 export function packHashtags(cards: CaptionInput[]): string[] {
   return uniqueTags([clubTag(cards[0].facts.to), ...cards.slice(0, 2).map((c) => playerTag(c.fullName)), "#Transfer", "#TransferNews"]);
 }
