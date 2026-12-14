@@ -84,34 +84,6 @@
   },
   "pool": [
     {
-      "key": "osimhen>manutd",
-      "item": {
-        "id": "37e8a60d3e56ab39",
-        "feedId": "tp-tavolieri",
-        "title": "Osimhen to Man Utd ignites as transfer talks are confirmed by reliable journalist",
-        "summary": "",
-        "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxPOVc4V3JpZVkxNmhPbjQ5VzFhalpBd2xWMFNxdHp1b2xZY2xTUlBnbVo1d3JjVUY4eGxldDVmLTluWVJ6YWx0OUx2QjdUYTQ4ZERMMlctUkkteFBoR0F4a2tuZV84X25HZzhuU1BISV9PaEhIdTBvV0M0VldYdHBSazBmZzBqX0VYanc?oc=5",
-        "source": "Football365",
-        "publishedAt": "2026-12-13T22:07:48.000Z",
-        "trust": 8,
-        "reporter": "Sacha Tavolieri"
-      },
-      "cls": {
-        "index": 9,
-        "player": "Osimhen",
-        "fromClub": null,
-        "toClub": "Manchester United",
-        "position": "FWD",
-        "role": "forward",
-        "nationality": null,
-        "stage": "hot",
-        "quote": "Osimhen to Man Utd ignites as transfer talks are confirmed by reliable journalist"
-      },
-      "stage": "warm",
-      "stageNote": "claimed hot, evidence supports warm",
-      "firstSeen": "2026-12-14T11:33:44.562Z"
-    },
-    {
       "key": "balogun>juventus",
       "item": {
         "id": "b9f20f2b54b02eb2",
@@ -657,13 +629,8 @@
         "publishId": "v_pub_file~v2-1.7719123447511336966",
         "privacy": "SELF_ONLY"
       }
-    }
-  ],
-  "inflight": {
-    "postId": "20261214-tp0533ce",
-    "startedAt": "2026-12-14T14:00:49.862Z",
-    "captionHead": "👀 A potent addition for United's attack\n\nManchester United is weighing a move f",
-    "pending": {
+    },
+    {
       "id": "20261214-tp0533ce",
       "key": "osimhen>manutd",
       "player": "Victor Osimhen",
@@ -682,10 +649,13 @@
         "author": "",
         "license": "",
         "pageUrl": ""
-      }
-    },
-    "stage": "publishing"
-  },
+      },
+      "postedAt": "2026-12-14T13:48:28.737Z",
+      "mediaId": "18007249934808530",
+      "permalink": "https://www.instagram.com/reel/Dg7nmThxfKK/"
+    }
+  ],
+  "inflight": null,
   "dryRuns": [],
   "aiUsage": {
     "day": "2026-12-14",
