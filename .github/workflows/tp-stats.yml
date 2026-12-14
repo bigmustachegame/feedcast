@@ -1,0 +1,31 @@
+name: tp-stats
+# Read-only: prints per-post numbers (Instagram, Threads, Facebook, YouTube) for recent TransferPacks posts. Changes nothing.
+on:
+  workflow_dispatch:
+    inputs:
+      days:
+        description: "Posts from the last N days"
+        default: "3"
+permissions:
+  contents: read
+jobs:
+  stats:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      TP_IG_USER_ID: ${{ secrets.TP_IG_USER_ID }}
+      TP_IG_ACCESS_TOKEN: ${{ secrets.TP_IG_ACCESS_TOKEN }}
+      TP_THREADS_ACCESS_TOKEN: ${{ secrets.TP_THREADS_ACCESS_TOKEN }}
+      TP_FB_PAGE_TOKEN: ${{ secrets.TP_FB_PAGE_TOKEN }}
+      TP_YT_CLIENT_ID: ${{ secrets.TP_YT_CLIENT_ID }}
+      TP_YT_CLIENT_SECRET: ${{ secrets.TP_YT_CLIENT_SECRET }}
+      TP_YT_REFRESH_TOKEN: ${{ secrets.TP_YT_REFRESH_TOKEN }}
+      TP_STATS_DAYS: ${{ inputs.days }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npx tsx scripts/tp-stats.ts
