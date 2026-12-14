@@ -286,7 +286,36 @@
       }
     }
   ],
-  "inflight": null,
+  "inflight": {
+    "postId": "20261214-tp76007d",
+    "startedAt": "2026-12-14T11:30:50.203Z",
+    "captionHead": "🔥 Galatasaray is closing in on Matvey Kislyak\nReported fee: €25M. CSKA Moscow h",
+    "pending": {
+      "id": "20261214-tp76007d",
+      "key": "m|kislyak>galatasaray",
+      "player": "Matvey Kislyak",
+      "fromClub": "CSKA Moscow",
+      "toClub": "Galatasaray",
+      "stage": "hot",
+      "evidence": "manual hot",
+      "source": "Fotospor",
+      "caption": "🔥 Galatasaray is closing in on Matvey Kislyak\nReported fee: €25M. CSKA Moscow hasn't answered yet.\n\nStage: HOT 🟠 (bid or advanced talks reported)\n8 goals in 71 club games at 21.\n\nWould Kislyak fit at Galatasaray? 👇\nFollow @transferpacks for daily transfer packs 📦\n\n#MatveyKislyak #CSKA #Galatasaray #Transfer #TransferNews\n\nSource: Fotospor",
+      "editorial": {
+        "angle": "",
+        "path": "template",
+        "notes": [
+          "llm rejected: names not in the facts: Istanbul",
+          "llm-alt rejected: names not in the facts: Turkish"
+        ]
+      },
+      "photo": {
+        "author": "",
+        "license": "",
+        "pageUrl": ""
+      }
+    },
+    "stage": "publishing"
+  },
   "dryRuns": [],
   "aiUsage": {
     "day": "2026-12-14",
