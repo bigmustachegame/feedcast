@@ -44,61 +44,6 @@
   },
   "pool": [
     {
-      "key": "v|osimhen>manutd",
-      "item": {
-        "id": "afd0154ba00f440a",
-        "feedId": "tp-romano",
-        "title": "Galatasaray star Victor Osimhen January stance revealed as Man Utd eyes striker reinforcement",
-        "summary": "",
-        "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOdzZBNnExbm5BaWktSWNYOHVWNFFpOGJ2aDBVRXdyZ1JOMG1xYlZaN2dma09mQ2NKenctYVJtelluVFVvWXdwNHRNUDVFUFJxWThHNXl2ZXRvVlk1SnNtN1pHNUpCby1oOVBNcFlTeGpnemZvX1NtcDFLWm9ZbWhYcGQ0VjZlblE3N3lIcGdaRTNWT3NHRWNBVEFLei0yZHFrSlpjZTVhcFlydlp6bF9XWXUwU0pOYlRJNmhZ?oc=5",
-        "source": "Goal.com",
-        "publishedAt": "2026-12-14T11:05:53.000Z",
-        "trust": 8,
-        "reporter": "Fabrizio Romano",
-        "outlet": "GOAL"
-      },
-      "cls": {
-        "index": 3,
-        "player": "Victor Osimhen",
-        "fromClub": "Galatasaray",
-        "toClub": "Manchester United",
-        "position": "FWD",
-        "role": "striker",
-        "nationality": null,
-        "stage": "warm",
-        "quote": "Galatasaray star Victor Osimhen January stance revealed as Man Utd eyes striker reinforcement"
-      },
-      "stage": "warm",
-      "firstSeen": "2026-12-14T11:33:44.562Z"
-    },
-    {
-      "key": "a|jashari>manutd",
-      "item": {
-        "id": "ae4c743edf8dc9b0",
-        "feedId": "tp-tavolieri",
-        "title": "Ardon Jashari: Manchester United make first enquiries",
-        "summary": "",
-        "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOQkZMbkQyVnUxd1BoUW1fcnFFMVRPYnlRQm1nOGhhS21zblV1VjlBXzhQWjV4Zmh2Y3Ntb0I2MktGZi1aWFQ3S1Z5Nmw1dG1fRFpsdkNhX2FVbElMLUdJaUlqdmJQV3plWktJMnFrTmxSZ1BpUThnSy1ORS10enBYVUtCeWVjejQwNXJJMWtWWW5ia0c4WTNPbGUzcw?oc=5",
-        "source": "Tu Futbolero",
-        "publishedAt": "2026-12-14T10:44:46.000Z",
-        "trust": 8,
-        "reporter": "Sacha Tavolieri"
-      },
-      "cls": {
-        "index": 5,
-        "player": "Ardon Jashari",
-        "fromClub": null,
-        "toClub": "Manchester United",
-        "position": "MID",
-        "role": "midfielder",
-        "nationality": null,
-        "stage": "warm",
-        "quote": "Ardon Jashari: Manchester United make first enquiries"
-      },
-      "stage": "warm",
-      "firstSeen": "2026-12-14T11:33:44.562Z"
-    },
-    {
       "key": "osimhen>manutd",
       "item": {
         "id": "37e8a60d3e56ab39",
@@ -484,13 +429,8 @@
         "publishId": "v_pub_file~v2-1.7719121062143723538",
         "privacy": "SELF_ONLY"
       }
-    }
-  ],
-  "inflight": {
-    "postId": "20261214-tp76800a",
-    "startedAt": "2026-12-14T11:40:19.451Z",
-    "captionHead": "🚨 Osimhen and Jashari emerge on United radar\n\nManchester United is weighing up ",
-    "pending": {
+    },
+    {
       "id": "20261214-tp76800a",
       "key": "v|osimhen>manutd",
       "player": "Victor Osimhen",
@@ -513,37 +453,41 @@
         "author": "",
         "license": "",
         "pageUrl": ""
-      }
+      },
+      "postedAt": "2026-12-14T11:33:44.562Z",
+      "mediaId": "18119903777331773",
+      "permalink": "https://www.instagram.com/reel/Dg7XgmNAYVz/"
     },
-    "more": [
-      {
-        "id": "20261214-tp76800a-c2",
-        "key": "a|jashari>manutd",
-        "player": "Ardon Jashari",
-        "fromClub": "AC Milan",
-        "toClub": "Manchester United",
-        "stage": "warm",
-        "evidence": "Ardon Jashari: Manchester United make first enquiries",
-        "reporter": "Sacha Tavolieri",
-        "source": "@sachatavolieri",
-        "caption": "🚨 Osimhen and Jashari emerge on United radar\n\nManchester United is weighing up moves for 27-year-old striker Victor Osimhen and 24-year-old midfielder Ardon Jashari. Initial groundwork is underway with enquiries made as the club seeks fresh options for both departments.\n\nVictor Osimhen (Galatasaray) · WARM 🟡\nArdon Jashari (AC Milan) · WARM 🟡\n\nFollow @transferpacks for daily transfer packs 📦\n\n#ManUtd #Osimhen #ArdonJashari #Transfer #TransferNews\n\nSource: GOAL, @sachatavolieri",
-        "editorial": {
-          "angle": "Strategic recruitment",
-          "path": "llm-alt",
-          "notes": [
-            "llm rejected: names not in the facts: January, XI",
-            "engagement dropped: names not in the facts: XI"
-          ]
-        },
-        "photo": {
-          "author": "",
-          "license": "",
-          "pageUrl": ""
-        }
-      }
-    ],
-    "stage": "publishing"
-  },
+    {
+      "id": "20261214-tp76800a-c2",
+      "key": "a|jashari>manutd",
+      "player": "Ardon Jashari",
+      "fromClub": "AC Milan",
+      "toClub": "Manchester United",
+      "stage": "warm",
+      "evidence": "Ardon Jashari: Manchester United make first enquiries",
+      "reporter": "Sacha Tavolieri",
+      "source": "@sachatavolieri",
+      "caption": "🚨 Osimhen and Jashari emerge on United radar\n\nManchester United is weighing up moves for 27-year-old striker Victor Osimhen and 24-year-old midfielder Ardon Jashari. Initial groundwork is underway with enquiries made as the club seeks fresh options for both departments.\n\nVictor Osimhen (Galatasaray) · WARM 🟡\nArdon Jashari (AC Milan) · WARM 🟡\n\nFollow @transferpacks for daily transfer packs 📦\n\n#ManUtd #Osimhen #ArdonJashari #Transfer #TransferNews\n\nSource: GOAL, @sachatavolieri",
+      "editorial": {
+        "angle": "Strategic recruitment",
+        "path": "llm-alt",
+        "notes": [
+          "llm rejected: names not in the facts: January, XI",
+          "engagement dropped: names not in the facts: XI"
+        ]
+      },
+      "photo": {
+        "author": "",
+        "license": "",
+        "pageUrl": ""
+      },
+      "postedAt": "2026-12-14T11:33:44.562Z",
+      "mediaId": "18119903777331773",
+      "permalink": "https://www.instagram.com/reel/Dg7XgmNAYVz/"
+    }
+  ],
+  "inflight": null,
   "dryRuns": [],
   "aiUsage": {
     "day": "2026-12-14",
