@@ -231,7 +231,34 @@
       }
     }
   ],
-  "inflight": null,
+  "inflight": {
+    "postId": "20261214-tp7a142c",
+    "startedAt": "2026-12-14T09:28:20.018Z",
+    "captionHead": "🔥 Beşiktaş is pushing hard for Betis's Antony\nValued at €40M by Transfermarkt.\n",
+    "pending": {
+      "id": "20261214-tp7a142c",
+      "key": "antony>besiktas",
+      "player": "Antony",
+      "fromClub": "Betis",
+      "toClub": "Beşiktaş",
+      "stage": "hot",
+      "evidence": "manual hot",
+      "caption": "🔥 Beşiktaş is pushing hard for Betis's Antony\nValued at €40M by Transfermarkt.\n\nStage: HOT 🟠 (bid or advanced talks reported)\n43 goals in 230 club games at 26.\n\nShould Betis sell? 👇\nFollow @transferpacks for daily transfer packs 📦\n\n#Antony #Betis #Besiktas #Transfer #TransferNews",
+      "editorial": {
+        "angle": "",
+        "path": "template",
+        "notes": [
+          "editorial call failed: gemini network error: The operation was aborted due to timeout"
+        ]
+      },
+      "photo": {
+        "author": "",
+        "license": "",
+        "pageUrl": ""
+      }
+    },
+    "stage": "publishing"
+  },
   "dryRuns": [],
   "aiUsage": {
     "day": "2026-12-14",
