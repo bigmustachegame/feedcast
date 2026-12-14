@@ -388,6 +388,11 @@ export function k9CardBase(): Buffer {
   </g></svg>`);
 }
 
+/** Portrait box in the photo area: fixed height from FIG_TOP, width up to FIG_MAX_W (the sticker outline and shadow come on top of that). */
+const FIG_TOP = 50;
+const FIG_H = 640;
+const FIG_MAX_W = 760;
+
 /** The y of the band's top edge at x, minus `lift` px: the figure is cut along this line so its bottom never shows over the band. */
 const bandTop = (x: number, lift: number) => BAND.a[1] + ((x - BAND.a[0]) * (BAND.b[1] - BAND.a[1])) / (BAND.b[0] - BAND.a[0]) - lift;
 
@@ -397,7 +402,10 @@ const bandTop = (x: number, lift: number) => BAND.a[1] + ((x - BAND.a[0]) * (BAN
  */
 export async function k9FigureLayer(face: Buffer, silhouette = false): Promise<Drawn> {
   const fig = await cropToAlpha(face);
-  let figR = await sharp(fig).resize({ height: 640, width: 520, fit: "inside", kernel: "lanczos3" }).png().toBuffer();
+  // Height decides the size, so every portrait reaches the name band: a wide portrait (long hair, broad shoulders) fitted by width came out
+  // shorter and left a gap between the neck and the band. Only a portrait wider than FIG_MAX_W is fitted by width, and then it is bottom-anchored.
+  let figR = await sharp(fig).resize({ height: FIG_H, width: FIG_MAX_W, fit: "inside", kernel: "lanczos3" }).png().toBuffer();
+  const figTop = FIG_TOP + FIG_H - ((await sharp(figR).metadata()).height ?? FIG_H);
   if (silhouette) {
     // the reveal's "before" state: the same shape, painted solid ink black. Nothing else (no mark, no text) until the finale shows the face.
     const m = await sharp(figR).metadata();
@@ -411,7 +419,7 @@ export async function k9FigureLayer(face: Buffer, silhouette = false): Promise<D
   const h = 720;
   const cut = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${CW}" height="${h}"><polygon points="0,0 ${CW},0 ${CW},${bandTop(CW, 5)} 0,${bandTop(0, 5)}" fill="#fff"/></svg>`);
   const buf = await sharp({ create: { width: CW, height: h, channels: 4, background: { r: 0, g: 0, b: 0, alpha: 0 } } })
-    .composite([{ input: sticker.buf, left: Math.round(CW / 2 - sticker.w / 2 - 14), top: 50 - sticker.pad }, { input: await sharp(cut).png().toBuffer(), blend: "dest-in" }])
+    .composite([{ input: sticker.buf, left: Math.round(CW / 2 - sticker.w / 2 - 14), top: figTop - sticker.pad },{ input: await sharp(cut).png().toBuffer(), blend: "dest-in" }])
     .png()
     .toBuffer();
   return { buf, x: 0, y: 0, w: CW, h };
