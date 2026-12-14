@@ -1,0 +1,49 @@
+# @transferpacks: uploads already posted reels to YouTube ONLY (their YouTube upload failed at the time, e.g. the channel's daily upload limit).
+# Instagram, Threads, Facebook and TikTok are not touched. The reel comes from the media repo (<post id>/reel.mp4, kept for 3 days); the YouTube id and
+# permalink are recorded in state/transferpacks.json. Every 3 hours it retries the pending ones ("pending"); it stops at the first limit answer.
+name: tp-yt-post
+
+on:
+  schedule:
+    - cron: "17 */3 * * *"
+  workflow_dispatch:
+    inputs:
+      post_ids:
+        description: "Post ids in state/transferpacks.json separated by spaces, or pending (every post of the last 3 days without a YouTube id)."
+        required: false
+        default: pending
+        type: string
+
+# Shares state/ with tp-run: never two at once.
+concurrency:
+  group: tp-run
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  youtube:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      TP_YT_CLIENT_ID: ${{ secrets.TP_YT_CLIENT_ID }}
+      TP_YT_CLIENT_SECRET: ${{ secrets.TP_YT_CLIENT_SECRET }}
+      TP_YT_REFRESH_TOKEN: ${{ secrets.TP_YT_REFRESH_TOKEN }}
+      TP_YT_PRIVACY: ${{ vars.TP_YT_PRIVACY }}
+      MEDIA_REPO: ${{ vars.MEDIA_REPO }}
+      # Dispatch input goes through env, never into the shell command line; the schedule has no input.
+      TP_YT_POST_IDS: ${{ inputs.post_ids || 'pending' }}
+    steps:
+      # Keep the default credentials: the run pushes state/ back to main. Full history so the push can rebase.
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Upload to YouTube
+        run: npx tsx scripts/tp-yt-post.ts

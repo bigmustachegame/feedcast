@@ -146,8 +146,8 @@ class GitHubMediaHost implements MediaHost {
 /** Folders older than this many days (by their YYYYMMDD prefix) are dropped from the media repo. */
 export const MEDIA_KEEP_DAYS = 3;
 
-/** Reel videos are big (a few MB each): only the last day keeps its reel.mp4, cards and covers follow MEDIA_KEEP_DAYS. */
-export const MEDIA_KEEP_VIDEO_DAYS = 1;
+/** Reel videos are big (a few MB each): only the last 3 days keep their reel.mp4 (a YouTube upload held back by the channel limit is retried from it), cards and covers follow MEDIA_KEEP_DAYS. */
+export const MEDIA_KEEP_VIDEO_DAYS = 3;
 
 /** Names of top-level folders to delete: dated folders older than the keep window. Exported for tests. */
 export function staleFolders(names: string[], today: Date, keepDays = MEDIA_KEEP_DAYS): string[] {
