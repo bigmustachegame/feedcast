@@ -342,7 +342,7 @@ export function geminiEditorial(f: typeof fetch = fetch, cfg = GEMINI): Editoria
     const send = async (strict: boolean) => {
       let res: Response;
       try {
-        res = await f(url, { method: "POST", headers: { "Content-Type": "application/json", "x-goog-api-key": cfg.key }, body: JSON.stringify(body(strict)), signal: AbortSignal.timeout(60_000) });
+        res = await f(url, { method: "POST", headers: { "Content-Type": "application/json", "x-goog-api-key": cfg.key }, body: JSON.stringify(body(strict)), signal: AbortSignal.timeout(45_000) });
       } catch (err) {
         throw new ProviderError(`gemini network error: ${(err as Error).message}`);
       }
@@ -362,7 +362,8 @@ export function geminiEditorial(f: typeof fetch = fetch, cfg = GEMINI): Editoria
     if (!text) throw new ProviderError(`gemini returned no text (finishReason ${cand?.finishReason ?? "?"})`);
     return parseJsonText(text, cand?.finishReason);
   };
-  const overloaded = (err: unknown) => err instanceof ProviderError && err.status !== undefined && [429, 500, 502, 503, 504].includes(err.status);
+  // A timeout or a dropped connection (no status) is retried like an overload: twice now the editorial call timed out while the next try would have worked.
+  const overloaded = (err: unknown) => err instanceof ProviderError && (err.status === undefined || [429, 500, 502, 503, 504].includes(err.status));
   return async (system, user) => {
     try {
       return await call(cfg.model, system, user);
