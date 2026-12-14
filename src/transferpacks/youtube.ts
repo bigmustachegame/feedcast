@@ -3,8 +3,11 @@
 //   1. POST oauth2.googleapis.com/token   grant_type=refresh_token                        -> access_token
 //   2. POST upload/youtube/v3/videos?uploadType=resumable&part=snippet,status  (JSON metadata) -> Location header = session URL
 //   3. PUT  <session URL>                 the mp4 bytes (an interrupted PUT is resumed from the offset the session reports) -> video resource {id}
-// No custom thumbnail: Shorts ignore it and it needs another scope. Tokens, the client secret, the Authorization header, the session URL and
-// request bodies are never logged. The caller isolates failures: a YouTube error never affects Instagram, Threads or Facebook.
+//   4. GET  youtube/v3/videos?part=status,processingDetails   until the video is processed (thumbnails.set on a Short only counts once processing has finished)
+//   5. POST upload/youtube/v3/thumbnails/set?videoId=...  the closed-pack cover (image/jpeg): without it the Short's preview is a frame of the reel, which is the revealed card
+// Custom Shorts thumbnails: Studio since 2026-07-24, Data API since 2026-11-03 (before that thumbnails.set was silently ignored for Shorts). thumbnails.set accepts the
+// youtube.upload scope. A thumbnail failure (403: channel not verified for custom thumbnails, ...) is logged and never fails the post.
+// Tokens, the client secret, the Authorization header, the session URL and request bodies are never logged. The caller isolates failures: a YouTube error never affects Instagram, Threads or Facebook.
 // Note: videos uploaded through the API by a project that has not passed the YouTube API audit are forced private, whatever TP_YT_PRIVACY says.
 
 import { readFile } from "node:fs/promises";
@@ -12,6 +15,8 @@ import type { Logger } from "../publish/http.js";
 
 export const YT_TOKEN_URL = "https://oauth2.googleapis.com/token";
 export const YT_UPLOAD_URL = "https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status";
+export const YT_THUMB_URL = "https://www.googleapis.com/upload/youtube/v3/thumbnails/set";
+export const YT_VIDEOS_URL = "https://www.googleapis.com/youtube/v3/videos";
 
 export const YT_TITLE_MAX = 100;
 export const YT_DESCRIPTION_MAX_BYTES = 5000;
@@ -35,6 +40,10 @@ export interface YtResult {
   id?: string;
   permalink?: string;
   error?: string;
+  /** The pack thumbnail was applied (only reported when a cover was given). */
+  thumbnailSet?: boolean;
+  /** Why the thumbnail was not applied; the post itself is fine. */
+  thumbnailError?: string;
 }
 
 export interface YtOptions {
@@ -49,10 +58,16 @@ export interface YtOptions {
   sleep?: (ms: number) => Promise<void>;
   /** Attempts per step on a network error or a 5xx/429 (default 3). */
   attempts?: number;
+  /** The closed-pack cover (JPEG) set as the video's thumbnail: a local file, else downloaded from `coverUrl`. Neither = no thumbnail call. */
+  coverPath?: string;
+  coverUrl?: string;
+  /** How long to wait for the video to finish processing before thumbnails.set (default 3 minutes), and the poll interval (default 5 s). */
+  processingWaitMs?: number;
+  processingPollMs?: number;
 }
 
 /** Every request has a deadline: a hung connection must not hold the whole run (and with it the state push) until the job timeout. */
-export const YT_TIMEOUT = { api: 30_000, download: 120_000, uploadMin: 120_000, uploadMax: 900_000 };
+export const YT_TIMEOUT = { api: 30_000, thumb: 60_000, download: 120_000, uploadMin: 120_000, uploadMax: 900_000 };
 /** Upload deadline by size: at least 2 minutes, 1 second per 200 KB beyond that, at most 15 minutes. */
 export const uploadTimeoutMs = (bytes: number): number => Math.min(YT_TIMEOUT.uploadMax, Math.max(YT_TIMEOUT.uploadMin, Math.ceil(bytes / (200 * 1024)) * 1000));
 const wait = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
@@ -149,6 +164,111 @@ class YtHttpError extends Error {
   }
 }
 
+/** Retry (`step`) and error (`fail`) helpers shared by every request: a step is retried on a network error and on 5xx / 429, never on a 4xx that needs a human. */
+function ytHttp(o: Pick<YtOptions, "log" | "sleep" | "attempts">) {
+  const pause = o.sleep ?? wait;
+  const attempts = o.attempts ?? 3;
+  const step = async <T>(what: string, run: () => Promise<T>): Promise<T> => {
+    for (let i = 1; ; i++) {
+      try {
+        return await run();
+      } catch (err) {
+        const retryable = !(err instanceof YtHttpError) || err.status >= 500 || err.status === 429;
+        if (!retryable || i >= attempts) throw err;
+        o.log.warn(`youtube ${what}: ${(err as Error).message}; retry ${i}/${attempts - 1}`);
+        await pause(1000 * 2 ** (i - 1));
+      }
+    }
+  };
+  const fail = async (what: string, res: Response): Promise<never> => {
+    const text = await res.text().catch(() => "");
+    throw new YtHttpError(ytErrorMessage(what, res.status, text), res.status);
+  };
+  return { step, fail };
+}
+
+/** Refresh token -> access token. */
+export async function ytAccessToken(o: Pick<YtOptions, "creds" | "fetch" | "log" | "sleep" | "attempts">): Promise<string> {
+  if (!o.creds) throw new Error("youtube: TP_YT_CLIENT_ID / TP_YT_CLIENT_SECRET / TP_YT_REFRESH_TOKEN not set");
+  const creds = o.creds;
+  const f = o.fetch ?? fetch;
+  const { step, fail } = ytHttp(o);
+  return step("token", async () => {
+    const res = await f(YT_TOKEN_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: new URLSearchParams({ client_id: creds.clientId, client_secret: creds.clientSecret, refresh_token: creds.refreshToken, grant_type: "refresh_token" }),
+      signal: AbortSignal.timeout(YT_TIMEOUT.api),
+    });
+    if (!res.ok) return fail("token", res);
+    const t = String(((await res.json().catch(() => ({}))) as any)?.access_token ?? "");
+    if (!t) throw new Error("youtube token: no access_token in the answer");
+    return t;
+  });
+}
+
+/** True once the video is fully processed (`status.uploadStatus` processed, or `processingDetails.processingStatus` succeeded); false when it failed or is still processing at the deadline. */
+export async function ytWaitProcessed(videoId: string, accessToken: string, o: Pick<YtOptions, "log" | "fetch" | "sleep" | "attempts" | "processingWaitMs" | "processingPollMs">): Promise<boolean> {
+  const f = o.fetch ?? fetch;
+  const pause = o.sleep ?? wait;
+  const { step, fail } = ytHttp(o);
+  const poll = o.processingPollMs ?? 5000;
+  const deadline = Date.now() + (o.processingWaitMs ?? 180_000);
+  for (;;) {
+    let state: "done" | "failed" | "processing";
+    try {
+      state = await step("processing check", async () => {
+        const res = await f(`${YT_VIDEOS_URL}?part=status,processingDetails&id=${encodeURIComponent(videoId)}`, { headers: { Authorization: `Bearer ${accessToken}` }, signal: AbortSignal.timeout(YT_TIMEOUT.api) });
+        if (!res.ok) return fail("processing check", res);
+        const item = ((await res.json().catch(() => ({}))) as any)?.items?.[0];
+        if (!item) throw new YtHttpError(`youtube processing check: video ${videoId} not found (wrong id, or not on the authorised channel)`, 404);
+        if (item.status?.uploadStatus === "processed" || item.processingDetails?.processingStatus === "succeeded") return "done" as const;
+        if (item.status?.uploadStatus === "failed" || item.status?.uploadStatus === "rejected" || item.processingDetails?.processingStatus === "failed") return "failed" as const;
+        return "processing" as const;
+      });
+    } catch (err) {
+      // cannot tell: go on to thumbnails.set, which reports its own error
+      o.log.warn(`youtube: processing check failed (${(err as Error).message}); trying the thumbnail anyway`);
+      return true;
+    }
+    if (state === "done") return true;
+    if (state === "failed") return false;
+    if (Date.now() + poll > deadline) return false;
+    await pause(poll);
+  }
+}
+
+/** The pack cover bytes: a local file, else downloaded. */
+async function ytCoverBytes(o: Pick<YtOptions, "coverPath" | "coverUrl" | "fetch">): Promise<Uint8Array> {
+  if (o.coverPath) return readFile(o.coverPath);
+  if (!o.coverUrl) throw new Error("youtube thumbnail: no cover file or URL given");
+  const f = o.fetch ?? fetch;
+  const res = await f(o.coverUrl, { signal: AbortSignal.timeout(YT_TIMEOUT.download) });
+  if (!res.ok) throw new Error(`youtube thumbnail: could not download the cover (HTTP ${res.status})`);
+  return new Uint8Array(await res.arrayBuffer());
+}
+
+/**
+ * Sets the closed-pack cover as the custom thumbnail of `videoId` (thumbnails.set, image/jpeg) once the video is processed. Throws when it fails;
+ * `publishYoutubeShort` catches that: a thumbnail problem never fails the post.
+ */
+export async function setYoutubeThumbnail(videoId: string, accessToken: string, o: Pick<YtOptions, "log" | "fetch" | "sleep" | "attempts" | "coverPath" | "coverUrl" | "processingWaitMs" | "processingPollMs">): Promise<void> {
+  const f = o.fetch ?? fetch;
+  const { step, fail } = ytHttp(o);
+  const image = await ytCoverBytes(o);
+  if (!(await ytWaitProcessed(videoId, accessToken, o))) o.log.warn(`youtube: ${videoId} is not processed yet; sending the thumbnail anyway (it may not be applied)`);
+  await step("thumbnail", async () => {
+    const res = await f(`${YT_THUMB_URL}?uploadType=media&videoId=${encodeURIComponent(videoId)}`, {
+      method: "POST",
+      headers: { Authorization: `Bearer ${accessToken}`, "Content-Type": "image/jpeg" },
+      body: new Blob([image as BlobPart], { type: "image/jpeg" }),
+      signal: AbortSignal.timeout(YT_TIMEOUT.thumb),
+    });
+    if (!res.ok) return fail("thumbnail", res);
+  });
+  o.log.info(`youtube: pack thumbnail set on ${videoId} (${(image.length / 1024).toFixed(0)} KB)`);
+}
+
 /** Publishes one Short. Resolves with the video id and the shorts URL; throws on any failed step. */
 export async function publishYoutubeShort(caption: string, o: YtOptions): Promise<YtResult> {
   const f = o.fetch ?? fetch;
@@ -160,41 +280,15 @@ export async function publishYoutubeShort(caption: string, o: YtOptions): Promis
     log.info(`[dry-run] POST ${YT_TOKEN_URL} grant_type=refresh_token client_secret=*** refresh_token=***`);
     log.info(`[dry-run] POST ${YT_UPLOAD_URL} Authorization: Bearer *** title=${JSON.stringify(meta.snippet.title)} privacy=${meta.status.privacyStatus} tags=${meta.snippet.tags.length}`);
     log.info(`[dry-run] PUT <session URL> video/mp4 ${o.videoPath ?? o.videoUrl ?? "reel.mp4"}`);
+    if (o.coverPath || o.coverUrl) log.info(`[dry-run] POST ${YT_THUMB_URL}?videoId=DRY_RUN Authorization: Bearer *** image/jpeg ${o.coverPath ?? o.coverUrl}`);
     return { id: "DRY_RUN", permalink: "https://youtube.com/shorts/DRY_RUN" };
   }
   if (!o.creds) throw new Error("youtube: TP_YT_CLIENT_ID / TP_YT_CLIENT_SECRET / TP_YT_REFRESH_TOKEN not set");
 
-  /** A step is retried on a network error and on 5xx / 429, never on a 4xx that needs a human. */
-  const step = async <T>(what: string, run: () => Promise<T>): Promise<T> => {
-    for (let i = 1; ; i++) {
-      try {
-        return await run();
-      } catch (err) {
-        const retryable = !(err instanceof YtHttpError) || err.status >= 500 || err.status === 429;
-        if (!retryable || i >= attempts) throw err;
-        log.warn(`youtube ${what}: ${(err as Error).message}; retry ${i}/${attempts - 1}`);
-        await pause(1000 * 2 ** (i - 1));
-      }
-    }
-  };
-  const fail = async (what: string, res: Response): Promise<never> => {
-    const text = await res.text().catch(() => "");
-    throw new YtHttpError(ytErrorMessage(what, res.status, text), res.status);
-  };
+  const { step, fail } = ytHttp(o);
 
   // 1. access token
-  const accessToken = await step("token", async () => {
-    const res = await f(YT_TOKEN_URL, {
-      method: "POST",
-      headers: { "Content-Type": "application/x-www-form-urlencoded" },
-      body: new URLSearchParams({ client_id: o.creds!.clientId, client_secret: o.creds!.clientSecret, refresh_token: o.creds!.refreshToken, grant_type: "refresh_token" }),
-      signal: AbortSignal.timeout(YT_TIMEOUT.api),
-    });
-    if (!res.ok) return fail("token", res);
-    const t = String(((await res.json().catch(() => ({}))) as any)?.access_token ?? "");
-    if (!t) throw new Error("youtube token: no access_token in the answer");
-    return t;
-  });
+  const accessToken = await ytAccessToken(o);
 
   // the bytes
   let bytes: Uint8Array;
@@ -258,5 +352,14 @@ export async function publishYoutubeShort(caption: string, o: YtOptions): Promis
   if (!id) throw new Error("youtube upload: no video id in the answer");
   const permalink = `https://youtube.com/shorts/${id}`;
   log.info(`youtube: published ${id} ${permalink} (privacy ${video?.status?.privacyStatus ?? meta.status.privacyStatus})`);
-  return { id, permalink };
+  if (!o.coverPath && !o.coverUrl) return { id, permalink };
+  // 4-5. the closed pack as the preview thumbnail; never fatal
+  try {
+    await setYoutubeThumbnail(id, accessToken, o);
+    return { id, permalink, thumbnailSet: true };
+  } catch (err) {
+    const thumbnailError = (err as Error).message;
+    log.warn(`youtube: pack thumbnail NOT set on ${id} (the Short is published, its preview may show the revealed card): ${thumbnailError}`);
+    return { id, permalink, thumbnailSet: false, thumbnailError };
+  }
 }

@@ -1,0 +1,37 @@
+# @transferpacks: sets the closed-pack cover as the YouTube thumbnail of Shorts that are already published (their preview showed the revealed card).
+# Manual dispatch only. The refresh token exists only as the TP_YT_* secrets, so this runs scripts/tp-yt-thumb.ts with them.
+name: tp-yt-thumb
+
+on:
+  workflow_dispatch:
+    inputs:
+      videos:
+        description: "YouTube video ids separated by spaces or commas. `id` = the cover of the post with that yt.id in state/transferpacks.json; `id=https://.../cover.jpg` = explicit cover URL."
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  thumb:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      TP_YT_CLIENT_ID: ${{ secrets.TP_YT_CLIENT_ID }}
+      TP_YT_CLIENT_SECRET: ${{ secrets.TP_YT_CLIENT_SECRET }}
+      TP_YT_REFRESH_TOKEN: ${{ secrets.TP_YT_REFRESH_TOKEN }}
+      MEDIA_REPO: ${{ vars.MEDIA_REPO }}
+      # Dispatch input goes through env, never into the shell command line.
+      YT_THUMB_VIDEOS: ${{ inputs.videos }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Set the pack thumbnails
+        run: npx tsx scripts/tp-yt-thumb.ts

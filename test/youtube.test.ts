@@ -4,7 +4,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
 import { youtubePublisher } from "../src/transferpacks/publishers.js";
-import { buildYoutubeMetadata, publishYoutubeShort, ytErrorMessage, ytPrivacy, ytTags, ytTitle, YT_TOKEN_URL, YT_UPLOAD_URL } from "../src/transferpacks/youtube.js";
+import { buildYoutubeMetadata, publishYoutubeShort, setYoutubeThumbnail, ytErrorMessage, ytPrivacy, ytTags, ytTitle, YT_THUMB_URL, YT_TOKEN_URL, YT_UPLOAD_URL, YT_VIDEOS_URL } from "../src/transferpacks/youtube.js";
 
 const caption = [
   "Arsenal interested in Juventus winger Rafael Leão",
@@ -171,4 +171,119 @@ test("youtube publisher: a failure is returned as an error, never thrown", async
     globalThis.fetch = realFetch;
     keys.forEach((k, i) => (saved[i] === undefined ? delete process.env[k] : (process.env[k] = saved[i])));
   }
+});
+
+/** Fake YouTube: token, resumable upload, videos.list (processing state script), thumbnails.set (status), cover CDN. */
+function fakeYoutube(o: { processing?: string[]; thumbStatus?: number; thumbBody?: unknown; coverStatus?: number } = {}) {
+  const calls: { url: string; init: RequestInit }[] = [];
+  const states = [...(o.processing ?? ["processed"])];
+  const SESSION = "https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&upload_id=SESSION-ID";
+  const fetchFn = (async (url: string, init: RequestInit = {}) => {
+    calls.push({ url, init });
+    if (url === YT_TOKEN_URL) return Response.json({ access_token: "ACCESS-VALUE" });
+    if (url === YT_UPLOAD_URL) return new Response(null, { status: 200, headers: { Location: SESSION } });
+    if (url === SESSION) return Response.json({ id: "vid123ABC_-", status: { privacyStatus: "private" } });
+    if (url.startsWith(YT_VIDEOS_URL)) return Response.json({ items: [{ id: "vid123ABC_-", status: { uploadStatus: states.length > 1 ? states.shift() : states[0] } }] });
+    if (url.startsWith(YT_THUMB_URL)) return Response.json(o.thumbBody ?? { items: [{ default: { url: "https://i.ytimg.com/x" } }] }, { status: o.thumbStatus ?? 200 });
+    if (url === "https://cdn/cover.jpg") return new Response(o.coverStatus && o.coverStatus !== 200 ? "gone" : Buffer.from("cdn-cover-bytes"), { status: o.coverStatus ?? 200 });
+    throw new Error(`unexpected ${url}`);
+  }) as unknown as typeof fetch;
+  return { calls, fetchFn };
+}
+
+function tmpFiles() {
+  const dir = mkdtempSync(join(tmpdir(), "yt-"));
+  const video = join(dir, "reel.mp4");
+  const cover = join(dir, "cover-upload.jpg");
+  writeFileSync(video, "fake-mp4-bytes");
+  writeFileSync(cover, "fake-jpeg-pack-cover");
+  return { video, cover };
+}
+
+test("youtube: after the upload it waits for processing, then thumbnails.set sends the pack cover as image/jpeg", async () => {
+  logs.length = 0;
+  const { video, cover } = tmpFiles();
+  const { calls, fetchFn } = fakeYoutube({ processing: ["uploaded", "uploaded", "processed"] });
+  const slept: number[] = [];
+  const r = await publishYoutubeShort(caption, { dryRun: false, log, creds, videoPath: video, coverPath: cover, fetch: fetchFn, sleep: async (ms) => void slept.push(ms), processingPollMs: 1, processingWaitMs: 60_000 });
+  assert.deepEqual(r, { id: "vid123ABC_-", permalink: "https://youtube.com/shorts/vid123ABC_-", thumbnailSet: true });
+  const urls = calls.map((c) => c.url.split("?")[0]);
+  assert.deepEqual(urls, [YT_TOKEN_URL, YT_UPLOAD_URL.split("?")[0], calls[2].url.split("?")[0], YT_VIDEOS_URL, YT_VIDEOS_URL, YT_VIDEOS_URL, YT_THUMB_URL]);
+  assert.deepEqual(slept, [1, 1], "polls until processed");
+  assert.match(calls[3].url, /part=status,processingDetails&id=vid123ABC_-$/);
+  const t = calls[6];
+  assert.equal(t.url, `${YT_THUMB_URL}?uploadType=media&videoId=vid123ABC_-`);
+  assert.equal(t.init.method, "POST");
+  const h = t.init.headers as Record<string, string>;
+  assert.equal(h.Authorization, "Bearer ACCESS-VALUE");
+  assert.equal(h["Content-Type"], "image/jpeg");
+  assert.equal(Buffer.from(await (t.init.body as Blob).arrayBuffer()).toString(), "fake-jpeg-pack-cover");
+  assert.ok(t.init.signal, "the thumbnail request has a timeout");
+  assert.ok(logs.some((l) => /pack thumbnail set on vid123ABC_-/.test(l)));
+  const out = logs.join("\n");
+  for (const secret of ["SECRET-VALUE", "REFRESH-VALUE", "ACCESS-VALUE", "SESSION-ID"]) assert.ok(!out.includes(secret), `${secret} must not be logged`);
+});
+
+test("youtube: thumbnails.set 403 (channel not verified) is logged clearly and does not fail the post", async () => {
+  logs.length = 0;
+  const { video, cover } = tmpFiles();
+  const { calls, fetchFn } = fakeYoutube({ thumbStatus: 403, thumbBody: { error: { code: 403, message: "The authenticated user cannot upload custom video thumbnails.", errors: [{ reason: "forbidden" }] } } });
+  const r = await publishYoutubeShort(caption, { dryRun: false, log, creds, videoPath: video, coverPath: cover, fetch: fetchFn, sleep: async () => {} });
+  assert.equal(r.id, "vid123ABC_-");
+  assert.equal(r.permalink, "https://youtube.com/shorts/vid123ABC_-");
+  assert.equal(r.thumbnailSet, false);
+  assert.match(r.thumbnailError ?? "", /youtube thumbnail: forbidden \(HTTP 403 forbidden\)/);
+  assert.equal(calls.filter((c) => c.url.startsWith(YT_THUMB_URL)).length, 1, "a 4xx is not retried");
+  assert.ok(logs.some((l) => l.startsWith("WARN youtube: pack thumbnail NOT set on vid123ABC_-")));
+});
+
+test("youtube: a 5xx on thumbnails.set is retried, a still-processing video is not waited for forever", async () => {
+  logs.length = 0;
+  const { video, cover } = tmpFiles();
+  let n = 0;
+  const base = fakeYoutube({ processing: ["uploaded"] });
+  const fetchFn = (async (url: string, init?: RequestInit) => {
+    if (url.startsWith(YT_THUMB_URL) && ++n === 1) return Response.json({ error: { code: 503, message: "backend" } }, { status: 503 });
+    return (base.fetchFn as any)(url, init);
+  }) as unknown as typeof fetch;
+  const r = await publishYoutubeShort(caption, { dryRun: false, log, creds, videoPath: video, coverPath: cover, fetch: fetchFn, sleep: async () => {}, processingWaitMs: 0 });
+  assert.equal(r.thumbnailSet, true);
+  assert.equal(n, 2);
+  assert.ok(logs.some((l) => /not processed yet; sending the thumbnail anyway/.test(l)));
+});
+
+test("youtube: no cover given = no thumbnail requests; dry run lists the thumbnail call", async () => {
+  const { video } = tmpFiles();
+  const { calls, fetchFn } = fakeYoutube();
+  const r = await publishYoutubeShort(caption, { dryRun: false, log, creds, videoPath: video, fetch: fetchFn, sleep: async () => {} });
+  assert.equal(r.thumbnailSet, undefined);
+  assert.ok(!calls.some((c) => c.url.startsWith(YT_THUMB_URL) || c.url.startsWith(YT_VIDEOS_URL)));
+  logs.length = 0;
+  await publishYoutubeShort(caption, { dryRun: true, log, creds: null, coverUrl: "https://cdn/cover.jpg" });
+  assert.ok(logs.some((l) => l.startsWith("[dry-run] POST") && l.includes(YT_THUMB_URL) && l.includes("https://cdn/cover.jpg")));
+});
+
+test("youtube setYoutubeThumbnail: downloads the cover from its URL (manual path); a missing cover throws", async () => {
+  const { calls, fetchFn } = fakeYoutube();
+  await setYoutubeThumbnail("vid123ABC_-", "ACCESS-VALUE", { log, fetch: fetchFn, sleep: async () => {}, coverUrl: "https://cdn/cover.jpg" });
+  assert.deepEqual(calls.map((c) => c.url.split("?")[0]), ["https://cdn/cover.jpg", YT_VIDEOS_URL, YT_THUMB_URL]);
+  assert.equal(Buffer.from(await (calls[2].init.body as Blob).arrayBuffer()).toString(), "cdn-cover-bytes");
+  await assert.rejects(setYoutubeThumbnail("vid123ABC_-", "T", { log, fetch: fakeYoutube({ coverStatus: 404 }).fetchFn, coverUrl: "https://cdn/cover.jpg" }), /could not download the cover \(HTTP 404\)/);
+  await assert.rejects(setYoutubeThumbnail("vid123ABC_-", "T", { log, fetch: fetchFn }), /no cover file or URL/);
+});
+
+test("tp-yt-thumb script: video ids and id=coverUrl pairs are parsed, cover URLs come from state (pack records map to the reel id)", async () => {
+  const { parseThumbJobs, coverUrlFromState } = await import("../scripts/tp-yt-thumb.js");
+  assert.deepEqual(parseThumbJobs("SNnK5LJ7Xio, abcDEF_-123=https://cdn/x/cover.jpg\nZZZZZZZZZZZ"), [
+    { id: "SNnK5LJ7Xio", coverUrl: undefined },
+    { id: "abcDEF_-123", coverUrl: "https://cdn/x/cover.jpg" },
+    { id: "ZZZZZZZZZZZ", coverUrl: undefined },
+  ]);
+  assert.throws(() => parseThumbJobs("bad id!"), /not a YouTube video id/);
+  assert.throws(() => parseThumbJobs("SNnK5LJ7Xio=http://insecure/x.jpg"), /must be https/);
+  const url = (remote: string) => `https://cdn/${remote}`;
+  const posts = [{ id: "20261214-tp1", yt: { id: "AAAAAAAAAAA" } }, { id: "20261214-tp2-c2", yt: { id: "BBBBBBBBBBB" } }];
+  assert.equal(coverUrlFromState(posts, "AAAAAAAAAAA", url), "https://cdn/20261214-tp1/cover.jpg");
+  assert.equal(coverUrlFromState(posts, "BBBBBBBBBBB", url), "https://cdn/20261214-tp2/cover.jpg");
+  assert.throws(() => coverUrlFromState(posts, "CCCCCCCCCCC", url), /no post with yt.id/);
 });

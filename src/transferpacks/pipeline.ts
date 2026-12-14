@@ -449,7 +449,7 @@ async function buildAndPublish(o: RunOptions, cards: PackCard[], postId: string,
     };
     const media: MediaUrls = { video: await reachable(`${postId}/reel.mp4`, "video/mp4"), cover: await reachable(`${postId}/cover.jpg`, "image/jpeg") };
     log.info(`media: ${GITHUB.mediaRepo || "(MEDIA_REPO unset)"} ${media.video}`);
-    const payload = { postId, caption, threadsText, videoPath: reelPath };
+    const payload = { postId, caption, threadsText, videoPath: reelPath, coverPath: resolve(dir, "cover-upload.jpg") };
     const ig = await instagramPublisher.publish(payload, media, {
       dryRun,
       log,

@@ -16,6 +16,8 @@ export interface PublishPayload {
   threadsText: string;
   /** Local reel.mp4 of the post (YouTube uploads the bytes itself; without it the reel is downloaded from the CDN URL). */
   videoPath?: string;
+  /** Local cover (the closed pack, JPEG): YouTube sets it as the Short's thumbnail so the preview does not show the revealed card. */
+  coverPath?: string;
 }
 
 /** Public URLs of the media after the CDN upload. */
@@ -92,7 +94,7 @@ export const youtubePublisher: SocialPublisher = {
   configured: () => !!ytCredsFromEnv(),
   async publish(post, urls, ctx) {
     try {
-      const r = await publishYoutubeShort(post.caption, { dryRun: ctx.dryRun, log: ctx.log, creds: ytCredsFromEnv(), videoPath: post.videoPath, videoUrl: urls.video, privacy: process.env.TP_YT_PRIVACY });
+      const r = await publishYoutubeShort(post.caption, { dryRun: ctx.dryRun, log: ctx.log, creds: ytCredsFromEnv(), videoPath: post.videoPath, videoUrl: urls.video, coverPath: post.coverPath, coverUrl: urls.cover, privacy: process.env.TP_YT_PRIVACY });
       return { mediaId: r.id, permalink: r.permalink };
     } catch (err) {
       ctx.log.warn(`youtube: failed (Instagram, Threads and Facebook are unaffected): ${(err as Error).message}`);
