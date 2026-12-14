@@ -98,6 +98,35 @@
         "at": "2026-12-14T07:09:16.588Z",
         "id": "unNQXos-U34",
         "permalink": "https://youtube.com/shorts/unNQXos-U34"
+      },
+      "deleted": {
+        "at": "2026-12-14T07:42:51.033Z",
+        "results": [
+          {
+            "platform": "instagram",
+            "id": "18028861838956784",
+            "status": "failed",
+            "detail": "DELETE HTTP 400 code 10: (#10) Insufficient permissions to access this data; object still readable (GET HTTP 200)"
+          },
+          {
+            "platform": "threads",
+            "id": "18114710756352209",
+            "status": "failed",
+            "detail": "DELETE HTTP 403 code 10: Application does not have permission for this action; object still readable (GET HTTP 200)"
+          },
+          {
+            "platform": "facebook",
+            "id": "4228545197444229",
+            "status": "deleted",
+            "detail": "DELETE HTTP 200 {\"success\":true}; GET now HTTP 400 code 100/33: Unsupported get request. Object with ID '4228545197444229' does not exist, cannot be loaded due to missing permissions, or does not support this operation. Please read the Graph API documentation at https://developers...."
+          },
+          {
+            "platform": "youtube",
+            "id": "unNQXos-U34",
+            "status": "deleted",
+            "detail": "DELETE HTTP 403 code 403 insufficientPermissions: Request had insufficient authentication scopes.; videos.list is empty"
+          }
+        ]
       }
     }
   ],
