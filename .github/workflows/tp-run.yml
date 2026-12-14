@@ -157,8 +157,8 @@ jobs:
 
       - name: ffmpeg 6.1 (distro package)
         run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y -qq ffmpeg
+          # a stuck mirror once hung apt for the whole job timeout: bounded tries
+          for i in 1 2 3; do timeout 180 sudo apt-get update -qq && timeout 300 sudo apt-get install -y -qq ffmpeg && break; echo "apt try $i failed"; sleep 10; done
           ffmpeg -hide_banner -version | head -1
           echo "FFMPEG_PATH=/usr/bin/ffmpeg" >> "$GITHUB_ENV"
 
