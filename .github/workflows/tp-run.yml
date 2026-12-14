@@ -103,6 +103,8 @@ jobs:
       TP_MAX_PER_DAY: ${{ vars.TP_MAX_PER_DAY }}
       # TP_HOLD: "all" or network ids (instagram,threads,facebook,youtube,tiktok) rendered and recorded but not published; tp-tg-post sends them to the owner.
       TP_HOLD: ${{ vars.TP_HOLD }}
+      TP_TG_BOT_TOKEN: ${{ secrets.TP_TG_BOT_TOKEN }}
+      TP_TG_CHAT_ID: ${{ vars.TP_TG_CHAT_ID }}
       # Look of the player cutout: duotone | mono | natural | game | none. Empty = game, the one look every card shares.
       TP_CUTOUT_STYLE: ${{ vars.TP_CUTOUT_STYLE }}
       # National-team kit photos are skipped (the player must be shown in a club kit) unless this is "true".
@@ -189,6 +191,12 @@ jobs:
           if [ "$DRY_INPUT" = "true" ]; then args=(--dry-run); fi
           if [ -n "$MAX_INPUT" ]; then args+=(--max "$MAX_INPUT"); fi
           npx tsx scripts/transferpacks-run.ts "${args[@]}"
+
+      # The owner posts by hand (TP_HOLD): every new reel goes to their Telegram right away, with its cover and caption. Never fails the run.
+      - name: Send new reels to Telegram
+        if: ${{ success() && inputs.dry_run != true && env.TP_TG_BOT_TOKEN != '' }}
+        continue-on-error: true
+        run: npx tsx scripts/tp-tg-post.ts
 
       # Dry runs (input, or the TP_IG_* secrets are missing) keep the reel, cover and caption for review. The repo is public, so artifacts are public: no post.json
       # (it holds the internal evidence, reporter and source item) and a short retention. The audit json stays in the run log and the runner only.
