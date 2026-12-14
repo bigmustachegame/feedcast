@@ -284,13 +284,8 @@
         "publishId": "v_pub_file~v2-1.7719092812259624968",
         "privacy": "SELF_ONLY"
       }
-    }
-  ],
-  "inflight": {
-    "postId": "20261214-tp76007d",
-    "startedAt": "2026-12-14T11:30:50.203Z",
-    "captionHead": "🔥 Galatasaray is closing in on Matvey Kislyak\nReported fee: €25M. CSKA Moscow h",
-    "pending": {
+    },
+    {
       "id": "20261214-tp76007d",
       "key": "m|kislyak>galatasaray",
       "player": "Matvey Kislyak",
@@ -312,10 +307,13 @@
         "author": "",
         "license": "",
         "pageUrl": ""
-      }
-    },
-    "stage": "publishing"
-  },
+      },
+      "postedAt": "2026-12-14T11:28:41.400Z",
+      "mediaId": "18039902993889933",
+      "permalink": "https://www.instagram.com/reel/Dg7Wb6uJEy6/"
+    }
+  ],
+  "inflight": null,
   "dryRuns": [],
   "aiUsage": {
     "day": "2026-12-14",
