@@ -80,7 +80,47 @@
     "c6bc01ea6f7fdde7": "2026-12-14T13:48:28.737Z",
     "e9133133b7117397": "2026-12-14T13:48:28.737Z",
     "bed3f34cfd0b09eb": "2026-12-14T13:48:28.737Z",
-    "fa4fc774b11551ee": "2026-12-14T13:48:28.737Z"
+    "fa4fc774b11551ee": "2026-12-14T13:48:28.737Z",
+    "28071057302f6927": "2026-12-14T16:49:06.031Z",
+    "b18f4363a8dda5bb": "2026-12-14T16:49:06.031Z",
+    "51298b70d13edb67": "2026-12-14T16:49:06.031Z",
+    "bd87a0c502a985e4": "2026-12-14T16:49:06.031Z",
+    "56eec1c4fd3e0610": "2026-12-14T16:49:06.031Z",
+    "22ad1b23bdecdf6e": "2026-12-14T16:49:06.031Z",
+    "f50fa26ea6b37b9f": "2026-12-14T16:49:06.031Z",
+    "104bebdeceb934d0": "2026-12-14T16:49:06.031Z",
+    "f79fb6106dc4a99c": "2026-12-14T16:49:06.031Z",
+    "6a29b993f7ac649b": "2026-12-14T16:49:06.031Z",
+    "4ffc8586a29fabdb": "2026-12-14T16:49:06.031Z",
+    "a92cbc0e1824cb21": "2026-12-14T16:49:06.031Z",
+    "3d59c86f67da04d0": "2026-12-14T16:49:06.031Z",
+    "f76926d1d03d754f": "2026-12-14T16:49:06.031Z",
+    "26b97f10e7f42b6d": "2026-12-14T16:49:06.031Z",
+    "06a7371915ffe58a": "2026-12-14T16:49:06.031Z",
+    "914fefd479e92594": "2026-12-14T16:49:06.031Z",
+    "1511872335b2c8da": "2026-12-14T16:49:06.031Z",
+    "96464266428c2331": "2026-12-14T16:49:06.031Z",
+    "d95227eaff31f652": "2026-12-14T16:49:06.031Z",
+    "9698a0d6700e4d09": "2026-12-14T16:49:06.031Z",
+    "4274b3c0043b4ea6": "2026-12-14T16:49:06.031Z",
+    "e042315c9ed74877": "2026-12-14T16:49:06.031Z",
+    "6faefbb93b1567f4": "2026-12-14T16:49:06.031Z",
+    "422922855638ac14": "2026-12-14T16:49:06.031Z",
+    "5fae22155b47412d": "2026-12-14T16:49:06.031Z",
+    "51f6bcb1edb3f234": "2026-12-14T16:49:06.031Z",
+    "9b5f9f3c671ace07": "2026-12-14T16:49:06.031Z",
+    "9cc737f8ca7f2fff": "2026-12-14T16:49:06.031Z",
+    "7961ecf626f1a9bc": "2026-12-14T16:49:06.031Z",
+    "231396697d7757de": "2026-12-14T16:49:06.031Z",
+    "861195020d7d34b7": "2026-12-14T16:49:06.031Z",
+    "6ec6e5a1121529d4": "2026-12-14T16:49:06.031Z",
+    "840a4e3c92fb1754": "2026-12-14T16:49:06.031Z",
+    "003662b356d783cc": "2026-12-14T16:49:06.031Z",
+    "ae07817a670c1158": "2026-12-14T16:49:06.031Z",
+    "fc5c034c0a8c3301": "2026-12-14T16:49:06.031Z",
+    "01c9f803945e6bf2": "2026-12-14T16:49:06.031Z",
+    "65887fd372664e3c": "2026-12-14T16:49:06.031Z",
+    "62e9386f031a9fc8": "2026-12-14T16:49:06.031Z"
   },
   "pool": [
     {
@@ -112,7 +152,7 @@
       "firstSeen": "2026-12-14T11:33:44.562Z",
       "deferred": {
         "reason": "Cloudflare quota used up (answered earlier in this run)",
-        "at": "2026-12-14T13:48:28.737Z",
+        "at": "2026-12-14T16:49:06.031Z",
         "tries": 0
       }
     },
@@ -144,7 +184,7 @@
       "firstSeen": "2026-12-14T13:48:28.737Z",
       "deferred": {
         "reason": "AI error: quota or rate limit (HTTP 429: 4006 AiError: AiError: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Workers )",
-        "at": "2026-12-14T13:48:28.737Z",
+        "at": "2026-12-14T16:49:06.031Z",
         "tries": 0
       }
     },
@@ -202,6 +242,33 @@
       },
       "stage": "warm",
       "firstSeen": "2026-12-14T13:48:28.737Z"
+    },
+    {
+      "key": "jashari>manutd",
+      "item": {
+        "id": "104bebdeceb934d0",
+        "feedId": "tp-tavolieri",
+        "title": "Tavolieri: Man Utd ‘step up interest’ in Milan midfielder Jashari as agent fuels speculation",
+        "summary": "",
+        "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE10YnVUOFJPNE1DZFc5VzJqVTFwZ1RiZ1FCMFpGalZYUExiWGhhbGE1d3VQeFAwRDZQeE5xNHJRb0RkX0ZtV3Mxd1E3a3pzWlV5aWFhMmpJajZ0RGJnOENxblIzbDBCSXZnQjBnUmU5YmZqZHFX0gF6QVVfeXFMTVRMSTJVTm9EQ080M2pTU1NEQ3Q2WmdyVGlqazlSX3dSaWkxQTZETk1zYXhQR0ZrODhpZ05POHItWm1hd1BVQUxVMGpJXzBLV2U1eFQ3TENQaVhqWG53US1mR0JHRUlTWldzcEVjbF8wbHo4cXZEUk5YRkE?oc=5",
+        "source": "SempreMilan",
+        "publishedAt": "2026-12-14T13:30:00.000Z",
+        "trust": 8,
+        "reporter": "Sacha Tavolieri"
+      },
+      "cls": {
+        "index": 7,
+        "player": "Jashari",
+        "fromClub": "Milan",
+        "toClub": "Manchester United",
+        "position": "MID",
+        "role": "midfielder",
+        "nationality": null,
+        "stage": "warm",
+        "quote": "Tavolieri: Man Utd ‘step up interest’ in Milan midfielder Jashari as agent fuels speculation"
+      },
+      "stage": "warm",
+      "firstSeen": "2026-12-14T16:49:06.031Z"
     }
   ],
   "posts": [
@@ -722,6 +789,6 @@
   "dryRuns": [],
   "aiUsage": {
     "day": "2026-12-14",
-    "calls": 1
+    "calls": 2
   }
 }
