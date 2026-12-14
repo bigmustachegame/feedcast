@@ -3,7 +3,7 @@
 //
 //   TP_YT_CLIENT_ID=... TP_YT_CLIENT_SECRET=... TP_YT_REFRESH_TOKEN=... [YT_UNFLAG_VIDEOS="id1 id2"] [YT_UNFLAG_DRY=1] npx tsx scripts/tp-yt-unflag.ts
 //
-// Without YT_UNFLAG_VIDEOS every video of the channel's uploads playlist is checked. Only videos with status.containsSyntheticMedia true are updated;
+// Without YT_UNFLAG_VIDEOS every video of the channel's uploads playlist is checked. Videos whose status.containsSyntheticMedia is not explicitly false are updated;
 // videos.update replaces the whole status part, so the other writable status fields are copied from videos.list. Exit code 1 when any update failed.
 import { consoleLogger } from "../src/publish/http.js";
 import { ytAccessToken, ytCredsFromEnv, YT_TIMEOUT, YT_VIDEOS_URL } from "../src/transferpacks/youtube.js";
@@ -55,12 +55,13 @@ async function main(): Promise<number> {
     const list = await api(token, `/videos?part=status&id=${chunk.join(",")}`);
     for (const v of list?.items ?? []) {
       const st = v.status ?? {};
-      if (st.containsSyntheticMedia !== true) {
+      // the field is not always returned: only an explicit false counts as already clear
+      if (st.containsSyntheticMedia === false) {
         log.info(`${v.id}: not flagged, skip`);
         continue;
       }
       if (dry) {
-        log.info(`${v.id}: flagged, would clear`);
+        log.info(`${v.id}: containsSyntheticMedia=${st.containsSyntheticMedia}, would clear`);
         continue;
       }
       try {
