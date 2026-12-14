@@ -120,7 +120,47 @@
     "fc5c034c0a8c3301": "2026-12-14T16:49:06.031Z",
     "01c9f803945e6bf2": "2026-12-14T16:49:06.031Z",
     "65887fd372664e3c": "2026-12-14T16:49:06.031Z",
-    "62e9386f031a9fc8": "2026-12-14T16:49:06.031Z"
+    "62e9386f031a9fc8": "2026-12-14T16:49:06.031Z",
+    "2e83ef23f54c304f": "2026-12-14T18:19:16.388Z",
+    "924eb7b9e9654e6e": "2026-12-14T18:19:16.388Z",
+    "2fb63272659fe86a": "2026-12-14T18:19:16.388Z",
+    "480d53a7a74fa48a": "2026-12-14T18:19:16.388Z",
+    "a2975eeb562dd976": "2026-12-14T18:19:16.388Z",
+    "18d44176c79eabbe": "2026-12-14T18:19:16.388Z",
+    "ffd086bc684f419f": "2026-12-14T18:19:16.388Z",
+    "5babc1055e585177": "2026-12-14T18:19:16.388Z",
+    "4ba3f29a10ad46b5": "2026-12-14T18:19:16.388Z",
+    "41d2eb617dbf6257": "2026-12-14T18:19:16.388Z",
+    "d464d6bd35e7fe6f": "2026-12-14T18:19:16.388Z",
+    "488f81c6ba22e67e": "2026-12-14T18:19:16.388Z",
+    "be8b2cb4f06522f8": "2026-12-14T18:19:16.388Z",
+    "92c980c8d210a941": "2026-12-14T18:19:16.388Z",
+    "d9135e76a2e42aaa": "2026-12-14T18:19:16.388Z",
+    "522fb1517cdd3506": "2026-12-14T18:19:16.388Z",
+    "f6618d1795b307c2": "2026-12-14T18:19:16.388Z",
+    "c16c830f8c9a65e3": "2026-12-14T18:19:16.388Z",
+    "712fe4f1e24bd1b3": "2026-12-14T18:19:16.388Z",
+    "9f065a6ed6da485a": "2026-12-14T18:19:16.388Z",
+    "86ca76d060f66437": "2026-12-14T18:19:16.388Z",
+    "80b38d610812e496": "2026-12-14T18:19:16.388Z",
+    "3f9f87a4ac7b5bb3": "2026-12-14T18:19:16.388Z",
+    "7e949db9a52d5e5e": "2026-12-14T18:19:16.388Z",
+    "c760016cbe9e0449": "2026-12-14T18:19:16.388Z",
+    "6a2f6e03ae11a1d6": "2026-12-14T18:19:16.388Z",
+    "3cefed8496b4858b": "2026-12-14T18:19:16.388Z",
+    "40bc712580a87d8c": "2026-12-14T18:19:16.388Z",
+    "90794c66d9e531de": "2026-12-14T18:19:16.388Z",
+    "9d4948bebc7ae766": "2026-12-14T18:19:16.388Z",
+    "42b08aad988c83c5": "2026-12-14T18:19:16.388Z",
+    "0d5dca560973c699": "2026-12-14T18:19:16.388Z",
+    "9f8f9752a81083aa": "2026-12-14T18:19:16.388Z",
+    "b4de008e04676e29": "2026-12-14T18:19:16.388Z",
+    "d1000ac73a5ac418": "2026-12-14T18:19:16.388Z",
+    "01af1c42891454f8": "2026-12-14T18:19:16.388Z",
+    "7f56a82de273220a": "2026-12-14T18:19:16.388Z",
+    "d372779b3c824a3c": "2026-12-14T18:19:16.388Z",
+    "198303950a82941a": "2026-12-14T18:19:16.388Z",
+    "05176fb5e779488d": "2026-12-14T18:19:16.388Z"
   },
   "pool": [
     {
@@ -152,7 +192,7 @@
       "firstSeen": "2026-12-14T11:33:44.562Z",
       "deferred": {
         "reason": "Cloudflare quota used up (answered earlier in this run)",
-        "at": "2026-12-14T16:49:06.031Z",
+        "at": "2026-12-14T18:19:16.388Z",
         "tries": 0
       }
     },
@@ -184,7 +224,7 @@
       "firstSeen": "2026-12-14T13:48:28.737Z",
       "deferred": {
         "reason": "AI error: quota or rate limit (HTTP 429: 4006 AiError: AiError: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Workers )",
-        "at": "2026-12-14T16:49:06.031Z",
+        "at": "2026-12-14T18:19:16.388Z",
         "tries": 0
       }
     },
@@ -219,26 +259,26 @@
     {
       "key": "a|jashari>manutd",
       "item": {
-        "id": "fa4fc774b11551ee",
-        "feedId": "football-italia",
-        "title": "Agent of Milan star Jashari ‘evaluating options’ amid Man Utd interest",
-        "summary": "Ardon Jashari’s agent says he is “evaluating all options” for the Milan midfielder amid reported...",
-        "link": "https://football-italia.net/agent-of-milan-star-jashari-evaluating-options/",
-        "source": "Football Italia",
-        "publishedAt": "2026-12-14T12:00:00.000Z",
-        "trust": 6,
-        "outlet": "Football Italia"
+        "id": "924eb7b9e9654e6e",
+        "feedId": "tp-moretto",
+        "title": "Manchester United makes initial inquiry about AC Milan’s Ardon Jashari",
+        "summary": "",
+        "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOTy1IaVgyeDBZSDdOMW5OcF9YN2NYVlQzUEZUXzBMRVk4MTNTWkdVcmZtWmlidlRfSG1HZ250Z3ZlaFFxSjcwcmdXanQ0eXBZVWU5WXhfLVVXdUhHUU1vTTc5ZDM5Q0VlRzk3Y0VlV1R5QTVqZ3Zuekw4X3pQTkpQMjJMdWxMSlB3aUVkclA2ZzNHQUhmd2VJ?oc=5",
+        "source": "www.soccernews.com",
+        "publishedAt": "2026-12-14T17:46:39.000Z",
+        "trust": 8,
+        "reporter": "Matteo Moretto"
       },
       "cls": {
-        "index": 3,
+        "index": 1,
         "player": "Ardon Jashari",
-        "fromClub": "Milan",
+        "fromClub": "AC Milan",
         "toClub": "Manchester United",
         "position": "MID",
         "role": "midfielder",
         "nationality": null,
         "stage": "warm",
-        "quote": "Agent of Milan star Jashari ‘evaluating options’ amid Man Utd interest."
+        "quote": "Manchester United makes initial inquiry about AC Milan’s Ardon Jashari"
       },
       "stage": "warm",
       "firstSeen": "2026-12-14T13:48:28.737Z"
@@ -269,6 +309,99 @@
       },
       "stage": "warm",
       "firstSeen": "2026-12-14T16:49:06.031Z"
+    },
+    {
+      "key": "s|kapor>stuttgart",
+      "item": {
+        "id": "5babc1055e585177",
+        "feedId": "tp-bogert",
+        "title": "Stuttgart in talks to sign young Toronto FC defender Stefan Kapor: Bogert",
+        "summary": "",
+        "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOemVJVlJwUWZYTTQ5YmQ0Z1k3ZWQzUTRnM1U2TEpEcHdYNEtlT244akZoV28zS3V3dUticUlZc0VCeFNEVFh3WDlUNHFyZ3hwckpQbEVuM1hWOGhkUG1UV1ZoTTF2RW1TOVdBMmktRWNwZEJaTnpIa0NTdExTS1ZFdXVNNTNhLUZsMXlSRUpVdWM4QkFrOFNlM0hoc2lTU1B2M094QWppQkY3VTNqQmg1cEpQbTBfZw?oc=5",
+        "source": "Waking The Red",
+        "publishedAt": "2026-12-14T17:16:55.000Z",
+        "trust": 7,
+        "reporter": "Tom Bogert"
+      },
+      "cls": {
+        "index": 7,
+        "player": "Stefan Kapor",
+        "fromClub": "Toronto FC",
+        "toClub": "Stuttgart",
+        "position": "DEF",
+        "role": "defender",
+        "nationality": null,
+        "stage": "hot",
+        "quote": "Stuttgart in talks to sign young Toronto FC defender Stefan Kapor"
+      },
+      "stage": "warm",
+      "stageNote": "claimed hot, evidence supports warm",
+      "firstSeen": "2026-12-14T18:19:16.388Z",
+      "deferred": {
+        "reason": "Cloudflare quota used up (answered earlier in this run)",
+        "at": "2026-12-14T18:19:16.388Z",
+        "tries": 0
+      }
+    },
+    {
+      "key": "a|nusa>leipzig",
+      "item": {
+        "id": "d464d6bd35e7fe6f",
+        "feedId": "tp-site-sport-sky-de",
+        "title": "RB Leipzig will 100 Millionen Euro für Transfer von Antonio Nusa",
+        "summary": "",
+        "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNazVpUzFxb1hFNUp5UjRPNnBlSUxJV3otSVcybHpQRy15dThGTW5pNlVWaXVLLWtJS2lpcEhrZjJNLXZ1OVRLLWFoWVR2bEdBQU1nRVNyeUN5TWlxaHVUUTBNSWZiaUtHMGxCLVhldXJZX3pFOGV6TzRQZW5SeXNkMnJqcmxwcGREMzZnN0prVGJHclJUbHh2SUtiV3Y3MlphUldHVmZYY3lKbGd1MEFNVzB2LWFjS0hST0E?oc=5",
+        "source": "Sky.de",
+        "publishedAt": "2026-12-14T18:19:00.000Z",
+        "trust": 6,
+        "outlet": "Sky Sport DE"
+      },
+      "cls": {
+        "index": 10,
+        "player": "Antonio Nusa",
+        "fromClub": null,
+        "toClub": "RB Leipzig",
+        "position": "FWD",
+        "role": "forward",
+        "nationality": null,
+        "stage": "warm",
+        "quote": "RB Leipzig will 100 Millionen Euro für Transfer von Antonio Nusa"
+      },
+      "stage": "warm",
+      "firstSeen": "2026-12-14T18:19:16.388Z",
+      "failed": "the current club of the player is unknown"
+    },
+    {
+      "key": "f|balogun>juventus",
+      "item": {
+        "id": "3cefed8496b4858b",
+        "feedId": "tp-site-goal-com",
+        "title": "A fresh start in Serie A? Juventus target Monaco striker Folarin Balogun as USMNT star eyes January exit",
+        "summary": "",
+        "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNOFAyZ2tnWkFvMVFZU19iZ1g1T24zWi12U0hobkhYZ0VPZkFyclZKWmp5M1dOcnhaM1o2b0JWczY4RHZyOUVzdEc0TE1iLWNsZzQ0TEpBSWJPcFFWdllfaktBcDFTSEw4a1JfRHhyQS14bVQ4T1B2THZaSDhKOFF0dmU0cTJERTR0OVA1VXozMkM4NFdIQk5ZWGhkeUt5MVJ4VEdXQ2xqUVQ4QjBHTGh4WEhRSW9SNW1rX29DNEhMVnMydw?oc=5",
+        "source": "Goal.com",
+        "publishedAt": "2026-12-14T17:21:39.000Z",
+        "trust": 6,
+        "outlet": "GOAL"
+      },
+      "cls": {
+        "index": 2,
+        "player": "Folarin Balogun",
+        "fromClub": "Monaco",
+        "toClub": "Juventus",
+        "position": "FWD",
+        "role": "striker",
+        "nationality": "United States",
+        "stage": "warm",
+        "quote": "Juventus target Monaco striker Folarin Balogun as USMNT star eyes January exit"
+      },
+      "stage": "warm",
+      "firstSeen": "2026-12-14T18:19:16.388Z",
+      "deferred": {
+        "reason": "Cloudflare quota used up (answered earlier in this run)",
+        "at": "2026-12-14T18:19:16.388Z",
+        "tries": 0
+      }
     }
   ],
   "posts": [
@@ -829,6 +962,6 @@
   "dryRuns": [],
   "aiUsage": {
     "day": "2026-12-14",
-    "calls": 2
+    "calls": 3
   }
 }
