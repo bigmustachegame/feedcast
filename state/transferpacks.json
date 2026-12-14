@@ -36,7 +36,27 @@
       }
     }
   ],
-  "inflight": null,
+  "inflight": {
+    "postId": "20261214-tp745634",
+    "startedAt": "2026-12-14T06:45:42.886Z",
+    "captionHead": "Arsenal interested in Real Madrid forward Vinícius Júnior\n\nStage: WARM (interest",
+    "pending": {
+      "id": "20261214-tp745634",
+      "key": "v|junior>arsenal",
+      "player": "Vinícius Júnior",
+      "fromClub": "Real Madrid",
+      "toClub": "Arsenal",
+      "stage": "warm",
+      "evidence": "manual warm",
+      "caption": "Arsenal interested in Real Madrid forward Vinícius Júnior\n\nStage: WARM (interest reported)\nVinícius Júnior (26, Brazil) has 310 club games and 95 goals.\n\n#transfers #transfernews #ViniciusJunior #Arsenal #RealMadrid\n\nFollow @transferpacks",
+      "photo": {
+        "author": "",
+        "license": "",
+        "pageUrl": ""
+      }
+    },
+    "stage": "publishing"
+  },
   "dryRuns": [],
   "aiUsage": {
     "day": "2026-12-14",
