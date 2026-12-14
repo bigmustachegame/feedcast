@@ -40,7 +40,47 @@
     "d112e332e6d5f6c2": "2026-12-14T11:33:44.562Z",
     "579df4375135e818": "2026-12-14T11:33:44.562Z",
     "38c5489338550629": "2026-12-14T11:33:44.562Z",
-    "750c7eada3369e06": "2026-12-14T11:33:44.562Z"
+    "750c7eada3369e06": "2026-12-14T11:33:44.562Z",
+    "d744435388c5fe57": "2026-12-14T13:48:28.737Z",
+    "e9a22f088b9d5fb5": "2026-12-14T13:48:28.737Z",
+    "7d38ee6196213d75": "2026-12-14T13:48:28.737Z",
+    "9cd09310711b5bc1": "2026-12-14T13:48:28.737Z",
+    "4feff516a261e824": "2026-12-14T13:48:28.737Z",
+    "74b0063ed0b17860": "2026-12-14T13:48:28.737Z",
+    "80e80a518d3c9bb3": "2026-12-14T13:48:28.737Z",
+    "307570aa16c407db": "2026-12-14T13:48:28.737Z",
+    "3a01e5b55db451be": "2026-12-14T13:48:28.737Z",
+    "59b394e594b72e0a": "2026-12-14T13:48:28.737Z",
+    "4359a952ee5f7f1e": "2026-12-14T13:48:28.737Z",
+    "9b7e965601b24947": "2026-12-14T13:48:28.737Z",
+    "eab0e8191f4b532c": "2026-12-14T13:48:28.737Z",
+    "1b6040d53982361f": "2026-12-14T13:48:28.737Z",
+    "4d69c94e7c9f09ff": "2026-12-14T13:48:28.737Z",
+    "7baa36aaa9331090": "2026-12-14T13:48:28.737Z",
+    "0ac4ede676c7b954": "2026-12-14T13:48:28.737Z",
+    "db60475cd8bbaf57": "2026-12-14T13:48:28.737Z",
+    "7537f7736aaa7288": "2026-12-14T13:48:28.737Z",
+    "4ffac24517eda3f7": "2026-12-14T13:48:28.737Z",
+    "d27a68398feb357c": "2026-12-14T13:48:28.737Z",
+    "5a77d61c97200486": "2026-12-14T13:48:28.737Z",
+    "5f2ce000974f8585": "2026-12-14T13:48:28.737Z",
+    "a9e81570366bb42a": "2026-12-14T13:48:28.737Z",
+    "983a96b8169fae0c": "2026-12-14T13:48:28.737Z",
+    "6988180129238cfd": "2026-12-14T13:48:28.737Z",
+    "96fc54406b9ba09f": "2026-12-14T13:48:28.737Z",
+    "dd852888f51d47c7": "2026-12-14T13:48:28.737Z",
+    "7d9c44ab792d6076": "2026-12-14T13:48:28.737Z",
+    "9bbf6ed3a046e3f6": "2026-12-14T13:48:28.737Z",
+    "705e6fcb5909158c": "2026-12-14T13:48:28.737Z",
+    "f66652d206b40ee7": "2026-12-14T13:48:28.737Z",
+    "8c636e6348bc3201": "2026-12-14T13:48:28.737Z",
+    "705fe89562b1027d": "2026-12-14T13:48:28.737Z",
+    "db594d98d77398d0": "2026-12-14T13:48:28.737Z",
+    "b2c9ab8cfd87a51b": "2026-12-14T13:48:28.737Z",
+    "c6bc01ea6f7fdde7": "2026-12-14T13:48:28.737Z",
+    "e9133133b7117397": "2026-12-14T13:48:28.737Z",
+    "bed3f34cfd0b09eb": "2026-12-14T13:48:28.737Z",
+    "fa4fc774b11551ee": "2026-12-14T13:48:28.737Z"
   },
   "pool": [
     {
@@ -97,7 +137,99 @@
         "quote": "Juventus want USMNT's Balogun on loan"
       },
       "stage": "warm",
-      "firstSeen": "2026-12-14T11:33:44.562Z"
+      "firstSeen": "2026-12-14T11:33:44.562Z",
+      "deferred": {
+        "reason": "Cloudflare quota used up (answered earlier in this run)",
+        "at": "2026-12-14T13:48:28.737Z",
+        "tries": 0
+      }
+    },
+    {
+      "key": "r|nouri>barcelona",
+      "item": {
+        "id": "4d69c94e7c9f09ff",
+        "feedId": "tp-konur",
+        "title": "Algerian International Defender Rayan Ait-Nouri Could Leave Manchester City as Barcelona Eye January Move",
+        "summary": "",
+        "link": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxPR2piU010WDRtTEFENTZzclNyOEhNdWVPUDMzNWRobmQzcjdpX2dEeWVoeTdUU0l6MWZfS1ducDBGSWdrN3d4a29JblcySTBqNjQ5UGUzOXlGd2c2cGU0U3d0SXRfT0pSTnhlcnV4eFZOLWFOY2hjdFBsTHZ5LWhKdFR0Y1NjNndsVWdYS2RldHVSUjB0YUZKZmwxaVJDeGkxS1dFcUkzSVA3U1pBQ0l1QUFXeWYyQlQxNUU4Wnc4RFJhcVJfaU5IVkhieDNkeS1L?oc=5",
+        "source": "Dailysports",
+        "publishedAt": "2026-12-14T12:43:24.000Z",
+        "trust": 7,
+        "reporter": "Ekrem Konur"
+      },
+      "cls": {
+        "index": 2,
+        "player": "Rayan Ait-Nouri",
+        "fromClub": "Manchester City",
+        "toClub": "Barcelona",
+        "position": "DEF",
+        "role": "defender",
+        "nationality": "Algerian",
+        "stage": "warm",
+        "quote": "Algerian International Defender Rayan Ait-Nouri Could Leave Manchester City as Barcelona Eye January Move"
+      },
+      "stage": "warm",
+      "firstSeen": "2026-12-14T13:48:28.737Z",
+      "deferred": {
+        "reason": "AI error: quota or rate limit (HTTP 429: 4006 AiError: AiError: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflare's Workers )",
+        "at": "2026-12-14T13:48:28.737Z",
+        "tries": 0
+      }
+    },
+    {
+      "key": "j|stones>premierleagueclubs",
+      "item": {
+        "id": "9bbf6ed3a046e3f6",
+        "feedId": "tp-site-footballtransfers-com",
+        "title": "John Stones offered to Premier League clubs as Inter Milan eye January exit",
+        "summary": "",
+        "link": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxOVWxUWk1ZQVA3RWxvaFJGcmRia003dmVfSkJvZFNvQmNrN3FHdzQzU0doVHVMa0VBalM5ZVozVnZWQUlMaXlKb1NmWktoMGZTMG95RGl5c3FqRV9TSXRVM0s4VjZmT2o4eTJwRFRPY202T1dYUkZ5UDV1Szl4bklZUDlER25GQ2JfWGhRM2xUM2p6Uk10Snl2Yk1lQUhpTEJHNlpzYVBNY2xIOEpCTWZ2Q1I4Sm5XemZlcmQ2LXA5aFZzMW9nUF9ud0JPdnhVYWZZZVVRZ0h5YjlId21oSEVVUEFxajV5OHM?oc=5",
+        "source": "FootballTransfers.com",
+        "publishedAt": "2026-12-14T12:49:38.000Z",
+        "trust": 6,
+        "outlet": "Football Transfers"
+      },
+      "cls": {
+        "index": 5,
+        "player": "John Stones",
+        "fromClub": "Inter Milan",
+        "toClub": "Premier League clubs",
+        "position": "DEF",
+        "role": "defender",
+        "nationality": null,
+        "stage": "warm",
+        "quote": "John Stones offered to Premier League clubs as Inter Milan eye January exit"
+      },
+      "stage": "warm",
+      "firstSeen": "2026-12-14T13:48:28.737Z",
+      "failed": "club not known and not a big player (1033 views/day, no star money, no elite club behind him)"
+    },
+    {
+      "key": "a|jashari>manutd",
+      "item": {
+        "id": "fa4fc774b11551ee",
+        "feedId": "football-italia",
+        "title": "Agent of Milan star Jashari ‘evaluating options’ amid Man Utd interest",
+        "summary": "Ardon Jashari’s agent says he is “evaluating all options” for the Milan midfielder amid reported...",
+        "link": "https://football-italia.net/agent-of-milan-star-jashari-evaluating-options/",
+        "source": "Football Italia",
+        "publishedAt": "2026-12-14T12:00:00.000Z",
+        "trust": 6,
+        "outlet": "Football Italia"
+      },
+      "cls": {
+        "index": 3,
+        "player": "Ardon Jashari",
+        "fromClub": "Milan",
+        "toClub": "Manchester United",
+        "position": "MID",
+        "role": "midfielder",
+        "nationality": null,
+        "stage": "warm",
+        "quote": "Agent of Milan star Jashari ‘evaluating options’ amid Man Utd interest."
+      },
+      "stage": "warm",
+      "firstSeen": "2026-12-14T13:48:28.737Z"
     }
   ],
   "posts": [
@@ -527,7 +659,33 @@
       }
     }
   ],
-  "inflight": null,
+  "inflight": {
+    "postId": "20261214-tp0533ce",
+    "startedAt": "2026-12-14T14:00:49.862Z",
+    "captionHead": "👀 A potent addition for United's attack\n\nManchester United is weighing a move f",
+    "pending": {
+      "id": "20261214-tp0533ce",
+      "key": "osimhen>manutd",
+      "player": "Victor Osimhen",
+      "fromClub": "Galatasaray",
+      "toClub": "Manchester United",
+      "stage": "warm",
+      "evidence": "Osimhen to Man Utd ignites as transfer talks are confirmed by reliable journalist",
+      "reporter": "Sacha Tavolieri",
+      "source": "@sachatavolieri",
+      "caption": "👀 A potent addition for United's attack\n\nManchester United is weighing a move for Victor Osimhen, whose impressive record of 139 goals in 233 club games speaks for itself. Discussions have already begun.\n\nStage: WARM 🟡 (interest reported)\n\nDoes the 27-year-old solve the club's scoring woes? 👇\nFollow @transferpacks for daily transfer packs 📦\n\n#Osimhen #Galatasaray #ManUtd #Transfer #TransferNews\n\nSource: @sachatavolieri",
+      "editorial": {
+        "angle": "Strategic",
+        "path": "llm"
+      },
+      "photo": {
+        "author": "",
+        "license": "",
+        "pageUrl": ""
+      }
+    },
+    "stage": "publishing"
+  },
   "dryRuns": [],
   "aiUsage": {
     "day": "2026-12-14",
