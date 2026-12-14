@@ -704,8 +704,9 @@
         "permalink": "https://www.threads.com/@transferpacks/post/Dg7vz7RvQj6"
       },
       "fb": {
-        "at": "2026-12-14T15:12:50.231Z",
-        "error": "facebook upload: HTTP 422 {\"debug_info\":{\"retriable\":false,\"type\":\"FileUrlProcessingError\",\"message\":\"Unable to fetch media from URL, got status code: 403 Forbidden\"}}"
+        "at": "2026-12-14T15:13:35.962Z",
+        "id": "2582628245598257",
+        "permalink": "https://www.facebook.com/reel/2582628245598257/"
       },
       "yt": {
         "at": "2026-12-14T15:12:50.652Z",
