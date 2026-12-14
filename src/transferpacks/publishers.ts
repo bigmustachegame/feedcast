@@ -1,17 +1,21 @@
 // Publishers of @transferpacks. Instagram (Reel) and Threads (video) are implemented on top of the shared publishers in src/publish/ (the
-// credentials come from TP_IG_* / TP_THREADS_* / TP_FB_*: env.ts maps the Instagram ones before config.ts loads). YouTube Shorts, TikTok and X are
+// credentials come from TP_IG_* / TP_THREADS_* / TP_FB_* / TP_YT_*: env.ts maps the Instagram ones before config.ts loads). TikTok and X are
 // declared here as stubs with the same interface so the pipeline can list them; they have no implementation and are never run.
+// YouTube Shorts (TP_YT_CLIENT_ID / TP_YT_CLIENT_SECRET / TP_YT_REFRESH_TOKEN, optional TP_YT_PRIVACY) is implemented in youtube.ts.
 
 import { IG } from "../config.js";
 import type { Logger } from "../publish/http.js";
 import { publishReel } from "../publish/instagram.js";
 import { crossPostToThreads } from "../publish/threads.js";
 import { fbCredsFromEnv, publishFacebookReel } from "./facebook.js";
+import { publishYoutubeShort, ytCredsFromEnv } from "./youtube.js";
 
 export interface PublishPayload {
   postId: string;
   caption: string;
   threadsText: string;
+  /** Local reel.mp4 of the post (YouTube uploads the bytes itself; without it the reel is downloaded from the CDN URL). */
+  videoPath?: string;
 }
 
 /** Public URLs of the media after the CDN upload. */
@@ -81,9 +85,25 @@ export const facebookPublisher: SocialPublisher = {
   },
 };
 
+/** YouTube Short (resumable upload of the same mp4; title, description and tags from the caption). An error is returned, not thrown: it must never undo Instagram, Threads or Facebook. */
+export const youtubePublisher: SocialPublisher = {
+  id: "youtube",
+  implemented: true,
+  configured: () => !!ytCredsFromEnv(),
+  async publish(post, urls, ctx) {
+    try {
+      const r = await publishYoutubeShort(post.caption, { dryRun: ctx.dryRun, log: ctx.log, creds: ytCredsFromEnv(), videoPath: post.videoPath, videoUrl: urls.video, privacy: process.env.TP_YT_PRIVACY });
+      return { mediaId: r.id, permalink: r.permalink };
+    } catch (err) {
+      ctx.log.warn(`youtube: failed (Instagram, Threads and Facebook are unaffected): ${(err as Error).message}`);
+      return { error: (err as Error).message };
+    }
+  },
+};
+
 class Stub implements SocialPublisher {
   readonly implemented = false;
-  constructor(readonly id: "youtube" | "tiktok" | "x") {}
+  constructor(readonly id: "tiktok" | "x") {}
   configured() {
     return false;
   }
@@ -92,8 +112,7 @@ class Stub implements SocialPublisher {
   }
 }
 
-/** Not implemented yet: YouTube Shorts, TikTok, X. */
-export const youtubePublisher = new Stub("youtube");
+/** Not implemented yet: TikTok, X. */
 export const tiktokPublisher = new Stub("tiktok");
 export const xPublisher = new Stub("x");
 

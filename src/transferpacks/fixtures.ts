@@ -43,6 +43,19 @@ const rows: FixtureRow[] = [
     item: { feedId: "tp-demo-bid", title: "Real Madrid submit €80m bid for Galatasaray striker Victor Osimhen, club asking €100m", summary: "", link: "", source: "Demo", hoursAgo: 1, trust: 7, reporter: "Fabrizio Romano" },
     answer: { player: "Victor Osimhen", fromClub: "Galatasaray", toClub: "Real Madrid", position: "FWD", role: "striker", nationality: "Nigeria", stage: "HOT", quote: "Real Madrid submit €80m bid for Galatasaray striker Victor Osimhen, club asking €100m", bid: { amount: 80, currency: "EUR" }, asking: { amount: 100, currency: "EUR" }, fee: { amount: 100, currency: "EUR" } },
   },
+  // Pack demo rows (3 players, one buying club): the k9 theme opens ONE pack "3 CARDS INSIDE" for them, in the order of their score.
+  {
+    item: { feedId: "tp-demo-pack1", title: "Galatasaray submit €180m bid for Manchester City striker Erling Haaland", summary: "", link: "", source: "Demo", hoursAgo: 6, trust: 7, reporter: "Fabrizio Romano" },
+    answer: { player: "Erling Haaland", fromClub: "Manchester City", toClub: "Galatasaray", position: "FWD", role: "striker", nationality: "Norway", stage: "HOT", quote: "Galatasaray submit €180m bid for Manchester City striker Erling Haaland", bid: { amount: 180, currency: "EUR" } },
+  },
+  {
+    item: { feedId: "tp-demo-pack2", title: "Galatasaray interested in Barcelona winger Lamine Yamal, club asking €250m", summary: "", link: "", source: "Demo", hoursAgo: 7, trust: 7, reporter: "Fabrizio Romano" },
+    answer: { player: "Lamine Yamal", fromClub: "Barcelona", toClub: "Galatasaray", position: "FWD", role: "winger", nationality: "Spain", stage: "WARM", quote: "Galatasaray interested in Barcelona winger Lamine Yamal", asking: { amount: 250, currency: "EUR" } },
+  },
+  {
+    item: { feedId: "tp-demo-pack3", title: "Galatasaray agree €65m fee with Real Madrid for centre-back Éder Militão, medical booked", summary: "", link: "", source: "Demo", hoursAgo: 8, trust: 7, reporter: "Fabrizio Romano" },
+    answer: { player: "Éder Militão", fromClub: "Real Madrid", toClub: "Galatasaray", position: "DEF", role: "centre-back", nationality: "Brazil", stage: "SEALED", quote: "Galatasaray agree €65m fee with Real Madrid for centre-back Éder Militão, medical booked", fee: { amount: 65, currency: "EUR" } },
+  },
 ];
 
 const id = (i: number) => `fixture-${i}`;

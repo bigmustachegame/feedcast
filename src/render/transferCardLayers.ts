@@ -71,6 +71,8 @@ export interface CardContent {
   surname?: string;
   position: string;
   nationality?: string;
+  /** Preferred foot (k9 theme: the boot icon in the stats strip). */
+  foot?: "right" | "left" | "both";
   /** flag-icons name of the nationality ("pt", "gb-eng"). */
   countryCode?: string;
   /** FROM = the player's current club (Wikipedia/Wikidata). `crestPath`: crest PNG from clubCrest.ts, else the shield badge is drawn. */

@@ -1,4 +1,7 @@
-# Pacer: starts news-run every 10 minutes, because GitHub's cron never fired on this repo.
+# Pacer: starts news-run every 10 minutes, because GitHub's cron never fired on this repo. It also starts tp-run (@transferpacks) every
+# TP_DISPATCH_MINUTES (repository variable, default 150) while fewer than TP_MAX_PER_DAY (default 6) deals were posted today (UTC, read from
+# state/transferpacks.json), so the daily cap spreads the posts over the day and no runner minutes are spent once it is reached.
+# Switch the @transferpacks part off with the repository variable TP_PACER=off (news-run is not affected).
 # One job lives ~5h40m (under the 6 h job limit), dispatching news-run every 10 min, then dispatches a fresh pacer.
 # workflow_dispatch from GITHUB_TOKEN is allowed to start runs (unlike push events). Public repo: minutes are free.
 # Stop it: cancel the running pacer (a cancelled pacer does not hand over) or disable this workflow. Start it: Actions > pacer > Run workflow.
@@ -25,12 +28,38 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}
+      TP_PACER: ${{ vars.TP_PACER }}
+      TP_DISPATCH_MINUTES: ${{ vars.TP_DISPATCH_MINUTES }}
+      TP_MAX_PER_DAY: ${{ vars.TP_MAX_PER_DAY }}
     steps:
-      - name: Dispatch news-run every 10 minutes
+      - name: Dispatch news-run every 10 minutes (and tp-run on its own cadence)
         run: |
           end=$(( $(date +%s) + 340*60 ))
+          tp_every=$(( ${TP_DISPATCH_MINUTES:-150} * 60 ))
+          tp_cap=${TP_MAX_PER_DAY:-6}
           while [ "$(date +%s)" -lt "$end" ]; do
             gh workflow run run.yml --ref main || echo "dispatch failed, retrying next tick"
+            if [ "$TP_PACER" != "off" ]; then
+              # The cadence comes from the last tp-run (any status) on GitHub, not from this job's memory, so a hand-over to a fresh pacer keeps it.
+              # If the list cannot be read, skip the tick rather than dispatch blind.
+              if last=$(gh run list --workflow tp-run.yml --limit 1 --json createdAt --jq '.[0].createdAt // empty' 2>/dev/null); then
+                last_ts=0
+                [ -n "$last" ] && last_ts=$(date -d "$last" +%s 2>/dev/null || echo 0)
+                if [ $(( $(date +%s) - last_ts )) -ge "$tp_every" ]; then
+                  today=$(date -u +%Y-%m-%d)
+                  # posts recorded today (UTC) in the state file on main; a failed read counts as 0 so the run still starts (the pipeline enforces the cap too)
+                  posted=$(gh api -H "Accept: application/vnd.github.raw" "repos/$GH_REPO/contents/state/transferpacks.json?ref=main" 2>/dev/null | jq --arg d "$today" '[.posts[]? | select(.postedAt | startswith($d))] | length' 2>/dev/null || echo 0)
+                  posted=${posted:-0}
+                  if [ "$posted" -lt "$tp_cap" ]; then
+                    gh workflow run tp-run.yml --ref main || echo "tp-run dispatch failed, retrying next tick"
+                  else
+                    echo "tp-run: $posted/$tp_cap posts today, not dispatched"
+                  fi
+                fi
+              else
+                echo "tp-run: could not read the run list, skipping this tick"
+              fi
+            fi
             sleep 600
           done
       - name: Hand over to a fresh pacer

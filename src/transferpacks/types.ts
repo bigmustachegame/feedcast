@@ -51,6 +51,11 @@ export interface Candidate {
   failed?: string;
   /** Transient failures so far (network, cutout). Given up after MAX_ATTEMPTS. */
   attempts?: number;
+  /**
+   * k9: the illustrated portrait could not be made yet (Cloudflare quota, output flagged, error, daily AI budget). The candidate stays in the pool and is tried
+   * again on later runs; `tries` counts only real failures (not quota / budget), after MAX_FACE_TRIES of them it is given up.
+   */
+  deferred?: { reason: string; at: string; tries: number };
 }
 
 export interface PostRecord {
@@ -71,6 +76,7 @@ export interface PostRecord {
   photo: { author: string; license: string; pageUrl: string };
   threads?: { at: string; id?: string; permalink?: string; error?: string };
   fb?: { at: string; id?: string; permalink?: string; error?: string };
+  yt?: { at: string; id?: string; permalink?: string; error?: string };
 }
 
 export interface InflightPost {
@@ -79,6 +85,8 @@ export interface InflightPost {
   startedAt: string;
   captionHead: string;
   pending: Omit<PostRecord, "mediaId" | "permalink" | "postedAt">;
+  /** The other cards of a pack reel: recorded together with `pending`. */
+  more?: Omit<PostRecord, "mediaId" | "permalink" | "postedAt">[];
 }
 
 export interface DryRunRecord {
@@ -102,4 +110,6 @@ export interface TpState {
   posts: PostRecord[];
   inflight: InflightPost | null;
   dryRuns: DryRunRecord[];
+  /** Cloudflare portrait calls made on a UTC day (the daily AI budget, see k9Face.ts). */
+  aiUsage?: { day: string; calls: number };
 }

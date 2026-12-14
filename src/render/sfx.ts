@@ -5,9 +5,11 @@
 import { execFile } from "node:child_process";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
 import { runFfmpeg } from "./ffmpeg.js";
 
-const here = new URL(".", import.meta.url).pathname;
+// fileURLToPath, not .pathname: on Windows the latter is "/D:/..." and the python scripts are not found
+const here = fileURLToPath(new URL(".", import.meta.url));
 
 /** Python with numpy and scipy. */
 export const SFX_PYTHON = process.env.SFX_PYTHON || "python3";
@@ -23,6 +25,8 @@ export interface SfxEvents {
   meterSteps: number[];
   glints: number[];
   tickCount: number;
+  /** k9 one-by-one reveal: the stat ticks, the price tag and the finale (sfx.py then skips the name and the counter sounds). */
+  reveal?: { statTicks: number[]; money?: number; finale: number };
   /** Seconds of smooth fade-out at the end of the track (default 0.05: the old short tail). */
   fadeOut?: number;
   /** Seed of the random choices (derive it from the post id): the same seed renders the same sound. */

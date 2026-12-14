@@ -18,7 +18,8 @@ export interface CaptionInput {
   goals?: number;
   /** Bid / asking price / fee the news states (checked against the item text); the caption gets one line for it. */
   money?: DealMoney;
-  photo: { author: string; license: string };
+  /** Commons photo credit. Absent when the card shows an illustration instead of the photo (k9 theme with an FM-based portrait): nothing to credit. */
+  photo?: { author: string; license: string };
 }
 
 /** "Rafael Leão" -> "#RafaelLeao" (accents dropped, searchable). */
@@ -66,7 +67,7 @@ const FOLLOW = "Follow @transferpacks";
 
 export function buildCaption(i: CaptionInput): string {
   const money = captionMoneyLine(i.money, i.facts.stage);
-  const parts = [headlineLine(i.facts), [stageLine(i.facts.stage), money, contextLine(i)].filter(Boolean).join("\n"), hashtags(i).join(" "), FOLLOW, photoLine(i.photo)];
+  const parts = [headlineLine(i.facts), [stageLine(i.facts.stage), money, contextLine(i)].filter(Boolean).join("\n"), hashtags(i).join(" "), FOLLOW, i.photo ? photoLine(i.photo) : ""].filter(Boolean);
   const text = parts.join("\n\n");
   if (text.length > CAPTION_MAX) throw new Error(`caption is ${text.length} chars (max ${CAPTION_MAX})`);
   return text;
@@ -78,7 +79,7 @@ export function buildThreadsText(i: CaptionInput, max = THREADS_TEXT_MAX): strin
   const stage = [stageLine(i.facts.stage), captionMoneyLine(i.money, i.facts.stage)].filter(Boolean).join("\n");
   const ctx = contextLine(i);
   const tags = hashtags(i);
-  const credit = photoLine(i.photo);
+  const credit = i.photo ? photoLine(i.photo) : "";
   const variants = [
     [head, [stage, ctx].filter(Boolean).join("\n"), tags.slice(0, 3).join(" "), FOLLOW, credit],
     [head, stage, tags.slice(0, 3).join(" "), FOLLOW, credit],
@@ -89,5 +90,55 @@ export function buildThreadsText(i: CaptionInput, max = THREADS_TEXT_MAX): strin
     const t = v.filter(Boolean).join("\n\n");
     if (t.length <= max) return t;
   }
-  return [head, stage, FOLLOW, photoLine(i.photo, 60)].join("\n\n").slice(0, max);
+  return [head, stage, FOLLOW, i.photo ? photoLine(i.photo, 60) : ""].filter(Boolean).join("\n\n").slice(0, max);
+}
+
+// --- multi-card pack: one buying club, 2-3 players, one caption ---------------------------------------------------------------------------
+
+const COUNT_WORD = ["", "one", "two", "three"];
+const joinNames = (names: string[]): string => (names.length <= 1 ? names.join("") : `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}`);
+
+/** Up to 5 hashtags for a pack: #transfers, #transfernews, the buying club, then the players. */
+export function packHashtags(cards: CaptionInput[]): string[] {
+  const out: string[] = [];
+  for (const t of ["#transfers", "#transfernews", tag(cards[0].facts.to), ...cards.map((c) => tag(c.fullName))]) if (t && !out.some((o) => o.toLowerCase() === t.toLowerCase())) out.push(t);
+  return out.slice(0, 5);
+}
+
+/** The photo credits of the cards whose photo is shown (a card with an illustrated portrait has none). */
+const packCredits = (cards: CaptionInput[], max?: number) => [...new Set(cards.flatMap((c) => (c.photo ? [photoLine(c.photo, max)] : [])))];
+
+/**
+ * Caption of a pack reel ("N CARDS INSIDE"): one line that names the buying club and the players, then each card's headline, stage and amount, the
+ * hashtags, the follow line and the photo credits that apply. Built from the same line builders as a single card, so the wording is the same.
+ */
+export function buildPackCaption(cards: CaptionInput[]): string {
+  const to = cards[0].facts.to;
+  const hook = `${to} are linked with ${COUNT_WORD[cards.length] ?? cards.length} players: ${joinNames(cards.map((c) => c.fullName))}. One pack, ${COUNT_WORD[cards.length] ?? cards.length} cards.`;
+  const blocks = cards.map((c) => [headlineLine(c.facts), [stageLine(c.facts.stage), captionMoneyLine(c.money, c.facts.stage)].filter(Boolean).join("\n")].join("\n"));
+  const text = [hook, ...blocks, packHashtags(cards).join(" "), FOLLOW, ...packCredits(cards)].join("\n\n");
+  if (text.length > CAPTION_MAX) throw new Error(`caption is ${text.length} chars (max ${CAPTION_MAX})`);
+  return text;
+}
+
+/** Threads text of a pack, at most 500 chars: the per-card stage lines give way first, then the hashtags. */
+export function buildPackThreadsText(cards: CaptionInput[], max = THREADS_TEXT_MAX): string {
+  const to = cards[0].facts.to;
+  const hook = `${to} are linked with ${COUNT_WORD[cards.length] ?? cards.length} players: ${joinNames(cards.map((c) => c.fullName))}.`;
+  const heads = cards.map((c) => headlineLine(c.facts)).join("\n");
+  const stages = cards.map((c) => `${c.fullName.split(" ").at(-1)}: ${STAGE_NAME[c.facts.stage]}`).join(", ");
+  const tags = packHashtags(cards);
+  const credits = packCredits(cards, 60).join("\n");
+  const variants = [
+    [hook, heads, tags.slice(0, 3).join(" "), FOLLOW, credits],
+    [hook, stages, tags.slice(0, 3).join(" "), FOLLOW, credits],
+    [hook, stages, tags.slice(0, 1).join(" "), FOLLOW, credits],
+    [hook, stages, FOLLOW, credits],
+    [hook, FOLLOW],
+  ];
+  for (const v of variants) {
+    const t = v.filter(Boolean).join("\n\n");
+    if (t.length <= max) return t;
+  }
+  return [hook, FOLLOW].join("\n\n").slice(0, max);
 }

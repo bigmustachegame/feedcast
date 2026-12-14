@@ -575,8 +575,10 @@ def compose(ev):
     bus.add(swipe(0.16, -0.7, -0.5, 1800, 5200, 0.4), T["pill"], -28, 0.15)
     bus.add(swipe(0.16, -0.7, -0.5, 1800, 5200, 0.4), T["flag"], -28, 0.15)
     bus.add(swipe(0.16, -0.7, -0.5, 1800, 5200, 0.4), T["badge"], -28, 0.15)
-    bus.add(whoosh(0.4, 250, 2200, 0.5, 1.4, 0, 0, air=0.1) * 0.5, T["name"] - 0.05, -22, 0.2)
-    bus.add(slam_hit(80, 0.5), T["name"] + 0.32, -20, 0.15)
+    reveal = ev.get("reveal")
+    if not reveal:
+        bus.add(whoosh(0.4, 250, 2200, 0.5, 1.4, 0, 0, air=0.1) * 0.5, T["name"] - 0.05, -22, 0.2)
+        bus.add(slam_hit(80, 0.5), T["name"] + 0.32, -20, 0.15)
 
     # FROM -> TO: two slams from the sides, chevron blips between them
     bus.add(whoosh(0.34, 300, 2600, 0.6, 1.5, -0.8, -0.05, air=0.1) * 0.85, T["clubFrom"], -18, 0.25)
@@ -587,14 +589,28 @@ def compose(ev):
         b = np.sin(2 * np.pi * (620 + 160 * i) * tt(N(0.09))) * exp_env(N(0.09), 0.03, 0.002)
         bus.add(pan_mono(b + 0.3 * np.sin(2 * np.pi * (1240 + 320 * i) * tt(N(0.09))) * exp_env(N(0.09), 0.02, 0.002), -0.15 + 0.15 * i), T["arrow"] + 0.09 * i, -27, 0.3)
 
-    # stats counting: soft ticks, thinning out like the counter, closed by a small bell
-    k = ev.get("tickCount", 18)
-    for i in range(1, k + 1):
-        q = i / k
-        p = 1 - (1 - q) ** (1 / 3.0)
-        bus.add(tick(1900 + 900 * q, 0.7 + 0.3 * q) * 1.0, T["stats"] + p * T["statsDur"], -25, 0.15)
-    bus.add(pan_mono(bell(1567.98, 1.4, 0.55, **GLASS), 0.1), T["stats"] + T["statsDur"] + 0.02, -24, 0.55)
-
+    if reveal:
+        # one-by-one reveal (k9 theme): a clear tick for each stat, a small thud for the price tag, then the finale: the strongest hit of the Reel
+        for i, tm in enumerate(reveal.get("statTicks", [])):
+            bus.add(tick(2300 + 350 * i, 1.0) * 1.4, tm, -15, 0.2)
+            bus.add(pan_mono(bell(1760.0 + 220 * i, 0.5, 0.2, **GLASS), 0.0), tm, -29, 0.4)
+        if "money" in reveal:
+            bus.add(slam_hit(120, 0.7), reveal["money"], -19, 0.2)
+            bus.add(tick(3100, 1.0) * 1.2, reveal["money"] + 0.03, -19, 0.2)
+        f = reveal["finale"]
+        bus.add(whoosh(0.34, 250, 2600, 0.5, 1.5, 0, 0, air=0.1) * 0.9, f - 0.3, -17, 0.25)
+        bus.add(impact(1.0), f, -4, 0.5)
+        bus.add(slam_hit(68, 1.0), f + 0.02, -10, 0.3)
+        bus.add(sparkle_run(0, 7, 0.05, 0.01, 1.4, 1.0), f + 0.05, -20, 0.7)
+        bus.add(sparkle_sweep(0.85), f, -25, 0.5)
+    else:
+        # stats counting: soft ticks, thinning out like the counter, closed by a small bell
+        k = ev.get("tickCount", 18)
+        for i in range(1, k + 1):
+            q = i / k
+            p = 1 - (1 - q) ** (1 / 3.0)
+            bus.add(tick(1900 + 900 * q, 0.7 + 0.3 * q) * 1.0, T["stats"] + p * T["statsDur"], -25, 0.15)
+        bus.add(pan_mono(bell(1567.98, 1.4, 0.55, **GLASS), 0.1), T["stats"] + T["statsDur"] + 0.02, -24, 0.55)
 
     # glints (the visual light sweeps): short chime flickers
     for g in ev.get("glints", []):

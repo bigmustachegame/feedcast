@@ -19,4 +19,8 @@ set("THREADS_TOKEN_KEY", "");
 // TP_FB_PAGE_ID / TP_FB_PAGE_TOKEN only). Blank any non-TP Facebook variable so no shared code can pick it up.
 for (const name of ["FB_PAGE_ID", "FB_PAGE_TOKEN", "FB_PAGE_ACCESS_TOKEN", "FACEBOOK_PAGE_ID", "FACEBOOK_PAGE_TOKEN", "FACEBOOK_ACCESS_TOKEN"]) set(name, "");
 
+// Theme of the Reel: k9 (red/black ink cards) is the production look. TP_THEME=classic brings back the amber/gold theme. The render code reads
+// TP_THEME directly (isK9Theme), so the default is set here, for the @transferpacks run only; scripts and tests that render keep their own choice.
+process.env.TP_THEME = process.env.TP_THEME?.trim() || "k9";
+
 export {};

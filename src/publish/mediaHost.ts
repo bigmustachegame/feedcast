@@ -17,7 +17,7 @@ export interface MediaFile {
   localPath: string;
   /** Path inside the media repo, e.g. "20261211-ab12cd/card.jpg". The first folder starts with YYYYMMDD (used for pruning). */
   remotePath: string;
-  contentType: "image/jpeg" | "video/mp4";
+  contentType: "image/jpeg" | "image/png" | "video/mp4";
 }
 
 export interface MediaHost {
@@ -33,8 +33,8 @@ export function createMediaHost(): MediaHost {
 }
 
 /** Primary public URL of a file already in the media repo (no push). Same URL upload() returns for it. */
-export function publicMediaUrl(remotePath: string, dryRun = false): string {
-  return new GitHubMediaHost(GITHUB.mediaUrlStyle).publicUrl(remotePath, mediaRepoSlug(dryRun));
+export function publicMediaUrl(remotePath: string, dryRun = false, style: "raw" | "jsdelivr" = GITHUB.mediaUrlStyle): string {
+  return new GitHubMediaHost(style).publicUrl(remotePath, mediaRepoSlug(dryRun));
 }
 
 export interface RepoSlug {
@@ -158,6 +158,22 @@ export function staleFolders(names: string[], today: Date, keepDays = MEDIA_KEEP
   });
 }
 
+/**
+ * Fetches the media branch. Returns true when it was fetched, false ONLY when `git ls-remote` confirms the branch does not exist (a brand-new repo).
+ * A failed fetch of a branch that exists, or an ls-remote that fails itself (network, auth), throws: starting an orphan branch and force-pushing it
+ * would erase everything in the media repo, including the k9 portrait cache.
+ */
+export function syncBranch(run: (args: string[], extra?: string[]) => string, branch: string, auth: string[]): boolean {
+  try {
+    run(["fetch", "--depth=1", "origin", branch], auth);
+    return true;
+  } catch (fetchErr) {
+    const heads = run(["ls-remote", "--heads", "origin", branch], auth); // throws when the remote cannot be asked
+    if (heads.trim()) throw new Error(`could not fetch the existing branch ${branch} of the media repo: ${(fetchErr as Error).message}`);
+    return false;
+  }
+}
+
 function pushFiles(slug: RepoSlug, files: MediaFile[], log: Logger): void {
   const branch = GITHUB.mediaBranch;
   const { url, args: auth, cleanup } = pushAuth(slug);
@@ -165,12 +181,9 @@ function pushFiles(slug: RepoSlug, files: MediaFile[], log: Logger): void {
   try {
     git(["init", "-q", "."], tmp);
     git(["remote", "add", "origin", url], tmp);
-    let hasBranch = true;
-    try {
-      git(["fetch", "--depth=1", "origin", branch], tmp, auth);
-    } catch {
-      hasBranch = false;
-    }
+    const hasBranch = syncBranch((args, extra) => git(args, tmp, extra), branch, auth);
+    // the push below only replaces the branch we fetched: if someone pushed meanwhile (a second run, the k9 portrait seeding), the lease fails and the caller retries
+    const fetched = hasBranch ? git(["rev-parse", "FETCH_HEAD"], tmp) : "";
     if (hasBranch) git(["checkout", "-q", "-B", branch, "FETCH_HEAD"], tmp);
     else git(["checkout", "-q", "--orphan", branch], tmp);
 
@@ -187,7 +200,7 @@ function pushFiles(slug: RepoSlug, files: MediaFile[], log: Logger): void {
     git(["add", "-A"], tmp);
     const name = files[0]?.remotePath.split("/")[0] ?? "files";
     git(["-c", "user.name=ftb-publisher", "-c", "user.email=ftb-publisher@users.noreply.github.com", "commit", "-q", "-m", `media: ${name}`], tmp);
-    git(["push", "-q", "--force", "origin", `HEAD:refs/heads/${branch}`], tmp, auth);
+    git(["push", "-q", hasBranch ? `--force-with-lease=refs/heads/${branch}:${fetched}` : "--force", "origin", `HEAD:refs/heads/${branch}`], tmp, auth);
     log.info(`media pushed to ${slug.owner}/${slug.repo}@${branch}: ${files.length} file(s)`);
   } finally {
     rmSync(tmp, { recursive: true, force: true });
@@ -214,7 +227,7 @@ export async function verifyPublicUrls(
     let lastErr = "";
     for (let i = 1; i <= attempts; i++) {
       lastErr = "";
-      const res = await fetch(f.url, { method: "HEAD", redirect: "follow" }).catch((e: Error) => {
+      const res = await fetch(f.url, { method: "HEAD", redirect: "follow", signal: AbortSignal.timeout(20_000) }).catch((e: Error) => {
         lastErr = e.message;
         return null;
       });

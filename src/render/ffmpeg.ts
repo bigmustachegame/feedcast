@@ -2,7 +2,9 @@
 // (preinstalled on ubuntu-latest, `brew install ffmpeg` on macOS).
 
 import { execFile } from "node:child_process";
-import { existsSync } from "node:fs";
+import { existsSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 
 let cached: string | undefined;
 
@@ -26,12 +28,24 @@ export interface RunResult {
 /** Runs ffmpeg with the given arguments. Rejects with the tail of stderr on a non-zero exit or a timeout. */
 export async function runFfmpeg(args: string[], timeoutMs = 120_000): Promise<RunResult> {
   const bin = await ffmpegPath();
+  const { argv, cleanup } = fitCommandLine(args);
   return new Promise((resolveRun, reject) => {
-    execFile(bin, ["-hide_banner", "-nostdin", "-y", ...args], { timeout: timeoutMs, maxBuffer: 16 * 1024 * 1024 }, (err, _stdout, stderr) => {
+    execFile(bin, ["-hide_banner", "-nostdin", "-y", ...argv], { timeout: timeoutMs, maxBuffer: 16 * 1024 * 1024 }, (err, _stdout, stderr) => {
+      cleanup();
       if (err) reject(new Error(`ffmpeg failed: ${String(stderr || err.message).trim().split("\n").slice(-6).join(" | ").slice(0, 600)}`));
       else resolveRun({ stderr });
     });
   });
+}
+
+/** Windows allows about 32k characters per command line; the Reel's filter graph is longer. There it goes through -filter_complex_script. Other platforms: untouched. */
+function fitCommandLine(args: string[]): { argv: string[]; cleanup: () => void } {
+  const i = args.indexOf("-filter_complex");
+  if (process.platform !== "win32" || i < 0 || args.join(" ").length < 24_000) return { argv: args, cleanup: () => {} };
+  const dir = mkdtempSync(join(tmpdir(), "ffgraph-"));
+  const file = join(dir, "graph.txt");
+  writeFileSync(file, args[i + 1]);
+  return { argv: [...args.slice(0, i), "-filter_complex_script", file, ...args.slice(i + 2)], cleanup: () => rmSync(dir, { recursive: true, force: true }) };
 }
 
 /** Duration in seconds, read from the "Duration:" line ffmpeg prints (ffprobe is not shipped with ffmpeg-static). */

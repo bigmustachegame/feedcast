@@ -1,7 +1,18 @@
 node_modules/
 out/
 .dryrun/
-.env
+.env*
+!.env.example
 *.log
 .DS_Store
 .cache/
+
+# private FM assets checked out by tp-run.yml (copyrighted, never committed)
+tp-assets/
+__pycache__/
+
+# local design samples and secrets (never committed)
+.secrets/
+.k9-samples/
+scripts/k9-sample.ts
+scripts/k9-reel-sample.ts

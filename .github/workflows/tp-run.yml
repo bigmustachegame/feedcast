@@ -16,6 +16,36 @@ on:
         description: "Max posts this run (empty = 1)."
         required: false
         type: string
+      # Manual post: when `player` is set the run skips the news feeds and builds this post directly (Wikipedia facts, FM face and logos by name + from club).
+      # The caption is written from these fields only and names no source. Leave all of them empty for the normal news run.
+      player:
+        description: "Manual post: player name (e.g. Erling Haaland). Empty = normal news run."
+        required: false
+        type: string
+      from_club:
+        description: "Manual post: club the player is at now (empty = Wikipedia decides)."
+        required: false
+        type: string
+      to_club:
+        description: "Manual post: buying club (required with player)."
+        required: false
+        type: string
+      stage:
+        description: "Manual post: warm | hot | sealed | packed (empty = warm)."
+        required: false
+        type: string
+      fee_m:
+        description: "Manual post: amount in EUR millions (e.g. 65 or 72.5). Empty = no amount on the card."
+        required: false
+        type: string
+      money_kind:
+        description: "Manual post: what the amount is: fee (default) | bid | asking."
+        required: false
+        type: string
+      extra:
+        description: "Manual pack: up to 2 more players of the same to_club, `Name | From club | stage | fee_m | money_kind` separated by ; (only the name is required)."
+        required: false
+        type: string
 
 # Never two runs at once: they share state/ and the media repo.
 concurrency:
@@ -38,6 +68,12 @@ jobs:
       # Facebook Page Reels (Page access token that does not expire; graph.facebook.com v27.0).
       TP_FB_PAGE_ID: ${{ secrets.TP_FB_PAGE_ID || vars.TP_FB_PAGE_ID }}
       TP_FB_PAGE_TOKEN: ${{ secrets.TP_FB_PAGE_TOKEN }}
+      # YouTube Shorts (OAuth installed client + refresh token, scopes youtube.upload + youtube.readonly). TP_YT_PRIVACY: private (default) | unlisted | public;
+      # API uploads from a project that has not passed the YouTube API audit are forced private whatever it says.
+      TP_YT_CLIENT_ID: ${{ secrets.TP_YT_CLIENT_ID }}
+      TP_YT_CLIENT_SECRET: ${{ secrets.TP_YT_CLIENT_SECRET }}
+      TP_YT_REFRESH_TOKEN: ${{ secrets.TP_YT_REFRESH_TOKEN }}
+      TP_YT_PRIVACY: ${{ vars.TP_YT_PRIVACY }}
       # Shared with the news pipeline: the public media repo (CDN) and the Gemini key (free quota: one call per run).
       MEDIA_REPO: ${{ vars.MEDIA_REPO }}
       MEDIA_REPO_DEPLOY_KEY: ${{ secrets.MEDIA_REPO_DEPLOY_KEY }}
@@ -52,6 +88,26 @@ jobs:
       TP_CUTOUT_STYLE: ${{ vars.TP_CUTOUT_STYLE }}
       # National-team kit photos are skipped (the player must be shown in a club kit) unless this is "true".
       TP_ALLOW_NATIONAL_TEAM_PHOTO: ${{ vars.TP_ALLOW_NATIONAL_TEAM_PHOTO }}
+      # Reel theme: k9 (red/black, the default) | classic (the old amber/gold look). Empty = k9.
+      TP_THEME: ${{ vars.TP_THEME }}
+      # k9 card assets: the private FM assets repo is checked out below (faces, club logos, uid tables). The k9 run needs it (no assets = nothing is posted).
+      TP_ASSETS_DIR: ${{ github.workspace }}/tp-assets
+      # Illustrated k9 portraits (Cloudflare Workers AI, flux-2-klein-9b). A player is generated once; the result is kept in the media repo (k9faces/<uid>.png).
+      # There is no fallback face: a rumour whose portrait cannot be made now (quota, flagged, error, daily budget) waits in state/ and is retried on a later run.
+      # TP_K9_AI_PER_DAY = Cloudflare calls per UTC day (empty = 6: one call is at most 1546 neurons, the free allowance is 10,000 neurons a day; raise it on a paid plan).
+      CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+      CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+      TP_K9_AI_PER_DAY: ${{ vars.TP_K9_AI_PER_DAY }}
+      # Packs: several rumours of one buying club in a run become one reel ("N CARDS INSIDE"). off = single-card reels only.
+      TP_PACKS: ${{ vars.TP_PACKS }}
+      # Manual post inputs go through env, never into the shell command line.
+      MANUAL_PLAYER: ${{ inputs.player }}
+      MANUAL_FROM_CLUB: ${{ inputs.from_club }}
+      MANUAL_TO_CLUB: ${{ inputs.to_club }}
+      MANUAL_STAGE: ${{ inputs.stage }}
+      MANUAL_FEE_M: ${{ inputs.fee_m }}
+      MANUAL_MONEY_KIND: ${{ inputs.money_kind }}
+      MANUAL_EXTRA: ${{ inputs.extra }}
       DRY_INPUT: ${{ inputs.dry_run }}
       MAX_INPUT: ${{ inputs.max }}
     steps:
@@ -60,6 +116,17 @@ jobs:
         with:
           ref: main
           fetch-depth: 0
+
+      # Private FM assets (copyrighted faces and club logos): read-only deploy key, never copied into this repo, never uploaded. The folder is
+      # outside every tracked path (tp-assets/ is git-ignored). A failed checkout (key missing or revoked) fails the run with a clear error and posts nothing:
+      # there is no fallback face.
+      - name: Checkout k9 assets (private)
+        uses: actions/checkout@v4
+        with:
+          repository: bigmustachegame/transferpacks-assets
+          path: tp-assets
+          ssh-key: ${{ secrets.TP_ASSETS_DEPLOY_KEY }}
+          persist-credentials: false
 
       - uses: actions/setup-node@v4
         with:
@@ -95,17 +162,17 @@ jobs:
           if [ -n "$MAX_INPUT" ]; then args+=(--max "$MAX_INPUT"); fi
           npx tsx scripts/transferpacks-run.ts "${args[@]}"
 
-      # Dry runs (input, or the TP_IG_* secrets are missing) keep the reel, cover, caption and the audit json for review.
+      # Dry runs (input, or the TP_IG_* secrets are missing) keep the reel, cover and caption for review. The repo is public, so artifacts are public: no post.json
+      # (it holds the internal evidence, reporter and source item) and a short retention. The audit json stays in the run log and the runner only.
       - name: Upload dry-run reels
         if: ${{ always() && (inputs.dry_run || env.TP_IG_ACCESS_TOKEN == '' || env.TP_IG_USER_ID == '') }}
         uses: actions/upload-artifact@v4
         with:
           name: transferpacks-dry-run
+          retention-days: 2
           path: |
             out/transferpacks/*/reel.mp4
             out/transferpacks/*/cover.png
             out/transferpacks/*/cover.jpg
             out/transferpacks/*/caption.txt
-            out/transferpacks/*/threads.txt
-            out/transferpacks/*/post.json
           if-no-files-found: ignore

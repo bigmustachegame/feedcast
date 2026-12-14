@@ -176,9 +176,18 @@ export interface CardMoneySegment {
   addOns?: string;
 }
 
-export function cardMoney(m: DealMoney | undefined): CardMoneySegment[] {
+/**
+ * Label of a card amount. With the stage given (the k9 card) a fee or a bid on a warm / hot / cold rumour is "REPORTED FEE" / "REPORTED BID": a number in a
+ * rumour must not look confirmed. Plain "FEE" only on sealed / packed; "ASKING" and a bid on a sealed / packed deal keep their own word.
+ */
+export function moneyLabel(kind: MoneyKind, stage?: DealStage): string {
+  const rumour = stage === "warm" || stage === "hot" || stage === "cold";
+  return rumour && (kind === "fee" || kind === "bid") ? `REPORTED ${kind.toUpperCase()}` : kind.toUpperCase();
+}
+
+export function cardMoney(m: DealMoney | undefined, stage?: DealStage): CardMoneySegment[] {
   return shownMoney(m).map(({ kind, amount }) => ({
-    label: kind.toUpperCase(),
+    label: moneyLabel(kind, stage),
     value: fmtAmount(amount),
     addOns: amount.addOns ? `(+${fmtAmount({ currency: amount.currency, millions: amount.addOns })})` : undefined,
   }));

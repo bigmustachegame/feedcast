@@ -6,6 +6,7 @@
 // Nothing here is fatal: speakSegments() returns null on any problem and the caller renders a silent Reel.
 // Models are downloaded into .cache/ (gitignored, cached between CI runs), never committed.
 
+import { fileURLToPath } from "node:url";
 import { execFile } from "node:child_process";
 import { existsSync, mkdirSync, renameSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -81,7 +82,7 @@ export async function ensureKokoroModel(dir = KOKORO.modelDir): Promise<{ model:
   return { model, voices };
 }
 
-const here = new URL(".", import.meta.url).pathname;
+const here = fileURLToPath(new URL(".", import.meta.url));
 
 async function runKokoro(segments: Segment[], dir: string, voice: string): Promise<Spoken> {
   const { model, voices } = await ensureKokoroModel();

@@ -3,6 +3,8 @@
 //
 //   npx tsx scripts/transferpacks-run.ts --dry-run                 # real feeds, real Gemini (needs GEMINI_API_KEY), nothing sent, state in .dryrun/
 //   npx tsx scripts/transferpacks-run.ts --fixture --dry-run --max 3   # 3 recorded items, no model call: renders 3 reels
+//   MANUAL_PLAYER="Erling Haaland" MANUAL_TO_CLUB=Galatasaray MANUAL_STAGE=hot MANUAL_FEE_M=180 MANUAL_MONEY_KIND=bid npx tsx scripts/transferpacks-run.ts --dry-run
+//                                                                  # manual post: no news discovery (see src/transferpacks/manual.ts; the tp-run.yml dispatch inputs set these)
 //   npx tsx scripts/transferpacks-run.ts --commit                  # what tp-run.yml runs: publishes, then commits state/ to main
 //
 // Without TP_IG_ACCESS_TOKEN and TP_IG_USER_ID the run is ALWAYS a dry run: it renders, writes reel.mp4, cover and caption to the out dir
@@ -17,7 +19,8 @@ import { consoleLogger } from "../src/publish/http.js";
 import { commitState } from "../src/state/commit.js";
 import { geminiClassifier } from "../src/transferpacks/classify.js";
 import { fixtureClassify, fixtureItems } from "../src/transferpacks/fixtures.js";
-import { runPipeline } from "../src/transferpacks/pipeline.js";
+import { parseManual } from "../src/transferpacks/manual.js";
+import { parseMaxPosts, runPipeline } from "../src/transferpacks/pipeline.js";
 import { STATE_FILE, TpStore } from "../src/transferpacks/state.js";
 
 const has = (n: string) => process.argv.includes(n);
@@ -48,6 +51,8 @@ async function main(): Promise<number> {
 
   let code = 0;
   try {
+    const maxPerRun = parseMaxPosts(arg("--max"));
+    const manual = parseManual() ?? undefined;
     const fixture = has("--fixture") ? { items: fixtureItems(now), classify: fixtureClassify } : undefined;
     if (!fixture && !GEMINI.key) consoleLogger.warn("GEMINI_API_KEY not set: nothing can be classified, only the pool is used");
     const summary = await runPipeline({
@@ -56,8 +61,15 @@ async function main(): Promise<number> {
       now,
       dryRun,
       outRoot,
-      maxPerRun: arg("--max") ? Number(arg("--max")) : undefined,
+      maxPerRun,
       fixture,
+      manual,
+      checkpoint: commit
+        ? (why) => {
+            store.save();
+            commitState(REPO_ROOT, `transferpacks ${why}`);
+          }
+        : undefined,
       classify: GEMINI.key ? geminiClassifier() : undefined,
     });
     consoleLogger.info(`done: ${summary.note}`);

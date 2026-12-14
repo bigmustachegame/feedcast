@@ -33,6 +33,8 @@ jobs:
       GEMINI_FALLBACK_MODEL: ${{ vars.GEMINI_FALLBACK_MODEL }}
       PHOTO_LICENSES: ${{ vars.PHOTO_LICENSES }}
       TP_MIN_SCORE: ${{ vars.TP_MIN_SCORE }}
+      # The preview has no FM assets (private repo, no secrets here): it renders the classic theme. The k9 theme runs in tp-run.yml.
+      TP_THEME: classic
       TP_CUTOUT_STYLE: ${{ vars.TP_CUTOUT_STYLE }}
       # National-team kit photos are skipped (the player must be shown in a club kit) unless this is "true".
       TP_ALLOW_NATIONAL_TEAM_PHOTO: ${{ vars.TP_ALLOW_NATIONAL_TEAM_PHOTO }}
@@ -73,12 +75,10 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: transferpacks-preview
-          retention-days: 7
+          retention-days: 2
           path: |
             out/transferpacks/*/reel.mp4
             out/transferpacks/*/cover.png
             out/transferpacks/*/cover.jpg
             out/transferpacks/*/caption.txt
-            out/transferpacks/*/threads.txt
-            out/transferpacks/*/post.json
           if-no-files-found: ignore

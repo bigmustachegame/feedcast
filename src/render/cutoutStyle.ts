@@ -8,6 +8,7 @@ import { existsSync, mkdirSync, readFileSync, renameSync } from "node:fs";
 import { join } from "node:path";
 import { REPO_ROOT } from "../config.js";
 import type { Logger } from "../publish/http.js";
+import { fileURLToPath } from "node:url";
 import { sha } from "../util/text.js";
 import { CUTOUT } from "./cutout.js";
 
@@ -16,7 +17,7 @@ export const CUTOUT_STYLES: CutoutStyle[] = ["duotone", "mono", "natural", "game
 /** Cutout scale of the styled looks: head and upper chest (the shirt badge falls out of frame), the card's photo window does the cropping. */
 export const STYLED_ZOOM = 1.42;
 
-const here = new URL(".", import.meta.url).pathname;
+const here = fileURLToPath(new URL(".", import.meta.url));
 const styledDir = join(REPO_ROOT, ".cache/cutouts-styled");
 
 export const DEFAULT_CUTOUT_STYLE: CutoutStyle = "game";

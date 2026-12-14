@@ -7,9 +7,10 @@ import { existsSync, mkdirSync, readFileSync, renameSync } from "node:fs";
 import { join } from "node:path";
 import { KOKORO, REPO_ROOT } from "../config.js";
 import type { Logger } from "../publish/http.js";
+import { fileURLToPath } from "node:url";
 import { sha } from "../util/text.js";
 
-const here = new URL(".", import.meta.url).pathname;
+const here = fileURLToPath(new URL(".", import.meta.url));
 
 export const CUTOUT = {
   /** Python with `rembg[cpu]`, numpy, scipy and pillow. Defaults to KOKORO_PYTHON, then python3. */

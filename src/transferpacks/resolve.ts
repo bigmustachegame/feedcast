@@ -220,8 +220,23 @@ export async function pickPhotoAndCutout(names: string[], club: string, national
   throw new SkipDefinitive(`no usable free-licence Commons photo of ${subject}`);
 }
 
+export interface ResolveOptions {
+  /**
+   * k9 theme: does the private FM assets folder hold a portrait of this player (names, current club, age)? The k9 card shows only the FM-based illustration, so
+   * the Commons photo and its cutout are never searched (no rembg step, and a player with no free photo can still be posted). A player WITHOUT an FM portrait is
+   * skipped for good (SkipDefinitive): there is no other face a k9 card may use. Absent = the classic theme: the photo is required.
+   */
+  hasFmPortrait?: (names: string[], club: string, age: number | undefined) => boolean;
+}
+
+/** Stand-ins for a Commons photo that was not needed (no credit is printed for it, see pipeline: illustrated cards carry none). */
+const NO_PHOTO = (subject: string): { photo: PhotoCredit; tier: ResolvedDeal["photoTier"] } => ({
+  photo: { pageUrl: "", localPath: "", author: "", license: "", creditLine: "", subject },
+  tier: { tier: "other", no: 0, why: "not searched: the FM portrait is used", counts: { "club-category": 0, "club-mention": 0, recent: 0, other: 0, "national-team": 0 }, file: "" },
+});
+
 /** Everything except the cheap lookups: facts, photo, cutout, crests. Throws SkipDefinitive for permanent problems, Error for transient ones. */
-export async function resolveDeal(c: Candidate, page: PlayerPage, views: number, workDir: string, log: Logger): Promise<ResolvedDeal> {
+export async function resolveDeal(c: Candidate, page: PlayerPage, views: number, workDir: string, log: Logger, opts: ResolveOptions = {}): Promise<ResolvedDeal> {
   const facts = await fetchPlayerFacts(page.title);
   const to = canonicalClub(c.cls.toClub);
   const modelFrom = c.cls.fromClub ? canonicalClub(c.cls.fromClub) : undefined;
@@ -234,16 +249,19 @@ export async function resolveDeal(c: Candidate, page: PlayerPage, views: number,
   const position = positionGroup(page.infoPosition) ?? positionGroup(facts.wikidataPosition) ?? c.cls.position;
 
   const names = [...new Set([stripDisambig(page.title), c.cls.player])];
-  const { found, photo, cut, face } = await pickPhotoAndCutout(names, from, facts.nationality, workDir, stripDisambig(page.title), log);
+  const noPhoto = !!opts.hasFmPortrait;
+  if (opts.hasFmPortrait && !opts.hasFmPortrait([stripDisambig(page.title), c.cls.player], from, facts.age)) throw new SkipDefinitive("no FM face for this player in the assets (a k9 card needs one)");
+  if (noPhoto) log.info("photo: not searched, the k9 card uses the FM portrait");
+  const picked = noPhoto ? null : await pickPhotoAndCutout(names, from, facts.nationality, workDir, stripDisambig(page.title), log);
   const [fromCrest, toCrest] = await Promise.all([fetchCrest(from, crestDir, log), fetchCrest(to, crestDir, log)]);
   // Look of the cutout (TP_CUTOUT_STYLE, default game: one look for every card; the kit keeps its real colours).
   const style = cutoutStyleFromEnv();
-  let cutoutPath = cut.path;
+  let cutoutPath = picked?.cut.path ?? "";
   let colors: ClubColors | undefined;
-  if (style) {
+  if (style && picked) {
     colors = await clubColors(to, toCrest);
     log.info(`cutout style: ${style}, club colours ${colors.dark} / ${colors.light} (${colors.via})`);
-    cutoutPath = (await styleCutout(cut.path, style, colors, STAGE_THEMES[c.stage].main, log)).path;
+    cutoutPath = (await styleCutout(picked.cut.path, style, colors, STAGE_THEMES[c.stage].main, log)).path;
   }
   return {
     fullName: stripDisambig(page.title),
@@ -253,11 +271,11 @@ export async function resolveDeal(c: Candidate, page: PlayerPage, views: number,
     position,
     role: roleNoun(c.cls.role, position),
     facts,
-    photo,
-    photoTier: { tier: found.tier, no: found.tierNo, why: found.why, counts: found.counts, year: found.cand.year, file: found.cand.title },
+    photo: picked?.photo ?? NO_PHOTO(stripDisambig(page.title)).photo,
+    photoTier: picked ? { tier: picked.found.tier, no: picked.found.tierNo, why: picked.found.why, counts: picked.found.counts, year: picked.found.cand.year, file: picked.found.cand.title } : NO_PHOTO("").tier,
     cutoutPath,
-    cutoutFace: face ?? undefined,
-    cutoutStyle: { style, zoom: style ? STYLED_ZOOM : 1, colors },
+    cutoutFace: picked?.face ?? undefined,
+    cutoutStyle: { style: picked ? style : null, zoom: style && picked ? STYLED_ZOOM : 1, colors },
     crests: { from: fromCrest, to: toCrest },
     views,
   };
