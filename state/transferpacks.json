@@ -19,9 +19,27 @@
       },
       "postedAt": "2026-12-14T06:32:56.408Z",
       "mediaId": "18112661716944568",
-      "permalink": "https://www.instagram.com/reel/Dg60jsXBsL3/"
+      "permalink": "https://www.instagram.com/reel/Dg60jsXBsL3/",
+      "threads": {
+        "at": "2026-12-14T06:35:46.002Z",
+        "id": "18422199796080880",
+        "permalink": "https://www.threads.com/@transferpacks/post/Dg60oRoxX7h"
+      },
+      "fb": {
+        "at": "2026-12-14T06:41:05.402Z",
+        "error": "facebook: video 1724735505751847 not ready after 60 polls"
+      },
+      "yt": {
+        "at": "2026-12-14T06:41:07.643Z",
+        "id": "SNnK5LJ7Xio",
+        "permalink": "https://youtube.com/shorts/SNnK5LJ7Xio"
+      }
     }
   ],
   "inflight": null,
-  "dryRuns": []
+  "dryRuns": [],
+  "aiUsage": {
+    "day": "2026-12-14",
+    "calls": 0
+  }
 }
