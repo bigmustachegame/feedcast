@@ -10,7 +10,7 @@ import { selectItems } from "../src/transferpacks/ingest.js";
 import { headlineLine, hotKind, voiceLine, type DealFacts } from "../src/transferpacks/lines.js";
 import { clubTier, fameWord, preScore } from "../src/transferpacks/rank.js";
 import { positionGroup, sameName } from "../src/transferpacks/resolve.js";
-import { canPost, replaces, TpStore } from "../src/transferpacks/state.js";
+import { canPost, replaces, sameDeal, TpStore } from "../src/transferpacks/state.js";
 import { checkEvidence, enforceStage, isSubstring, supportsStage } from "../src/transferpacks/stage.js";
 import type { Candidate, ItemSnapshot } from "../src/transferpacks/types.js";
 import { DEAL_STAGES, type DealStage } from "../src/render/dealStage.js";
@@ -285,4 +285,13 @@ test("reel ending: still end frame of at least 1.5 s, voice done at least 0.6 s 
     if (voice) assert.ok(tl.total - (TT.voice + voice) >= 0.6);
   }
   assert.ok(TT.audioFade >= 0.8);
+});
+
+test("sameDeal: a surname-only report matches the full-name post of the same move", () => {
+  assert.equal(sameDeal(dealKey("Victor Osimhen", "Manchester United"), dealKey("Osimhen", "Man Utd")), true);
+  assert.equal(sameDeal("v|osimhen>manutd", "osimhen>manutd"), true);
+  assert.equal(sameDeal("v|osimhen>manutd", "v|osimhen>manutd"), true);
+  assert.equal(sameDeal("v|osimhen>manutd", "a|osimhen>manutd"), false);
+  assert.equal(sameDeal("v|osimhen>manutd", "v|osimhen>chelsea"), false);
+  assert.equal(sameDeal("v|osimhen>manutd", "v|jashari>manutd"), false);
 });

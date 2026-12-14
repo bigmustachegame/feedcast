@@ -61,12 +61,12 @@ export class TpStore {
 
   /** The last post of a deal that is still up (a deleted post does not block posting the deal again). */
   lastPost(key: string): PostRecord | undefined {
-    return [...this.state.posts].reverse().find((p) => p.key === key && !p.deleted);
+    return [...this.state.posts].reverse().find((p) => sameDeal(p.key, key) && !p.deleted);
   }
 
   /** The last dry run of a deal (dry runs dedupe against each other so a local re-run shows the next candidate). */
   lastDryRun(key: string): { stage: DealStage } | undefined {
-    return [...this.state.dryRuns].reverse().find((p) => p.key === key);
+    return [...this.state.dryRuns].reverse().find((p) => sameDeal(p.key, key));
   }
 
   postsOn(day: string): number {
@@ -116,6 +116,23 @@ export function replaces(next: Candidate, prev: Candidate): boolean {
   if (next.stage === "cold") return true;
   const prevAge = (Date.parse(next.item.publishedAt) - Date.parse(prev.item.publishedAt)) / 3_600_000;
   return stageIndex(next.stage) >= stageIndex(prev.stage) || prevAge > 6;
+}
+
+/**
+ * Two deal keys name the same deal: same buying club, same surname, and the first initials agree when both keys carry one.
+ * "v|osimhen>manutd" (typed as "Victor Osimhen") and "osimhen>manutd" (a report that only says "Osimhen") are one deal.
+ */
+export function sameDeal(a: string, b: string): boolean {
+  if (a === b) return true;
+  const parse = (k: string) => {
+    const at = k.lastIndexOf(">");
+    if (at < 0) return undefined;
+    const player = k.slice(0, at).split("|");
+    return { club: k.slice(at + 1), last: player[player.length - 1], initial: player.length > 1 ? player[0] : "" };
+  };
+  const x = parse(a), y = parse(b);
+  if (!x || !y || !x.last || x.club !== y.club || x.last !== y.last) return false;
+  return !x.initial || !y.initial || x.initial === y.initial;
 }
 
 export type PostDecision = { ok: true } | { ok: false; why: string };
