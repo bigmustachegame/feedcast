@@ -34,13 +34,8 @@
         "id": "SNnK5LJ7Xio",
         "permalink": "https://youtube.com/shorts/SNnK5LJ7Xio"
       }
-    }
-  ],
-  "inflight": {
-    "postId": "20261214-tp745634",
-    "startedAt": "2026-12-14T06:45:42.886Z",
-    "captionHead": "Arsenal interested in Real Madrid forward Vinícius Júnior\n\nStage: WARM (interest",
-    "pending": {
+    },
+    {
       "id": "20261214-tp745634",
       "key": "v|junior>arsenal",
       "player": "Vinícius Júnior",
@@ -53,10 +48,13 @@
         "author": "",
         "license": "",
         "pageUrl": ""
-      }
-    },
-    "stage": "publishing"
-  },
+      },
+      "postedAt": "2026-12-14T06:43:43.918Z",
+      "mediaId": "17923161168468586",
+      "permalink": "https://www.instagram.com/reel/Dg61yvghVec/"
+    }
+  ],
+  "inflight": null,
   "dryRuns": [],
   "aiUsage": {
     "day": "2026-12-14",
