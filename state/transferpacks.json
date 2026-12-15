@@ -1743,6 +1743,16 @@
       "tg": {
         "at": "2026-12-15T00:24:34.810Z",
         "messageId": 39
+      },
+      "deleted": {
+        "at": "2026-12-15T04:38:24.930Z",
+        "results": [
+          {
+            "platform": "all",
+            "status": "skipped",
+            "detail": "withdrawn by owner: stale Vidal story (2018), nothing published"
+          }
+        ]
       }
     },
     {
@@ -1773,6 +1783,16 @@
       "tg": {
         "at": "2026-12-15T00:24:34.810Z",
         "messageId": 39
+      },
+      "deleted": {
+        "at": "2026-12-15T04:38:24.930Z",
+        "results": [
+          {
+            "platform": "all",
+            "status": "skipped",
+            "detail": "withdrawn by owner: stale Vidal story (2018), nothing published"
+          }
+        ]
       }
     },
     {
