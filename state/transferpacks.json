@@ -1830,7 +1830,11 @@
       },
       "postedAt": "2026-12-15T03:19:47.983Z",
       "mediaId": "",
-      "permalink": ""
+      "permalink": "",
+      "tg": {
+        "at": "2026-12-15T03:24:28.748Z",
+        "messageId": 44
+      }
     }
   ],
   "inflight": null,
