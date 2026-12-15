@@ -1780,7 +1780,36 @@
       }
     }
   ],
-  "inflight": null,
+  "inflight": {
+    "postId": "20261215-tpe19975",
+    "startedAt": "2026-12-15T20:15:28.428Z",
+    "captionHead": "🔥 Hull City is pushing hard for Galatasaray's Leroy Sané\nReported fee: €10M. Ga",
+    "pending": {
+      "id": "20261215-tpe19975",
+      "key": "l|sane>hullcity",
+      "player": "Leroy Sané",
+      "fromClub": "Galatasaray",
+      "toClub": "Hull City",
+      "stage": "hot",
+      "evidence": "manual hot",
+      "source": "Fanatik",
+      "caption": "🔥 Hull City is pushing hard for Galatasaray's Leroy Sané\nReported fee: €10M. Galatasaray hasn't replied yet.\n\nStage: HOT 🟠 (bid or advanced talks reported)\n30-year-old Germany forward, 83 goals in 329 club games.\n\nIs €10M worth it for Sané? 👇\nFollow @transferpacks for daily transfer packs 📦\n\n#LeroySane #Galatasaray #HullCity #Transfer #TransferNews\n\nSource: Fanatik",
+      "editorial": {
+        "angle": "",
+        "path": "template",
+        "notes": [
+          "llm rejected: names not in the facts: Championship",
+          "llm-alt rejected: names not in the facts: Championship"
+        ]
+      },
+      "photo": {
+        "author": "",
+        "license": "",
+        "pageUrl": ""
+      }
+    },
+    "stage": "publishing"
+  },
   "dryRuns": [],
   "aiUsage": {
     "day": "2026-12-15",
