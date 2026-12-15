@@ -24,12 +24,10 @@ export function moneyFromCaption(caption: string): DealMoney | undefined {
 /** The source label of a stored caption: the record's own, else the "Source: ..." last line of the caption (older records have neither). */
 export const sourceFromRecord = (rec: PostRecord): string | undefined => rec.source ?? /(?:^|\n)Source: ([^\n]+)\s*$/.exec(rec.caption)?.[1]?.trim();
 
-/** The caption in the current layout, from what the record and its stored (older layout) caption hold: names, clubs, stage, age, nationality, games, goals, amount, source. */
-export function captionFromRecord(rec: PostRecord): string {
-  // a post with an editorial record already carries the current layout (an LLM text is never written again: no second call, same words as on Instagram)
-  if (rec.editorial) return rec.caption;
+/** The caption input the template layout is built from, read back from the record and its stored caption (names, clubs, stage, age, nationality, games, goals, amount, source). */
+export function captionInputFromRecord(rec: PostRecord): CaptionInput {
   const stats = /\((\d+)(?:, ([^)]+))?\) has (\d+) club games(?: and (\d+) goals)?/.exec(rec.caption);
-  const input: CaptionInput = {
+  return {
     facts: { stage: rec.stage, from: rec.fromClub, to: rec.toClub, name: rec.player, role: "", quote: rec.evidence },
     // same seed the pipeline used (deal key + UTC day of the post), so the rebuilt text keeps the hook the post had
     seed: `${rec.key}|${rec.postedAt.slice(0, 10)}`,
@@ -43,7 +41,13 @@ export function captionFromRecord(rec: PostRecord): string {
     // an illustrated k9 portrait has no photo credit; a Commons photo (classic theme) keeps its licence line
     photo: rec.photo.author && rec.photo.license ? { author: rec.photo.author, license: rec.photo.license } : undefined,
   };
-  return buildCaption(input);
+}
+
+/** The caption in the current layout, from what the record and its stored (older layout) caption hold. */
+export function captionFromRecord(rec: PostRecord): string {
+  // a post with an editorial record already carries the current layout (an LLM text is never written again: no second call, same words as on Instagram)
+  if (rec.editorial) return rec.caption;
+  return buildCaption(captionInputFromRecord(rec));
 }
 
 export interface FbRepostOptions {

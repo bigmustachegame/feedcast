@@ -1,0 +1,44 @@
+# @transferpacks: publishes already posted reels to Threads ONLY (their Threads upload failed or was never made). Instagram, Facebook and YouTube are not touched.
+# The reel and cover come from the media repo (<post id>/reel.mp4 and cover.jpg, kept for the last day), the text is the Threads text rebuilt from the state record;
+# the Threads id and permalink are recorded in state/transferpacks.json. Manual dispatch only.
+name: tp-threads-post
+
+on:
+  workflow_dispatch:
+    inputs:
+      post_ids:
+        description: "Post ids in state/transferpacks.json, separated by spaces (e.g. 20261214-tp721132 20261214-tp745634)."
+        required: true
+        type: string
+
+# Shares state/ with tp-run: never two at once.
+concurrency:
+  group: tp-run
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  threads:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      TP_THREADS_USER_ID: ${{ secrets.TP_THREADS_USER_ID }}
+      TP_THREADS_ACCESS_TOKEN: ${{ secrets.TP_THREADS_ACCESS_TOKEN }}
+      MEDIA_REPO: ${{ vars.MEDIA_REPO }}
+      # Dispatch input goes through env, never into the shell command line.
+      TP_THREADS_POST_IDS: ${{ inputs.post_ids }}
+    steps:
+      # Keep the default credentials: the run pushes state/ back to main. Full history so the push can rebase.
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Publish to Threads
+        run: npx tsx scripts/tp-threads-post.ts
