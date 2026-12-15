@@ -1635,8 +1635,9 @@
         "permalink": "https://www.facebook.com/reel/2582628245598257/"
       },
       "yt": {
-        "at": "2026-12-14T15:12:50.652Z",
-        "error": "youtube upload start: upload limit exceeded (uploadLimitExceeded). The channel has reached its daily upload limit, try again later"
+        "at": "2026-12-15T13:57:19.088Z",
+        "id": "kftqQ2q-NnY",
+        "permalink": "https://youtube.com/shorts/kftqQ2q-NnY"
       },
       "tiktok": {
         "at": "2026-12-14T15:12:51.047Z",
@@ -1672,6 +1673,11 @@
       "tg": {
         "at": "2026-12-14T21:07:57.140Z",
         "messageId": 29
+      },
+      "yt": {
+        "at": "2026-12-15T13:57:23.300Z",
+        "id": "9btwuk4yCHc",
+        "permalink": "https://youtube.com/shorts/9btwuk4yCHc"
       }
     },
     {
@@ -1730,6 +1736,11 @@
       "tg": {
         "at": "2026-12-14T22:54:33.937Z",
         "messageId": 35
+      },
+      "yt": {
+        "at": "2026-12-15T13:57:28.568Z",
+        "id": "Pp-xhy8h3QI",
+        "permalink": "https://youtube.com/shorts/Pp-xhy8h3QI"
       }
     },
     {
@@ -1842,6 +1853,11 @@
       "tg": {
         "at": "2026-12-15T01:55:09.284Z",
         "messageId": 42
+      },
+      "yt": {
+        "at": "2026-12-15T13:57:32.203Z",
+        "id": "g1aSY6GCgO0",
+        "permalink": "https://youtube.com/shorts/g1aSY6GCgO0"
       }
     },
     {
@@ -1872,6 +1888,11 @@
       "tg": {
         "at": "2026-12-15T03:24:28.748Z",
         "messageId": 44
+      },
+      "yt": {
+        "at": "2026-12-15T13:57:33.466Z",
+        "id": "-eIuXDYCbRw",
+        "permalink": "https://youtube.com/shorts/-eIuXDYCbRw"
       }
     }
   ],
