@@ -969,61 +969,6 @@
       },
       "stage": "warm",
       "firstSeen": "2026-12-15T01:49:38.872Z"
-    },
-    {
-      "key": "d|upamecano>bayern",
-      "item": {
-        "id": "9d9c5ea77149ad2d",
-        "feedId": "tp-site-footballtransfers-com",
-        "title": "CONFIRMED: Dayot Upamecano signs for FC Bayern Munich",
-        "summary": "",
-        "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNdmg2ejVTX1VDRGRUemZiLW41RGt6RGc1RXJiWHlhdFdLd1lkUkNpRDUwbkJrWDNLNmMyNnVuTnhXZFJvZjd3LWRvRnB0YWVDYXdNdWc0dm9LNnF4U3hxMW1EOHpTdWZVckNXZUZiZXQtZW53empBSGoxbzZJTzdDSy1YcXFOQzFPUHp4SExheDBkVUdYTllIeEZVQlVaOS0zZWFuWnJCbVVQY1Ytb0NQMlEzMA?oc=5",
-        "source": "www.footballtransfers.com",
-        "publishedAt": "2026-12-14T06:36:16.000Z",
-        "trust": 6,
-        "outlet": "Football Transfers"
-      },
-      "cls": {
-        "index": 5,
-        "player": "Dayot Upamecano",
-        "fromClub": null,
-        "toClub": "Bayern Munich",
-        "position": "DEF",
-        "role": "defender",
-        "nationality": null,
-        "stage": "packed",
-        "quote": "CONFIRMED: Dayot Upamecano signs for FC Bayern Munich"
-      },
-      "stage": "packed",
-      "firstSeen": "2026-12-15T03:19:47.983Z"
-    },
-    {
-      "key": "d|bruyne>psv",
-      "item": {
-        "id": "36685e168a79fd08",
-        "feedId": "tp-schira",
-        "title": "PSV to finalise De Bruyne deal in the coming days; personal terms already agreed - reports",
-        "summary": "",
-        "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPVnY2cm91N2ZMSE9Nem8wemZ1WGIzbDFMLW9hWi1ZY0NlMUYtNkRVZjFiZWJQOElzYWszSldNRTVlZWhoaUllUG1RZk9Ca3kwMlU0RmROTl9WZnI5allEWHNSVFlfamptTjAzd2JhSGZ1VGhyWU9hOEQ4TjExV3poLUV5cTBOQ2hqb01WQWdnX0w3b0lSX0RUWE9nOTZ5TmY2V2dpdWpzV09IMll4WWM0QVpZUmtyNFVhRlRodDFSajBhS0VpSEHSAcsBQVVfeXFMTUs0OTJkTU5SeXRhbnVLMUtabDdRdXM0Qk0yYXg3TXduTjlYSXdIdUNNckxwU0QzUHNPYU45bE5DRURwYWFpb0pNUlFJN2R5R2ZCWjNoSWZPYV9VOXk3RlZQUzIydmVRcDA5LUtpaUFPdU5ZQThlck5GanlSY1U2YmFzUlMzOTkzVHM0b1YyTnhMWE1NLW1hQWpwSUVuZHR5aFprSml5T3Zac0JjU3dMbExEdk5TNTZsX0t6RXNBdnRGSk5tczJ4NTZlUEU?oc=5",
-        "source": "Tribuna.com",
-        "publishedAt": "2026-12-14T06:25:02.000Z",
-        "trust": 6,
-        "reporter": "Nicolò Schira"
-      },
-      "cls": {
-        "index": 9,
-        "player": "De Bruyne",
-        "fromClub": null,
-        "toClub": "PSV",
-        "position": "MID",
-        "role": "midfielder",
-        "nationality": null,
-        "stage": "hot",
-        "quote": "PSV to finalise De Bruyne deal in the coming days; personal terms already agreed"
-      },
-      "stage": "hot",
-      "firstSeen": "2026-12-15T03:19:47.983Z",
-      "failed": "no English Wikipedia footballer article with a football infobox"
     }
   ],
   "posts": [
@@ -1832,6 +1777,6 @@
   "dryRuns": [],
   "aiUsage": {
     "day": "2026-12-15",
-    "calls": 5
+    "calls": 6
   }
 }
