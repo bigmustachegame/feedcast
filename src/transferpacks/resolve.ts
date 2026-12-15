@@ -46,6 +46,15 @@ export function sameName(modelName: string, title: string): boolean {
   return a[0].startsWith(b[0]) || b[0].startsWith(a[0]) || a[0][0] === b[0][0] && (a[0].length <= 2 || b[0].length <= 2);
 }
 
+/** TP_MAX_AGE: a player at or over this age gets no card (default 35). Invalid or blank = the default. */
+export const maxAgeFromEnv = (env: NodeJS.ProcessEnv = process.env): number => {
+  const n = Number(env.TP_MAX_AGE?.trim());
+  return env.TP_MAX_AGE?.trim() && Number.isFinite(n) && n > 0 ? n : 35;
+};
+
+/** Age rule: an unknown age is allowed; age >= max is over the cap. */
+export const overMaxAge = (age: number | undefined, max: number): boolean => age !== undefined && age >= max;
+
 export interface PlayerPage {
   title: string;
   /** Wikipedia infobox `position`, plain text. */
@@ -238,6 +247,9 @@ const NO_PHOTO = (subject: string): { photo: PhotoCredit; tier: ResolvedDeal["ph
 /** Everything except the cheap lookups: facts, photo, cutout, crests. Throws SkipDefinitive for permanent problems, Error for transient ones. */
 export async function resolveDeal(c: Candidate, page: PlayerPage, views: number, workDir: string, log: Logger, opts: ResolveOptions = {}): Promise<ResolvedDeal> {
   const facts = await fetchPlayerFacts(page.title);
+  // age cap: a definitive skip, so the candidate is recorded as failed and not retried (lead and companion alike)
+  const maxAge = maxAgeFromEnv();
+  if (overMaxAge(facts.age, maxAge)) throw new SkipDefinitive(`age ${facts.age} is over TP_MAX_AGE ${maxAge}`);
   const to = canonicalClub(c.cls.toClub);
   const modelFrom = c.cls.fromClub ? canonicalClub(c.cls.fromClub) : undefined;
   const sameClub = (a?: string, b?: string) => !!a && !!b && (fold(a) === fold(b) || (findClubs(a)[0] !== undefined && findClubs(a)[0] === findClubs(b)[0]));

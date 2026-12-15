@@ -9,7 +9,7 @@ import { TP_FEEDS, reporterOfFeed } from "../src/transferpacks/feeds.js";
 import { selectItems } from "../src/transferpacks/ingest.js";
 import { headlineLine, hotKind, voiceLine, type DealFacts } from "../src/transferpacks/lines.js";
 import { clubTier, fameWord, preScore } from "../src/transferpacks/rank.js";
-import { positionGroup, sameName } from "../src/transferpacks/resolve.js";
+import { maxAgeFromEnv, overMaxAge, positionGroup, sameName } from "../src/transferpacks/resolve.js";
 import { canPost, replaces, sameDeal, TpStore } from "../src/transferpacks/state.js";
 import { checkEvidence, enforceStage, isSubstring, supportsStage } from "../src/transferpacks/stage.js";
 import type { Candidate, ItemSnapshot } from "../src/transferpacks/types.js";
@@ -294,4 +294,16 @@ test("sameDeal: a surname-only report matches the full-name post of the same mov
   assert.equal(sameDeal("v|osimhen>manutd", "a|osimhen>manutd"), false);
   assert.equal(sameDeal("v|osimhen>manutd", "v|osimhen>chelsea"), false);
   assert.equal(sameDeal("v|osimhen>manutd", "v|jashari>manutd"), false);
+});
+
+test("TP_MAX_AGE: a player at or over the cap is over; an unknown age is allowed; blank or bad env = 35", () => {
+  assert.equal(maxAgeFromEnv({}), 35);
+  assert.equal(maxAgeFromEnv({ TP_MAX_AGE: " " }), 35);
+  assert.equal(maxAgeFromEnv({ TP_MAX_AGE: "abc" }), 35);
+  assert.equal(maxAgeFromEnv({ TP_MAX_AGE: "33" }), 33);
+  // Arturo Vidal (39) from the stale 2018 article: over the default cap
+  assert.equal(overMaxAge(39, maxAgeFromEnv({})), true);
+  assert.equal(overMaxAge(35, 35), true);
+  assert.equal(overMaxAge(34, 35), false);
+  assert.equal(overMaxAge(undefined, 35), false);
 });
