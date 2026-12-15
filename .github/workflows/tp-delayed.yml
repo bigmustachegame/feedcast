@@ -1,0 +1,38 @@
+# @transferpacks: starts one manual tp-run post at a later UTC time (e.g. after the daily AI quota resets at 00:00 UTC),
+# so a post can be queued without a machine staying on. The job waits (max ~5h50m), then dispatches tp-run.yml with the given inputs.
+name: tp-delayed
+
+on:
+  workflow_dispatch:
+    inputs:
+      at:
+        description: "UTC time to start, HH:MM (today, or tomorrow if already past)."
+        required: true
+        type: string
+      player: { description: "Player name", required: true, type: string }
+      from_club: { description: "From club", required: false, type: string }
+      to_club: { description: "Buying club", required: true, type: string }
+      stage: { description: "warm | hot | sealed | packed", required: false, type: string }
+      fee_m: { description: "EUR millions", required: false, type: string }
+      money_kind: { description: "fee | bid | asking | value", required: false, type: string }
+      source: { description: "Source line", required: false, type: string }
+
+permissions:
+  actions: write
+
+jobs:
+  wait-and-dispatch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - name: Wait, then dispatch tp-run
+        env:
+          GH_TOKEN: ${{ github.token }}
+          AT: ${{ inputs.at }}
+        run: |
+          now=$(date -u +%s); t=$(date -u -d "today $AT" +%s); [ "$t" -le "$now" ] && t=$(date -u -d "tomorrow $AT" +%s)
+          echo "waiting $(( (t-now)/60 )) min until $(date -u -d @$t)"; sleep $(( t-now ))
+          gh workflow run tp-run.yml -R "$GITHUB_REPOSITORY" --ref main \
+            -f player="${{ inputs.player }}" -f from_club="${{ inputs.from_club }}" -f to_club="${{ inputs.to_club }}" \
+            -f stage="${{ inputs.stage }}" -f fee_m="${{ inputs.fee_m }}" -f money_kind="${{ inputs.money_kind }}" -f source="${{ inputs.source }}"
+          echo dispatched
