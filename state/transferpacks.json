@@ -320,7 +320,47 @@
     "527de65159db185c": "2026-12-14T22:49:01.318Z",
     "e2ff499d6f540120": "2026-12-14T22:49:01.318Z",
     "831cecd6f9173114": "2026-12-14T22:49:01.318Z",
-    "322974896ae2b9db": "2026-12-14T22:49:01.318Z"
+    "322974896ae2b9db": "2026-12-14T22:49:01.318Z",
+    "ab3c4a4f489473c0": "2026-12-15T00:19:02.367Z",
+    "6191e9c32abb7157": "2026-12-15T00:19:02.367Z",
+    "3e39ca42adef3d84": "2026-12-15T00:19:02.367Z",
+    "23797ac34676b34b": "2026-12-15T00:19:02.367Z",
+    "1807e2b72c507ecb": "2026-12-15T00:19:02.367Z",
+    "f61e99f9405b3d9c": "2026-12-15T00:19:02.367Z",
+    "9c5554e221ce2124": "2026-12-15T00:19:02.367Z",
+    "ec36498a304821e9": "2026-12-15T00:19:02.367Z",
+    "4ad188105fee1c64": "2026-12-15T00:19:02.367Z",
+    "5e8b708a4e3e82fa": "2026-12-15T00:19:02.367Z",
+    "96e6351b2e17a3fa": "2026-12-15T00:19:02.367Z",
+    "57d7a94208fdcafd": "2026-12-15T00:19:02.367Z",
+    "bfdf9d255b882bf6": "2026-12-15T00:19:02.367Z",
+    "12351c16896278bf": "2026-12-15T00:19:02.367Z",
+    "065713f95bfe0277": "2026-12-15T00:19:02.367Z",
+    "565b5f7ec016a423": "2026-12-15T00:19:02.367Z",
+    "02022e4321ec123e": "2026-12-15T00:19:02.367Z",
+    "e32610dd32622c69": "2026-12-15T00:19:02.367Z",
+    "79c33451ecbb52e6": "2026-12-15T00:19:02.367Z",
+    "54b38814eb841bc8": "2026-12-15T00:19:02.367Z",
+    "d2a1d2f632f718f3": "2026-12-15T00:19:02.367Z",
+    "f481432ede1d6a26": "2026-12-15T00:19:02.367Z",
+    "2e061ee3357232dd": "2026-12-15T00:19:02.367Z",
+    "1963c00cff0b4c3c": "2026-12-15T00:19:02.367Z",
+    "87d7096cbff233d5": "2026-12-15T00:19:02.367Z",
+    "48ce0656361e0dca": "2026-12-15T00:19:02.367Z",
+    "88723f99a308ea56": "2026-12-15T00:19:02.367Z",
+    "903fae1404356a49": "2026-12-15T00:19:02.367Z",
+    "962905edc9b95df7": "2026-12-15T00:19:02.367Z",
+    "377133e721e6af35": "2026-12-15T00:19:02.367Z",
+    "27e404258af79ebd": "2026-12-15T00:19:02.367Z",
+    "4f2e4b6dbb470298": "2026-12-15T00:19:02.367Z",
+    "a4b09d419ddb964c": "2026-12-15T00:19:02.367Z",
+    "0a76074f3ce4eb9e": "2026-12-15T00:19:02.367Z",
+    "8b0b54a8c7316a95": "2026-12-15T00:19:02.367Z",
+    "7e37f977f2f9e889": "2026-12-15T00:19:02.367Z",
+    "2cdf92494c91ee50": "2026-12-15T00:19:02.367Z",
+    "ec3b8c0255991bb5": "2026-12-15T00:19:02.367Z",
+    "e4f4f61e9bc4c9ba": "2026-12-15T00:19:02.367Z",
+    "2547c24d648dd411": "2026-12-15T00:19:02.367Z"
   },
   "pool": [
     {
@@ -353,38 +393,6 @@
       "deferred": {
         "reason": "Cloudflare quota used up (answered earlier in this run)",
         "at": "2026-12-14T18:24:01.532Z",
-        "tries": 0
-      }
-    },
-    {
-      "key": "r|nouri>barcelona",
-      "item": {
-        "id": "4d69c94e7c9f09ff",
-        "feedId": "tp-konur",
-        "title": "Algerian International Defender Rayan Ait-Nouri Could Leave Manchester City as Barcelona Eye January Move",
-        "summary": "",
-        "link": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxPR2piU010WDRtTEFENTZzclNyOEhNdWVPUDMzNWRobmQzcjdpX2dEeWVoeTdUU0l6MWZfS1ducDBGSWdrN3d4a29JblcySTBqNjQ5UGUzOXlGd2c2cGU0U3d0SXRfT0pSTnhlcnV4eFZOLWFOY2hjdFBsTHZ5LWhKdFR0Y1NjNndsVWdYS2RldHVSUjB0YUZKZmwxaVJDeGkxS1dFcUkzSVA3U1pBQ0l1QUFXeWYyQlQxNUU4Wnc4RFJhcVJfaU5IVkhieDNkeS1L?oc=5",
-        "source": "Dailysports",
-        "publishedAt": "2026-12-14T12:43:24.000Z",
-        "trust": 7,
-        "reporter": "Ekrem Konur"
-      },
-      "cls": {
-        "index": 2,
-        "player": "Rayan Ait-Nouri",
-        "fromClub": "Manchester City",
-        "toClub": "Barcelona",
-        "position": "DEF",
-        "role": "defender",
-        "nationality": "Algerian",
-        "stage": "warm",
-        "quote": "Algerian International Defender Rayan Ait-Nouri Could Leave Manchester City as Barcelona Eye January Move"
-      },
-      "stage": "warm",
-      "firstSeen": "2026-12-14T13:48:28.737Z",
-      "deferred": {
-        "reason": "daily AI budget used up (0 calls)",
-        "at": "2026-12-14T22:49:01.318Z",
         "tries": 0
       }
     },
@@ -743,33 +751,6 @@
       }
     },
     {
-      "key": "a|vidal>barcelona",
-      "item": {
-        "id": "6e6d431a8843d3b3",
-        "feedId": "tp-site-footballtransfers-com",
-        "title": "CONFIRMED: Arturo Vidal signs for FC Barcelona",
-        "summary": "",
-        "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxNZm5JY2t1Y2U3T0J0cHZDYXRQQnpFN1FHbzg2WDI0dTBZYVpURkw5V2JhSFpreTZEbW0yLWh0am9wSG1XbHpLaVhVMmRXSEZLRzJhbW9HMjBxQWRDVGF2b3d1TE15WXczTEVORWMzbU1iTHlVOUczV21YRTVBQ3kyTzYya0NoSi1QZ0RhZkZOc0VSR3FnWlhkakVnMUVBUQ?oc=5",
-        "source": "www.footballtransfers.com",
-        "publishedAt": "2026-12-14T12:35:28.000Z",
-        "trust": 6,
-        "outlet": "Football Transfers"
-      },
-      "cls": {
-        "index": 5,
-        "player": "Arturo Vidal",
-        "fromClub": null,
-        "toClub": "Barcelona",
-        "position": "MID",
-        "role": "midfielder",
-        "nationality": null,
-        "stage": "packed",
-        "quote": "CONFIRMED: Arturo Vidal signs for FC Barcelona"
-      },
-      "stage": "packed",
-      "firstSeen": "2026-12-14T21:18:50.841Z"
-    },
-    {
       "key": "paulinho>leverkusen",
       "item": {
         "id": "966add27f941ae3c",
@@ -855,6 +836,60 @@
       },
       "stage": "packed",
       "firstSeen": "2026-12-14T22:49:01.318Z"
+    },
+    {
+      "key": "nusa>psg",
+      "item": {
+        "id": "9c5554e221ce2124",
+        "feedId": "sky-football",
+        "title": "Papers: PSG join race for Arsenal target Nusa",
+        "summary": "The top stories and transfer rumours from Tuesday's newspapers...",
+        "link": "https://www.skysports.com/football/news/11095/13623854/arsenal-transfer-news-psg-join-race-for-gunners-target-rb-leipzig-winger-antonio-nusa-paper-talk",
+        "source": "Sky Sports",
+        "publishedAt": "2026-12-14T17:18:00.000Z",
+        "trust": 8,
+        "outlet": "Sky Sports"
+      },
+      "cls": {
+        "index": 6,
+        "player": "Nusa",
+        "fromClub": null,
+        "toClub": "Paris Saint-Germain",
+        "position": "FWD",
+        "role": "forward",
+        "nationality": null,
+        "stage": "warm",
+        "quote": "PSG join race for Arsenal target Nusa. The top stories and transfer rumours"
+      },
+      "stage": "warm",
+      "firstSeen": "2026-12-15T00:19:02.367Z"
+    },
+    {
+      "key": "a|dovbyk>monza",
+      "item": {
+        "id": "5e8b708a4e3e82fa",
+        "feedId": "tp-moretto",
+        "title": "Monza enquire about Bologna loan striker Artem Dovbyk - reports",
+        "summary": "",
+        "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPWWlpSkt4VDBZZzhrd2VYdmdQcjlZWEQ4bThBemJoRzdqU0xWRjR0c2FHYmZ2TE5HVzR6ZXJxTkJCNUVPbmVsclRLRGNzM1dmN1ZCc0VsRUd4aHVnRnlOWUhhQkJPRC1PZ1p0bDl6dTRmbkR6dW52SlZWVHhYSGNRUFlBQk8zZVdjU0pPNzJMVC1pWnNkci1DaTZiRDlxUTdVV1Rz0gGoAUFVX3lxTE1IUzFhYlFpbEhNbE5RTnIzb2E2WDJHNkdYNFJqNTRZdHB4aEM0ZUVvVDRrelN0cWNyTkY1RmNTNUFYX1JHY19nMTJvU3RUMUp0ZnhFNENGOVdwQnlpYnlEUTBDODdJODZ4azJEVExZTm9mSzFmOHFrdUdQNnFiRmJDdTJOZ3c3ZWVuRkxXdTZFN3Y4TDRYekRfcVAyclp1aExGcGQzRzNneQ?oc=5",
+        "source": "Tribuna.com",
+        "publishedAt": "2026-12-14T09:50:34.000Z",
+        "trust": 8,
+        "reporter": "Matteo Moretto"
+      },
+      "cls": {
+        "index": 9,
+        "player": "Artem Dovbyk",
+        "fromClub": "Bologna",
+        "toClub": "Monza",
+        "position": "FWD",
+        "role": "striker",
+        "nationality": null,
+        "stage": "warm",
+        "quote": "Monza enquire about Bologna loan striker Artem Dovbyk - reports"
+      },
+      "stage": "warm",
+      "firstSeen": "2026-12-15T00:19:02.367Z"
     }
   ],
   "posts": [
@@ -1494,6 +1529,59 @@
         "at": "2026-12-14T22:54:33.937Z",
         "messageId": 35
       }
+    },
+    {
+      "id": "20261215-tp352ee0",
+      "key": "r|nouri>barcelona",
+      "player": "Rayan Aït-Nouri",
+      "fromClub": "Manchester City",
+      "toClub": "Barcelona",
+      "stage": "warm",
+      "evidence": "Algerian International Defender Rayan Ait-Nouri Could Leave Manchester City as Barcelona Eye January Move",
+      "reporter": "Ekrem Konur",
+      "source": "@Ekremkonur",
+      "caption": "👀 Barcelona is eyeing 2 targets\n\nRayan Aït-Nouri (Manchester City) · WARM 🟡\nArturo Vidal (Colo-Colo) · PACKED ✅\n\nWhich one lands first? 👇\nFollow @transferpacks for daily transfer packs 📦\n\n#Barcelona #RayanAitnouri #ArturoVidal #Transfer #TransferNews\n\nSource: @Ekremkonur, Football Transfers",
+      "editorial": {
+        "angle": "",
+        "path": "template",
+        "notes": [
+          "editorial answer is not the expected JSON"
+        ]
+      },
+      "photo": {
+        "author": "",
+        "license": "",
+        "pageUrl": ""
+      },
+      "postedAt": "2026-12-15T00:19:02.367Z",
+      "mediaId": "",
+      "permalink": ""
+    },
+    {
+      "id": "20261215-tp352ee0-c2",
+      "key": "a|vidal>barcelona",
+      "player": "Arturo Vidal",
+      "fromClub": "Colo-Colo",
+      "toClub": "Barcelona",
+      "stage": "packed",
+      "evidence": "CONFIRMED: Arturo Vidal signs for FC Barcelona",
+      "source": "Football Transfers",
+      "caption": "👀 Barcelona is eyeing 2 targets\n\nRayan Aït-Nouri (Manchester City) · WARM 🟡\nArturo Vidal (Colo-Colo) · PACKED ✅\n\nWhich one lands first? 👇\nFollow @transferpacks for daily transfer packs 📦\n\n#Barcelona #RayanAitnouri #ArturoVidal #Transfer #TransferNews\n\nSource: @Ekremkonur, Football Transfers",
+      "editorial": {
+        "angle": "",
+        "path": "template",
+        "notes": [
+          "editorial answer is not the expected JSON"
+        ]
+      },
+      "photo": {
+        "author": "",
+        "license": "",
+        "pageUrl": ""
+      },
+      "postedAt": "2026-12-15T00:19:02.367Z",
+      "mediaId": "",
+      "permalink": ""
     }
   ],
   "inflight": null,
