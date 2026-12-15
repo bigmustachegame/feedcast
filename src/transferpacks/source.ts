@@ -4,7 +4,7 @@
 // The label is plain code output (a handle or a name from the lists, or what the operator typed): nothing here is written by a model.
 
 import { fold } from "../util/text.js";
-import { OUTLETS, REPORTERS, type Reporter } from "./feeds.js";
+import { OUTLETS, REPORTERS, sourceTiersFromEnv, type Reporter, type SourceTiers } from "./feeds.js";
 import type { Candidate, ItemSnapshot } from "./types.js";
 
 /** Folded, "the" and the site suffix dropped, letters and digits only: "The Guardian" / "guardian.com" / "Guardian" -> "guardian". */
@@ -51,12 +51,14 @@ export function namesReporter(r: Reporter, text: string): boolean {
  *   3. else, the publisher not being approved and the item coming from that reporter's query, the reporter;
  *   4. else undefined (no known source).
  */
-export function sourceOf(item: Pick<ItemSnapshot, "reporter" | "outlet" | "source"> & { title?: string; summary?: string }): string | undefined {
+export function sourceOf(item: Pick<ItemSnapshot, "reporter" | "outlet" | "source"> & { title?: string; summary?: string }, tiers: SourceTiers = sourceTiersFromEnv()): string | undefined {
+  // TP_SOURCE_TIERS: a reporter of a tier not allowed (default: only tier 1) and an outlet while "outlets" is off give no source at all.
   const r = reporterByName(item.reporter);
-  if (r && namesReporter(r, `${item.title ?? ""} ${item.summary ?? ""}`)) return handleOf(r);
+  const allowed = (x: Reporter | undefined): x is Reporter => !!x && tiers.reporterTiers.has(x.tier);
+  if (allowed(r) && namesReporter(r, `${item.title ?? ""} ${item.summary ?? ""}`)) return handleOf(r);
   const outlet = item.outlet ?? outletFromName(item.source);
-  if (outlet) return outlet;
-  return r ? handleOf(r) : undefined;
+  if (outlet && tiers.outlets) return outlet;
+  return allowed(r) ? handleOf(r) : undefined;
 }
 
 /** The label of a candidate: fixed on it (manual post) or derived from its item. */

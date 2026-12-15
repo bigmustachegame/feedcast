@@ -5,11 +5,12 @@ import { join } from "node:path";
 import { test } from "node:test";
 import { buildCaption, buildThreadsText, hashtags, photoLine, type CaptionInput } from "../src/transferpacks/caption.js";
 import { dealKey, validateAnswer, playerKey } from "../src/transferpacks/classify.js";
-import { TP_FEEDS, reporterOfFeed } from "../src/transferpacks/feeds.js";
-import { selectItems } from "../src/transferpacks/ingest.js";
+import { TP_FEEDS, feedsForSourceTiers, reporterOfFeed, sourceTiersFromEnv } from "../src/transferpacks/feeds.js";
+import { selectItems, tpFeeds } from "../src/transferpacks/ingest.js";
 import { headlineLine, hotKind, voiceLine, type DealFacts } from "../src/transferpacks/lines.js";
 import { clubTier, fameWord, preScore } from "../src/transferpacks/rank.js";
 import { maxAgeFromEnv, overMaxAge, positionGroup, sameName } from "../src/transferpacks/resolve.js";
+import { sourceOf } from "../src/transferpacks/source.js";
 import { canPost, replaces, sameDeal, TpStore } from "../src/transferpacks/state.js";
 import { checkEvidence, enforceStage, isSubstring, supportsStage } from "../src/transferpacks/stage.js";
 import type { Candidate, ItemSnapshot } from "../src/transferpacks/types.js";
@@ -306,4 +307,28 @@ test("TP_MAX_AGE: a player at or over the cap is over; an unknown age is allowed
   assert.equal(overMaxAge(35, 35), true);
   assert.equal(overMaxAge(34, 35), false);
   assert.equal(overMaxAge(undefined, 35), false);
+});
+
+test("TP_SOURCE_TIERS: default 1 keeps only tier-1 reporter feeds; outlets and lower tiers need their env", () => {
+  assert.deepEqual([...sourceTiersFromEnv({}).reporterTiers], [1]);
+  assert.equal(sourceTiersFromEnv({}).outlets, false);
+  assert.deepEqual([...sourceTiersFromEnv({ TP_SOURCE_TIERS: "1, 2" }).reporterTiers].sort(), [1, 2]);
+  assert.equal(sourceTiersFromEnv({ TP_SOURCE_TIERS: "1,outlets" }).outlets, true);
+  // the live feed list (default env): only tier-1 reporter feeds, no outlet feed
+  assert.ok(tpFeeds().length > 0);
+  for (const f of tpFeeds()) assert.equal(f.outlet, undefined, `outlet feed ${f.id} fetched by default`);
+  const all = [{ id: "a", reporter: "Christian Falk" }, { id: "b", reporter: "Fabrizio Romano" }, { id: "c", outlet: "Sky Sports" }].map((f) => f as never);
+  assert.deepEqual(feedsForSourceTiers(all as never, sourceTiersFromEnv({})).map((f) => (f as { id: string }).id), ["b"]);
+  assert.deepEqual(feedsForSourceTiers(all as never, sourceTiersFromEnv({ TP_SOURCE_TIERS: "2,outlets" })).map((f) => (f as { id: string }).id), ["a", "c"]);
+});
+
+test("sourceOf: only a tier-1 reporter (or an outlet with 'outlets') is a source; a companion from another feed gets no label", () => {
+  const romano = { reporter: "Fabrizio Romano", source: "", title: "Romano: Osimhen to Chelsea, here we go", summary: "" };
+  assert.equal(sourceOf(romano, sourceTiersFromEnv({})), "@FabrizioRomano");
+  const falk = { reporter: "Christian Falk", source: "", title: "Christian Falk: Kane deal close", summary: "" };
+  assert.equal(sourceOf(falk, sourceTiersFromEnv({})), undefined);
+  assert.equal(sourceOf(falk, sourceTiersFromEnv({ TP_SOURCE_TIERS: "1,2" })), "@cfbayern");
+  const outlet = { outlet: "Sky Sports", source: "Sky Sports", title: "Club agree fee for Jones", summary: "" };
+  assert.equal(sourceOf(outlet, sourceTiersFromEnv({})), undefined);
+  assert.equal(sourceOf(outlet, sourceTiersFromEnv({ TP_SOURCE_TIERS: "1,outlets" })), "Sky Sports");
 });

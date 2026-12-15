@@ -220,6 +220,27 @@ const outletFeeds: TpFeed[] = OUTLETS.flatMap((o): TpFeed[] => {
 /** Fabrizio Romano's YouTube feed of the news pipeline (reused as it is): his own channel, so a reporter feed. */
 const romanoYoutube: TpFeed[] = FEEDS.filter((f) => f.id === "yt-romano").map((f) => ({ ...f, text: "en" as const, reporter: "Fabrizio Romano" }));
 
+/** Which sources may carry a post: the reporter tiers of the list (1, 2, 3) and whether the approved outlets count. */
+export interface SourceTiers {
+  reporterTiers: Set<number>;
+  outlets: boolean;
+}
+
+/** TP_SOURCE_TIERS: comma list of reporter tiers allowed ("1", "1,2"), plus "outlets" to let approved outlets count. Default "1" (top reporters only). */
+export function sourceTiersFromEnv(env: NodeJS.ProcessEnv = process.env): SourceTiers {
+  const parts = (env.TP_SOURCE_TIERS ?? "").split(",").map((s) => s.trim().toLowerCase()).filter(Boolean);
+  const list = parts.length ? parts : ["1"];
+  return { reporterTiers: new Set(list.filter((p) => /^[123]$/.test(p)).map(Number)), outlets: list.includes("outlets") };
+}
+
+/** Feeds kept under the source tiers: a reporter feed only for an allowed tier, an outlet feed only with "outlets". Fetching the rest is skipped. */
+export const feedsForSourceTiers = (feeds: TpFeed[], tiers: SourceTiers): TpFeed[] =>
+  feeds.filter((f) => {
+    if (f.reporter) return tiers.reporterTiers.has(REPORTERS.find((r) => r.name === f.reporter)?.tier ?? 0);
+    if (f.outlet) return tiers.outlets;
+    return false;
+  });
+
 export const TP_FEEDS: TpFeed[] = [...reporterFeeds, ...romanoYoutube, ...outletFeeds];
 
 export const reporterOfFeed = (feedId: string): string | undefined => TP_FEEDS.find((f) => f.id === feedId)?.reporter;

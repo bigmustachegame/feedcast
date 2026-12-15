@@ -7,14 +7,15 @@ import { fetchAll } from "../ingest/rss.js";
 import type { RawItem } from "../types.js";
 import { fold } from "../util/text.js";
 import { MAX_BATCH } from "./classify.js";
-import { REPORTER_NAMES, TP_FEEDS, outletOfFeed, reporterOfFeed } from "./feeds.js";
+import { REPORTER_NAMES, TP_FEEDS, feedsForSourceTiers, outletOfFeed, reporterOfFeed, sourceTiersFromEnv } from "./feeds.js";
 import { outletFromName, sourceOf } from "./source.js";
 import type { ItemSnapshot } from "./types.js";
 
 /** Items older than this are never posted (item age at post time is checked again in the pipeline). */
 export const MAX_ITEM_AGE_HOURS = 36;
 
-export const tpFeeds = () => TP_FEEDS;
+/** The feeds read on a run: TP_FEEDS under the TP_SOURCE_TIERS rule (a feed that can never carry a source is not fetched). */
+export const tpFeeds = () => feedsForSourceTiers(TP_FEEDS, sourceTiersFromEnv());
 
 /** Wording that moves players. Deliberately wide: the classifier decides, this only saves quota. */
 const MOVE_RE =

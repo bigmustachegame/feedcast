@@ -19,6 +19,9 @@ import type { Candidate, ItemSnapshot, PostRecord } from "../src/transferpacks/t
 import type { DealStage } from "../src/render/dealStage.js";
 import type { RawItem } from "../src/types.js";
 
+// These source rules cover every reporter tier and the approved outlets. The default (tier 1 only) is tested in transferpacks.test.ts.
+process.env.TP_SOURCE_TIERS = "1,2,3,outlets";
+
 // --- the source list ----------------------------------------------------------------------------------------------------------
 
 test("reporters: the owner's list with handles, tiers and trust; Sabuncuoglu is tier 1 with a Turkish and an English feed", () => {
