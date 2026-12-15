@@ -458,7 +458,20 @@
     "d3c68d10915edaa1": "2026-12-15T13:51:47.447Z",
     "4790d317541539f4": "2026-12-15T13:51:47.447Z",
     "bb6bbf8884fbe547": "2026-12-15T13:51:47.447Z",
-    "30455206bd521af0": "2026-12-15T13:51:47.447Z"
+    "30455206bd521af0": "2026-12-15T13:51:47.447Z",
+    "23e7e8ccb10ca67d": "2026-12-15T18:22:10.304Z",
+    "4a0f77c2187b1e90": "2026-12-15T18:22:10.304Z",
+    "5ffb051ee24144b0": "2026-12-15T18:22:10.304Z",
+    "78eafc6e5af9a11f": "2026-12-15T18:22:10.304Z",
+    "bdea475431cb08f2": "2026-12-15T18:22:10.304Z",
+    "ec015de8e64723e6": "2026-12-15T18:22:10.304Z",
+    "6db31301dd852f57": "2026-12-15T18:22:10.304Z",
+    "69f8a494c4df99d1": "2026-12-15T18:22:10.304Z",
+    "b31383380b21cb83": "2026-12-15T18:22:10.304Z",
+    "e34cc45c0716bfce": "2026-12-15T18:22:10.304Z",
+    "298fc9e4e180fa55": "2026-12-15T18:22:10.304Z",
+    "d60eb4aebfa99f73": "2026-12-15T18:22:10.304Z",
+    "a313f5372dc333ca": "2026-12-15T18:22:10.304Z"
   },
   "pool": [
     {
@@ -525,26 +538,26 @@
     {
       "key": "a|jashari>manutd",
       "item": {
-        "id": "d3e5c7e8a4aa5a68",
+        "id": "d60eb4aebfa99f73",
         "feedId": "tp-tavolieri",
-        "title": "Man Utd step up interest in signing Ardon Jashari, initial enquiries made for midfielder",
+        "title": "Man Utd step up interest in Ardon Jashari - Football-Talk",
         "summary": "",
-        "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPWVJBUUwtZjNsMXpMSVBrekxXcWJkYVptYS1tRWZPMkoyRjh4dDNYcWUxeXJvYzRQLUJnQ1poQ1lzM1lBY3A1a05NZkNaSklPOW05d2pVZ0loUmFLUGI4anA2al80VmEtWVp5U25zLVFnOElSLTEtZnMtT01wTzVjNWdnY1dVSUVtSmxPcEtLMERnVUJOYlNNWE1DOWdzRlVrQUl0ZVU4Nm4wZ3BTeExjStIBtgFBVV95cUxQMVRNcGdiM3M5WkZPSkNZdWpPY28xd29yRnFQNGpMUTllaG5sUnZUR3h0MExHTEJqZ2dfNmhkSUVUTm00eGJiMVRKWGhZckVKQXk2cmtybzJkMGRxRjcxZHl2emtTVWdjdFFVSkE2cUVoT2pJYjhHZjdiNXlieW5YaXF4MDBGODdpU3BrT2FmQUt1MnNXRnlwRjZOLWFYQTRaUmtmck41dWoyLTEyb1gySWtyc3VSZw?oc=5",
-        "source": "Man Utd News",
-        "publishedAt": "2026-12-14T21:15:40.000Z",
+        "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxONlRWOF82ek5JelZ4QjRRSmhXbllTalZ3c1V5Z1VMQ3BzWFBVd1RwNG9tR3hpUVk0aktITGl0SkN5QWRpLUFqT3ktUUJfUGdvandnWk1RWmw0Tk1EVHFJZVZ0cFZRaFZpaDNPWkNoMkZ1dzFVMldWbldKZVJ4b1drZm9qVQ?oc=5",
+        "source": "Football-Talk",
+        "publishedAt": "2026-12-15T08:13:57.000Z",
         "trust": 8,
         "reporter": "Sacha Tavolieri"
       },
       "cls": {
-        "index": 1,
+        "index": 11,
         "player": "Ardon Jashari",
-        "fromClub": null,
+        "fromClub": "AC Milan",
         "toClub": "Manchester United",
         "position": "MID",
         "role": "midfielder",
         "nationality": null,
         "stage": "warm",
-        "quote": "Man Utd step up interest in signing Ardon Jashari, initial enquiries made for midfielder"
+        "quote": "Man Utd step up interest in Ardon Jashari"
       },
       "stage": "warm",
       "firstSeen": "2026-12-14T13:48:28.737Z"
@@ -1011,87 +1024,6 @@
       "stage": "hot",
       "firstSeen": "2026-12-15T03:19:47.983Z",
       "failed": "no English Wikipedia footballer article with a football infobox"
-    },
-    {
-      "key": "r|gravenberch>manutd",
-      "item": {
-        "id": "03ea76959aa07fdb",
-        "feedId": "tp-site-footballtransfers-com",
-        "title": "Transfer Rumours: Ryan Gravenberch stance as Man Utd eye fourth midfield signing",
-        "summary": "",
-        "link": "https://news.google.com/rss/articles/CBMijwJBVV95cUxQMllWZFIwWkwyNDhEWGdyR0dfazhWZkJYZkV1aUpySkw3ZFZfWDczYl80LWhOQVBhU1pBTXM3VW1fZ1hRNFJmMm9kZ0l0QmlYN1VuNUhnckUyZmNxclRicGZZUkZWaTBJWmxxWkkyQlJxVmRMcWhXbTRTbUFPSWlFTlFhdGZ5VTNnUDRCTlVYT3N0Rm9IcHFqeTgtOGJ2djQ5NDllV2pHNHFtSkt2UnpTcUpwbEsyYXJ3Vng0Q1pCbDRydVFfOEZCVzNTd0ZEb2d4TDRZVjQxYzFkQ0JheTFnWnpPel9DRWl0UjF4UjFzelZwRWtvOXRKa2tlVjF4Uk5INURBUUZjTWNQLXZlZ0tZ?oc=5",
-        "source": "FootballTransfers.com",
-        "publishedAt": "2026-12-14T06:02:00.000Z",
-        "trust": 6,
-        "outlet": "Football Transfers"
-      },
-      "cls": {
-        "index": 10,
-        "player": "Ryan Gravenberch",
-        "fromClub": null,
-        "toClub": "Manchester United",
-        "position": "MID",
-        "role": "midfielder",
-        "nationality": null,
-        "stage": "warm",
-        "quote": "Ryan Gravenberch stance as Man Utd eye fourth midfield signing"
-      },
-      "stage": "warm",
-      "firstSeen": "2026-12-15T03:19:47.983Z"
-    },
-    {
-      "key": "n|ake>mancity",
-      "item": {
-        "id": "733eb3795e5bdc29",
-        "feedId": "tp-site-footballtransfers-com",
-        "title": "CONFIRMED: Nathan Aké signs for Manchester City",
-        "summary": "",
-        "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNQl9SWEl5eGFxX3ZuUlRZa0p2ZlpJaGs1VEdteTZDUTMtc3lwM0lSekZlOFViT1B1YjRfMVluZWxKbEY2SHN6dTlsSFdsZmd0dE9YbXZyWW9ZTEtsYzlFTmNBUFBvcThuTFR6NXZEWm5UOVRZT3pYVVVuYmIxZVJfclUtM294M3d1ZF9XTVpwWlNHT2R4UGluek5NSlFuRTQyT2c?oc=5",
-        "source": "www.footballtransfers.com",
-        "publishedAt": "2026-12-14T05:14:30.000Z",
-        "trust": 6,
-        "outlet": "Football Transfers"
-      },
-      "cls": {
-        "index": 1,
-        "player": "Nathan Aké",
-        "fromClub": null,
-        "toClub": "Manchester City",
-        "position": "DEF",
-        "role": "defender",
-        "nationality": null,
-        "stage": "packed",
-        "quote": "CONFIRMED: Nathan Aké signs for Manchester City"
-      },
-      "stage": "packed",
-      "firstSeen": "2026-12-15T03:19:47.983Z"
-    },
-    {
-      "key": "c|drameh>hullcity",
-      "item": {
-        "id": "a08932ed0c64af6d",
-        "feedId": "tp-site-footballtransfers-com",
-        "title": "CONFIRMED: Cody Drameh signs for Hull City",
-        "summary": "",
-        "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQYUhkai03X3BYNXVLTVZsWG5FUTVlSVFRQUJzNnpIRU5TOGhqb1piVV9DVFQtRGg1R09GbXVRUkRXa3lqd1RYcnhfUkhRc2dRM0FmNkNjY2ZDNms2cHA2eklEOTVwQkRhRTNoV2xEU0Jwem5UNC05WGdkZ0FtSl8tdTYxRjJPUXA0WDJSbHY5b3pScF9RanozYUt3UElVYWc?oc=5",
-        "source": "www.footballtransfers.com",
-        "publishedAt": "2026-12-14T04:53:57.000Z",
-        "trust": 6,
-        "outlet": "Football Transfers"
-      },
-      "cls": {
-        "index": 3,
-        "player": "Cody Drameh",
-        "fromClub": null,
-        "toClub": "Hull City",
-        "position": "DEF",
-        "role": "defender",
-        "nationality": null,
-        "stage": "packed",
-        "quote": "CONFIRMED: Cody Drameh signs for Hull City"
-      },
-      "stage": "packed",
-      "firstSeen": "2026-12-15T03:19:47.983Z"
     }
   ],
   "posts": [
