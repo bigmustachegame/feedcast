@@ -248,3 +248,15 @@ export const outletOfFeed = (feedId: string): string | undefined => TP_FEEDS.fin
 
 /** Names looked for in the item text when the feed itself is not a reporter query (folded comparison happens at the call site). */
 export const REPORTER_NAMES = REPORTERS.map((r) => r.name);
+
+/** TP_PRIORITY_REPORTERS: comma list of reporter ids or X handles whose items rank first (default "romano,sabuncuoglu"). Empty = no priority. */
+export function priorityReporterKeys(env: NodeJS.ProcessEnv = process.env): string[] {
+  return (env.TP_PRIORITY_REPORTERS ?? "romano,sabuncuoglu").split(",").map((s) => s.trim().replace(/^@/, "").toLowerCase()).filter(Boolean);
+}
+
+/** The named reporter (of the list, accents and case ignored) is a priority one: matched by id or X handle. */
+export function isPriorityReporter(name: string | undefined, keys: string[] = priorityReporterKeys()): boolean {
+  const k = name ? fold(name) : "";
+  const r = k ? REPORTERS.find((x) => fold(x.name) === k) : undefined;
+  return !!r && (keys.includes(r.id.toLowerCase()) || keys.includes(r.handle.toLowerCase()));
+}

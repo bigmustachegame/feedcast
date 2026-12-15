@@ -6,7 +6,7 @@ import { join } from "node:path";
 import { test } from "node:test";
 import { buildCaption, buildPackCaption, buildPackThreadsText, buildThreadsText, type CaptionInput } from "../src/transferpacks/caption.js";
 import { MAX_BATCH } from "../src/transferpacks/classify.js";
-import { OUTLETS, REPORTERS, TP_FEEDS, outletOfFeed, reporterOfFeed } from "../src/transferpacks/feeds.js";
+import { OUTLETS, REPORTERS, TP_FEEDS, isPriorityReporter, outletOfFeed, priorityReporterKeys, reporterOfFeed } from "../src/transferpacks/feeds.js";
 import { captionFromRecord, sourceFromRecord } from "../src/transferpacks/fbRepost.js";
 import { isNotAMove, selectItems } from "../src/transferpacks/ingest.js";
 import { manualCandidates, parseManual } from "../src/transferpacks/manual.js";
@@ -334,4 +334,21 @@ test("region: Europe ranks above a club outside Europe at the same score, and th
   assert.equal(list[0].c.cls.player, "Eu Player");
   assert.ok(list.find((x) => x.c.cls.player === "Eu Player")!.score > list.find((x) => x.c.cls.player === "Out Player")!.score + 0.9, "Europe: +1 on a score that is otherwise lower for this club");
   assert.ok(!list.some((x) => x.c.cls.player === "Small Player"), "below MIN_SCORE stays out, bonus or not");
+});
+
+test("priority reporters: Romano and Sabuncuoglu items rank first in the classifier batch, the list is set by TP_PRIORITY_REPORTERS", () => {
+  const now = new Date();
+  assert.deepEqual(priorityReporterKeys({} as NodeJS.ProcessEnv), ["romano", "sabuncuoglu"]);
+  assert.deepEqual(priorityReporterKeys({ TP_PRIORITY_REPORTERS: "" } as NodeJS.ProcessEnv), [], "empty = no priority");
+  assert.equal(isPriorityReporter("Fabrizio Romano"), true);
+  assert.equal(isPriorityReporter("Yağız Sabuncuoğlu"), true);
+  assert.equal(isPriorityReporter("Yagiz Sabuncuoglu"), true, "accents ignored");
+  assert.equal(isPriorityReporter("David Ornstein"), false);
+  assert.equal(isPriorityReporter("Fabrizio Romano", []), false);
+  assert.equal(isPriorityReporter(undefined), false);
+  const mk = (id: string, feedId: string, trust: number, title: string): RawItem => ({ id, feedId, title, summary: "", link: "", source: "Google News", lang: "en", publishedAt: now.toISOString(), trust, kind: "gnews" });
+  // a tier 3 reporter's item with a higher trust and a Romano item: Romano first, with max 1
+  const raw = [mk("ornstein", "tp-ornstein", 8, "Arsenal enquire about winger Ornstein"), mk("romano", "tp-romano", 7, "Arsenal enquire about winger Romano")];
+  assert.equal(selectItems(raw, { now, seen: new Set(), max: 1 }).items[0].id, "romano");
+  assert.equal(selectItems(raw, { now, seen: new Set(), max: 2 }).items[0].id, "romano");
 });

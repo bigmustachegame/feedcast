@@ -1,6 +1,14 @@
-# Pacer: starts news-run every 10 minutes, because GitHub's cron never fired on this repo. It also starts tp-run (@transferpacks) every
-# TP_DISPATCH_MINUTES (repository variable, default 150) while fewer than TP_MAX_PER_DAY (default 6) deals were posted today (UTC, read from
-# state/transferpacks.json), so the daily cap spreads the posts over the day and no runner minutes are spent once it is reached.
+# Pacer: starts news-run every 10 minutes, because GitHub's cron never fired on this repo. It also starts tp-run (@transferpacks).
+# Two cadences for tp-run, chosen by the repository variable TP_SLOTS:
+#   TP_SLOTS empty (default): every TP_DISPATCH_MINUTES (repository variable, default 150) while fewer than TP_MAX_PER_DAY (default 6) deals were
+#   posted today (UTC, read from state/transferpacks.json), so the daily cap spreads the posts over the day and no runner minutes are spent once it is reached.
+#   TP_SLOTS set (comma list of UTC hours, e.g. "14,17,20"): the posts go out at those hours. The current slot is the latest slot hour <= now (today, UTC).
+#   Before the first slot of the day nothing is dispatched. In a slot tp-run is dispatched only when ALL of these hold:
+#     - posts today (non-deleted records, UTC day) < TP_MAX_PER_DAY;
+#     - no lead post (not a -cN pack card, not deleted) since the current slot started;
+#     - the last non-deleted post is >= TP_MIN_GAP_HOURS (repository variable, default 3) ago;
+#     - the last tp-run was created >= 30 min ago, so a slot whose run found no news is retried every 30 min until the next slot starts.
+#   Every tick prints one line saying what it decided and why.
 # Switch the @transferpacks part off with the repository variable TP_PACER=off (news-run is not affected).
 # One job lives ~5h40m (under the 6 h job limit), dispatching news-run every 10 min, then dispatches a fresh pacer.
 # workflow_dispatch from GITHUB_TOKEN is allowed to start runs (unlike push events). Public repo: minutes are free.
@@ -31,33 +39,105 @@ jobs:
       TP_PACER: ${{ vars.TP_PACER }}
       TP_DISPATCH_MINUTES: ${{ vars.TP_DISPATCH_MINUTES }}
       TP_MAX_PER_DAY: ${{ vars.TP_MAX_PER_DAY }}
+      TP_SLOTS: ${{ vars.TP_SLOTS }}
+      TP_MIN_GAP_HOURS: ${{ vars.TP_MIN_GAP_HOURS }}
     steps:
-      - name: Dispatch news-run every 10 minutes (and tp-run on its own cadence)
+      - name: Dispatch news-run every 10 minutes (and tp-run on its cadence or its slots)
         run: |
           end=$(( $(date +%s) + 340*60 ))
           tp_every=$(( ${TP_DISPATCH_MINUTES:-150} * 60 ))
           tp_cap=${TP_MAX_PER_DAY:-6}
+          gap_h=${TP_MIN_GAP_HOURS:-3}
+          case "$gap_h" in ''|*[!0-9.]*) gap_h=3 ;; esac
+          gap_s=$(awk -v h="$gap_h" 'BEGIN { printf "%d", h * 3600 }')
+          slots=$(echo "${TP_SLOTS:-}" | tr -d ' ')
+
+          # Slot mode (TP_SLOTS set). One call per tick; see the header for the rules.
+          tp_slot_tick() {
+            local now today hour cur h slot_start state posted since last last_ts last_run last_run_ts
+            now=$(date +%s)
+            today=$(date -u +%Y-%m-%d)
+            hour=$((10#$(date -u +%H)))
+            cur=""
+            for h in ${slots//,/ }; do
+              if ! [[ "$h" =~ ^[0-9]{1,2}$ ]] || [ $((10#$h)) -gt 23 ]; then
+                echo "tp-slot: ignoring bad hour '$h' in TP_SLOTS"
+                continue
+              fi
+              h=$((10#$h))
+              if [ "$h" -le "$hour" ] && { [ -z "$cur" ] || [ "$h" -gt "$cur" ]; }; then cur=$h; fi
+            done
+            if [ -z "$cur" ]; then
+              echo "tp-slot: no slot yet today (UTC $(date -u +%H:%M), slots ${slots}), not dispatched"
+              return
+            fi
+            slot_start=$(date -u -d "$today $(printf %02d "$cur"):00:00" +%s)
+
+            # posts recorded (state/transferpacks.json on main); a failed read skips the tick rather than dispatching blind
+            if ! state=$(gh api -H "Accept: application/vnd.github.raw" "repos/$GH_REPO/contents/state/transferpacks.json?ref=main" 2>/dev/null); then
+              echo "tp-slot: could not read state/transferpacks.json, skipping this tick"
+              return
+            fi
+            posted=$(echo "$state" | jq --arg d "$today" '[.posts[]? | select(.deleted | not) | select(.postedAt | startswith($d))] | length') || { echo "tp-slot: state not readable, skipping this tick"; return; }
+            # lead posts only (a -cN pack card is not a slot post), since the slot started
+            since=$(echo "$state" | jq --argjson s "$slot_start" '[.posts[]? | select(.deleted | not) | select(.id | test("-c[0-9]+$") | not) | select((.postedAt | sub("\\.[0-9]+Z$"; "Z") | fromdateiso8601) >= $s)] | length') || { echo "tp-slot: state not readable, skipping this tick"; return; }
+            last=$(echo "$state" | jq -r '[.posts[]? | select(.deleted | not) | .postedAt] | max // empty') || { echo "tp-slot: state not readable, skipping this tick"; return; }
+            last_ts=0
+            [ -n "$last" ] && last_ts=$(date -u -d "$last" +%s 2>/dev/null || echo 0)
+
+            # the cadence of the last tp-run (any status), as in the minutes mode
+            if ! last_run=$(gh run list --workflow tp-run.yml --limit 1 --json createdAt --jq '.[0].createdAt // empty' 2>/dev/null); then
+              echo "tp-slot: could not read the run list, skipping this tick"
+              return
+            fi
+            last_run_ts=0
+            [ -n "$last_run" ] && last_run_ts=$(date -d "$last_run" +%s 2>/dev/null || echo 0)
+
+            echo "tp-slot: current slot ${cur}:00 UTC (since $(date -u -d "@$slot_start" +%H:%M)); posts today $posted/$tp_cap; lead posts in this slot $since; last post ${last:-none}; last tp-run ${last_run:-none}"
+            if [ "$posted" -ge "$tp_cap" ]; then
+              echo "tp-slot: daily cap reached ($posted/$tp_cap), not dispatched"
+              return
+            fi
+            if [ "$since" -gt 0 ]; then
+              echo "tp-slot: a post already went out in slot ${cur}:00, not dispatched"
+              return
+            fi
+            if [ -n "$last" ] && [ $(( now - last_ts )) -lt "$gap_s" ]; then
+              echo "tp-slot: last post is under ${gap_h}h old, not dispatched"
+              return
+            fi
+            if [ $(( now - last_run_ts )) -lt 1800 ]; then
+              echo "tp-slot: last tp-run was created under 30 min ago, not dispatched"
+              return
+            fi
+            gh workflow run tp-run.yml --ref main && echo "tp-slot: dispatched tp-run for slot ${cur}:00 UTC" || echo "tp-run dispatch failed, retrying next tick"
+          }
+
           while [ "$(date +%s)" -lt "$end" ]; do
             gh workflow run run.yml --ref main || echo "dispatch failed, retrying next tick"
             if [ "$TP_PACER" != "off" ]; then
-              # The cadence comes from the last tp-run (any status) on GitHub, not from this job's memory, so a hand-over to a fresh pacer keeps it.
-              # If the list cannot be read, skip the tick rather than dispatch blind.
-              if last=$(gh run list --workflow tp-run.yml --limit 1 --json createdAt --jq '.[0].createdAt // empty' 2>/dev/null); then
-                last_ts=0
-                [ -n "$last" ] && last_ts=$(date -d "$last" +%s 2>/dev/null || echo 0)
-                if [ $(( $(date +%s) - last_ts )) -ge "$tp_every" ]; then
-                  today=$(date -u +%Y-%m-%d)
-                  # posts recorded today (UTC) in the state file on main; a failed read counts as 0 so the run still starts (the pipeline enforces the cap too)
-                  posted=$(gh api -H "Accept: application/vnd.github.raw" "repos/$GH_REPO/contents/state/transferpacks.json?ref=main" 2>/dev/null | jq --arg d "$today" '[.posts[]? | select(.postedAt | startswith($d))] | length' 2>/dev/null || echo 0)
-                  posted=${posted:-0}
-                  if [ "$posted" -lt "$tp_cap" ]; then
-                    gh workflow run tp-run.yml --ref main || echo "tp-run dispatch failed, retrying next tick"
-                  else
-                    echo "tp-run: $posted/$tp_cap posts today, not dispatched"
-                  fi
-                fi
+              if [ -n "$slots" ]; then
+                tp_slot_tick
               else
-                echo "tp-run: could not read the run list, skipping this tick"
+                # The cadence comes from the last tp-run (any status) on GitHub, not from this job's memory, so a hand-over to a fresh pacer keeps it.
+                # If the list cannot be read, skip the tick rather than dispatch blind.
+                if last=$(gh run list --workflow tp-run.yml --limit 1 --json createdAt --jq '.[0].createdAt // empty' 2>/dev/null); then
+                  last_ts=0
+                  [ -n "$last" ] && last_ts=$(date -d "$last" +%s 2>/dev/null || echo 0)
+                  if [ $(( $(date +%s) - last_ts )) -ge "$tp_every" ]; then
+                    today=$(date -u +%Y-%m-%d)
+                    # posts recorded today (UTC) in the state file on main; a failed read counts as 0 so the run still starts (the pipeline enforces the cap too)
+                    posted=$(gh api -H "Accept: application/vnd.github.raw" "repos/$GH_REPO/contents/state/transferpacks.json?ref=main" 2>/dev/null | jq --arg d "$today" '[.posts[]? | select(.postedAt | startswith($d))] | length' 2>/dev/null || echo 0)
+                    posted=${posted:-0}
+                    if [ "$posted" -lt "$tp_cap" ]; then
+                      gh workflow run tp-run.yml --ref main || echo "tp-run dispatch failed, retrying next tick"
+                    else
+                      echo "tp-run: $posted/$tp_cap posts today, not dispatched"
+                    fi
+                  fi
+                else
+                  echo "tp-run: could not read the run list, skipping this tick"
+                fi
               fi
             fi
             sleep 600

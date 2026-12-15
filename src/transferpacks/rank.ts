@@ -5,10 +5,15 @@
 import { CLUBS } from "../data/lexicon.js";
 import { findClubs } from "../ingest/score.js";
 import { stageIndex } from "../render/dealStage.js";
+import { isPriorityReporter } from "./feeds.js";
 import { ageHours } from "./state.js";
 import type { Candidate } from "./types.js";
 
 export const MIN_SCORE = Number(process.env.TP_MIN_SCORE || 4);
+
+/** Bonus for an item of a priority reporter (feeds.ts TP_PRIORITY_REPORTERS), added after MIN_SCORE like the region bonus: it orders the deals, never lets a weak one in. */
+export const PRIORITY_BONUS = 2;
+export const priorityBonus = (reporter: string | undefined): number => (isPriorityReporter(reporter) ? PRIORITY_BONUS : 0);
 
 const TIER: Record<string, number> = { elite: 3, major: 2, other: 1 };
 

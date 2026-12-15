@@ -7,7 +7,7 @@ import { fetchAll } from "../ingest/rss.js";
 import type { RawItem } from "../types.js";
 import { fold } from "../util/text.js";
 import { MAX_BATCH } from "./classify.js";
-import { REPORTER_NAMES, TP_FEEDS, feedsForSourceTiers, outletOfFeed, reporterOfFeed, sourceTiersFromEnv } from "./feeds.js";
+import { REPORTER_NAMES, TP_FEEDS, feedsForSourceTiers, isPriorityReporter, outletOfFeed, priorityReporterKeys, reporterOfFeed, sourceTiersFromEnv } from "./feeds.js";
 import { outletFromName, sourceOf } from "./source.js";
 import type { ItemSnapshot } from "./types.js";
 
@@ -89,9 +89,11 @@ export function selectItems(raw: RawItem[], opts: { now: Date; seen: Set<string>
   const snaps = new Map([...byId.values()].filter((it) => !opts.seen.has(it.id)).map((it) => [it.id, snap(it, reporters.get(it.id), outlets.get(it.id))] as const));
   const unseen = [...snaps.keys()].map((id) => byId.get(id)!);
   const known = opts.requireSource ? unseen.filter((it) => sourceOf(snaps.get(it.id)!)) : unseen;
-  // Trusted sources first, then newest: a first run with a long backlog classifies the best items, the rest follow on later runs.
+  // Priority reporters (TP_PRIORITY_REPORTERS) first, then trusted sources, then newest: a first run with a long backlog classifies the best items, the rest follow on later runs.
   const ageH = (it: RawItem) => (opts.now.getTime() - Date.parse(it.publishedAt)) / 3_600_000;
-  known.sort((a, b) => b.trust - a.trust - (ageH(b) - ageH(a)) / 12);
+  const prio = priorityReporterKeys();
+  const priority = (it: RawItem) => (isPriorityReporter(snaps.get(it.id)?.reporter, prio) ? 1 : 0);
+  known.sort((a, b) => priority(b) - priority(a) || b.trust - a.trust - (ageH(b) - ageH(a)) / 12);
   const sent = known.slice(0, opts.max ?? MAX_BATCH);
   return {
     items: sent.map((it) => snaps.get(it.id)!),

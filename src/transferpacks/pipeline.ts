@@ -19,7 +19,7 @@ import { cardMoney, cardMoneyText } from "./money.js";
 import { ingest, MAX_ITEM_AGE_HOURS } from "./ingest.js";
 import { seedOf } from "../render/sfx.js";
 import { headlineLine, voiceLine, type DealFacts } from "./lines.js";
-import { fameWord, MIN_SCORE, popularityBonus, preScore } from "./rank.js";
+import { fameWord, MIN_SCORE, popularityBonus, preScore, priorityBonus } from "./rank.js";
 import { regionBonus, regionGate } from "./region.js";
 import { candidateSource, sourceLine } from "./source.js";
 import { averageViews, findPlayerPage, resolveDeal, SkipDefinitive, type PlayerPage, type ResolvedDeal } from "./resolve.js";
@@ -99,8 +99,8 @@ export function eligible(pool: Candidate[], store: TpStore, now: Date, dryRun: b
     })
     .map((c) => ({ c, score: preScore(c, now) }))
     .filter((x) => x.score >= MIN_SCORE)
-    // Europe (Turkey included) is preferred: a small bonus after the threshold, so it orders the deals but never lets a weak one in
-    .map((x) => ({ c: x.c, score: x.score + regionBonus(x.c.cls.toClub, `${x.c.item.title} ${x.c.item.summary}`) }))
+    // Europe (Turkey included) is preferred, and priority reporters (Romano, Sabuncuoglu) get a bonus: small bonuses after the threshold, so they order the deals but never let a weak one in
+    .map((x) => ({ c: x.c, score: x.score + regionBonus(x.c.cls.toClub, `${x.c.item.title} ${x.c.item.summary}`) + priorityBonus(x.c.item.reporter) }))
     // rumours waiting for their k9 portrait go behind fresh ones: they must not crowd the lookups out while the AI budget is used up
     .sort((a, b) => Number(!!a.c.deferred) - Number(!!b.c.deferred) || b.score - a.score);
 }
