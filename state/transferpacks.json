@@ -1778,13 +1778,8 @@
         "id": "-eIuXDYCbRw",
         "permalink": "https://youtube.com/shorts/-eIuXDYCbRw"
       }
-    }
-  ],
-  "inflight": {
-    "postId": "20261215-tpe19975",
-    "startedAt": "2026-12-15T20:15:28.428Z",
-    "captionHead": "🔥 Hull City is pushing hard for Galatasaray's Leroy Sané\nReported fee: €10M. Ga",
-    "pending": {
+    },
+    {
       "id": "20261215-tpe19975",
       "key": "l|sane>hullcity",
       "player": "Leroy Sané",
@@ -1806,10 +1801,13 @@
         "author": "",
         "license": "",
         "pageUrl": ""
-      }
-    },
-    "stage": "publishing"
-  },
+      },
+      "postedAt": "2026-12-15T20:12:22.248Z",
+      "mediaId": "18108237956392516",
+      "permalink": "https://www.instagram.com/reel/Dg-3QdmpTIc/"
+    }
+  ],
+  "inflight": null,
   "dryRuns": [],
   "aiUsage": {
     "day": "2026-12-15",
