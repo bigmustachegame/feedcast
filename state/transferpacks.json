@@ -400,7 +400,47 @@
     "ddd566fac215476b": "2026-12-15T01:49:38.872Z",
     "ff2ad433c72f9e05": "2026-12-15T01:49:38.872Z",
     "74cd123bd7c230db": "2026-12-15T01:49:38.872Z",
-    "736575fb0f6a945a": "2026-12-15T01:49:38.872Z"
+    "736575fb0f6a945a": "2026-12-15T01:49:38.872Z",
+    "7ca479277cee447f": "2026-12-15T03:19:47.983Z",
+    "1d94e4850a8cc0fb": "2026-12-15T03:19:47.983Z",
+    "3f937bcb23c16f71": "2026-12-15T03:19:47.983Z",
+    "ac4162cd35b8ebd5": "2026-12-15T03:19:47.983Z",
+    "d078891fd5655a60": "2026-12-15T03:19:47.983Z",
+    "82c51a5384c2817b": "2026-12-15T03:19:47.983Z",
+    "50a64d9c2e2bf129": "2026-12-15T03:19:47.983Z",
+    "a3714e64645b98cb": "2026-12-15T03:19:47.983Z",
+    "a705753d7b76deee": "2026-12-15T03:19:47.983Z",
+    "c64982eae9a587ad": "2026-12-15T03:19:47.983Z",
+    "3824d956d4fdfb2a": "2026-12-15T03:19:47.983Z",
+    "abce7c44517ef882": "2026-12-15T03:19:47.983Z",
+    "22f0132f0901e6a0": "2026-12-15T03:19:47.983Z",
+    "6ec242e4eca0fd0a": "2026-12-15T03:19:47.983Z",
+    "611357f3a5cd3e8f": "2026-12-15T03:19:47.983Z",
+    "2bd2d4b49b7395af": "2026-12-15T03:19:47.983Z",
+    "2823efbd41ff7b8a": "2026-12-15T03:19:47.983Z",
+    "3b25eb4c84f9cfc4": "2026-12-15T03:19:47.983Z",
+    "6ef9a2d7066b1537": "2026-12-15T03:19:47.983Z",
+    "d2e75b90b436eb98": "2026-12-15T03:19:47.983Z",
+    "1b6c9720576f380d": "2026-12-15T03:19:47.983Z",
+    "bfe22ec92317aaed": "2026-12-15T03:19:47.983Z",
+    "be3be06b1310d85d": "2026-12-15T03:19:47.983Z",
+    "6fe59e0ba0bf8f0f": "2026-12-15T03:19:47.983Z",
+    "346b9c317c2b8959": "2026-12-15T03:19:47.983Z",
+    "13cdf675fd48ba82": "2026-12-15T03:19:47.983Z",
+    "004d1f605e752686": "2026-12-15T03:19:47.983Z",
+    "4989b7eb6f05cbae": "2026-12-15T03:19:47.983Z",
+    "a404864ff7b777e5": "2026-12-15T03:19:47.983Z",
+    "9d9c5ea77149ad2d": "2026-12-15T03:19:47.983Z",
+    "0e386dbd51102388": "2026-12-15T03:19:47.983Z",
+    "99631803313eb9aa": "2026-12-15T03:19:47.983Z",
+    "6e7a9439b18496a4": "2026-12-15T03:19:47.983Z",
+    "36685e168a79fd08": "2026-12-15T03:19:47.983Z",
+    "03ea76959aa07fdb": "2026-12-15T03:19:47.983Z",
+    "eca93ea33e991a49": "2026-12-15T03:19:47.983Z",
+    "ba86c81ca56cf01e": "2026-12-15T03:19:47.983Z",
+    "733eb3795e5bdc29": "2026-12-15T03:19:47.983Z",
+    "3c73cf6fc5511227": "2026-12-15T03:19:47.983Z",
+    "a08932ed0c64af6d": "2026-12-15T03:19:47.983Z"
   },
   "pool": [
     {
@@ -846,33 +886,6 @@
       "firstSeen": "2026-12-14T22:49:01.318Z"
     },
     {
-      "key": "nusa>psg",
-      "item": {
-        "id": "9c5554e221ce2124",
-        "feedId": "sky-football",
-        "title": "Papers: PSG join race for Arsenal target Nusa",
-        "summary": "The top stories and transfer rumours from Tuesday's newspapers...",
-        "link": "https://www.skysports.com/football/news/11095/13623854/arsenal-transfer-news-psg-join-race-for-gunners-target-rb-leipzig-winger-antonio-nusa-paper-talk",
-        "source": "Sky Sports",
-        "publishedAt": "2026-12-14T17:18:00.000Z",
-        "trust": 8,
-        "outlet": "Sky Sports"
-      },
-      "cls": {
-        "index": 6,
-        "player": "Nusa",
-        "fromClub": null,
-        "toClub": "Paris Saint-Germain",
-        "position": "FWD",
-        "role": "forward",
-        "nationality": null,
-        "stage": "warm",
-        "quote": "PSG join race for Arsenal target Nusa. The top stories and transfer rumours"
-      },
-      "stage": "warm",
-      "firstSeen": "2026-12-15T00:19:02.367Z"
-    },
-    {
       "key": "a|dovbyk>monza",
       "item": {
         "id": "5e8b708a4e3e82fa",
@@ -925,6 +938,142 @@
       },
       "stage": "warm",
       "firstSeen": "2026-12-15T01:49:38.872Z"
+    },
+    {
+      "key": "d|upamecano>bayern",
+      "item": {
+        "id": "9d9c5ea77149ad2d",
+        "feedId": "tp-site-footballtransfers-com",
+        "title": "CONFIRMED: Dayot Upamecano signs for FC Bayern Munich",
+        "summary": "",
+        "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNdmg2ejVTX1VDRGRUemZiLW41RGt6RGc1RXJiWHlhdFdLd1lkUkNpRDUwbkJrWDNLNmMyNnVuTnhXZFJvZjd3LWRvRnB0YWVDYXdNdWc0dm9LNnF4U3hxMW1EOHpTdWZVckNXZUZiZXQtZW53empBSGoxbzZJTzdDSy1YcXFOQzFPUHp4SExheDBkVUdYTllIeEZVQlVaOS0zZWFuWnJCbVVQY1Ytb0NQMlEzMA?oc=5",
+        "source": "www.footballtransfers.com",
+        "publishedAt": "2026-12-14T06:36:16.000Z",
+        "trust": 6,
+        "outlet": "Football Transfers"
+      },
+      "cls": {
+        "index": 5,
+        "player": "Dayot Upamecano",
+        "fromClub": null,
+        "toClub": "Bayern Munich",
+        "position": "DEF",
+        "role": "defender",
+        "nationality": null,
+        "stage": "packed",
+        "quote": "CONFIRMED: Dayot Upamecano signs for FC Bayern Munich"
+      },
+      "stage": "packed",
+      "firstSeen": "2026-12-15T03:19:47.983Z"
+    },
+    {
+      "key": "d|bruyne>psv",
+      "item": {
+        "id": "36685e168a79fd08",
+        "feedId": "tp-schira",
+        "title": "PSV to finalise De Bruyne deal in the coming days; personal terms already agreed - reports",
+        "summary": "",
+        "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPVnY2cm91N2ZMSE9Nem8wemZ1WGIzbDFMLW9hWi1ZY0NlMUYtNkRVZjFiZWJQOElzYWszSldNRTVlZWhoaUllUG1RZk9Ca3kwMlU0RmROTl9WZnI5allEWHNSVFlfamptTjAzd2JhSGZ1VGhyWU9hOEQ4TjExV3poLUV5cTBOQ2hqb01WQWdnX0w3b0lSX0RUWE9nOTZ5TmY2V2dpdWpzV09IMll4WWM0QVpZUmtyNFVhRlRodDFSajBhS0VpSEHSAcsBQVVfeXFMTUs0OTJkTU5SeXRhbnVLMUtabDdRdXM0Qk0yYXg3TXduTjlYSXdIdUNNckxwU0QzUHNPYU45bE5DRURwYWFpb0pNUlFJN2R5R2ZCWjNoSWZPYV9VOXk3RlZQUzIydmVRcDA5LUtpaUFPdU5ZQThlck5GanlSY1U2YmFzUlMzOTkzVHM0b1YyTnhMWE1NLW1hQWpwSUVuZHR5aFprSml5T3Zac0JjU3dMbExEdk5TNTZsX0t6RXNBdnRGSk5tczJ4NTZlUEU?oc=5",
+        "source": "Tribuna.com",
+        "publishedAt": "2026-12-14T06:25:02.000Z",
+        "trust": 6,
+        "reporter": "Nicolò Schira"
+      },
+      "cls": {
+        "index": 9,
+        "player": "De Bruyne",
+        "fromClub": null,
+        "toClub": "PSV",
+        "position": "MID",
+        "role": "midfielder",
+        "nationality": null,
+        "stage": "hot",
+        "quote": "PSV to finalise De Bruyne deal in the coming days; personal terms already agreed"
+      },
+      "stage": "hot",
+      "firstSeen": "2026-12-15T03:19:47.983Z",
+      "failed": "no English Wikipedia footballer article with a football infobox"
+    },
+    {
+      "key": "r|gravenberch>manutd",
+      "item": {
+        "id": "03ea76959aa07fdb",
+        "feedId": "tp-site-footballtransfers-com",
+        "title": "Transfer Rumours: Ryan Gravenberch stance as Man Utd eye fourth midfield signing",
+        "summary": "",
+        "link": "https://news.google.com/rss/articles/CBMijwJBVV95cUxQMllWZFIwWkwyNDhEWGdyR0dfazhWZkJYZkV1aUpySkw3ZFZfWDczYl80LWhOQVBhU1pBTXM3VW1fZ1hRNFJmMm9kZ0l0QmlYN1VuNUhnckUyZmNxclRicGZZUkZWaTBJWmxxWkkyQlJxVmRMcWhXbTRTbUFPSWlFTlFhdGZ5VTNnUDRCTlVYT3N0Rm9IcHFqeTgtOGJ2djQ5NDllV2pHNHFtSkt2UnpTcUpwbEsyYXJ3Vng0Q1pCbDRydVFfOEZCVzNTd0ZEb2d4TDRZVjQxYzFkQ0JheTFnWnpPel9DRWl0UjF4UjFzelZwRWtvOXRKa2tlVjF4Uk5INURBUUZjTWNQLXZlZ0tZ?oc=5",
+        "source": "FootballTransfers.com",
+        "publishedAt": "2026-12-14T06:02:00.000Z",
+        "trust": 6,
+        "outlet": "Football Transfers"
+      },
+      "cls": {
+        "index": 10,
+        "player": "Ryan Gravenberch",
+        "fromClub": null,
+        "toClub": "Manchester United",
+        "position": "MID",
+        "role": "midfielder",
+        "nationality": null,
+        "stage": "warm",
+        "quote": "Ryan Gravenberch stance as Man Utd eye fourth midfield signing"
+      },
+      "stage": "warm",
+      "firstSeen": "2026-12-15T03:19:47.983Z"
+    },
+    {
+      "key": "n|ake>mancity",
+      "item": {
+        "id": "733eb3795e5bdc29",
+        "feedId": "tp-site-footballtransfers-com",
+        "title": "CONFIRMED: Nathan Aké signs for Manchester City",
+        "summary": "",
+        "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNQl9SWEl5eGFxX3ZuUlRZa0p2ZlpJaGs1VEdteTZDUTMtc3lwM0lSekZlOFViT1B1YjRfMVluZWxKbEY2SHN6dTlsSFdsZmd0dE9YbXZyWW9ZTEtsYzlFTmNBUFBvcThuTFR6NXZEWm5UOVRZT3pYVVVuYmIxZVJfclUtM294M3d1ZF9XTVpwWlNHT2R4UGluek5NSlFuRTQyT2c?oc=5",
+        "source": "www.footballtransfers.com",
+        "publishedAt": "2026-12-14T05:14:30.000Z",
+        "trust": 6,
+        "outlet": "Football Transfers"
+      },
+      "cls": {
+        "index": 1,
+        "player": "Nathan Aké",
+        "fromClub": null,
+        "toClub": "Manchester City",
+        "position": "DEF",
+        "role": "defender",
+        "nationality": null,
+        "stage": "packed",
+        "quote": "CONFIRMED: Nathan Aké signs for Manchester City"
+      },
+      "stage": "packed",
+      "firstSeen": "2026-12-15T03:19:47.983Z"
+    },
+    {
+      "key": "c|drameh>hullcity",
+      "item": {
+        "id": "a08932ed0c64af6d",
+        "feedId": "tp-site-footballtransfers-com",
+        "title": "CONFIRMED: Cody Drameh signs for Hull City",
+        "summary": "",
+        "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQYUhkai03X3BYNXVLTVZsWG5FUTVlSVFRQUJzNnpIRU5TOGhqb1piVV9DVFQtRGg1R09GbXVRUkRXa3lqd1RYcnhfUkhRc2dRM0FmNkNjY2ZDNms2cHA2eklEOTVwQkRhRTNoV2xEU0Jwem5UNC05WGdkZ0FtSl8tdTYxRjJPUXA0WDJSbHY5b3pScF9RanozYUt3UElVYWc?oc=5",
+        "source": "www.footballtransfers.com",
+        "publishedAt": "2026-12-14T04:53:57.000Z",
+        "trust": 6,
+        "outlet": "Football Transfers"
+      },
+      "cls": {
+        "index": 3,
+        "player": "Cody Drameh",
+        "fromClub": null,
+        "toClub": "Hull City",
+        "position": "DEF",
+        "role": "defender",
+        "nationality": null,
+        "stage": "packed",
+        "quote": "CONFIRMED: Cody Drameh signs for Hull City"
+      },
+      "stage": "packed",
+      "firstSeen": "2026-12-15T03:19:47.983Z"
     }
   ],
   "posts": [
@@ -1656,6 +1805,32 @@
         "at": "2026-12-15T01:55:09.284Z",
         "messageId": 42
       }
+    },
+    {
+      "id": "20261215-tpacbea1",
+      "key": "nusa>psg",
+      "player": "Antonio Nusa",
+      "fromClub": "RB Leipzig",
+      "toClub": "Paris Saint-Germain",
+      "stage": "warm",
+      "evidence": "PSG join race for Arsenal target Nusa. The top stories and transfer rumours",
+      "source": "Sky Sports",
+      "caption": "👀 Paris Saint-Germain is interested in RB Leipzig's forward Antonio Nusa\n\nStage: WARM 🟡 (interest reported)\nOnly 21 and already 24 goals in 142 club games.\n\nGood move for Nusa? 👇\nFollow @transferpacks for daily transfer packs 📦\n\n#AntonioNusa #Leipzig #PSG #Transfer #TransferNews\n\nSource: Sky Sports",
+      "editorial": {
+        "angle": "",
+        "path": "template",
+        "notes": [
+          "editorial answer is not the expected JSON"
+        ]
+      },
+      "photo": {
+        "author": "",
+        "license": "",
+        "pageUrl": ""
+      },
+      "postedAt": "2026-12-15T03:19:47.983Z",
+      "mediaId": "",
+      "permalink": ""
     }
   ],
   "inflight": null,
