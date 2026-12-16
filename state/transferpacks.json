@@ -549,36 +549,21 @@
     "3fa8430de64b554e": "2026-12-16T18:44:52.816Z",
     "99fe964dc55eecb6": "2026-12-16T18:44:52.816Z",
     "9a6f81d8edd150f5": "2026-12-16T18:44:52.816Z",
-    "46119e2dfa4006f5": "2026-12-16T18:44:52.816Z"
+    "46119e2dfa4006f5": "2026-12-16T18:44:52.816Z",
+    "af28c88ee62ab947": "2026-12-16T21:48:47.748Z",
+    "c1da2cbd03194a6c": "2026-12-16T21:48:47.748Z",
+    "80724824bc0c3e43": "2026-12-16T21:48:47.748Z",
+    "e1be0a351c6585e7": "2026-12-16T21:48:47.748Z",
+    "490805aed6e1a1c7": "2026-12-16T21:48:47.748Z",
+    "88a605db0b683538": "2026-12-16T21:48:47.748Z",
+    "1b09982d474d6042": "2026-12-16T21:48:47.748Z",
+    "779d3fc6b1d68597": "2026-12-16T21:48:47.748Z",
+    "a93378073901a97c": "2026-12-16T21:48:47.748Z",
+    "bf15d108e421cf33": "2026-12-16T21:48:47.748Z",
+    "dbb3073238a56ae4": "2026-12-16T21:48:47.748Z",
+    "79c36ac02fb82b07": "2026-12-16T21:48:47.748Z"
   },
   "pool": [
-    {
-      "key": "a|jashari>manutd",
-      "item": {
-        "id": "d60eb4aebfa99f73",
-        "feedId": "tp-tavolieri",
-        "title": "Man Utd step up interest in Ardon Jashari - Football-Talk",
-        "summary": "",
-        "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxONlRWOF82ek5JelZ4QjRRSmhXbllTalZ3c1V5Z1VMQ3BzWFBVd1RwNG9tR3hpUVk0aktITGl0SkN5QWRpLUFqT3ktUUJfUGdvandnWk1RWmw0Tk1EVHFJZVZ0cFZRaFZpaDNPWkNoMkZ1dzFVMldWbldKZVJ4b1drZm9qVQ?oc=5",
-        "source": "Football-Talk",
-        "publishedAt": "2026-12-15T08:13:57.000Z",
-        "trust": 8,
-        "reporter": "Sacha Tavolieri"
-      },
-      "cls": {
-        "index": 11,
-        "player": "Ardon Jashari",
-        "fromClub": "AC Milan",
-        "toClub": "Manchester United",
-        "position": "MID",
-        "role": "midfielder",
-        "nationality": null,
-        "stage": "warm",
-        "quote": "Man Utd step up interest in Ardon Jashari"
-      },
-      "stage": "warm",
-      "firstSeen": "2026-12-14T13:48:28.737Z"
-    },
     {
       "key": "l|guther>bayern",
       "item": {
@@ -633,6 +618,94 @@
       },
       "stage": "warm",
       "firstSeen": "2026-12-16T18:44:52.816Z"
+    },
+    {
+      "key": "t|palacios>estudiantes",
+      "item": {
+        "id": "e1be0a351c6585e7",
+        "feedId": "tp-merlo",
+        "title": "€6.5 million deal! Estudiantes reach agreement to sign Inter defender Tomás Palacios permanently",
+        "summary": "",
+        "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPZmZzQ1BITF9zSkw5WVhFRzFHRmxPdW5SVVNWd0dtaHlkNld6Y2VfR2VlVmh3NWlkTGNuWWx3TFpVMDR6STQ3bUhjcmxIb1VwcjVaRkxMdl9BU1A1ZlVURVdPcV9vMjFOd0hSMzZRMk5nb042R0xLbFVjVXlYYVY2WlNRSzBrNXJWbjlmUExxTEdnSnFsN3h0cUdnYVIwTG5RWUJ4NFJqMk9wWXFMaDg4bjc2aXllUnAxckFfTXR3cTI?oc=5",
+        "source": "Dailysports",
+        "publishedAt": "2026-12-16T21:17:36.000Z",
+        "trust": 8,
+        "reporter": "César Luis Merlo"
+      },
+      "cls": {
+        "index": 3,
+        "player": "Tomás Palacios",
+        "fromClub": "Inter",
+        "toClub": "Estudiantes",
+        "position": "DEF",
+        "role": "defender",
+        "nationality": null,
+        "stage": "sealed",
+        "quote": "Estudiantes reach agreement to sign Inter defender Tomás Palacios permanently"
+      },
+      "stage": "sealed",
+      "money": {
+        "fee": {
+          "currency": "EUR",
+          "millions": 6.5
+        }
+      },
+      "firstSeen": "2026-12-16T21:48:47.748Z",
+      "failed": "club outside Europe and not a big player (91 views/day, no star money, no elite club behind him)"
+    },
+    {
+      "key": "nusa>arsenal",
+      "item": {
+        "id": "490805aed6e1a1c7",
+        "feedId": "tp-ornstein",
+        "title": "David Ornstein tells how much Arsenal wants to sign Nusa",
+        "summary": "",
+        "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQM3BXcGM2NEw5OGJRS3RDQno4VFkzUExEV1dvY0xOaENzNkY2Y1hrWU5VT2ZhUnJNU0hBRTctalYxWmFPNlZXRG9hLUZqRU5TaXp2U09BVF9sU0JhZWhBRDQyamQ0eVBMTDlyWE85a3lyVWFRcVA1UDJvWVd0emY0dDkyRlVYc1ZJdjJZZHdtemdTVVhsN3fSAZsBQVVfeXFMTV9NWk9fT1RwSmdsamxIa25RNHA3dXgwSGV6X1FVMFBnQzlzYjVmRDhzNFMtMkw1U3NxRWZoM2FESmVQaTdTd2VUSTRzeWVrc05YSWtsZFJNZXJGbjRzanRFN2ZPUTk0aEpoeV95YVhGSEZMaVJ3XzlTcUd3WUdmNDBIUEdSbnQ4M1kzME4ySU5BN1lnODBaZklKMFE?oc=5",
+        "source": "Just Arsenal News",
+        "publishedAt": "2026-12-16T21:00:00.000Z",
+        "trust": 8,
+        "reporter": "David Ornstein"
+      },
+      "cls": {
+        "index": 4,
+        "player": "Nusa",
+        "fromClub": null,
+        "toClub": "Arsenal",
+        "position": "FWD",
+        "role": "winger",
+        "nationality": null,
+        "stage": "warm",
+        "quote": "David Ornstein tells how much Arsenal wants to sign Nusa"
+      },
+      "stage": "warm",
+      "firstSeen": "2026-12-16T21:48:47.748Z"
+    },
+    {
+      "key": "a|memic>dinamozagreb",
+      "item": {
+        "id": "bf15d108e421cf33",
+        "feedId": "tp-konur",
+        "title": "Dinamo Zagreb enter race for Amar Memić transfer",
+        "summary": "",
+        "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNcmtZeGR5QjByQjVoYTdvYTk2X2FxRTRtaW1KRVJZRDQzS25qWm11TGtIYmtTX0hrVnA5Sk5HZmlHZlk2SnB1ek9Ob3RFRnZHTmRLWVFkWXkyVDhVRU9pQ0QzNmNJSTRLUjNoSGdSRGRfQjR6R3VQMWl4MFZ5TEJMNUJvZHZ6REQtQlVMZUpCQ3p2OExNV3VnMUpKWHo3ZzlwXzdoZ180VzRxbkFDR1VRd2xNQ0t0LWZs?oc=5",
+        "source": "KarloBag.eu",
+        "publishedAt": "2026-12-16T16:14:08.000Z",
+        "trust": 7,
+        "reporter": "Ekrem Konur"
+      },
+      "cls": {
+        "index": 9,
+        "player": "Amar Memić",
+        "fromClub": null,
+        "toClub": "Dinamo Zagreb",
+        "position": "MID",
+        "role": "winger",
+        "nationality": null,
+        "stage": "warm",
+        "quote": "Dinamo Zagreb enter race for Amar Memić transfer"
+      },
+      "stage": "warm",
+      "firstSeen": "2026-12-16T21:48:47.748Z"
     }
   ],
   "posts": [
@@ -1591,7 +1664,36 @@
       }
     }
   ],
-  "inflight": null,
+  "inflight": {
+    "postId": "20261216-tp811798",
+    "startedAt": "2026-12-16T21:52:07.384Z",
+    "captionHead": "🚨 Arsenal eyeing Antonio Nusa\n\nThe RB Leipzig winger has emerged as a player of",
+    "pending": {
+      "id": "20261216-tp811798",
+      "key": "nusa>arsenal",
+      "player": "Antonio Nusa",
+      "fromClub": "RB Leipzig",
+      "toClub": "Arsenal",
+      "stage": "warm",
+      "evidence": "David Ornstein tells how much Arsenal wants to sign Nusa",
+      "reporter": "David Ornstein",
+      "source": "@David_Ornstein",
+      "caption": "🚨 Arsenal eyeing Antonio Nusa\n\nThe RB Leipzig winger has emerged as a player of interest for the Gunners as they weigh up attacking reinforcements. With 24 goals across 142 club appearances, the 21-year-old Norwegian presents an intriguing profile for the Premier League side.\n\nStage: WARM 🟡 (interest reported)\n\nFollow @transferpacks for daily transfer packs 📦\n\n#AntonioNusa #Leipzig #Arsenal #Transfer #TransferNews\n\nSource: @David_Ornstein",
+      "editorial": {
+        "angle": "Strategic interest",
+        "path": "llm",
+        "notes": [
+          "engagement dropped: names not in the facts: Mikel, Arteta"
+        ]
+      },
+      "photo": {
+        "author": "",
+        "license": "",
+        "pageUrl": ""
+      }
+    },
+    "stage": "publishing"
+  },
   "dryRuns": [],
   "aiUsage": {
     "day": "2026-12-16",
