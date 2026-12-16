@@ -654,33 +654,6 @@
       "failed": "club outside Europe and not a big player (91 views/day, no star money, no elite club behind him)"
     },
     {
-      "key": "nusa>arsenal",
-      "item": {
-        "id": "490805aed6e1a1c7",
-        "feedId": "tp-ornstein",
-        "title": "David Ornstein tells how much Arsenal wants to sign Nusa",
-        "summary": "",
-        "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQM3BXcGM2NEw5OGJRS3RDQno4VFkzUExEV1dvY0xOaENzNkY2Y1hrWU5VT2ZhUnJNU0hBRTctalYxWmFPNlZXRG9hLUZqRU5TaXp2U09BVF9sU0JhZWhBRDQyamQ0eVBMTDlyWE85a3lyVWFRcVA1UDJvWVd0emY0dDkyRlVYc1ZJdjJZZHdtemdTVVhsN3fSAZsBQVVfeXFMTV9NWk9fT1RwSmdsamxIa25RNHA3dXgwSGV6X1FVMFBnQzlzYjVmRDhzNFMtMkw1U3NxRWZoM2FESmVQaTdTd2VUSTRzeWVrc05YSWtsZFJNZXJGbjRzanRFN2ZPUTk0aEpoeV95YVhGSEZMaVJ3XzlTcUd3WUdmNDBIUEdSbnQ4M1kzME4ySU5BN1lnODBaZklKMFE?oc=5",
-        "source": "Just Arsenal News",
-        "publishedAt": "2026-12-16T21:00:00.000Z",
-        "trust": 8,
-        "reporter": "David Ornstein"
-      },
-      "cls": {
-        "index": 4,
-        "player": "Nusa",
-        "fromClub": null,
-        "toClub": "Arsenal",
-        "position": "FWD",
-        "role": "winger",
-        "nationality": null,
-        "stage": "warm",
-        "quote": "David Ornstein tells how much Arsenal wants to sign Nusa"
-      },
-      "stage": "warm",
-      "firstSeen": "2026-12-16T21:48:47.748Z"
-    },
-    {
       "key": "a|memic>dinamozagreb",
       "item": {
         "id": "bf15d108e421cf33",
@@ -1662,13 +1635,8 @@
         "at": "2026-12-16T18:48:59.212Z",
         "messageId": 53
       }
-    }
-  ],
-  "inflight": {
-    "postId": "20261216-tp811798",
-    "startedAt": "2026-12-16T21:52:07.384Z",
-    "captionHead": "🚨 Arsenal eyeing Antonio Nusa\n\nThe RB Leipzig winger has emerged as a player of",
-    "pending": {
+    },
+    {
       "id": "20261216-tp811798",
       "key": "nusa>arsenal",
       "player": "Antonio Nusa",
@@ -1690,10 +1658,13 @@
         "author": "",
         "license": "",
         "pageUrl": ""
-      }
-    },
-    "stage": "publishing"
-  },
+      },
+      "postedAt": "2026-12-16T21:48:47.748Z",
+      "mediaId": "18120217325111718",
+      "permalink": "https://www.instagram.com/reel/DhBnHOOJYHC/"
+    }
+  ],
+  "inflight": null,
   "dryRuns": [],
   "aiUsage": {
     "day": "2026-12-16",
