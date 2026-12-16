@@ -1453,7 +1453,35 @@
       }
     }
   ],
-  "inflight": null,
+  "inflight": {
+    "postId": "20261216-tpf0eefc",
+    "startedAt": "2026-12-16T08:40:10.232Z",
+    "captionHead": "👀 Is he turning back to his love??\n\nStage: WARM 🟡 (interest reported)\n27-year-",
+    "pending": {
+      "id": "20261216-tpf0eefc",
+      "key": "n|lang>galatasaray",
+      "player": "Noa Lang",
+      "fromClub": "Napoli",
+      "toClub": "Galatasaray",
+      "stage": "warm",
+      "evidence": "manual warm",
+      "caption": "👀 Is he turning back to his love??\n\nStage: WARM 🟡 (interest reported)\n27-year-old Kingdom of the Netherlands forward, 66 goals in 246 club games.\n\nShould Napoli sell? 👇\nFollow @transferpacks for daily transfer packs 📦\n\n#NoaLang #Napoli #Galatasaray #Transfer #TransferNews",
+      "editorial": {
+        "angle": "",
+        "path": "template",
+        "notes": [
+          "llm rejected: names not in the facts: Dutchman, Süper, Lig",
+          "llm-alt rejected: names not in the facts: Dutch, Süper, Lig"
+        ]
+      },
+      "photo": {
+        "author": "",
+        "license": "",
+        "pageUrl": ""
+      }
+    },
+    "stage": "publishing"
+  },
   "dryRuns": [],
   "aiUsage": {
     "day": "2026-12-16",
