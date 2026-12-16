@@ -580,33 +580,6 @@
       "firstSeen": "2026-12-14T13:48:28.737Z"
     },
     {
-      "key": "e|nwaneri>atletico",
-      "item": {
-        "id": "a8df0a84a02b51dd",
-        "feedId": "tp-konur",
-        "title": "Ethan Nwaneri could move to Atletico Madrid - Here's why - Afrik-Foot",
-        "summary": "",
-        "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNeW80dG5WSTBzeG5XdlJhdmIwYS00MkprVWNfRS1wUVNHQ3VDV0k2eXFKWWNka2VwcVY4TFJrLVF5dm5qbXJpSmVFTGdMc1VVdlBEaU9jd2NFVVEza2daYjlNeWlxY0NQVE1UcE1ZdG1MXy1xcnRPZlV3MC0xelJzYg?oc=5",
-        "source": "Afrik-Foot",
-        "publishedAt": "2026-12-16T11:03:53.000Z",
-        "trust": 7,
-        "reporter": "Ekrem Konur"
-      },
-      "cls": {
-        "index": 4,
-        "player": "Ethan Nwaneri",
-        "fromClub": null,
-        "toClub": "Atlético Madrid",
-        "position": "MID",
-        "role": "midfielder",
-        "nationality": null,
-        "stage": "warm",
-        "quote": "Ethan Nwaneri could move to Atletico Madrid - Here's why"
-      },
-      "stage": "warm",
-      "firstSeen": "2026-12-16T18:44:52.816Z"
-    },
-    {
       "key": "l|guther>bayern",
       "item": {
         "id": "394383ef85d3f8a6",
@@ -1566,13 +1539,8 @@
         "at": "2026-12-16T08:41:42.855Z",
         "messageId": 50
       }
-    }
-  ],
-  "inflight": {
-    "postId": "20261216-tp0b5476",
-    "startedAt": "2026-12-16T18:47:28.826Z",
-    "captionHead": "👀 Atlético Madrid is eyeing Borussia Dortmund midfielder Ethan Nwaneri\n\nStage: ",
-    "pending": {
+    },
+    {
       "id": "20261216-tp0b5476",
       "key": "e|nwaneri>atletico",
       "player": "Ethan Nwaneri",
@@ -1594,10 +1562,13 @@
         "author": "",
         "license": "",
         "pageUrl": ""
-      }
-    },
-    "stage": "publishing"
-  },
+      },
+      "postedAt": "2026-12-16T18:44:52.816Z",
+      "mediaId": "18119808281126737",
+      "permalink": "https://www.instagram.com/reel/DhBR-8whdpC/"
+    }
+  ],
+  "inflight": null,
   "dryRuns": [],
   "aiUsage": {
     "day": "2026-12-16",
