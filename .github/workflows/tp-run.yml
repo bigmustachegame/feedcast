@@ -101,6 +101,9 @@ jobs:
       # Optional tuning (repository variables). Empty = built-in default.
       TP_MIN_SCORE: ${{ vars.TP_MIN_SCORE }}
       TP_MAX_PER_DAY: ${{ vars.TP_MAX_PER_DAY }}
+      # TP_SOURCE_TIERS: reporter tiers that may carry a post ("1", "1,2"), plus "outlets". Empty = "1".
+      TP_SOURCE_TIERS: ${{ vars.TP_SOURCE_TIERS }}
+      TP_MAX_AGE: ${{ vars.TP_MAX_AGE }}
       # TP_HOLD: "all" or network ids (instagram,threads,facebook,youtube,tiktok) rendered and recorded but not published; tp-tg-post sends them to the owner.
       TP_HOLD: ${{ vars.TP_HOLD }}
       TP_TG_BOT_TOKEN: ${{ secrets.TP_TG_BOT_TOKEN }}
