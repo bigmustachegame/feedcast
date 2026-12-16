@@ -1451,13 +1451,8 @@
         "at": "2026-12-15T20:17:00.386Z",
         "messageId": 47
       }
-    }
-  ],
-  "inflight": {
-    "postId": "20261216-tpf0eefc",
-    "startedAt": "2026-12-16T08:40:10.232Z",
-    "captionHead": "👀 Is he turning back to his love??\n\nStage: WARM 🟡 (interest reported)\n27-year-",
-    "pending": {
+    },
+    {
       "id": "20261216-tpf0eefc",
       "key": "n|lang>galatasaray",
       "player": "Noa Lang",
@@ -1478,10 +1473,13 @@
         "author": "",
         "license": "",
         "pageUrl": ""
-      }
-    },
-    "stage": "publishing"
-  },
+      },
+      "postedAt": "2026-12-16T08:36:57.470Z",
+      "mediaId": "18124366354759045",
+      "permalink": "https://www.instagram.com/reel/DhAMer6gz8v/"
+    }
+  ],
+  "inflight": null,
   "dryRuns": [],
   "aiUsage": {
     "day": "2026-12-16",
