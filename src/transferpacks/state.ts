@@ -69,8 +69,9 @@ export class TpStore {
     return [...this.state.dryRuns].reverse().find((p) => sameDeal(p.key, key));
   }
 
+  /** Automatic posts of a UTC day. Manual posts (evidence "manual ...") are extra and do not use up the daily cap. */
   postsOn(day: string): number {
-    return this.state.posts.filter((p) => !p.deleted && utcDate(new Date(p.postedAt)) === day).length;
+    return this.state.posts.filter((p) => !p.deleted && !isManualPost(p) && utcDate(new Date(p.postedAt)) === day).length;
   }
 
   /** `base` when no record uses it (or its pack cards), else base-r2, base-r3 ...: a re-post of a deleted post gets fresh media paths (the CDN would serve the old reel under the old one) and a free record id. */
@@ -148,3 +149,5 @@ export function canPost(last: Pick<PostRecord, "stage"> | undefined, stage: Deal
   return { ok: true };
 }
 
+/** A post made from the tp-run manual form (its evidence is "manual <stage>"). */
+export const isManualPost = (p: { evidence?: string }): boolean => /^manual\b/.test(p.evidence ?? "");

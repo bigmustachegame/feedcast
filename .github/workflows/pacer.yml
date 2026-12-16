@@ -73,15 +73,16 @@ jobs:
             fi
             slot_start=$(date -u -d "$today $(printf %02d "$cur"):00:00" +%s)
 
-            # posts recorded (state/transferpacks.json on main); a failed read skips the tick rather than dispatching blind
+            # posts recorded (state/transferpacks.json on main); a failed read skips the tick rather than dispatching blind.
+            # Manual posts (evidence "manual ...") are extra: they count neither for the cap, the slot nor the gap.
             if ! state=$(gh api -H "Accept: application/vnd.github.raw" "repos/$GH_REPO/contents/state/transferpacks.json?ref=main" 2>/dev/null); then
               echo "tp-slot: could not read state/transferpacks.json, skipping this tick"
               return
             fi
-            posted=$(echo "$state" | jq --arg d "$today" '[.posts[]? | select(.deleted | not) | select(.postedAt | startswith($d))] | length') || { echo "tp-slot: state not readable, skipping this tick"; return; }
+            posted=$(echo "$state" | jq --arg d "$today" '[.posts[]? | select(.deleted | not) | select((.evidence // "") | test("^manual\\b") | not) | select(.postedAt | startswith($d))] | length') || { echo "tp-slot: state not readable, skipping this tick"; return; }
             # lead posts only (a -cN pack card is not a slot post), since the slot started
-            since=$(echo "$state" | jq --argjson s "$slot_start" '[.posts[]? | select(.deleted | not) | select(.id | test("-c[0-9]+$") | not) | select((.postedAt | sub("\\.[0-9]+Z$"; "Z") | fromdateiso8601) >= $s)] | length') || { echo "tp-slot: state not readable, skipping this tick"; return; }
-            last=$(echo "$state" | jq -r '[.posts[]? | select(.deleted | not) | .postedAt] | max // empty') || { echo "tp-slot: state not readable, skipping this tick"; return; }
+            since=$(echo "$state" | jq --argjson s "$slot_start" '[.posts[]? | select(.deleted | not) | select((.evidence // "") | test("^manual\\b") | not) | select(.id | test("-c[0-9]+$") | not) | select((.postedAt | sub("\\.[0-9]+Z$"; "Z") | fromdateiso8601) >= $s)] | length') || { echo "tp-slot: state not readable, skipping this tick"; return; }
+            last=$(echo "$state" | jq -r '[.posts[]? | select(.deleted | not) | select((.evidence // "") | test("^manual\\b") | not) | .postedAt] | max // empty') || { echo "tp-slot: state not readable, skipping this tick"; return; }
             last_ts=0
             [ -n "$last" ] && last_ts=$(date -u -d "$last" +%s 2>/dev/null || echo 0)
 
