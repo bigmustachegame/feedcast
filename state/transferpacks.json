@@ -537,7 +537,19 @@
     "39745fc86a5c4ec7": "2026-12-16T17:38:10.316Z",
     "e70ad6d7fc760d74": "2026-12-16T18:07:25.025Z",
     "246e3be0ef704579": "2026-12-16T18:38:24.079Z",
-    "c8feec23f204be5b": "2026-12-16T18:38:24.079Z"
+    "c8feec23f204be5b": "2026-12-16T18:38:24.079Z",
+    "2ee812e14a4a2881": "2026-12-16T18:44:52.816Z",
+    "b28e68c4449ff02b": "2026-12-16T18:44:52.816Z",
+    "e63a9ac569baafa3": "2026-12-16T18:44:52.816Z",
+    "4bc2c32737e36d4b": "2026-12-16T18:44:52.816Z",
+    "a8df0a84a02b51dd": "2026-12-16T18:44:52.816Z",
+    "a3019cfca2a72db1": "2026-12-16T18:44:52.816Z",
+    "394383ef85d3f8a6": "2026-12-16T18:44:52.816Z",
+    "25ac93f557d32e85": "2026-12-16T18:44:52.816Z",
+    "3fa8430de64b554e": "2026-12-16T18:44:52.816Z",
+    "99fe964dc55eecb6": "2026-12-16T18:44:52.816Z",
+    "9a6f81d8edd150f5": "2026-12-16T18:44:52.816Z",
+    "46119e2dfa4006f5": "2026-12-16T18:44:52.816Z"
   },
   "pool": [
     {
@@ -566,6 +578,88 @@
       },
       "stage": "warm",
       "firstSeen": "2026-12-14T13:48:28.737Z"
+    },
+    {
+      "key": "e|nwaneri>atletico",
+      "item": {
+        "id": "a8df0a84a02b51dd",
+        "feedId": "tp-konur",
+        "title": "Ethan Nwaneri could move to Atletico Madrid - Here's why - Afrik-Foot",
+        "summary": "",
+        "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNeW80dG5WSTBzeG5XdlJhdmIwYS00MkprVWNfRS1wUVNHQ3VDV0k2eXFKWWNka2VwcVY4TFJrLVF5dm5qbXJpSmVFTGdMc1VVdlBEaU9jd2NFVVEza2daYjlNeWlxY0NQVE1UcE1ZdG1MXy1xcnRPZlV3MC0xelJzYg?oc=5",
+        "source": "Afrik-Foot",
+        "publishedAt": "2026-12-16T11:03:53.000Z",
+        "trust": 7,
+        "reporter": "Ekrem Konur"
+      },
+      "cls": {
+        "index": 4,
+        "player": "Ethan Nwaneri",
+        "fromClub": null,
+        "toClub": "Atlético Madrid",
+        "position": "MID",
+        "role": "midfielder",
+        "nationality": null,
+        "stage": "warm",
+        "quote": "Ethan Nwaneri could move to Atletico Madrid - Here's why"
+      },
+      "stage": "warm",
+      "firstSeen": "2026-12-16T18:44:52.816Z"
+    },
+    {
+      "key": "l|guther>bayern",
+      "item": {
+        "id": "394383ef85d3f8a6",
+        "feedId": "tp-falk",
+        "title": "Who is Linus Güther? Let’s learn about the Bayern Munich rumored transfer target",
+        "summary": "",
+        "link": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxQWUNZMkoxYVZMYkF2eGRfeDNTd202VWNUZXhzak5Ra3FoLTB4NkhHcE1SRlNOY3A1UWR3Y3k2a29BUDd4Mjk3Z21QUzZmNmNjWXZJNWo5VlM0czZ1TEhfVDJXdFpKMUNQTElja1lmTFNzWXladV9DX0Z6X25feURPSVA5ZHNyLUoxT2Q5NFpXOE1MSHB2UjJZWWhJUzdjV2dEOFZvMUp0N0NWSFFDdWtkSzdDRWZSX2ZNdGdjYjZOX0c3OHlxN1RGek5ucG9MYU5WUUljd2lwbjJNa2lpYWIwM1NyQ05Lb1psLW42QVFrbw?oc=5",
+        "source": "Bavarian Football Works",
+        "publishedAt": "2026-12-16T01:45:00.000Z",
+        "trust": 7,
+        "reporter": "Christian Falk"
+      },
+      "cls": {
+        "index": 6,
+        "player": "Linus Güther",
+        "fromClub": null,
+        "toClub": "Bayern Munich",
+        "position": "DEF",
+        "role": "defender",
+        "nationality": null,
+        "stage": "warm",
+        "quote": "Linus Güther? Let’s learn about the Bayern Munich rumored transfer target"
+      },
+      "stage": "warm",
+      "firstSeen": "2026-12-16T18:44:52.816Z"
+    },
+    {
+      "key": "b|gutierrez>redbullnewyork",
+      "item": {
+        "id": "99fe964dc55eecb6",
+        "feedId": "tp-bogert",
+        "title": "Red Bull New York in talks to sign Brian Gutiérrez from Chivas: Sources",
+        "summary": "",
+        "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQeVJZN0twY1h6ZnQ0RzhGZjJreHZXUVNGV1RVeWdWX2I0LTJ6VXlybk9yak9GSlZjMnkwU0ljcUE5bzJZdlF3QzJ0Ui1GT0ZvdldsYmxmVG8zZ2xBMGwtTm52WXE0aVBWZE9PMDBQR1M5TFpNdXdURmw2WlgxY1hWQWluNUxSdzBES1dHT0lRc3U3aDdIcEtlR0JhRktBRHJPMHU2TF83Yw?oc=5",
+        "source": "The New York Times",
+        "publishedAt": "2026-12-15T23:14:09.000Z",
+        "trust": 7,
+        "reporter": "Tom Bogert",
+        "outlet": "The Athletic"
+      },
+      "cls": {
+        "index": 9,
+        "player": "Brian Gutiérrez",
+        "fromClub": "Chivas",
+        "toClub": "Red Bull New York",
+        "position": "MID",
+        "role": "midfielder",
+        "nationality": null,
+        "stage": "warm",
+        "quote": "Red Bull New York in talks to sign Brian Gutiérrez from Chivas: Sources"
+      },
+      "stage": "warm",
+      "firstSeen": "2026-12-16T18:44:52.816Z"
     }
   ],
   "posts": [
@@ -1474,7 +1568,36 @@
       }
     }
   ],
-  "inflight": null,
+  "inflight": {
+    "postId": "20261216-tp0b5476",
+    "startedAt": "2026-12-16T18:47:28.826Z",
+    "captionHead": "👀 Atlético Madrid is eyeing Borussia Dortmund midfielder Ethan Nwaneri\n\nStage: ",
+    "pending": {
+      "id": "20261216-tp0b5476",
+      "key": "e|nwaneri>atletico",
+      "player": "Ethan Nwaneri",
+      "fromClub": "Borussia Dortmund",
+      "toClub": "Atlético Madrid",
+      "stage": "warm",
+      "evidence": "Ethan Nwaneri could move to Atletico Madrid - Here's why",
+      "reporter": "Ekrem Konur",
+      "source": "@Ekremkonur",
+      "caption": "👀 Atlético Madrid is eyeing Borussia Dortmund midfielder Ethan Nwaneri\n\nStage: WARM 🟡 (interest reported)\n6 goals in 53 club games at 19.\n\nShould Borussia Dortmund sell? 👇\nFollow @transferpacks for daily transfer packs 📦\n\n#EthanNwaneri #Dortmund #Atletico #Transfer #TransferNews\n\nSource: @Ekremkonur",
+      "editorial": {
+        "angle": "",
+        "path": "template",
+        "notes": [
+          "editorial answer is not the expected JSON"
+        ]
+      },
+      "photo": {
+        "author": "",
+        "license": "",
+        "pageUrl": ""
+      }
+    },
+    "stage": "publishing"
+  },
   "dryRuns": [],
   "aiUsage": {
     "day": "2026-12-16",
