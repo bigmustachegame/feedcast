@@ -1,46 +1,6 @@
 {
   "version": 1,
   "seen": {
-    "28071057302f6927": "2026-12-14T16:49:06.031Z",
-    "b18f4363a8dda5bb": "2026-12-14T16:49:06.031Z",
-    "51298b70d13edb67": "2026-12-14T16:49:06.031Z",
-    "bd87a0c502a985e4": "2026-12-14T16:49:06.031Z",
-    "56eec1c4fd3e0610": "2026-12-14T16:49:06.031Z",
-    "22ad1b23bdecdf6e": "2026-12-14T16:49:06.031Z",
-    "f50fa26ea6b37b9f": "2026-12-14T16:49:06.031Z",
-    "104bebdeceb934d0": "2026-12-14T16:49:06.031Z",
-    "f79fb6106dc4a99c": "2026-12-14T16:49:06.031Z",
-    "6a29b993f7ac649b": "2026-12-14T16:49:06.031Z",
-    "4ffc8586a29fabdb": "2026-12-14T16:49:06.031Z",
-    "a92cbc0e1824cb21": "2026-12-14T16:49:06.031Z",
-    "3d59c86f67da04d0": "2026-12-14T16:49:06.031Z",
-    "f76926d1d03d754f": "2026-12-14T16:49:06.031Z",
-    "26b97f10e7f42b6d": "2026-12-14T16:49:06.031Z",
-    "06a7371915ffe58a": "2026-12-14T16:49:06.031Z",
-    "914fefd479e92594": "2026-12-14T16:49:06.031Z",
-    "1511872335b2c8da": "2026-12-14T16:49:06.031Z",
-    "96464266428c2331": "2026-12-14T16:49:06.031Z",
-    "d95227eaff31f652": "2026-12-14T16:49:06.031Z",
-    "9698a0d6700e4d09": "2026-12-14T16:49:06.031Z",
-    "4274b3c0043b4ea6": "2026-12-14T16:49:06.031Z",
-    "e042315c9ed74877": "2026-12-14T16:49:06.031Z",
-    "6faefbb93b1567f4": "2026-12-14T16:49:06.031Z",
-    "422922855638ac14": "2026-12-14T16:49:06.031Z",
-    "5fae22155b47412d": "2026-12-14T16:49:06.031Z",
-    "51f6bcb1edb3f234": "2026-12-14T16:49:06.031Z",
-    "9b5f9f3c671ace07": "2026-12-14T16:49:06.031Z",
-    "9cc737f8ca7f2fff": "2026-12-14T16:49:06.031Z",
-    "7961ecf626f1a9bc": "2026-12-14T16:49:06.031Z",
-    "231396697d7757de": "2026-12-14T16:49:06.031Z",
-    "861195020d7d34b7": "2026-12-14T16:49:06.031Z",
-    "6ec6e5a1121529d4": "2026-12-14T16:49:06.031Z",
-    "840a4e3c92fb1754": "2026-12-14T16:49:06.031Z",
-    "003662b356d783cc": "2026-12-14T16:49:06.031Z",
-    "ae07817a670c1158": "2026-12-14T16:49:06.031Z",
-    "fc5c034c0a8c3301": "2026-12-14T16:49:06.031Z",
-    "01c9f803945e6bf2": "2026-12-14T16:49:06.031Z",
-    "65887fd372664e3c": "2026-12-14T16:49:06.031Z",
-    "62e9386f031a9fc8": "2026-12-14T16:49:06.031Z",
     "2e83ef23f54c304f": "2026-12-14T18:19:16.388Z",
     "924eb7b9e9654e6e": "2026-12-14T18:19:16.388Z",
     "2fb63272659fe86a": "2026-12-14T18:19:16.388Z",
@@ -521,7 +481,25 @@
     "53f552b694aabac3": "2026-12-17T14:10:10.010Z",
     "6f1d66a4f145a1f7": "2026-12-17T14:10:10.010Z",
     "40918b31670722f3": "2026-12-17T14:10:10.010Z",
-    "5342cd3b6663f365": "2026-12-17T14:10:10.010Z"
+    "5342cd3b6663f365": "2026-12-17T14:10:10.010Z",
+    "911751bbd9ef36ab": "2026-12-17T17:20:46.182Z",
+    "b04da11f48022e3d": "2026-12-17T17:20:46.182Z",
+    "39c843cb28f33366": "2026-12-17T17:20:46.182Z",
+    "f700d783a92322fd": "2026-12-17T17:20:46.182Z",
+    "2036f8de3487dbad": "2026-12-17T17:20:46.182Z",
+    "1bae612b68e5d940": "2026-12-17T17:20:46.182Z",
+    "16a1487eef2d7d35": "2026-12-17T17:20:46.182Z",
+    "916a83f976336eb1": "2026-12-17T17:20:46.182Z",
+    "3f4111e9c6d4295d": "2026-12-17T17:20:46.182Z",
+    "47a941da32e9b14c": "2026-12-17T17:20:46.182Z",
+    "09fec664a8077776": "2026-12-17T17:20:46.182Z",
+    "a321b1f910d75718": "2026-12-17T17:20:46.182Z",
+    "3363e2e387a9b2c8": "2026-12-17T17:20:46.182Z",
+    "8c9a30e7836e7941": "2026-12-17T17:20:46.182Z",
+    "ba5d27896a5c4539": "2026-12-17T17:20:46.182Z",
+    "08ec06fc4371c8eb": "2026-12-17T17:20:46.182Z",
+    "c0d493f72734f0e8": "2026-12-17T17:20:46.182Z",
+    "3c989d27d34311d5": "2026-12-17T17:20:46.182Z"
   },
   "pool": [
     {
@@ -696,6 +674,114 @@
       "stageNote": "claimed sealed, evidence supports warm",
       "firstSeen": "2026-12-17T14:10:10.010Z",
       "failed": "club outside Europe and not a big player (94 views/day, no star money, no elite club behind him)"
+    },
+    {
+      "key": "f|balogun>acmilan",
+      "item": {
+        "id": "3363e2e387a9b2c8",
+        "feedId": "tp-moretto",
+        "title": "Mendes offers Folarin Balogun to Milan amid Juventus interest, with deal structure key",
+        "summary": "",
+        "link": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxPQ1A4SnBjbGlRazl1cVRLU21DQTRjcDlxVEZNZElrQXVGTzBMV2ZFYWNqQmVmSkNxMWhvNXpIUzBKOEZ0M01MbDRZR1VpSVBTMF8tZUtQckdkaEpFVUlRc0x0QUZWaWpSZUVoZjl3X1B3SXhWeGpyOHZkLW1zdlJpNUo1UGtaNzhKNThTaG9VQVY3emNFb2c2TGFlbUlnRTlKbl8tazdzNnFTSVUwMVFxNnVVNi00NmNvR3Qzd2l5VERNVVg0b1NXSU8xU29hZ05PU2x1YVVOcFRLZw?oc=5",
+        "source": "LiveScore",
+        "publishedAt": "2026-12-17T12:13:16.000Z",
+        "trust": 8,
+        "reporter": "Matteo Moretto"
+      },
+      "cls": {
+        "index": 0,
+        "player": "Folarin Balogun",
+        "fromClub": null,
+        "toClub": "AC Milan",
+        "position": "FWD",
+        "role": "striker",
+        "nationality": null,
+        "stage": "warm",
+        "quote": "Mendes offers Folarin Balogun to Milan amid Juventus interest, with deal structure key"
+      },
+      "stage": "warm",
+      "firstSeen": "2026-12-17T17:20:46.182Z"
+    },
+    {
+      "key": "m|olise>psg",
+      "item": {
+        "id": "8c9a30e7836e7941",
+        "feedId": "tp-hawkins",
+        "title": "Months without an answer! PSG could swoop for Michael Olise as Bayern wait on a new contract",
+        "summary": "",
+        "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQaWtFOVF1SjlPS3VEdTJqOHZaTTBKeUFJekg1d2dKb3NwbTN3SmdLLVZZbmluRWlwSGlyczNQSUtPSzVGU0tIZE9lRVk2RHZfY1hQQWZsWmpweXVaM1lZdnEyWUVmVjh4bW9ubDl0WkEzUUlnVmRzbDRYU2pJVHFQaHNuUlNIMWhtRHcxNnZIZjBKUXNuWjlILVkzekhlU1MzNDMyRzFIQ3dNbUt1Z1RrX1hwTThKNWNkcS1LOWNB?oc=5",
+        "source": "Dailysports",
+        "publishedAt": "2026-12-17T16:57:07.000Z",
+        "trust": 7,
+        "reporter": "Fabrice Hawkins"
+      },
+      "cls": {
+        "index": 1,
+        "player": "Michael Olise",
+        "fromClub": "Bayern",
+        "toClub": "Paris Saint-Germain",
+        "position": "MID",
+        "role": "winger",
+        "nationality": null,
+        "stage": "warm",
+        "quote": "PSG could swoop for Michael Olise as Bayern wait on a new contract"
+      },
+      "stage": "warm",
+      "firstSeen": "2026-12-17T17:20:46.182Z"
+    },
+    {
+      "key": "olise>realmadrid",
+      "item": {
+        "id": "08ec06fc4371c8eb",
+        "feedId": "tp-hawkins",
+        "title": "Real Madrid and PSG eye Olise as he ignores Bayern contract offer",
+        "summary": "",
+        "link": "https://news.google.com/rss/articles/CBMifkFVX3lxTFBGV21pREU0ZXdDRmduREdaTzU0aE5xV0ZVd3hSRmZ6SlZiNXlNZ2U4RWRYdWZXQlRmdk9seGZqS1RoLWF4ZkVuT18xak9jR2xsODc2QWxUb3VoRnp0NzBCbk1zWWNTTnBPQ2pwVnhqckZwX2N0U183RDZlVmt4QQ?oc=5",
+        "source": "Yahoo Sports",
+        "publishedAt": "2026-12-17T15:58:00.000Z",
+        "trust": 7,
+        "reporter": "Fabrice Hawkins"
+      },
+      "cls": {
+        "index": 3,
+        "player": "Olise",
+        "fromClub": "Bayern",
+        "toClub": "Real Madrid",
+        "position": "MID",
+        "role": "winger",
+        "nationality": null,
+        "stage": "warm",
+        "quote": "Real Madrid and PSG eye Olise as he ignores Bayern contract offer"
+      },
+      "stage": "warm",
+      "firstSeen": "2026-12-17T17:20:46.182Z"
+    },
+    {
+      "key": "v|froholdt>realmadrid",
+      "item": {
+        "id": "3c989d27d34311d5",
+        "feedId": "tp-konur",
+        "title": "Transfer Spotlight: Real Madrid and Arsenal Scouts Tracking Victor Froholdt",
+        "summary": "",
+        "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE96bmVhWGlLVjcybDB0SVNpeVFJdzBWd0V6bkpJc2YyVlhLRG5CY181MDJHRUpDaXgtWnNrRk9za00wc051eTNuMWJBZndHOTFhSHIwT2tzejdvR0JoRGVlR1NlSjEzN2pBYlFibU5GMVQ?oc=5",
+        "source": "Hooligan Soccer",
+        "publishedAt": "2026-12-17T00:30:00.000Z",
+        "trust": 7,
+        "reporter": "Ekrem Konur"
+      },
+      "cls": {
+        "index": 5,
+        "player": "Victor Froholdt",
+        "fromClub": null,
+        "toClub": "Real Madrid",
+        "position": "MID",
+        "role": "midfielder",
+        "nationality": null,
+        "stage": "warm",
+        "quote": "Real Madrid and Arsenal Scouts Tracking Victor Froholdt"
+      },
+      "stage": "warm",
+      "firstSeen": "2026-12-17T17:20:46.182Z"
     }
   ],
   "posts": [
@@ -1808,7 +1894,33 @@
       }
     }
   ],
-  "inflight": null,
+  "inflight": {
+    "postId": "20261217-tpb4278f",
+    "startedAt": "2026-12-17T17:29:33.921Z",
+    "captionHead": "👀 Paris Saint-Germain eyes a move for Michael Olise\n\nThe French winger has caug",
+    "pending": {
+      "id": "20261217-tpb4278f",
+      "key": "m|olise>psg",
+      "player": "Michael Olise",
+      "fromClub": "Bayern Munich",
+      "toClub": "Paris Saint-Germain",
+      "stage": "warm",
+      "evidence": "PSG could swoop for Michael Olise as Bayern wait on a new contract",
+      "reporter": "Fabrice Hawkins",
+      "source": "@FabriceHawkins",
+      "caption": "👀 Paris Saint-Germain eyes a move for Michael Olise\n\nThe French winger has caught the attention of Paris Saint-Germain as Bayern Munich awaits a new contract resolution.\n\nStage: WARM 🟡 (interest reported)\n\nDoes a return to France make sense for him? 👇\nFollow @transferpacks for daily transfer packs 📦\n\n#MichaelOlise #Bayern #PSG #Transfer #TransferNews\n\nSource: @FabriceHawkins",
+      "editorial": {
+        "angle": "Strategic interest",
+        "path": "llm"
+      },
+      "photo": {
+        "author": "",
+        "license": "",
+        "pageUrl": ""
+      }
+    },
+    "stage": "publishing"
+  },
   "dryRuns": [],
   "aiUsage": {
     "day": "2026-12-17",
