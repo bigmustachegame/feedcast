@@ -1,86 +1,6 @@
 {
   "version": 1,
   "seen": {
-    "c3f41f857ea6bc2f": "2026-12-14T11:33:44.562Z",
-    "5f8b6e2852536bee": "2026-12-14T11:33:44.562Z",
-    "1c68ad55e7b03131": "2026-12-14T11:33:44.562Z",
-    "afd0154ba00f440a": "2026-12-14T11:33:44.562Z",
-    "2ab4fa07b95be20e": "2026-12-14T11:33:44.562Z",
-    "ae4c743edf8dc9b0": "2026-12-14T11:33:44.562Z",
-    "4dc50c1ee06839dc": "2026-12-14T11:33:44.562Z",
-    "3762cf705766f5b7": "2026-12-14T11:33:44.562Z",
-    "1ab7a7292b3280c5": "2026-12-14T11:33:44.562Z",
-    "d832b89873a43b90": "2026-12-14T11:33:44.562Z",
-    "2f987afc356ea0d3": "2026-12-14T11:33:44.562Z",
-    "e42027ce7460ef6d": "2026-12-14T11:33:44.562Z",
-    "d8910959640a248c": "2026-12-14T11:33:44.562Z",
-    "d1624e253cfef4d1": "2026-12-14T11:33:44.562Z",
-    "3aed62ab616b36a8": "2026-12-14T11:33:44.562Z",
-    "4bc40f874237ca53": "2026-12-14T11:33:44.562Z",
-    "d130f86fcdcc219c": "2026-12-14T11:33:44.562Z",
-    "52889e3fc95f506a": "2026-12-14T11:33:44.562Z",
-    "661dea69f3f96c09": "2026-12-14T11:33:44.562Z",
-    "0541de213ab03070": "2026-12-14T11:33:44.562Z",
-    "b393b7574a8689c8": "2026-12-14T11:33:44.562Z",
-    "37e8a60d3e56ab39": "2026-12-14T11:33:44.562Z",
-    "811079f54a66c0e6": "2026-12-14T11:33:44.562Z",
-    "32ec8fa08dad2826": "2026-12-14T11:33:44.562Z",
-    "89e15334ad9893b0": "2026-12-14T11:33:44.562Z",
-    "b9f20f2b54b02eb2": "2026-12-14T11:33:44.562Z",
-    "1eaf81d657c16f9e": "2026-12-14T11:33:44.562Z",
-    "14d3994532e73622": "2026-12-14T11:33:44.562Z",
-    "2579203f6e4f724b": "2026-12-14T11:33:44.562Z",
-    "694c316a9cab3bbc": "2026-12-14T11:33:44.562Z",
-    "59270e8f666fd5e7": "2026-12-14T11:33:44.562Z",
-    "1dc2e9d929dee934": "2026-12-14T11:33:44.562Z",
-    "2c373f51ae22c9ba": "2026-12-14T11:33:44.562Z",
-    "b278284c51a38840": "2026-12-14T11:33:44.562Z",
-    "644d5a58ceb60a48": "2026-12-14T11:33:44.562Z",
-    "896680f946165289": "2026-12-14T11:33:44.562Z",
-    "d112e332e6d5f6c2": "2026-12-14T11:33:44.562Z",
-    "579df4375135e818": "2026-12-14T11:33:44.562Z",
-    "38c5489338550629": "2026-12-14T11:33:44.562Z",
-    "750c7eada3369e06": "2026-12-14T11:33:44.562Z",
-    "d744435388c5fe57": "2026-12-14T13:48:28.737Z",
-    "e9a22f088b9d5fb5": "2026-12-14T13:48:28.737Z",
-    "7d38ee6196213d75": "2026-12-14T13:48:28.737Z",
-    "9cd09310711b5bc1": "2026-12-14T13:48:28.737Z",
-    "4feff516a261e824": "2026-12-14T13:48:28.737Z",
-    "74b0063ed0b17860": "2026-12-14T13:48:28.737Z",
-    "80e80a518d3c9bb3": "2026-12-14T13:48:28.737Z",
-    "307570aa16c407db": "2026-12-14T13:48:28.737Z",
-    "3a01e5b55db451be": "2026-12-14T13:48:28.737Z",
-    "59b394e594b72e0a": "2026-12-14T13:48:28.737Z",
-    "4359a952ee5f7f1e": "2026-12-14T13:48:28.737Z",
-    "9b7e965601b24947": "2026-12-14T13:48:28.737Z",
-    "eab0e8191f4b532c": "2026-12-14T13:48:28.737Z",
-    "1b6040d53982361f": "2026-12-14T13:48:28.737Z",
-    "4d69c94e7c9f09ff": "2026-12-14T13:48:28.737Z",
-    "7baa36aaa9331090": "2026-12-14T13:48:28.737Z",
-    "0ac4ede676c7b954": "2026-12-14T13:48:28.737Z",
-    "db60475cd8bbaf57": "2026-12-14T13:48:28.737Z",
-    "7537f7736aaa7288": "2026-12-14T13:48:28.737Z",
-    "4ffac24517eda3f7": "2026-12-14T13:48:28.737Z",
-    "d27a68398feb357c": "2026-12-14T13:48:28.737Z",
-    "5a77d61c97200486": "2026-12-14T13:48:28.737Z",
-    "5f2ce000974f8585": "2026-12-14T13:48:28.737Z",
-    "a9e81570366bb42a": "2026-12-14T13:48:28.737Z",
-    "983a96b8169fae0c": "2026-12-14T13:48:28.737Z",
-    "6988180129238cfd": "2026-12-14T13:48:28.737Z",
-    "96fc54406b9ba09f": "2026-12-14T13:48:28.737Z",
-    "dd852888f51d47c7": "2026-12-14T13:48:28.737Z",
-    "7d9c44ab792d6076": "2026-12-14T13:48:28.737Z",
-    "9bbf6ed3a046e3f6": "2026-12-14T13:48:28.737Z",
-    "705e6fcb5909158c": "2026-12-14T13:48:28.737Z",
-    "f66652d206b40ee7": "2026-12-14T13:48:28.737Z",
-    "8c636e6348bc3201": "2026-12-14T13:48:28.737Z",
-    "705fe89562b1027d": "2026-12-14T13:48:28.737Z",
-    "db594d98d77398d0": "2026-12-14T13:48:28.737Z",
-    "b2c9ab8cfd87a51b": "2026-12-14T13:48:28.737Z",
-    "c6bc01ea6f7fdde7": "2026-12-14T13:48:28.737Z",
-    "e9133133b7117397": "2026-12-14T13:48:28.737Z",
-    "bed3f34cfd0b09eb": "2026-12-14T13:48:28.737Z",
-    "fa4fc774b11551ee": "2026-12-14T13:48:28.737Z",
     "28071057302f6927": "2026-12-14T16:49:06.031Z",
     "b18f4363a8dda5bb": "2026-12-14T16:49:06.031Z",
     "51298b70d13edb67": "2026-12-14T16:49:06.031Z",
@@ -561,64 +481,49 @@
     "a93378073901a97c": "2026-12-16T21:48:47.748Z",
     "bf15d108e421cf33": "2026-12-16T21:48:47.748Z",
     "dbb3073238a56ae4": "2026-12-16T21:48:47.748Z",
-    "79c36ac02fb82b07": "2026-12-16T21:48:47.748Z"
+    "79c36ac02fb82b07": "2026-12-16T21:48:47.748Z",
+    "4fc4c611a74b343c": "2026-12-17T14:10:10.010Z",
+    "88c91ec7621e49ee": "2026-12-17T14:10:10.010Z",
+    "c71caae9dd7195aa": "2026-12-17T14:10:10.010Z",
+    "008048d150c9aa19": "2026-12-17T14:10:10.010Z",
+    "c254c5d4382d9432": "2026-12-17T14:10:10.010Z",
+    "a55aff2f7fb9928d": "2026-12-17T14:10:10.010Z",
+    "562d8e94170c5238": "2026-12-17T14:10:10.010Z",
+    "929b65984e684f98": "2026-12-17T14:10:10.010Z",
+    "e0ed304cff1f2d34": "2026-12-17T14:10:10.010Z",
+    "1e3808a40ae78a61": "2026-12-17T14:10:10.010Z",
+    "8b24adb50265359c": "2026-12-17T14:10:10.010Z",
+    "faf171c6951ae3c4": "2026-12-17T14:10:10.010Z",
+    "4cb3ef88f08fc60f": "2026-12-17T14:10:10.010Z",
+    "102f6284d66b9c00": "2026-12-17T14:10:10.010Z",
+    "8d7003945f2fe5c2": "2026-12-17T14:10:10.010Z",
+    "cca6e16b48174724": "2026-12-17T14:10:10.010Z",
+    "e04d64aee2d74f05": "2026-12-17T14:10:10.010Z",
+    "44ebc5f0f74c7a19": "2026-12-17T14:10:10.010Z",
+    "ec6c07dff754112b": "2026-12-17T14:10:10.010Z",
+    "b6b0e4cdd353b5ab": "2026-12-17T14:10:10.010Z",
+    "42fb0b52be6133b9": "2026-12-17T14:10:10.010Z",
+    "8f0a84544ec88cff": "2026-12-17T14:10:10.010Z",
+    "076093c83cd4db9b": "2026-12-17T14:10:10.010Z",
+    "60c93b3c1d80eda9": "2026-12-17T14:10:10.010Z",
+    "42fbd4aeb1f48999": "2026-12-17T14:10:10.010Z",
+    "d3108d5ff24c5d48": "2026-12-17T14:10:10.010Z",
+    "ba835df888a5d957": "2026-12-17T14:10:10.010Z",
+    "4259939e32d8c99f": "2026-12-17T14:10:10.010Z",
+    "61356485e2ee7452": "2026-12-17T14:10:10.010Z",
+    "331894fe1a866b2e": "2026-12-17T14:10:10.010Z",
+    "45a819eb4c659b48": "2026-12-17T14:10:10.010Z",
+    "30da05bb56cfc462": "2026-12-17T14:10:10.010Z",
+    "78fd27e8bf1dc88a": "2026-12-17T14:10:10.010Z",
+    "84fcb69966b80b87": "2026-12-17T14:10:10.010Z",
+    "93dd0f45588df605": "2026-12-17T14:10:10.010Z",
+    "bff9d89105d492dc": "2026-12-17T14:10:10.010Z",
+    "53f552b694aabac3": "2026-12-17T14:10:10.010Z",
+    "6f1d66a4f145a1f7": "2026-12-17T14:10:10.010Z",
+    "40918b31670722f3": "2026-12-17T14:10:10.010Z",
+    "5342cd3b6663f365": "2026-12-17T14:10:10.010Z"
   },
   "pool": [
-    {
-      "key": "l|guther>bayern",
-      "item": {
-        "id": "394383ef85d3f8a6",
-        "feedId": "tp-falk",
-        "title": "Who is Linus Güther? Let’s learn about the Bayern Munich rumored transfer target",
-        "summary": "",
-        "link": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxQWUNZMkoxYVZMYkF2eGRfeDNTd202VWNUZXhzak5Ra3FoLTB4NkhHcE1SRlNOY3A1UWR3Y3k2a29BUDd4Mjk3Z21QUzZmNmNjWXZJNWo5VlM0czZ1TEhfVDJXdFpKMUNQTElja1lmTFNzWXladV9DX0Z6X25feURPSVA5ZHNyLUoxT2Q5NFpXOE1MSHB2UjJZWWhJUzdjV2dEOFZvMUp0N0NWSFFDdWtkSzdDRWZSX2ZNdGdjYjZOX0c3OHlxN1RGek5ucG9MYU5WUUljd2lwbjJNa2lpYWIwM1NyQ05Lb1psLW42QVFrbw?oc=5",
-        "source": "Bavarian Football Works",
-        "publishedAt": "2026-12-16T01:45:00.000Z",
-        "trust": 7,
-        "reporter": "Christian Falk"
-      },
-      "cls": {
-        "index": 6,
-        "player": "Linus Güther",
-        "fromClub": null,
-        "toClub": "Bayern Munich",
-        "position": "DEF",
-        "role": "defender",
-        "nationality": null,
-        "stage": "warm",
-        "quote": "Linus Güther? Let’s learn about the Bayern Munich rumored transfer target"
-      },
-      "stage": "warm",
-      "firstSeen": "2026-12-16T18:44:52.816Z"
-    },
-    {
-      "key": "b|gutierrez>redbullnewyork",
-      "item": {
-        "id": "99fe964dc55eecb6",
-        "feedId": "tp-bogert",
-        "title": "Red Bull New York in talks to sign Brian Gutiérrez from Chivas: Sources",
-        "summary": "",
-        "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQeVJZN0twY1h6ZnQ0RzhGZjJreHZXUVNGV1RVeWdWX2I0LTJ6VXlybk9yak9GSlZjMnkwU0ljcUE5bzJZdlF3QzJ0Ui1GT0ZvdldsYmxmVG8zZ2xBMGwtTm52WXE0aVBWZE9PMDBQR1M5TFpNdXdURmw2WlgxY1hWQWluNUxSdzBES1dHT0lRc3U3aDdIcEtlR0JhRktBRHJPMHU2TF83Yw?oc=5",
-        "source": "The New York Times",
-        "publishedAt": "2026-12-15T23:14:09.000Z",
-        "trust": 7,
-        "reporter": "Tom Bogert",
-        "outlet": "The Athletic"
-      },
-      "cls": {
-        "index": 9,
-        "player": "Brian Gutiérrez",
-        "fromClub": "Chivas",
-        "toClub": "Red Bull New York",
-        "position": "MID",
-        "role": "midfielder",
-        "nationality": null,
-        "stage": "warm",
-        "quote": "Red Bull New York in talks to sign Brian Gutiérrez from Chivas: Sources"
-      },
-      "stage": "warm",
-      "firstSeen": "2026-12-16T18:44:52.816Z"
-    },
     {
       "key": "t|palacios>estudiantes",
       "item": {
@@ -679,6 +584,178 @@
       },
       "stage": "warm",
       "firstSeen": "2026-12-16T21:48:47.748Z"
+    },
+    {
+      "key": "v|junior>arsenal",
+      "item": {
+        "id": "4fc4c611a74b343c",
+        "feedId": "tp-romano",
+        "title": "Report: Real Madrid open to selling Vinicius Junior as Arsenal prepare €130m bid",
+        "summary": "",
+        "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNVnZUaFliSzc1WnpVelMwOWdobTZTYU9HRkxYUG10VlZPTFVmT3lEVFNlQjRzeWl1MVBuUjhMS2F3QWxUWDhxRE1CbTdvZ2JFRTI5TUl0WmVrSlhyOTA5NlZlaC03UFNEZTY0dklOeHhNb0tSQ3dYLTZYdEpkdzJOeDNYQmM3QzdRelFGdjl6bC1lYXlydWFVUjlSRm4tWWR5N2thTFFkb1F1dmtz?oc=5",
+        "source": "Lente Desportiva",
+        "publishedAt": "2026-12-17T12:14:00.000Z",
+        "trust": 8,
+        "reporter": "Fabrizio Romano"
+      },
+      "cls": {
+        "index": 0,
+        "player": "Vinicius Junior",
+        "fromClub": "Real Madrid",
+        "toClub": "Arsenal",
+        "position": "FWD",
+        "role": "forward",
+        "nationality": null,
+        "stage": "hot",
+        "quote": "Arsenal prepare €130m bid"
+      },
+      "stage": "hot",
+      "money": {
+        "bid": {
+          "currency": "EUR",
+          "millions": 130
+        }
+      },
+      "firstSeen": "2026-12-17T14:10:10.010Z"
+    },
+    {
+      "key": "n|schlotterbeck>manutd",
+      "item": {
+        "id": "42fbd4aeb1f48999",
+        "feedId": "tp-plettenberg",
+        "title": "Transfer rumors, news: Man United eye Dortmund defender Nico Schlotterbeck",
+        "summary": "",
+        "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPZDM1b1cyQ3FKaVRGRGdCUFJQUzZnWnRENEhPcTlLUnpTZUlVek1MeGV0TVREd0FINHc5QlVhelRUdDRfdXNHcnFaTl9GOXBsLURaWEZVUEtSWkxJS3NyTG10Y1o2WFhKTlhtQXZJXzN5TTF3NXV2QzA0YTRzOWM3YXQ0Y1pzSE9rVlFMZ3NZTzdGb2ZjS0xnZXVqMDZBTENWZmxrRg?oc=5",
+        "source": "ESPN",
+        "publishedAt": "2026-12-17T11:06:00.000Z",
+        "trust": 8,
+        "reporter": "Florian Plettenberg",
+        "outlet": "ESPN FC"
+      },
+      "cls": {
+        "index": 0,
+        "player": "Nico Schlotterbeck",
+        "fromClub": "Dortmund",
+        "toClub": "Manchester United",
+        "position": "DEF",
+        "role": "defender",
+        "nationality": null,
+        "stage": "warm",
+        "quote": "Transfer rumors, news: Man United eye Dortmund defender Nico Schlotterbeck"
+      },
+      "stage": "warm",
+      "firstSeen": "2026-12-17T14:10:10.010Z"
+    },
+    {
+      "key": "nagida>acmilan",
+      "item": {
+        "id": "ba835df888a5d957",
+        "feedId": "tp-moretto",
+        "title": "Moretto: Milan ‘highly rate’ Nagida but Rennes want €40m – the situation",
+        "summary": "",
+        "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9SOEI3WThjMkxMbS15Z2JQaWpBTTBnZ05HWVViSXlsWGZ2cWFTRGZ3dUNqOVdOUERoZGVReTJCbFN5eUI0TFYzQ19IWVd5OThxR001dU51c3pOSUpsb2xjdnBTM2xqOVM2Y1Rz0gFwQVVfeXFMT3c0d2tIR3p4Ykh1OXZsZlFhUVczVkllVktJZ1B6OS11cVptbTBablJ3R2FGV2NkMzVNTG5UTndPYXo5TU94bENKYXlCWE5TNjU5ZWpqTVFWV1NVdWc3MGROU3R6MEtUaS1YMGc0enByNA?oc=5",
+        "source": "SempreMilan",
+        "publishedAt": "2026-12-17T10:00:00.000Z",
+        "trust": 8,
+        "reporter": "Matteo Moretto"
+      },
+      "cls": {
+        "index": 2,
+        "player": "Nagida",
+        "fromClub": "Rennes",
+        "toClub": "AC Milan",
+        "position": "DEF",
+        "role": "defender",
+        "nationality": null,
+        "stage": "warm",
+        "quote": "Moretto: Milan ‘highly rate’ Nagida but Rennes want €40m"
+      },
+      "stage": "warm",
+      "firstSeen": "2026-12-17T14:10:10.010Z"
+    },
+    {
+      "key": "i|rabbaj>ajax",
+      "item": {
+        "id": "4259939e32d8c99f",
+        "feedId": "tp-jacobs",
+        "title": "Ajax Benfica and PSG eye Chelsea youngster Ibrahim Rabbaj",
+        "summary": "",
+        "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQbUV4TzRIQl9BcUNkbEd1S2p5NFFOZWszQ09xT045dHFEMm82Q083SE5fdjR2VGFySHA1Q2Fkem4zMUg4bUJ0elJjWXBKbThvRWMwZGFVSmFUTlZ2blctNDJOMUlQM0ZRXzF3UzEyS0t5NTMtTU1zc3JTRlFLM1VIZVB5ZWI5Z0otbXRNV2VBX3ZsanZKS0E?oc=5",
+        "source": "Yabiladi.com",
+        "publishedAt": "2026-12-17T09:20:49.000Z",
+        "trust": 8,
+        "reporter": "Ben Jacobs"
+      },
+      "cls": {
+        "index": 3,
+        "player": "Ibrahim Rabbaj",
+        "fromClub": "Chelsea",
+        "toClub": "Ajax",
+        "position": "MID",
+        "role": "midfielder",
+        "nationality": null,
+        "stage": "warm",
+        "quote": "Ajax Benfica and PSG eye Chelsea youngster Ibrahim Rabbaj"
+      },
+      "stage": "warm",
+      "firstSeen": "2026-12-17T14:10:10.010Z"
+    },
+    {
+      "key": "palacios>estudiantes",
+      "item": {
+        "id": "30da05bb56cfc462",
+        "feedId": "tp-merlo",
+        "title": "Report Palacios will be sold to Estudiantes as Inter pocket €6.5m",
+        "summary": "",
+        "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTE8zUGJsS1VpV0J2S1RfVmFjLTBUeG5EWWRMaXB5bDA5UTJMTjAyQmFFd1d0RjZjdUVONmxZeFRSRFJ0N1l6VktfbmRYVFJ0Zk10b1VlbHVoSlVPVjB6ck1scFA4LW94dWtlOGZOVm5oMnhqT2ZfaUlKUTBR0gF_QVVfeXFMUGF5RFJPUmVyR2VUczlENHVfY3o0dGZDOHAyemQ0bGNuejhKNXhISDZuWGk0SHVfYVBGcUlOeVZ4VWlpX2prU2g1Y0RhTjVINnJ0R2hPMVp0NWRMZzhqbDlRaVdkU1RtRHVXX3BBOHZBOFlMV1MyUkFFSUJSYzdISQ?oc=5",
+        "source": "Football Italia",
+        "publishedAt": "2026-12-17T01:06:19.000Z",
+        "trust": 8,
+        "reporter": "César Luis Merlo",
+        "outlet": "Football Italia"
+      },
+      "cls": {
+        "index": 7,
+        "player": "Palacios",
+        "fromClub": null,
+        "toClub": "Estudiantes",
+        "position": "FWD",
+        "role": "forward",
+        "nationality": null,
+        "stage": "sealed",
+        "quote": "Report Palacios will be sold to Estudiantes as Inter pocket €6.5m"
+      },
+      "stage": "warm",
+      "stageNote": "claimed sealed, evidence supports warm",
+      "firstSeen": "2026-12-17T14:10:10.010Z",
+      "failed": "club outside Europe and not a big player (94 views/day, no star money, no elite club behind him)"
+    },
+    {
+      "key": "k|salas>arsenal",
+      "item": {
+        "id": "53f552b694aabac3",
+        "feedId": "tp-konur",
+        "title": "Arsenal and Chelsea interested in signing Sevilla defender Kike Salas next year - Football-Talk",
+        "summary": "",
+        "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNSUNXcnVLWHRjVHJUQV9lYWhRQnFZN3lWdk5mMEJEQjZOM05kaWxzS3kwR0Z6bEVwb1lyM3lDbWZhWjFpNzVGUWxENTNuZ3RQTS1mU3p4S0ZjUi1OOG1HSVhfTE5lX1ZBakZFeXJZTGttT2hPeDV0MUxUTkYyQWlCcEt1ZzNzb2NzZ1BkQjZNNi0waFZxckhORzVNaS1xbmdEZ2VCWlRJZFk2RkFES2NjZWxDZE9WUQ?oc=5",
+        "source": "Football-Talk",
+        "publishedAt": "2026-12-17T08:01:20.000Z",
+        "trust": 7,
+        "reporter": "Ekrem Konur"
+      },
+      "cls": {
+        "index": 0,
+        "player": "Kike Salas",
+        "fromClub": "Sevilla",
+        "toClub": "Arsenal",
+        "position": "DEF",
+        "role": "defender",
+        "nationality": null,
+        "stage": "warm",
+        "quote": "Arsenal and Chelsea interested in signing Sevilla defender Kike Salas next year"
+      },
+      "stage": "warm",
+      "firstSeen": "2026-12-17T14:10:10.010Z"
     }
   ],
   "posts": [
@@ -1691,7 +1768,62 @@
       }
     }
   ],
-  "inflight": null,
+  "inflight": {
+    "postId": "20261217-tp196f90",
+    "startedAt": "2026-12-17T14:23:34.943Z",
+    "captionHead": "🚨 Arsenal plots a massive double swoop\n\nThe club is readying a staggering €130m",
+    "pending": {
+      "id": "20261217-tp196f90",
+      "key": "v|junior>arsenal",
+      "player": "Vinícius Júnior",
+      "fromClub": "Real Madrid",
+      "toClub": "Arsenal",
+      "stage": "hot",
+      "evidence": "Arsenal prepare €130m bid",
+      "reporter": "Fabrizio Romano",
+      "source": "@FabrizioRomano",
+      "caption": "🚨 Arsenal plots a massive double swoop\n\nThe club is readying a staggering €130m bid for Real Madrid forward Vinícius Júnior while also eyeing Sevilla defender Kike Salas. Such movement signals a serious intent to elevate both the attack and the backline.\n\nVinícius Júnior (Real Madrid) · HOT 🟠 · Reported bid: €130M.\nKike Salas (Sevilla) · WARM 🟡\n\nFollow @transferpacks for daily transfer packs 📦\n\n#Arsenal #ViniJr #KikeSalas #Transfer #TransferNews\n\nSource: @FabrizioRomano, @Ekremkonur",
+      "editorial": {
+        "angle": "Strategic Ambition",
+        "path": "llm",
+        "notes": [
+          "engagement dropped: names not in the facts: XI"
+        ]
+      },
+      "photo": {
+        "author": "",
+        "license": "",
+        "pageUrl": ""
+      }
+    },
+    "more": [
+      {
+        "id": "20261217-tp196f90-c2",
+        "key": "k|salas>arsenal",
+        "player": "Kike Salas",
+        "fromClub": "Sevilla",
+        "toClub": "Arsenal",
+        "stage": "warm",
+        "evidence": "Arsenal and Chelsea interested in signing Sevilla defender Kike Salas next year",
+        "reporter": "Ekrem Konur",
+        "source": "@Ekremkonur",
+        "caption": "🚨 Arsenal plots a massive double swoop\n\nThe club is readying a staggering €130m bid for Real Madrid forward Vinícius Júnior while also eyeing Sevilla defender Kike Salas. Such movement signals a serious intent to elevate both the attack and the backline.\n\nVinícius Júnior (Real Madrid) · HOT 🟠 · Reported bid: €130M.\nKike Salas (Sevilla) · WARM 🟡\n\nFollow @transferpacks for daily transfer packs 📦\n\n#Arsenal #ViniJr #KikeSalas #Transfer #TransferNews\n\nSource: @FabrizioRomano, @Ekremkonur",
+        "editorial": {
+          "angle": "Strategic Ambition",
+          "path": "llm",
+          "notes": [
+            "engagement dropped: names not in the facts: XI"
+          ]
+        },
+        "photo": {
+          "author": "",
+          "license": "",
+          "pageUrl": ""
+        }
+      }
+    ],
+    "stage": "publishing"
+  },
   "dryRuns": [],
   "aiUsage": {
     "day": "2026-12-16",
