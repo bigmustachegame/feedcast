@@ -586,39 +586,6 @@
       "firstSeen": "2026-12-16T21:48:47.748Z"
     },
     {
-      "key": "v|junior>arsenal",
-      "item": {
-        "id": "4fc4c611a74b343c",
-        "feedId": "tp-romano",
-        "title": "Report: Real Madrid open to selling Vinicius Junior as Arsenal prepare €130m bid",
-        "summary": "",
-        "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNVnZUaFliSzc1WnpVelMwOWdobTZTYU9HRkxYUG10VlZPTFVmT3lEVFNlQjRzeWl1MVBuUjhMS2F3QWxUWDhxRE1CbTdvZ2JFRTI5TUl0WmVrSlhyOTA5NlZlaC03UFNEZTY0dklOeHhNb0tSQ3dYLTZYdEpkdzJOeDNYQmM3QzdRelFGdjl6bC1lYXlydWFVUjlSRm4tWWR5N2thTFFkb1F1dmtz?oc=5",
-        "source": "Lente Desportiva",
-        "publishedAt": "2026-12-17T12:14:00.000Z",
-        "trust": 8,
-        "reporter": "Fabrizio Romano"
-      },
-      "cls": {
-        "index": 0,
-        "player": "Vinicius Junior",
-        "fromClub": "Real Madrid",
-        "toClub": "Arsenal",
-        "position": "FWD",
-        "role": "forward",
-        "nationality": null,
-        "stage": "hot",
-        "quote": "Arsenal prepare €130m bid"
-      },
-      "stage": "hot",
-      "money": {
-        "bid": {
-          "currency": "EUR",
-          "millions": 130
-        }
-      },
-      "firstSeen": "2026-12-17T14:10:10.010Z"
-    },
-    {
       "key": "n|schlotterbeck>manutd",
       "item": {
         "id": "42fbd4aeb1f48999",
@@ -729,33 +696,6 @@
       "stageNote": "claimed sealed, evidence supports warm",
       "firstSeen": "2026-12-17T14:10:10.010Z",
       "failed": "club outside Europe and not a big player (94 views/day, no star money, no elite club behind him)"
-    },
-    {
-      "key": "k|salas>arsenal",
-      "item": {
-        "id": "53f552b694aabac3",
-        "feedId": "tp-konur",
-        "title": "Arsenal and Chelsea interested in signing Sevilla defender Kike Salas next year - Football-Talk",
-        "summary": "",
-        "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNSUNXcnVLWHRjVHJUQV9lYWhRQnFZN3lWdk5mMEJEQjZOM05kaWxzS3kwR0Z6bEVwb1lyM3lDbWZhWjFpNzVGUWxENTNuZ3RQTS1mU3p4S0ZjUi1OOG1HSVhfTE5lX1ZBakZFeXJZTGttT2hPeDV0MUxUTkYyQWlCcEt1ZzNzb2NzZ1BkQjZNNi0waFZxckhORzVNaS1xbmdEZ2VCWlRJZFk2RkFES2NjZWxDZE9WUQ?oc=5",
-        "source": "Football-Talk",
-        "publishedAt": "2026-12-17T08:01:20.000Z",
-        "trust": 7,
-        "reporter": "Ekrem Konur"
-      },
-      "cls": {
-        "index": 0,
-        "player": "Kike Salas",
-        "fromClub": "Sevilla",
-        "toClub": "Arsenal",
-        "position": "DEF",
-        "role": "defender",
-        "nationality": null,
-        "stage": "warm",
-        "quote": "Arsenal and Chelsea interested in signing Sevilla defender Kike Salas next year"
-      },
-      "stage": "warm",
-      "firstSeen": "2026-12-17T14:10:10.010Z"
     }
   ],
   "posts": [
@@ -1766,13 +1706,8 @@
         "at": "2026-12-16T21:53:47.488Z",
         "messageId": 56
       }
-    }
-  ],
-  "inflight": {
-    "postId": "20261217-tp196f90",
-    "startedAt": "2026-12-17T14:23:34.943Z",
-    "captionHead": "🚨 Arsenal plots a massive double swoop\n\nThe club is readying a staggering €130m",
-    "pending": {
+    },
+    {
       "id": "20261217-tp196f90",
       "key": "v|junior>arsenal",
       "player": "Vinícius Júnior",
@@ -1794,36 +1729,40 @@
         "author": "",
         "license": "",
         "pageUrl": ""
-      }
+      },
+      "postedAt": "2026-12-17T14:10:10.010Z",
+      "mediaId": "18018329006763830",
+      "permalink": "https://www.instagram.com/reel/DhDYlPxMlS0/"
     },
-    "more": [
-      {
-        "id": "20261217-tp196f90-c2",
-        "key": "k|salas>arsenal",
-        "player": "Kike Salas",
-        "fromClub": "Sevilla",
-        "toClub": "Arsenal",
-        "stage": "warm",
-        "evidence": "Arsenal and Chelsea interested in signing Sevilla defender Kike Salas next year",
-        "reporter": "Ekrem Konur",
-        "source": "@Ekremkonur",
-        "caption": "🚨 Arsenal plots a massive double swoop\n\nThe club is readying a staggering €130m bid for Real Madrid forward Vinícius Júnior while also eyeing Sevilla defender Kike Salas. Such movement signals a serious intent to elevate both the attack and the backline.\n\nVinícius Júnior (Real Madrid) · HOT 🟠 · Reported bid: €130M.\nKike Salas (Sevilla) · WARM 🟡\n\nFollow @transferpacks for daily transfer packs 📦\n\n#Arsenal #ViniJr #KikeSalas #Transfer #TransferNews\n\nSource: @FabrizioRomano, @Ekremkonur",
-        "editorial": {
-          "angle": "Strategic Ambition",
-          "path": "llm",
-          "notes": [
-            "engagement dropped: names not in the facts: XI"
-          ]
-        },
-        "photo": {
-          "author": "",
-          "license": "",
-          "pageUrl": ""
-        }
-      }
-    ],
-    "stage": "publishing"
-  },
+    {
+      "id": "20261217-tp196f90-c2",
+      "key": "k|salas>arsenal",
+      "player": "Kike Salas",
+      "fromClub": "Sevilla",
+      "toClub": "Arsenal",
+      "stage": "warm",
+      "evidence": "Arsenal and Chelsea interested in signing Sevilla defender Kike Salas next year",
+      "reporter": "Ekrem Konur",
+      "source": "@Ekremkonur",
+      "caption": "🚨 Arsenal plots a massive double swoop\n\nThe club is readying a staggering €130m bid for Real Madrid forward Vinícius Júnior while also eyeing Sevilla defender Kike Salas. Such movement signals a serious intent to elevate both the attack and the backline.\n\nVinícius Júnior (Real Madrid) · HOT 🟠 · Reported bid: €130M.\nKike Salas (Sevilla) · WARM 🟡\n\nFollow @transferpacks for daily transfer packs 📦\n\n#Arsenal #ViniJr #KikeSalas #Transfer #TransferNews\n\nSource: @FabrizioRomano, @Ekremkonur",
+      "editorial": {
+        "angle": "Strategic Ambition",
+        "path": "llm",
+        "notes": [
+          "engagement dropped: names not in the facts: XI"
+        ]
+      },
+      "photo": {
+        "author": "",
+        "license": "",
+        "pageUrl": ""
+      },
+      "postedAt": "2026-12-17T14:10:10.010Z",
+      "mediaId": "18018329006763830",
+      "permalink": "https://www.instagram.com/reel/DhDYlPxMlS0/"
+    }
+  ],
+  "inflight": null,
   "dryRuns": [],
   "aiUsage": {
     "day": "2026-12-16",
