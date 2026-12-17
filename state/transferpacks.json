@@ -703,33 +703,6 @@
       "firstSeen": "2026-12-17T17:20:46.182Z"
     },
     {
-      "key": "m|olise>psg",
-      "item": {
-        "id": "8c9a30e7836e7941",
-        "feedId": "tp-hawkins",
-        "title": "Months without an answer! PSG could swoop for Michael Olise as Bayern wait on a new contract",
-        "summary": "",
-        "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQaWtFOVF1SjlPS3VEdTJqOHZaTTBKeUFJekg1d2dKb3NwbTN3SmdLLVZZbmluRWlwSGlyczNQSUtPSzVGU0tIZE9lRVk2RHZfY1hQQWZsWmpweXVaM1lZdnEyWUVmVjh4bW9ubDl0WkEzUUlnVmRzbDRYU2pJVHFQaHNuUlNIMWhtRHcxNnZIZjBKUXNuWjlILVkzekhlU1MzNDMyRzFIQ3dNbUt1Z1RrX1hwTThKNWNkcS1LOWNB?oc=5",
-        "source": "Dailysports",
-        "publishedAt": "2026-12-17T16:57:07.000Z",
-        "trust": 7,
-        "reporter": "Fabrice Hawkins"
-      },
-      "cls": {
-        "index": 1,
-        "player": "Michael Olise",
-        "fromClub": "Bayern",
-        "toClub": "Paris Saint-Germain",
-        "position": "MID",
-        "role": "winger",
-        "nationality": null,
-        "stage": "warm",
-        "quote": "PSG could swoop for Michael Olise as Bayern wait on a new contract"
-      },
-      "stage": "warm",
-      "firstSeen": "2026-12-17T17:20:46.182Z"
-    },
-    {
       "key": "olise>realmadrid",
       "item": {
         "id": "08ec06fc4371c8eb",
@@ -1892,13 +1865,8 @@
         "at": "2026-12-17T14:25:05.338Z",
         "messageId": 62
       }
-    }
-  ],
-  "inflight": {
-    "postId": "20261217-tpb4278f",
-    "startedAt": "2026-12-17T17:29:33.921Z",
-    "captionHead": "👀 Paris Saint-Germain eyes a move for Michael Olise\n\nThe French winger has caug",
-    "pending": {
+    },
+    {
       "id": "20261217-tpb4278f",
       "key": "m|olise>psg",
       "player": "Michael Olise",
@@ -1917,10 +1885,13 @@
         "author": "",
         "license": "",
         "pageUrl": ""
-      }
-    },
-    "stage": "publishing"
-  },
+      },
+      "postedAt": "2026-12-17T17:20:46.182Z",
+      "mediaId": "18114495467242785",
+      "permalink": "https://www.instagram.com/reel/DhDt29Mh2kq/"
+    }
+  ],
+  "inflight": null,
   "dryRuns": [],
   "aiUsage": {
     "day": "2026-12-17",
