@@ -503,34 +503,6 @@
   },
   "pool": [
     {
-      "key": "n|schlotterbeck>manutd",
-      "item": {
-        "id": "42fbd4aeb1f48999",
-        "feedId": "tp-plettenberg",
-        "title": "Transfer rumors, news: Man United eye Dortmund defender Nico Schlotterbeck",
-        "summary": "",
-        "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPZDM1b1cyQ3FKaVRGRGdCUFJQUzZnWnRENEhPcTlLUnpTZUlVek1MeGV0TVREd0FINHc5QlVhelRUdDRfdXNHcnFaTl9GOXBsLURaWEZVUEtSWkxJS3NyTG10Y1o2WFhKTlhtQXZJXzN5TTF3NXV2QzA0YTRzOWM3YXQ0Y1pzSE9rVlFMZ3NZTzdGb2ZjS0xnZXVqMDZBTENWZmxrRg?oc=5",
-        "source": "ESPN",
-        "publishedAt": "2026-12-17T11:06:00.000Z",
-        "trust": 8,
-        "reporter": "Florian Plettenberg",
-        "outlet": "ESPN FC"
-      },
-      "cls": {
-        "index": 0,
-        "player": "Nico Schlotterbeck",
-        "fromClub": "Dortmund",
-        "toClub": "Manchester United",
-        "position": "DEF",
-        "role": "defender",
-        "nationality": null,
-        "stage": "warm",
-        "quote": "Transfer rumors, news: Man United eye Dortmund defender Nico Schlotterbeck"
-      },
-      "stage": "warm",
-      "firstSeen": "2026-12-17T14:10:10.010Z"
-    },
-    {
       "key": "nagida>acmilan",
       "item": {
         "id": "ba835df888a5d957",
@@ -1794,13 +1766,8 @@
         "at": "2026-12-17T18:20:13.934Z",
         "messageId": 65
       }
-    }
-  ],
-  "inflight": {
-    "postId": "20261218-tpf46f51",
-    "startedAt": "2026-12-18T14:13:28.956Z",
-    "captionHead": "🚨 Manchester United wants to sign Borussia Dortmund's defender Nico Schlotterbe",
-    "pending": {
+    },
+    {
       "id": "20261218-tpf46f51",
       "key": "n|schlotterbeck>manutd",
       "player": "Nico Schlotterbeck",
@@ -1822,10 +1789,13 @@
         "author": "",
         "license": "",
         "pageUrl": ""
-      }
-    },
-    "stage": "publishing"
-  },
+      },
+      "postedAt": "2026-12-18T14:03:08.439Z",
+      "mediaId": "18176729308462231",
+      "permalink": "https://www.instagram.com/reel/DhF8OBNpFtN/"
+    }
+  ],
+  "inflight": null,
   "dryRuns": [],
   "aiUsage": {
     "day": "2026-12-17",
