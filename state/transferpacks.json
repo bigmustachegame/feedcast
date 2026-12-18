@@ -503,67 +503,6 @@
   },
   "pool": [
     {
-      "key": "t|palacios>estudiantes",
-      "item": {
-        "id": "e1be0a351c6585e7",
-        "feedId": "tp-merlo",
-        "title": "€6.5 million deal! Estudiantes reach agreement to sign Inter defender Tomás Palacios permanently",
-        "summary": "",
-        "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPZmZzQ1BITF9zSkw5WVhFRzFHRmxPdW5SVVNWd0dtaHlkNld6Y2VfR2VlVmh3NWlkTGNuWWx3TFpVMDR6STQ3bUhjcmxIb1VwcjVaRkxMdl9BU1A1ZlVURVdPcV9vMjFOd0hSMzZRMk5nb042R0xLbFVjVXlYYVY2WlNRSzBrNXJWbjlmUExxTEdnSnFsN3h0cUdnYVIwTG5RWUJ4NFJqMk9wWXFMaDg4bjc2aXllUnAxckFfTXR3cTI?oc=5",
-        "source": "Dailysports",
-        "publishedAt": "2026-12-16T21:17:36.000Z",
-        "trust": 8,
-        "reporter": "César Luis Merlo"
-      },
-      "cls": {
-        "index": 3,
-        "player": "Tomás Palacios",
-        "fromClub": "Inter",
-        "toClub": "Estudiantes",
-        "position": "DEF",
-        "role": "defender",
-        "nationality": null,
-        "stage": "sealed",
-        "quote": "Estudiantes reach agreement to sign Inter defender Tomás Palacios permanently"
-      },
-      "stage": "sealed",
-      "money": {
-        "fee": {
-          "currency": "EUR",
-          "millions": 6.5
-        }
-      },
-      "firstSeen": "2026-12-16T21:48:47.748Z",
-      "failed": "club outside Europe and not a big player (91 views/day, no star money, no elite club behind him)"
-    },
-    {
-      "key": "a|memic>dinamozagreb",
-      "item": {
-        "id": "bf15d108e421cf33",
-        "feedId": "tp-konur",
-        "title": "Dinamo Zagreb enter race for Amar Memić transfer",
-        "summary": "",
-        "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNcmtZeGR5QjByQjVoYTdvYTk2X2FxRTRtaW1KRVJZRDQzS25qWm11TGtIYmtTX0hrVnA5Sk5HZmlHZlk2SnB1ek9Ob3RFRnZHTmRLWVFkWXkyVDhVRU9pQ0QzNmNJSTRLUjNoSGdSRGRfQjR6R3VQMWl4MFZ5TEJMNUJvZHZ6REQtQlVMZUpCQ3p2OExNV3VnMUpKWHo3ZzlwXzdoZ180VzRxbkFDR1VRd2xNQ0t0LWZs?oc=5",
-        "source": "KarloBag.eu",
-        "publishedAt": "2026-12-16T16:14:08.000Z",
-        "trust": 7,
-        "reporter": "Ekrem Konur"
-      },
-      "cls": {
-        "index": 9,
-        "player": "Amar Memić",
-        "fromClub": null,
-        "toClub": "Dinamo Zagreb",
-        "position": "MID",
-        "role": "winger",
-        "nationality": null,
-        "stage": "warm",
-        "quote": "Dinamo Zagreb enter race for Amar Memić transfer"
-      },
-      "stage": "warm",
-      "firstSeen": "2026-12-16T21:48:47.748Z"
-    },
-    {
       "key": "n|schlotterbeck>manutd",
       "item": {
         "id": "42fbd4aeb1f48999",
@@ -646,36 +585,6 @@
       "firstSeen": "2026-12-17T14:10:10.010Z"
     },
     {
-      "key": "palacios>estudiantes",
-      "item": {
-        "id": "30da05bb56cfc462",
-        "feedId": "tp-merlo",
-        "title": "Report Palacios will be sold to Estudiantes as Inter pocket €6.5m",
-        "summary": "",
-        "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTE8zUGJsS1VpV0J2S1RfVmFjLTBUeG5EWWRMaXB5bDA5UTJMTjAyQmFFd1d0RjZjdUVONmxZeFRSRFJ0N1l6VktfbmRYVFJ0Zk10b1VlbHVoSlVPVjB6ck1scFA4LW94dWtlOGZOVm5oMnhqT2ZfaUlKUTBR0gF_QVVfeXFMUGF5RFJPUmVyR2VUczlENHVfY3o0dGZDOHAyemQ0bGNuejhKNXhISDZuWGk0SHVfYVBGcUlOeVZ4VWlpX2prU2g1Y0RhTjVINnJ0R2hPMVp0NWRMZzhqbDlRaVdkU1RtRHVXX3BBOHZBOFlMV1MyUkFFSUJSYzdISQ?oc=5",
-        "source": "Football Italia",
-        "publishedAt": "2026-12-17T01:06:19.000Z",
-        "trust": 8,
-        "reporter": "César Luis Merlo",
-        "outlet": "Football Italia"
-      },
-      "cls": {
-        "index": 7,
-        "player": "Palacios",
-        "fromClub": null,
-        "toClub": "Estudiantes",
-        "position": "FWD",
-        "role": "forward",
-        "nationality": null,
-        "stage": "sealed",
-        "quote": "Report Palacios will be sold to Estudiantes as Inter pocket €6.5m"
-      },
-      "stage": "warm",
-      "stageNote": "claimed sealed, evidence supports warm",
-      "firstSeen": "2026-12-17T14:10:10.010Z",
-      "failed": "club outside Europe and not a big player (94 views/day, no star money, no elite club behind him)"
-    },
-    {
       "key": "f|balogun>acmilan",
       "item": {
         "id": "3363e2e387a9b2c8",
@@ -725,33 +634,6 @@
         "nationality": null,
         "stage": "warm",
         "quote": "Real Madrid and PSG eye Olise as he ignores Bayern contract offer"
-      },
-      "stage": "warm",
-      "firstSeen": "2026-12-17T17:20:46.182Z"
-    },
-    {
-      "key": "v|froholdt>realmadrid",
-      "item": {
-        "id": "3c989d27d34311d5",
-        "feedId": "tp-konur",
-        "title": "Transfer Spotlight: Real Madrid and Arsenal Scouts Tracking Victor Froholdt",
-        "summary": "",
-        "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE96bmVhWGlLVjcybDB0SVNpeVFJdzBWd0V6bkpJc2YyVlhLRG5CY181MDJHRUpDaXgtWnNrRk9za00wc051eTNuMWJBZndHOTFhSHIwT2tzejdvR0JoRGVlR1NlSjEzN2pBYlFibU5GMVQ?oc=5",
-        "source": "Hooligan Soccer",
-        "publishedAt": "2026-12-17T00:30:00.000Z",
-        "trust": 7,
-        "reporter": "Ekrem Konur"
-      },
-      "cls": {
-        "index": 5,
-        "player": "Victor Froholdt",
-        "fromClub": null,
-        "toClub": "Real Madrid",
-        "position": "MID",
-        "role": "midfielder",
-        "nationality": null,
-        "stage": "warm",
-        "quote": "Real Madrid and Arsenal Scouts Tracking Victor Froholdt"
       },
       "stage": "warm",
       "firstSeen": "2026-12-17T17:20:46.182Z"
@@ -1914,7 +1796,36 @@
       }
     }
   ],
-  "inflight": null,
+  "inflight": {
+    "postId": "20261218-tpf46f51",
+    "startedAt": "2026-12-18T14:13:28.956Z",
+    "captionHead": "🚨 Manchester United wants to sign Borussia Dortmund's defender Nico Schlotterbe",
+    "pending": {
+      "id": "20261218-tpf46f51",
+      "key": "n|schlotterbeck>manutd",
+      "player": "Nico Schlotterbeck",
+      "fromClub": "Borussia Dortmund",
+      "toClub": "Manchester United",
+      "stage": "warm",
+      "evidence": "Transfer rumors, news: Man United eye Dortmund defender Nico Schlotterbeck",
+      "reporter": "Florian Plettenberg",
+      "source": "@Plettigoal",
+      "caption": "🚨 Manchester United wants to sign Borussia Dortmund's defender Nico Schlotterbeck\n\nStage: WARM 🟡 (interest reported)\n27-year-old Germany defender, 19 goals in 211 club games.\n\nShould Borussia Dortmund sell? 👇\nFollow @transferpacks for daily transfer packs 📦\n\n#NicoSchlotterbeck #Dortmund #ManUtd #Transfer #TransferNews\n\nSource: @Plettigoal",
+      "editorial": {
+        "angle": "",
+        "path": "template",
+        "notes": [
+          "editorial answer is not the expected JSON"
+        ]
+      },
+      "photo": {
+        "author": "",
+        "license": "",
+        "pageUrl": ""
+      }
+    },
+    "stage": "publishing"
+  },
   "dryRuns": [],
   "aiUsage": {
     "day": "2026-12-17",
