@@ -311,33 +311,6 @@
       },
       "stage": "warm",
       "firstSeen": "2026-12-17T17:20:46.182Z"
-    },
-    {
-      "key": "a|nusa>arsenal",
-      "item": {
-        "id": "d6167170065f0f7e",
-        "feedId": "tp-romano",
-        "title": "Transfer: Arsenal Agree Personal Terms With RB Leipzig Star Antonio Nusa",
-        "summary": "",
-        "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPUWVjQmdNRzVSeTQ1WjMwR2lkN2hXQVlKSFJqaGQwR0g5MXVWZEhYTHc0a2FlMXUwSzNTZkdDeF9VT1d3SWs5d3dfRE01MGlKbzNSLTBLQVAwaFc3Skx1aW5faWVvRkRGc1dQVHZ4WVpTNF9IbWNjQ2NNYzJ0ekpkUQ?oc=5",
-        "source": "Naija News",
-        "publishedAt": "2026-12-17T20:45:26.000Z",
-        "trust": 8,
-        "reporter": "Fabrizio Romano"
-      },
-      "cls": {
-        "index": 10,
-        "player": "Antonio Nusa",
-        "fromClub": "RB Leipzig",
-        "toClub": "Arsenal",
-        "position": "FWD",
-        "role": "winger",
-        "nationality": null,
-        "stage": "hot",
-        "quote": "Arsenal Agree Personal Terms With RB Leipzig Star Antonio Nusa"
-      },
-      "stage": "hot",
-      "firstSeen": "2026-12-18T17:14:00.251Z"
     }
   ],
   "posts": [
@@ -1545,13 +1518,8 @@
         "at": "2026-12-18T14:55:00.999Z",
         "messageId": 70
       }
-    }
-  ],
-  "inflight": {
-    "postId": "20261218-tp794211",
-    "startedAt": "2026-12-18T17:28:25.902Z",
-    "captionHead": "🔥 An exciting profile for Arsenal's attack\n\nDiscussions are ongoing as Arsenal ",
-    "pending": {
+    },
+    {
       "id": "20261218-tp794211",
       "key": "a|nusa>arsenal",
       "player": "Antonio Nusa",
@@ -1573,10 +1541,13 @@
         "author": "",
         "license": "",
         "pageUrl": ""
-      }
-    },
-    "stage": "publishing"
-  },
+      },
+      "postedAt": "2026-12-18T17:14:00.251Z",
+      "mediaId": "17923849941535781",
+      "permalink": "https://www.instagram.com/reel/DhGShaThgki/"
+    }
+  ],
+  "inflight": null,
   "dryRuns": [],
   "aiUsage": {
     "day": "2026-12-18",
