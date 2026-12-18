@@ -441,33 +441,6 @@
       "firstSeen": "2026-12-18T20:23:54.175Z"
     },
     {
-      "key": "r|ngumoha>bayern",
-      "item": {
-        "id": "2d102bb75902719f",
-        "feedId": "tp-falk",
-        "title": "Bayern maintain strong interest in Liverpool's Rio Ngumoha",
-        "summary": "",
-        "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPSm5KeWotNm5CbjlPcUVmREllZ3FsVGt5YmlnRW9uMEtDYW9ZUTBzRGJjZE1GYjFpUUdSS3lLaGQ0UUUxNjZMTzY3cVI2NWU5Z1ktZXB4MHlTYmJNVmE4aElrYjFSU00tUy1uQUh3cWNfdFlRY1lnX2h6eWhSTmRNekZmZTRnSDJWS2wwYzdndG85TTNlRGkxY0tKWk9ESDdzTmtBMW5YWkdDYmtsaHpyd0lXblhBbUpT?oc=5",
-        "source": "KarloBag.eu",
-        "publishedAt": "2026-12-18T15:55:14.000Z",
-        "trust": 7,
-        "reporter": "Christian Falk"
-      },
-      "cls": {
-        "index": 2,
-        "player": "Rio Ngumoha",
-        "fromClub": "Liverpool",
-        "toClub": "Bayern Munich",
-        "position": "FWD",
-        "role": "winger",
-        "nationality": null,
-        "stage": "warm",
-        "quote": "Bayern maintain strong interest in Liverpool's Rio Ngumoha"
-      },
-      "stage": "warm",
-      "firstSeen": "2026-12-18T20:23:54.175Z"
-    },
-    {
       "key": "endrick>acmilan",
       "item": {
         "id": "0e8816ad4063c8f3",
@@ -1775,13 +1748,8 @@
         "at": "2026-12-18T17:29:54.908Z",
         "error": "tiktok token: refresh token rejected (invalid_grant: revoked, expired or already rotated). Re-run scripts/tp-tiktok-auth.ts and update TP_TT_REFRESH_TOKEN"
       }
-    }
-  ],
-  "inflight": {
-    "postId": "20261218-tp5b9327",
-    "startedAt": "2026-12-18T20:30:14.828Z",
-    "captionHead": "👀 Bayern tracks Rio Ngumoha development\n\nThe German club maintains strong inter",
-    "pending": {
+    },
+    {
       "id": "20261218-tp5b9327",
       "key": "r|ngumoha>bayern",
       "player": "Rio Ngumoha",
@@ -1800,10 +1768,13 @@
         "author": "",
         "license": "",
         "pageUrl": ""
-      }
-    },
-    "stage": "publishing"
-  },
+      },
+      "postedAt": "2026-12-18T20:23:54.175Z",
+      "mediaId": "17877503553640357",
+      "permalink": "https://www.instagram.com/reel/DhGnVMROrHh/"
+    }
+  ],
+  "inflight": null,
   "dryRuns": [],
   "aiUsage": {
     "day": "2026-12-18",
