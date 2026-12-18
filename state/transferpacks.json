@@ -1,26 +1,6 @@
 {
   "version": 1,
   "seen": {
-    "23e7e8ccb10ca67d": "2026-12-15T18:22:10.304Z",
-    "4a0f77c2187b1e90": "2026-12-15T18:22:10.304Z",
-    "5ffb051ee24144b0": "2026-12-15T18:22:10.304Z",
-    "78eafc6e5af9a11f": "2026-12-15T18:22:10.304Z",
-    "bdea475431cb08f2": "2026-12-15T18:22:10.304Z",
-    "ec015de8e64723e6": "2026-12-15T18:22:10.304Z",
-    "6db31301dd852f57": "2026-12-15T18:22:10.304Z",
-    "69f8a494c4df99d1": "2026-12-15T18:22:10.304Z",
-    "b31383380b21cb83": "2026-12-15T18:22:10.304Z",
-    "e34cc45c0716bfce": "2026-12-15T18:22:10.304Z",
-    "298fc9e4e180fa55": "2026-12-15T18:22:10.304Z",
-    "d60eb4aebfa99f73": "2026-12-15T18:22:10.304Z",
-    "a313f5372dc333ca": "2026-12-15T18:22:10.304Z",
-    "a4252a16d96246b0": "2026-12-15T19:23:15.316Z",
-    "bd6bc256c66d1ae3": "2026-12-15T19:23:15.316Z",
-    "803bcc0edac6385e": "2026-12-15T19:23:15.316Z",
-    "4ebf946f81d1d099": "2026-12-15T19:23:15.316Z",
-    "6875886a226175fb": "2026-12-15T19:23:15.316Z",
-    "2cf962911cf8bbea": "2026-12-15T19:23:15.316Z",
-    "b8f6d8e2dce2d2e0": "2026-12-15T19:23:15.316Z",
     "cd685bff71e670d9": "2026-12-16T14:37:44.231Z",
     "886b9dec2d03f34f": "2026-12-16T14:37:44.231Z",
     "47c61e0bf397fe24": "2026-12-16T14:37:44.231Z",
@@ -201,7 +181,47 @@
     "f0e62d4b43df7858": "2026-12-18T17:14:00.251Z",
     "e5a10990ddcd7c7c": "2026-12-18T17:14:00.251Z",
     "eebb08d10f9a87e5": "2026-12-18T17:14:00.251Z",
-    "6d12ec6b7aa1247e": "2026-12-18T17:14:00.251Z"
+    "6d12ec6b7aa1247e": "2026-12-18T17:14:00.251Z",
+    "89031b6133a31aff": "2026-12-18T20:23:54.175Z",
+    "eae5579dab34b152": "2026-12-18T20:23:54.175Z",
+    "e30934935cd9a596": "2026-12-18T20:23:54.175Z",
+    "d776de1a977db25b": "2026-12-18T20:23:54.175Z",
+    "8124d119612dd1b2": "2026-12-18T20:23:54.175Z",
+    "4ab4419ae2a1094d": "2026-12-18T20:23:54.175Z",
+    "e166651b3558a5a7": "2026-12-18T20:23:54.175Z",
+    "a8bd64921f805ffc": "2026-12-18T20:23:54.175Z",
+    "d52c549bb23e0dbd": "2026-12-18T20:23:54.175Z",
+    "374a854dd2d3f990": "2026-12-18T20:23:54.175Z",
+    "6d01244a03ba9924": "2026-12-18T20:23:54.175Z",
+    "440e86e7cc28f4b4": "2026-12-18T20:23:54.175Z",
+    "0527148062716150": "2026-12-18T20:23:54.175Z",
+    "4a26003f2bc9148f": "2026-12-18T20:23:54.175Z",
+    "47200e1f8ecde592": "2026-12-18T20:23:54.175Z",
+    "c25e496f23749acd": "2026-12-18T20:23:54.175Z",
+    "6310cc9c3f7460f0": "2026-12-18T20:23:54.175Z",
+    "7c17a338cc3a6058": "2026-12-18T20:23:54.175Z",
+    "b5dc95b8024e868c": "2026-12-18T20:23:54.175Z",
+    "02015502b8afa989": "2026-12-18T20:23:54.175Z",
+    "adab597cf14f6dc2": "2026-12-18T20:23:54.175Z",
+    "26b54c54ecfbd6f1": "2026-12-18T20:23:54.175Z",
+    "07c05a350754dbe6": "2026-12-18T20:23:54.175Z",
+    "e7ef01e221c1b4c3": "2026-12-18T20:23:54.175Z",
+    "452a304b0d862a36": "2026-12-18T20:23:54.175Z",
+    "0f4f73b740b62d25": "2026-12-18T20:23:54.175Z",
+    "2d102bb75902719f": "2026-12-18T20:23:54.175Z",
+    "e8226e8433332446": "2026-12-18T20:23:54.175Z",
+    "6be4e6c8c5459212": "2026-12-18T20:23:54.175Z",
+    "0e8816ad4063c8f3": "2026-12-18T20:23:54.175Z",
+    "081c91d28052e824": "2026-12-18T20:23:54.175Z",
+    "35129c1f7bf33423": "2026-12-18T20:23:54.175Z",
+    "c30ee9b6a261559e": "2026-12-18T20:23:54.175Z",
+    "965c64c1688afaa1": "2026-12-18T20:23:54.175Z",
+    "29780d2627849847": "2026-12-18T20:23:54.175Z",
+    "b07d1209e52b9531": "2026-12-18T20:23:54.175Z",
+    "8bcf22409003e9b8": "2026-12-18T20:23:54.175Z",
+    "d72e0efa1a9bf2de": "2026-12-18T20:23:54.175Z",
+    "65956a1d59d99e01": "2026-12-18T20:23:54.175Z",
+    "21af1f56e6b8c8be": "2026-12-18T20:23:54.175Z"
   },
   "pool": [
     {
@@ -311,6 +331,197 @@
       },
       "stage": "warm",
       "firstSeen": "2026-12-17T17:20:46.182Z"
+    },
+    {
+      "key": "n|schlotterbeck>manutd",
+      "item": {
+        "id": "d776de1a977db25b",
+        "feedId": "tp-romano",
+        "title": "'Strong Story' - Fabrizio Romano on Man Utd's Interest in Nico Schlotterbeck",
+        "summary": "",
+        "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxObllNRGJZRkN3QkRmNkdKSUREZUZyQUJvVThUT3RkeFllRUN6M284blpIUndHLVVpTzVjbjZiUWNZajJFSHo1blRqTk9PT0plRUV5OXRYcEJaVkdNUW8teHhCS2tMMk1JUEtmZUItRlNFcU9RUkRqVTVUbW9SRzV1Z252ZGg?oc=5",
+        "source": "GiveMeSport",
+        "publishedAt": "2026-12-18T17:35:13.000Z",
+        "trust": 8,
+        "reporter": "Fabrizio Romano"
+      },
+      "cls": {
+        "index": 3,
+        "player": "Nico Schlotterbeck",
+        "fromClub": null,
+        "toClub": "Manchester United",
+        "position": "DEF",
+        "role": "defender",
+        "nationality": null,
+        "stage": "warm",
+        "quote": "Fabrizio Romano on Man Utd's Interest in Nico Schlotterbeck"
+      },
+      "stage": "warm",
+      "firstSeen": "2026-12-18T20:23:54.175Z"
+    },
+    {
+      "key": "v|osimhen>manutd",
+      "item": {
+        "id": "0527148062716150",
+        "feedId": "tp-jacobs",
+        "title": "Victor Osimhen: How much Nigerian star reportedly wants to earn at Man United",
+        "summary": "",
+        "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOVlZaVXhocFhXaENHbkpaeWlmNWJxSVlsMWR5aEg3VGRzaEdTVXJjMWd3RkpDZmJvV2RfX0NGdmhYSFAtOERFTURNakZpb2J5eHRkMzkwcnIyc2Rmb2FUU0xQOWtyTkU5ejQyREtmM1duYnk2T0pTLTl4VjNQVGV6dnBpRm1uT3hHTG1sUDg1UFlmcWtGd19vWGpZWUNQOWFZZWpvYWN5Rk14SndLV2VvcllQank3UHhPZS1RZnFhakk?oc=5",
+        "source": "Yen News",
+        "publishedAt": "2026-12-18T13:35:09.000Z",
+        "trust": 8,
+        "reporter": "Ben Jacobs"
+      },
+      "cls": {
+        "index": 0,
+        "player": "Victor Osimhen",
+        "fromClub": null,
+        "toClub": "Manchester United",
+        "position": "FWD",
+        "role": "striker",
+        "nationality": "Nigerian",
+        "stage": "warm",
+        "quote": "How much Nigerian star reportedly wants to earn at Man United"
+      },
+      "stage": "warm",
+      "firstSeen": "2026-12-18T20:23:54.175Z"
+    },
+    {
+      "key": "dovbyk>realsociedad",
+      "item": {
+        "id": "adab597cf14f6dc2",
+        "feedId": "tp-moretto",
+        "title": "Real Sociedad target Dovbyk considers LaLiga return as Premier League interest looms",
+        "summary": "",
+        "link": "https://news.google.com/rss/articles/CBMiO0FVX3lxTE9sYlhROHV4Zlh4LWllTGNiVjNieW5kTFN5VjZNY3NLMWgtUTdwdHZOd1NTcXV0NGZXOUYw?oc=5",
+        "source": "Howl.Link",
+        "publishedAt": "2026-12-18T05:37:23.000Z",
+        "trust": 8,
+        "reporter": "Matteo Moretto"
+      },
+      "cls": {
+        "index": 8,
+        "player": "Dovbyk",
+        "fromClub": null,
+        "toClub": "Real Sociedad",
+        "position": "FWD",
+        "role": "striker",
+        "nationality": null,
+        "stage": "warm",
+        "quote": "Real Sociedad target Dovbyk considers LaLiga return as Premier League interest looms"
+      },
+      "stage": "warm",
+      "firstSeen": "2026-12-18T20:23:54.175Z"
+    },
+    {
+      "key": "h|armstrong>chelsea",
+      "item": {
+        "id": "26b54c54ecfbd6f1",
+        "feedId": "tp-law",
+        "title": "How Chelsea could seal January swoop for Harrison Armstrong amid Everton 'issue'",
+        "summary": "",
+        "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQbTJBTEdaRWkyc3paMDFXZFJUNVN4Y24zV0Q4T3JfYl9QRmhlOVcxMlB4N2JHSmhIbVR0dUdMb1I2U2s4dG5FYTBfMFFGTUl0MEhmSFBuV1drVU5UZHd5Njg3QVVBZFJPZER0cE1Xb21JWnphX3RHYjc5S09Yek5nTG55bHI5N2xyNHBDM185Tmw4cjJleFdWek85RURuVzg0dkwySVkzcXZrZTc2UjBBZmF5NEdEWmNn?oc=5",
+        "source": "Goodison News",
+        "publishedAt": "2026-12-18T17:30:00.000Z",
+        "trust": 7,
+        "reporter": "Matt Law"
+      },
+      "cls": {
+        "index": 9,
+        "player": "Harrison Armstrong",
+        "fromClub": "Everton",
+        "toClub": "Chelsea",
+        "position": "MID",
+        "role": "midfielder",
+        "nationality": null,
+        "stage": "warm",
+        "quote": "How Chelsea could seal January swoop for Harrison Armstrong amid Everton 'issue'"
+      },
+      "stage": "warm",
+      "firstSeen": "2026-12-18T20:23:54.175Z"
+    },
+    {
+      "key": "r|ngumoha>bayern",
+      "item": {
+        "id": "2d102bb75902719f",
+        "feedId": "tp-falk",
+        "title": "Bayern maintain strong interest in Liverpool's Rio Ngumoha",
+        "summary": "",
+        "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPSm5KeWotNm5CbjlPcUVmREllZ3FsVGt5YmlnRW9uMEtDYW9ZUTBzRGJjZE1GYjFpUUdSS3lLaGQ0UUUxNjZMTzY3cVI2NWU5Z1ktZXB4MHlTYmJNVmE4aElrYjFSU00tUy1uQUh3cWNfdFlRY1lnX2h6eWhSTmRNekZmZTRnSDJWS2wwYzdndG85TTNlRGkxY0tKWk9ESDdzTmtBMW5YWkdDYmtsaHpyd0lXblhBbUpT?oc=5",
+        "source": "KarloBag.eu",
+        "publishedAt": "2026-12-18T15:55:14.000Z",
+        "trust": 7,
+        "reporter": "Christian Falk"
+      },
+      "cls": {
+        "index": 2,
+        "player": "Rio Ngumoha",
+        "fromClub": "Liverpool",
+        "toClub": "Bayern Munich",
+        "position": "FWD",
+        "role": "winger",
+        "nationality": null,
+        "stage": "warm",
+        "quote": "Bayern maintain strong interest in Liverpool's Rio Ngumoha"
+      },
+      "stage": "warm",
+      "firstSeen": "2026-12-18T20:23:54.175Z"
+    },
+    {
+      "key": "endrick>acmilan",
+      "item": {
+        "id": "0e8816ad4063c8f3",
+        "feedId": "tp-cortegana",
+        "title": "Real Madrid’s new Endrick tensions: Exit talk annoys Mourinho, Milan’s €80m interest - The Athletic",
+        "summary": "",
+        "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPdHNCYjJ4QkVwLWhGb2h0bzV5QTZiUkdHejBpYjcyS3lUOEFjdlVGUGdBYjR1QjFWVlN2MXZaTkVySUs4U25YY2tZbXQ0c016WmM4SlBPbTlhSk1LNDMxVEVQalZuT1Q5enE0NFpUeE85ODVBNkVCX1BWVWFXdHVqd1hpcUpGOURBSTg5SHFkLWwzMFNJN25wdXlILVQ?oc=5",
+        "source": "The New York Times",
+        "publishedAt": "2026-12-18T13:11:03.000Z",
+        "trust": 7,
+        "reporter": "Mario Cortegana",
+        "outlet": "The Athletic"
+      },
+      "cls": {
+        "index": 5,
+        "player": "Endrick",
+        "fromClub": "Real Madrid",
+        "toClub": "AC Milan",
+        "position": "FWD",
+        "role": "forward",
+        "nationality": null,
+        "stage": "warm",
+        "quote": "Real Madrid’s new Endrick tensions: Exit talk annoys Mourinho, Milan’s €80m interest"
+      },
+      "stage": "warm",
+      "firstSeen": "2026-12-18T20:23:54.175Z"
+    },
+    {
+      "key": "foden>bayern",
+      "item": {
+        "id": "b07d1209e52b9531",
+        "feedId": "tp-plettenberg",
+        "title": "Foden would not be a Bayern target in January despite just 492 league minutes at City",
+        "summary": "",
+        "link": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxOSkZ6M0ZLSFZhVy1GUWdTZUpaX3dzMkZMcEdFX2c4UExGN0pnNWVtQ0pVVm9kaFpUT3JGY3BuaFBxYllibEZlaFVubUItTnVQSUZjd3NKTTV1UGs4RkplaWRBQU5NMzNiRk0zcTA3YzQ0VXBGRTh4N1hQUE9WaTk1clBNc2hFTkJSSnI1b2c2Q19teU1XekgtX0RwMUM5aEYwVnRzeGFZeHV0WWJESXBzcWVmRWFhVjBWV2VPMUpxMGk4LWVVNGNRdG5Cd1Z1VnpuelR4SGR5OEI?oc=5",
+        "source": "El Futbolero US",
+        "publishedAt": "2026-12-17T21:17:16.000Z",
+        "trust": 8,
+        "reporter": "Florian Plettenberg"
+      },
+      "cls": {
+        "index": 11,
+        "player": "Foden",
+        "fromClub": "City",
+        "toClub": "Bayern Munich",
+        "position": "MID",
+        "role": "midfielder",
+        "nationality": null,
+        "stage": "cold",
+        "quote": "Foden would not be a Bayern target in January despite just 492 league minutes at City"
+      },
+      "stage": "warm",
+      "stageNote": "claimed cold, evidence supports warm",
+      "firstSeen": "2026-12-18T20:23:54.175Z"
     }
   ],
   "posts": [
@@ -1566,7 +1777,33 @@
       }
     }
   ],
-  "inflight": null,
+  "inflight": {
+    "postId": "20261218-tp5b9327",
+    "startedAt": "2026-12-18T20:30:14.828Z",
+    "captionHead": "👀 Bayern tracks Rio Ngumoha development\n\nThe German club maintains strong inter",
+    "pending": {
+      "id": "20261218-tp5b9327",
+      "key": "r|ngumoha>bayern",
+      "player": "Rio Ngumoha",
+      "fromClub": "Liverpool",
+      "toClub": "Bayern Munich",
+      "stage": "warm",
+      "evidence": "Bayern maintain strong interest in Liverpool's Rio Ngumoha",
+      "reporter": "Christian Falk",
+      "source": "@cfbayern",
+      "caption": "👀 Bayern tracks Rio Ngumoha development\n\nThe German club maintains strong interest in the young Liverpool winger. His early career numbers show three goals across thirty two club appearances.\n\nStage: WARM 🟡 (interest reported)\n\nA smart long term bet or too early for the Bundesliga? 👇\nFollow @transferpacks for daily transfer packs 📦\n\n#RioNgumoha #Liverpool #Bayern #Transfer #TransferNews\n\nSource: @cfbayern",
+      "editorial": {
+        "angle": "Strategic interest",
+        "path": "llm"
+      },
+      "photo": {
+        "author": "",
+        "license": "",
+        "pageUrl": ""
+      }
+    },
+    "stage": "publishing"
+  },
   "dryRuns": [],
   "aiUsage": {
     "day": "2026-12-18",
