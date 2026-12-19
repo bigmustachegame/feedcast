@@ -430,34 +430,6 @@
       "attempts": 1
     },
     {
-      "key": "rrahmani>besiktas",
-      "item": {
-        "id": "1426dca0c96e5fe2",
-        "feedId": "tp-dimarzio",
-        "title": "Report: Rrahmani asks to leave Napoli amidst interest from Besiktas",
-        "summary": "",
-        "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE9rN2JsMC1BNkxSWHpnR2I3YjUwVWh2RUJZSGl6a18wZkpXcWdHOUVtM0ltMGpTTXpqLUNXd3I3Wi0xdkZjblNSTGMtaTlnMU9xdTljQXNTcGFfQ1I2LTVuWGt0YW1NVlNCZ3V6cFl3MDlVVXPSAXhBVV95cUxPb1ItMm92VjRNQW11UTI4NERDdzZ3SDNRa0xReXRmc0wwRWFNaWZjNFlreWNRaTBCbzBMamprWlN1c0I0X2VJZFA5MWtZMzdsNmlleVdESDZXd2ZJOUd3UW9QRXYtNVZWVm1DTk80RmNELS1vMGhqaUQ?oc=5",
-        "source": "Football Italia",
-        "publishedAt": "2026-12-19T13:24:02.000Z",
-        "trust": 8,
-        "reporter": "Gianluca Di Marzio",
-        "outlet": "Football Italia"
-      },
-      "cls": {
-        "index": 11,
-        "player": "Rrahmani",
-        "fromClub": "Napoli",
-        "toClub": "Beşiktaş",
-        "position": "DEF",
-        "role": "defender",
-        "nationality": null,
-        "stage": "warm",
-        "quote": "Report: Rrahmani asks to leave Napoli amidst interest from Besiktas"
-      },
-      "stage": "warm",
-      "firstSeen": "2026-12-19T14:05:35.076Z"
-    },
-    {
       "key": "a|nusa>arsenal",
       "item": {
         "id": "db30c01263821e1b",
@@ -1946,13 +1918,8 @@
         "at": "2026-12-19T14:35:48.207Z",
         "messageId": 119
       }
-    }
-  ],
-  "inflight": {
-    "postId": "20261219-tp706160",
-    "startedAt": "2026-12-19T17:22:49.488Z",
-    "captionHead": "🚨 Beşiktaş wants 32-year-old Amir Rrahmani\n\nStage: WARM 🟡 (interest reported)\n",
-    "pending": {
+    },
+    {
       "id": "20261219-tp706160",
       "key": "rrahmani>besiktas",
       "player": "Amir Rrahmani",
@@ -1975,10 +1942,13 @@
         "author": "",
         "license": "",
         "pageUrl": ""
-      }
-    },
-    "stage": "publishing"
-  },
+      },
+      "postedAt": "2026-12-19T17:16:40.677Z",
+      "mediaId": "17888095278629822",
+      "permalink": "https://www.instagram.com/reel/DhI2rQlB4R_/"
+    }
+  ],
+  "inflight": null,
   "dryRuns": [],
   "aiUsage": {
     "day": "2026-12-19",
