@@ -1,24 +1,6 @@
 {
   "version": 1,
   "seen": {
-    "9f79a0b04f9c5d30": "2026-12-16T17:38:10.316Z",
-    "1ee4d8f66db75d30": "2026-12-16T17:38:10.316Z",
-    "39745fc86a5c4ec7": "2026-12-16T17:38:10.316Z",
-    "e70ad6d7fc760d74": "2026-12-16T18:07:25.025Z",
-    "246e3be0ef704579": "2026-12-16T18:38:24.079Z",
-    "c8feec23f204be5b": "2026-12-16T18:38:24.079Z",
-    "2ee812e14a4a2881": "2026-12-16T18:44:52.816Z",
-    "b28e68c4449ff02b": "2026-12-16T18:44:52.816Z",
-    "e63a9ac569baafa3": "2026-12-16T18:44:52.816Z",
-    "4bc2c32737e36d4b": "2026-12-16T18:44:52.816Z",
-    "a8df0a84a02b51dd": "2026-12-16T18:44:52.816Z",
-    "a3019cfca2a72db1": "2026-12-16T18:44:52.816Z",
-    "394383ef85d3f8a6": "2026-12-16T18:44:52.816Z",
-    "25ac93f557d32e85": "2026-12-16T18:44:52.816Z",
-    "3fa8430de64b554e": "2026-12-16T18:44:52.816Z",
-    "99fe964dc55eecb6": "2026-12-16T18:44:52.816Z",
-    "9a6f81d8edd150f5": "2026-12-16T18:44:52.816Z",
-    "46119e2dfa4006f5": "2026-12-16T18:44:52.816Z",
     "af28c88ee62ab947": "2026-12-16T21:48:47.748Z",
     "c1da2cbd03194a6c": "2026-12-16T21:48:47.748Z",
     "80724824bc0c3e43": "2026-12-16T21:48:47.748Z",
@@ -236,7 +218,24 @@
     "b554a06d354d420f": "2026-12-19T17:16:40.677Z",
     "255a8cbf4feb3594": "2026-12-19T17:16:40.677Z",
     "6732e1505d2084c3": "2026-12-19T17:16:40.677Z",
-    "7a0ce51cb2684bc0": "2026-12-19T17:16:40.677Z"
+    "7a0ce51cb2684bc0": "2026-12-19T17:16:40.677Z",
+    "aca6593bb0e94d83": "2026-12-19T20:27:08.692Z",
+    "ff437e229587f243": "2026-12-19T20:27:08.692Z",
+    "ae7c94b18de7a8d0": "2026-12-19T20:27:08.692Z",
+    "a45cf2f691180603": "2026-12-19T20:27:08.692Z",
+    "58fbf5bbd67877da": "2026-12-19T20:27:08.692Z",
+    "1c98e39823af9ddd": "2026-12-19T20:27:08.692Z",
+    "606aa445c5b52b3e": "2026-12-19T20:27:08.692Z",
+    "d7ac22dd06c0f439": "2026-12-19T20:27:08.692Z",
+    "a3b22014c4770c1a": "2026-12-19T20:27:08.692Z",
+    "1a23677866a65e6d": "2026-12-19T20:27:08.692Z",
+    "10d2bee8874c610d": "2026-12-19T20:27:08.692Z",
+    "eebe8015b397f11e": "2026-12-19T20:27:08.692Z",
+    "963b84a650641236": "2026-12-19T20:27:08.692Z",
+    "0312113f3810c574": "2026-12-19T20:27:08.692Z",
+    "b9c37442e50273d1": "2026-12-19T20:27:08.692Z",
+    "7eaa9f486aabd49a": "2026-12-19T20:27:08.692Z",
+    "a0edd6538d1ec64f": "2026-12-19T20:27:08.692Z"
   },
   "pool": [
     {
@@ -294,33 +293,6 @@
       "firstSeen": "2026-12-18T20:23:54.175Z"
     },
     {
-      "key": "dovbyk>realsociedad",
-      "item": {
-        "id": "adab597cf14f6dc2",
-        "feedId": "tp-moretto",
-        "title": "Real Sociedad target Dovbyk considers LaLiga return as Premier League interest looms",
-        "summary": "",
-        "link": "https://news.google.com/rss/articles/CBMiO0FVX3lxTE9sYlhROHV4Zlh4LWllTGNiVjNieW5kTFN5VjZNY3NLMWgtUTdwdHZOd1NTcXV0NGZXOUYw?oc=5",
-        "source": "Howl.Link",
-        "publishedAt": "2026-12-18T05:37:23.000Z",
-        "trust": 8,
-        "reporter": "Matteo Moretto"
-      },
-      "cls": {
-        "index": 8,
-        "player": "Dovbyk",
-        "fromClub": null,
-        "toClub": "Real Sociedad",
-        "position": "FWD",
-        "role": "striker",
-        "nationality": null,
-        "stage": "warm",
-        "quote": "Real Sociedad target Dovbyk considers LaLiga return as Premier League interest looms"
-      },
-      "stage": "warm",
-      "firstSeen": "2026-12-18T20:23:54.175Z"
-    },
-    {
       "key": "h|armstrong>chelsea",
       "item": {
         "id": "26b54c54ecfbd6f1",
@@ -350,28 +322,34 @@
     {
       "key": "endrick>acmilan",
       "item": {
-        "id": "0e572c36e7e34f8d",
+        "id": "1a23677866a65e6d",
         "feedId": "tp-moretto",
-        "title": "Endrick reaches verbal agreement with AC Milan as Rossoneri prepare €80M offer",
+        "title": "Milan willing to pay €80 million for Endrick as verbal agreement reached – reports",
         "summary": "",
-        "link": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxNMU9MalRjaGNQWks5YTJDNGtmNWxlUF9FdmZockZablNIRC1CcXJrVDhzY05hbUpCTUJDbE5HSUwxUDRubDVoQUh0TWlXbjVCSm1NTlZ0enYzQXhVZVc2R1VKTDNQZFlBOUx0MGhDakp1WTE0Vzc0Qkc4RGtnQmVoRzdFTmtFbXRFMFhWaGVRVzctNE5QM3djMmZXYnk3S1d3R2I5VHJZQ241OVVDbTVvcFhNY3pFUXVJbHpFY3J2U0VvbGhBLTBkWmhZTnRreS1i?oc=5",
-        "source": "Business Upturn",
-        "publishedAt": "2026-12-19T16:16:52.000Z",
+        "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNSURvNl9aaHVNcGFpbkZ0MFo2czlyMk9ycE9QYnBsUTYtOVFnR29rLTdCLXBVOGI1VGlfMlFqZ1FLSUllYTNTRWdYbEVFSmhVU3N1N1hZS0QxRnIwSEFhT1Q0MEV1ZW5jQXk4akhlNVRxTXdLeE8ybHN3Z0dfMVpKQmF5T2dMVDUzZ2I3Uy1UeDVhYktrZDhXX2JsNTgzcnptM3BzN2hTT2pZS2Foemlnd0FJSEpzdjN0YTlJ0gHAAUFVX3lxTE9OZjUyQ2RBZkZfQWtXbmViaUtqU052blMtOE1mNXlyUVppWi1fT3B6b1FYYko5Q3Rfdy1VWlN2ZnZIZzNzVy1mUEk4cXJqaUFHZk5xSDJ0bTVScU85dXBsWHNaX3NXWUNHQ2pqdzFNZGsxRVNVNnVoWnp5MXAxdXRsTlROdUl0TVpfS1VfUVNVQlE0R0FaQjVJcEg1QW1fMGw1SjRGQmNwOUlEQU5jbERtVGl1QlYtVzVZeE05TEhNeQ?oc=5",
+        "source": "Tribuna.com",
+        "publishedAt": "2026-12-19T16:38:00.000Z",
         "trust": 8,
         "reporter": "Matteo Moretto"
       },
       "cls": {
-        "index": 6,
+        "index": 9,
         "player": "Endrick",
         "fromClub": null,
         "toClub": "AC Milan",
         "position": "FWD",
         "role": "forward",
         "nationality": null,
-        "stage": "hot",
-        "quote": "Endrick reaches verbal agreement with AC Milan as Rossoneri prepare €80M offer"
+        "stage": "sealed",
+        "quote": "Milan willing to pay €80 million for Endrick as verbal agreement reached – reports"
       },
-      "stage": "hot",
+      "stage": "sealed",
+      "money": {
+        "bid": {
+          "currency": "EUR",
+          "millions": 80
+        }
+      },
       "firstSeen": "2026-12-18T20:23:54.175Z"
     },
     {
@@ -427,34 +405,33 @@
       },
       "stage": "hot",
       "firstSeen": "2026-12-19T14:05:35.076Z",
-      "attempts": 1
+      "attempts": 2
     },
     {
       "key": "a|nusa>arsenal",
       "item": {
-        "id": "db30c01263821e1b",
-        "feedId": "tp-plettenberg",
-        "title": "RB Leipzig ‘aware of Arsenal talks with Antonio Nusa’ amid Chelsea hijack fears",
+        "id": "1c98e39823af9ddd",
+        "feedId": "tp-ornstein",
+        "title": "Will Arsenal sign Antonio Nusa in January?",
         "summary": "",
-        "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxOU0stS3ZUcWhPN0d5UXlYajlHekctQXNYNUNRV1dqdGpOdnAxbGgtbWp6LXhFcm9BT0VHZWR5NFBybXYxNkkwakM4WXV5MzNtWHhKSF9SSi1tTnM2TXg5RnhEQVRfT1Q5dlFuZnNaOHZwRGZrajVRQlRSUWZGZFdCdzVn?oc=5",
-        "source": "AOL.co.uk",
-        "publishedAt": "2026-12-19T11:58:54.000Z",
+        "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1IUVZETDNqbFM4YVp3emNpUllVbW1iYVlmWmxsWFI1eWo0RFZRLVFkOXlwR2cwbV9PWFpSWE1DV3ZsRjdIaEZtVFBaQnAwenFoM1JxSlAyc0JsZFV6cUNlQ3pXMWdZd3FkNHo1Zk02aw?oc=5",
+        "source": "Daily Cannon",
+        "publishedAt": "2026-12-19T19:01:00.000Z",
         "trust": 8,
-        "reporter": "Florian Plettenberg"
+        "reporter": "David Ornstein"
       },
       "cls": {
-        "index": 2,
+        "index": 5,
         "player": "Antonio Nusa",
-        "fromClub": "RB Leipzig",
+        "fromClub": null,
         "toClub": "Arsenal",
         "position": "FWD",
-        "role": "forward",
+        "role": "winger",
         "nationality": null,
-        "stage": "hot",
-        "quote": "RB Leipzig ‘aware of Arsenal talks with Antonio Nusa’ amid Chelsea hijack fears"
+        "stage": "warm",
+        "quote": "Will Arsenal sign Antonio Nusa in January?"
       },
       "stage": "warm",
-      "stageNote": "claimed hot, evidence supports warm",
       "firstSeen": "2026-12-19T14:05:35.076Z"
     },
     {
@@ -567,7 +544,7 @@
       },
       "stage": "sealed",
       "firstSeen": "2026-12-19T17:16:40.677Z",
-      "attempts": 1
+      "attempts": 2
     }
   ],
   "posts": [
@@ -1971,7 +1948,36 @@
       }
     }
   ],
-  "inflight": null,
+  "inflight": {
+    "postId": "20261219-tpd9133b",
+    "startedAt": "2026-12-19T20:33:29.430Z",
+    "captionHead": "🤝 Endrick prepares for fresh chapter in Italy\n\nA blockbuster €80M agreement pav",
+    "pending": {
+      "id": "20261219-tpd9133b",
+      "key": "endrick>acmilan",
+      "player": "Endrick",
+      "fromClub": "Real Madrid",
+      "toClub": "AC Milan",
+      "stage": "sealed",
+      "evidence": "Milan willing to pay €80 million for Endrick as verbal agreement reached – reports",
+      "reporter": "Matteo Moretto",
+      "source": "@MatteMoretto",
+      "caption": "🤝 Endrick prepares for fresh chapter in Italy\n\nA blockbuster €80M agreement paves the way for the 20-year-old forward to leave Real Madrid. AC Milan secures the Brazilian talent to lead its attacking line for the future.\n\nStage: SEALED 🟢 (agreement reported)\n\nIs €80M the right valuation for the Brazilian forward? 👇\nFollow @transferpacks for daily transfer packs 📦\n\n#Endrick #Madrid #Milan #Transfer #TransferNews\n\nSource: @MatteMoretto",
+      "editorial": {
+        "angle": "financial commitment",
+        "path": "llm-alt",
+        "notes": [
+          "llm rejected: names not in the facts: San, Siro"
+        ]
+      },
+      "photo": {
+        "author": "",
+        "license": "",
+        "pageUrl": ""
+      }
+    },
+    "stage": "publishing"
+  },
   "dryRuns": [],
   "aiUsage": {
     "day": "2026-12-19",
