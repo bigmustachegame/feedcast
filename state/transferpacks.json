@@ -1,59 +1,6 @@
 {
   "version": 1,
   "seen": {
-    "cd685bff71e670d9": "2026-12-16T14:37:44.231Z",
-    "886b9dec2d03f34f": "2026-12-16T14:37:44.231Z",
-    "47c61e0bf397fe24": "2026-12-16T14:37:44.231Z",
-    "9c571df8524fc93b": "2026-12-16T14:37:44.231Z",
-    "5358e64389a1b527": "2026-12-16T14:37:44.231Z",
-    "f228442632c83f2e": "2026-12-16T14:37:44.231Z",
-    "c2c6c3b75cdb64e8": "2026-12-16T14:37:44.231Z",
-    "b1e5873390a15700": "2026-12-16T14:37:44.231Z",
-    "f4020d2d35c70e59": "2026-12-16T14:37:44.231Z",
-    "e04ad541cdf27bbd": "2026-12-16T14:37:44.231Z",
-    "0e307b30243600bd": "2026-12-16T14:37:44.231Z",
-    "5859343ba03a4396": "2026-12-16T14:37:44.231Z",
-    "8c46ca45e1f7c0a5": "2026-12-16T14:37:44.231Z",
-    "d223d286d6682996": "2026-12-16T14:37:44.231Z",
-    "9ffc165c2463840d": "2026-12-16T14:37:44.231Z",
-    "e9b41d1d319ec149": "2026-12-16T14:37:44.231Z",
-    "43900aebebcd4dda": "2026-12-16T14:37:44.231Z",
-    "e44d137e23f7aa91": "2026-12-16T14:37:44.231Z",
-    "65507c6329b1d672": "2026-12-16T14:37:44.231Z",
-    "27c00ee72c86abe2": "2026-12-16T14:37:44.231Z",
-    "7e9b3c25447ae6ec": "2026-12-16T14:37:44.231Z",
-    "82e1097ecd5b3468": "2026-12-16T14:37:44.231Z",
-    "3ca2b0e46d343dfa": "2026-12-16T14:37:44.231Z",
-    "1866ebfdf4fc3e2d": "2026-12-16T14:37:44.231Z",
-    "910a168b46feec13": "2026-12-16T14:37:44.231Z",
-    "8f30820fda7d2ec2": "2026-12-16T14:37:44.231Z",
-    "f9f6ca795630fc9c": "2026-12-16T14:37:44.231Z",
-    "4d2388a7937ec1ed": "2026-12-16T14:37:44.231Z",
-    "fc19b38377795aa6": "2026-12-16T14:37:44.231Z",
-    "df0cd72333a8ce39": "2026-12-16T14:37:44.231Z",
-    "1733b7cea5d9f9de": "2026-12-16T14:37:44.231Z",
-    "8f5b13c45087961a": "2026-12-16T14:37:44.231Z",
-    "33192e5d6a5bb6e2": "2026-12-16T14:37:44.231Z",
-    "25b3056db1065053": "2026-12-16T14:37:44.231Z",
-    "41b1b4d678055188": "2026-12-16T14:37:44.231Z",
-    "fdc841460354fe7e": "2026-12-16T14:37:44.231Z",
-    "72b901318e5c5636": "2026-12-16T14:37:44.231Z",
-    "994c7fc8a55445c6": "2026-12-16T14:37:44.231Z",
-    "bcb594278ca4550b": "2026-12-16T14:37:44.231Z",
-    "5c1ab03e1cedfba2": "2026-12-16T14:37:44.231Z",
-    "93b58ae11e01957f": "2026-12-16T15:37:17.613Z",
-    "2f72af81a47ddc87": "2026-12-16T15:37:17.613Z",
-    "4c531c8a32b73f49": "2026-12-16T15:37:17.613Z",
-    "bfa8c86f5d8b4007": "2026-12-16T15:37:17.613Z",
-    "7b522653b9d384d5": "2026-12-16T15:37:17.613Z",
-    "af433c1f8efc4c3e": "2026-12-16T15:37:17.613Z",
-    "8b42eed6c485b560": "2026-12-16T15:37:17.613Z",
-    "44b7d6d3f82a18ce": "2026-12-16T16:07:27.055Z",
-    "89336fa9ac79dc92": "2026-12-16T16:07:27.055Z",
-    "25f0f531e902865b": "2026-12-16T16:37:23.256Z",
-    "20aba2b4aed83161": "2026-12-16T16:37:23.256Z",
-    "35ea1118e29ada5e": "2026-12-16T17:07:41.589Z",
-    "f0fc9ffa12af4b9a": "2026-12-16T17:07:41.589Z",
     "9f79a0b04f9c5d30": "2026-12-16T17:38:10.316Z",
     "1ee4d8f66db75d30": "2026-12-16T17:38:10.316Z",
     "39745fc86a5c4ec7": "2026-12-16T17:38:10.316Z",
@@ -261,19 +208,47 @@
     "972d5c488eef9fa7": "2026-12-19T14:05:35.076Z",
     "7ed1fb622cea2b02": "2026-12-19T14:05:35.076Z",
     "9e5253a0db7c7458": "2026-12-19T14:05:35.076Z",
-    "249e37046c73f1c3": "2026-12-19T14:05:35.076Z"
+    "249e37046c73f1c3": "2026-12-19T14:05:35.076Z",
+    "6c33f6aa5b78da36": "2026-12-19T17:16:40.677Z",
+    "7f393c512188a5bd": "2026-12-19T17:16:40.677Z",
+    "74f9f578e83ebf4c": "2026-12-19T17:16:40.677Z",
+    "6a9d6cf71f45f1e3": "2026-12-19T17:16:40.677Z",
+    "fce916626ce0845d": "2026-12-19T17:16:40.677Z",
+    "53ae1198cdf4ac69": "2026-12-19T17:16:40.677Z",
+    "0e572c36e7e34f8d": "2026-12-19T17:16:40.677Z",
+    "0a03a2dd5e9c6ed9": "2026-12-19T17:16:40.677Z",
+    "77c4af3330c49f72": "2026-12-19T17:16:40.677Z",
+    "61b54c92148becb5": "2026-12-19T17:16:40.677Z",
+    "e42231f3f0b15570": "2026-12-19T17:16:40.677Z",
+    "dac5b5728663a080": "2026-12-19T17:16:40.677Z",
+    "fb07ad05c6c93bd1": "2026-12-19T17:16:40.677Z",
+    "33a1562454aac099": "2026-12-19T17:16:40.677Z",
+    "a917972b76bd815e": "2026-12-19T17:16:40.677Z",
+    "8f037254827d21c1": "2026-12-19T17:16:40.677Z",
+    "9687812c98a32cec": "2026-12-19T17:16:40.677Z",
+    "8ac2898cf3337ebf": "2026-12-19T17:16:40.677Z",
+    "3fd75338527539f7": "2026-12-19T17:16:40.677Z",
+    "6899f9bb2e9eae6f": "2026-12-19T17:16:40.677Z",
+    "ef57af5be60aeabb": "2026-12-19T17:16:40.677Z",
+    "011a860fec0e70ac": "2026-12-19T17:16:40.677Z",
+    "0a2fb8d6564d2790": "2026-12-19T17:16:40.677Z",
+    "ddf6853164d031a0": "2026-12-19T17:16:40.677Z",
+    "b554a06d354d420f": "2026-12-19T17:16:40.677Z",
+    "255a8cbf4feb3594": "2026-12-19T17:16:40.677Z",
+    "6732e1505d2084c3": "2026-12-19T17:16:40.677Z",
+    "7a0ce51cb2684bc0": "2026-12-19T17:16:40.677Z"
   },
   "pool": [
     {
       "key": "n|schlotterbeck>manutd",
       "item": {
-        "id": "d776de1a977db25b",
+        "id": "6a9d6cf71f45f1e3",
         "feedId": "tp-romano",
-        "title": "'Strong Story' - Fabrizio Romano on Man Utd's Interest in Nico Schlotterbeck",
+        "title": "Fabrizio Romano provides update on Nico Schlotterbeck future amid Man United interest",
         "summary": "",
-        "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxObllNRGJZRkN3QkRmNkdKSUREZUZyQUJvVThUT3RkeFllRUN6M284blpIUndHLVVpTzVjbjZiUWNZajJFSHo1blRqTk9PT0plRUV5OXRYcEJaVkdNUW8teHhCS2tMMk1JUEtmZUItRlNFcU9RUkRqVTVUbW9SRzV1Z252ZGg?oc=5",
-        "source": "GiveMeSport",
-        "publishedAt": "2026-12-18T17:35:13.000Z",
+        "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQcUIzeXVOUnBTTkNsT3BHZElYUU94OWtRdHRjdnljbmR1b1ZzemY5YWg1LVVLdGl2M2tIbW0zNk8wY2t4RE11ak5fNVFsbk1VQVZXWkpTWDBIa0xKbnc3cDlPTFRwdFdvakhyS2VBVVlsZ0dLNmExMUp6aTdKbnpHcVUzS0JUYXF5b0JaOGs5LVhNQ2lLamNkcGNiVm9xUGJRVS04UjdiQnRRQXFwdDBCbEpuSXkwSnFjU1VxWlFHNkpNMDDSAcgBQVVfeXFMT1R0NTY0OHhlVEpQdlNEME1kT2NfMzRyTnZWSU00UlNFdW9MZDNrSm9OeGoxUl9pYlU4bzZELXJQc2w0Zm80bWdaS0ZVbEVHVTZiblA5Y0xZRWJxSE5vYVA3RXhLYUh0NFZ6aGxjV202TFFiY2wxRF9vWVlsUjJta2ZyS1JnSWtmNEp6NnBQV0dnaGRNMzlnTjVjMElDcXRham1VQV80WHZtZDNjT2ZpU3J3Mzlpdm8xbHdvNW5nMnFocnVjd1BCREM?oc=5",
+        "source": "Tribuna.com",
+        "publishedAt": "2026-12-19T06:28:00.000Z",
         "trust": 8,
         "reporter": "Fabrizio Romano"
       },
@@ -286,7 +261,7 @@
         "role": "defender",
         "nationality": null,
         "stage": "warm",
-        "quote": "Fabrizio Romano on Man Utd's Interest in Nico Schlotterbeck"
+        "quote": "Fabrizio Romano provides update on Nico Schlotterbeck future amid Man United interest"
       },
       "stage": "warm",
       "firstSeen": "2026-12-18T20:23:54.175Z"
@@ -375,29 +350,28 @@
     {
       "key": "endrick>acmilan",
       "item": {
-        "id": "0e8816ad4063c8f3",
-        "feedId": "tp-cortegana",
-        "title": "Real Madrid’s new Endrick tensions: Exit talk annoys Mourinho, Milan’s €80m interest - The Athletic",
+        "id": "0e572c36e7e34f8d",
+        "feedId": "tp-moretto",
+        "title": "Endrick reaches verbal agreement with AC Milan as Rossoneri prepare €80M offer",
         "summary": "",
-        "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPdHNCYjJ4QkVwLWhGb2h0bzV5QTZiUkdHejBpYjcyS3lUOEFjdlVGUGdBYjR1QjFWVlN2MXZaTkVySUs4U25YY2tZbXQ0c016WmM4SlBPbTlhSk1LNDMxVEVQalZuT1Q5enE0NFpUeE85ODVBNkVCX1BWVWFXdHVqd1hpcUpGOURBSTg5SHFkLWwzMFNJN25wdXlILVQ?oc=5",
-        "source": "The New York Times",
-        "publishedAt": "2026-12-18T13:11:03.000Z",
-        "trust": 7,
-        "reporter": "Mario Cortegana",
-        "outlet": "The Athletic"
+        "link": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxNMU9MalRjaGNQWks5YTJDNGtmNWxlUF9FdmZockZablNIRC1CcXJrVDhzY05hbUpCTUJDbE5HSUwxUDRubDVoQUh0TWlXbjVCSm1NTlZ0enYzQXhVZVc2R1VKTDNQZFlBOUx0MGhDakp1WTE0Vzc0Qkc4RGtnQmVoRzdFTmtFbXRFMFhWaGVRVzctNE5QM3djMmZXYnk3S1d3R2I5VHJZQ241OVVDbTVvcFhNY3pFUXVJbHpFY3J2U0VvbGhBLTBkWmhZTnRreS1i?oc=5",
+        "source": "Business Upturn",
+        "publishedAt": "2026-12-19T16:16:52.000Z",
+        "trust": 8,
+        "reporter": "Matteo Moretto"
       },
       "cls": {
-        "index": 5,
+        "index": 6,
         "player": "Endrick",
-        "fromClub": "Real Madrid",
+        "fromClub": null,
         "toClub": "AC Milan",
         "position": "FWD",
         "role": "forward",
         "nationality": null,
-        "stage": "warm",
-        "quote": "Real Madrid’s new Endrick tensions: Exit talk annoys Mourinho, Milan’s €80m interest"
+        "stage": "hot",
+        "quote": "Endrick reaches verbal agreement with AC Milan as Rossoneri prepare €80M offer"
       },
-      "stage": "warm",
+      "stage": "hot",
       "firstSeen": "2026-12-18T20:23:54.175Z"
     },
     {
@@ -452,7 +426,8 @@
         "quote": "Gabriel to Real Madrid not off, clubs still negotiating transfer fee"
       },
       "stage": "hot",
-      "firstSeen": "2026-12-19T14:05:35.076Z"
+      "firstSeen": "2026-12-19T14:05:35.076Z",
+      "attempts": 1
     },
     {
       "key": "rrahmani>besiktas",
@@ -542,29 +517,85 @@
     {
       "key": "k|havertz>bayern",
       "item": {
-        "id": "57ed0bbbc9fbd282",
-        "feedId": "tp-falk",
-        "title": "Kai Havertz open to Bayern Munich move, says Falk",
+        "id": "fce916626ce0845d",
+        "feedId": "tp-plettenberg",
+        "title": "Bayern Munich could target Arsenal star Kai Havertz for one key reason",
         "summary": "",
-        "link": "https://news.google.com/rss/articles/CBMifEFVX3lxTFBDbF85b2pnZzc1Vi1yNmszX2tmc1pnUy0xcElhQjZhazYtajNjNmIxSU1lV0k4dDhMajhIZEtqSGxRUzZvWm5QbVVUdi1uUEpGYlVqeTVsXzBPdkR0RFpxemgxOGdid1pYcTBXZzdUbVBjS1VSTVZKdkt3ZTM?oc=5",
-        "source": "Arsenal Core",
-        "publishedAt": "2026-12-19T10:54:48.000Z",
-        "trust": 7,
-        "reporter": "Christian Falk"
+        "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNOTcxQkk3aVdsYnB0bG55U0xVd3czOTcteDFfeHFJbFU1MXBGdm1QaXZNUmRkQVNXQTgzNHFiVk9YRDZIT25EcXN5akpDQkxrQnRuMmdLQmthMFNJYWp2bWFySHRmUGdGeWljTUp0ZjNQYThEN3ZpTUlvQVZ1UXhwZDJtZVZ4QmlkNVB6LV9WZU9pWlRGd1ZoRFRRUERVZmVFQnNjUTNSQVdwdTdCOTFF0gG0AUFVX3lxTFAtbDZIcXV1X2NGbXhYN2dOSFNnRDJ0dldzTzhTRHJnZl9QNnVDaUxiVm04VThNcGRFV1NTVE43cHhiZk00eXJ5MUJKRmptdmxDcmFzR3JiaHRSTGVISUpBeld3T2Z6MUhIbmVvaXZLa2NBYUVOOEZ4MUh5UjN2STJocVdRZ1d5TmlBazVFUVE0ZWVad29jWjdoem9NRVhKMjF6NTd4TmJXRUk1SUR2YUdzRmFxZQ?oc=5",
+        "source": "Tribuna.com",
+        "publishedAt": "2026-12-19T16:39:00.000Z",
+        "trust": 8,
+        "reporter": "Florian Plettenberg"
       },
       "cls": {
-        "index": 11,
+        "index": 4,
         "player": "Kai Havertz",
-        "fromClub": null,
+        "fromClub": "Arsenal",
         "toClub": "Bayern Munich",
         "position": "FWD",
         "role": "forward",
         "nationality": null,
         "stage": "warm",
-        "quote": "Kai Havertz open to Bayern Munich move, says Falk"
+        "quote": "Bayern Munich could target Arsenal star Kai Havertz for one key reason"
       },
       "stage": "warm",
       "firstSeen": "2026-12-19T14:05:35.076Z"
+    },
+    {
+      "key": "jashari>manutd",
+      "item": {
+        "id": "61b54c92148becb5",
+        "feedId": "tp-moretto",
+        "title": "Moretto: Milan will ‘start listening’ to Jashari offers in the summer as Man Utd interest cools",
+        "summary": "",
+        "link": "https://news.google.com/rss/articles/CBMieEFVX3lxTE1ibC1HVWVQcmg5dVBWZGpIWkZSTV9vOV9aMHN1aUhEel9udzQ1ZjFYcVdjUjlvLVhuaEx0ZDMyM3pJWjJlZ01vUGtERGVXdWhLbHpZTEZCZEhmVTVHN0tJUy1hM2dkcUFwdVRubkRPZEt5dDRMaTdLbtIBfkFVX3lxTE5oSllSMVdSMkhpVWZGNnJFS1Y1V0NBQXowMkd6clR1RjFyRVV4NXoyazA3anVrMjVjb0JBdEZkVEhzT3Z2MTloTWw5cXlnWnJUa2ZJYVVGZTZ5cE9Oa1JhcDJwZHJQVC1WMi05TXhiaUtGV1NDX0RpNUVJeHZTQQ?oc=5",
+        "source": "SempreMilan",
+        "publishedAt": "2026-12-19T15:00:00.000Z",
+        "trust": 8,
+        "reporter": "Matteo Moretto"
+      },
+      "cls": {
+        "index": 9,
+        "player": "Jashari",
+        "fromClub": "Milan",
+        "toClub": "Manchester United",
+        "position": "MID",
+        "role": "midfielder",
+        "nationality": null,
+        "stage": "cold",
+        "quote": "Milan will ‘start listening’ to Jashari offers in the summer as Man Utd interest cools"
+      },
+      "stage": "warm",
+      "stageNote": "claimed cold, evidence supports warm",
+      "firstSeen": "2026-12-19T17:16:40.677Z"
+    },
+    {
+      "key": "j|gabriel>realmadrid",
+      "item": {
+        "id": "b554a06d354d420f",
+        "feedId": "tp-cortegana",
+        "title": "Real Madrid agree seven-figure JJ Gabriel package and sell-on clause with Manchester United",
+        "summary": "",
+        "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQQU9JcDktZm90OEUySGs5SkhqQzg2ZmQ4OXdfQThOdmZ6MWw3a0hSX25qVU13dE42dHJCcGVGTE1udW9wSVBxOF9OcjZuUzl4OWF5QTlkOUVFVHNEZ1p5VUM1OFE2WHYwaHZPZnE3cFdxRVlkZzdWcVdNMHRnTkRGVXhISHJEUDZqdE55UElWdmNHdzNVNmprRjNJQXg4UDBnZnc0XzNnRjE?oc=5",
+        "source": "The Peoples Person",
+        "publishedAt": "2026-12-18T21:19:14.000Z",
+        "trust": 7,
+        "reporter": "Mario Cortegana"
+      },
+      "cls": {
+        "index": 0,
+        "player": "JJ Gabriel",
+        "fromClub": "Manchester United",
+        "toClub": "Real Madrid",
+        "position": "FWD",
+        "role": "forward",
+        "nationality": null,
+        "stage": "sealed",
+        "quote": "Real Madrid agree seven-figure JJ Gabriel package and sell-on clause with Manchester United"
+      },
+      "stage": "sealed",
+      "firstSeen": "2026-12-19T17:16:40.677Z",
+      "attempts": 1
     }
   ],
   "posts": [
@@ -1917,7 +1948,37 @@
       }
     }
   ],
-  "inflight": null,
+  "inflight": {
+    "postId": "20261219-tp706160",
+    "startedAt": "2026-12-19T17:22:49.488Z",
+    "captionHead": "🚨 Beşiktaş wants 32-year-old Amir Rrahmani\n\nStage: WARM 🟡 (interest reported)\n",
+    "pending": {
+      "id": "20261219-tp706160",
+      "key": "rrahmani>besiktas",
+      "player": "Amir Rrahmani",
+      "fromClub": "Napoli",
+      "toClub": "Beşiktaş",
+      "stage": "warm",
+      "evidence": "Report: Rrahmani asks to leave Napoli amidst interest from Besiktas",
+      "reporter": "Gianluca Di Marzio",
+      "source": "@DiMarzio",
+      "caption": "🚨 Beşiktaş wants 32-year-old Amir Rrahmani\n\nStage: WARM 🟡 (interest reported)\n23 goals in 425 club games at 32.\n\nGood move for Rrahmani? 👇\nFollow @transferpacks for daily transfer packs 📦\n\n#AmirRrahmani #Napoli #Besiktas #Transfer #TransferNews\n\nSource: @DiMarzio",
+      "editorial": {
+        "angle": "",
+        "path": "template",
+        "notes": [
+          "llm rejected: names a source",
+          "llm-alt rejected: names not in the facts: Naples, Super, Lig"
+        ]
+      },
+      "photo": {
+        "author": "",
+        "license": "",
+        "pageUrl": ""
+      }
+    },
+    "stage": "publishing"
+  },
   "dryRuns": [],
   "aiUsage": {
     "day": "2026-12-19",
