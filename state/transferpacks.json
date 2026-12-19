@@ -401,33 +401,6 @@
       "firstSeen": "2026-12-18T20:23:54.175Z"
     },
     {
-      "key": "m|simakan>manutd",
-      "item": {
-        "id": "bdbbdbaa772d483d",
-        "feedId": "tp-romano",
-        "title": "Al Nassr won't accept loan move for Mohamed Simakan, yet to receive formal Man Utd approach — Romano",
-        "summary": "",
-        "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxQbHFJeGlQODFqU3E2aU9tbzdkTG1oNk1hWG5WYlFnQTk4LXEyZHpFQXItN0pQMTFJc2tCdlRvWjNvbFV2QzdveGlnczZtQlJOUS1YRkJIZ3JDdnhNdFRMbi1KOW9NaFA0djZLSEVTNkpHbW5QLUF5X3BEVTFJTzhMejNXRzVmWXhzUlpoRVhqdXJRdVVwN1hoT2tNN1NLYi1QU1B3elluZGV1ZW1NNjhjNGNzWnVIaWRhX0tLYl9SeE11QTBCSnZactIBzgFBVV95cUxPSllmMS00UUFvNmdYRkxOdjU2dHhZSGFHbmFaOHhjZzNzbHR1Nmp3cFRXbGExTF8wY2ZucUVQRWFJSTlKbXVqNF9qYUYzOC1GZ3pGbFlxNUlkeTlfS1BxRk04TGk2eE1sbUFDYVZtX0NRSWJodGMxUk1fYUV1Zk9uakVXTWlvSXBDUmNJX3lZb2UwUTNtRjBHWVhXcXdIUDc1YUtPTWpvSDdoNzgtTVFjRTlXbnRCRTRvQWVmSk9laHFNM2R4WXF4YVlCemttdw?oc=5",
-        "source": "Tribuna.com",
-        "publishedAt": "2026-12-19T10:28:00.000Z",
-        "trust": 8,
-        "reporter": "Fabrizio Romano"
-      },
-      "cls": {
-        "index": 4,
-        "player": "Mohamed Simakan",
-        "fromClub": "Al Nassr",
-        "toClub": "Manchester United",
-        "position": "DEF",
-        "role": "defender",
-        "nationality": null,
-        "stage": "warm",
-        "quote": "Al Nassr won't accept loan move for Mohamed Simakan, yet to receive formal Man Utd approach"
-      },
-      "stage": "warm",
-      "firstSeen": "2026-12-19T14:05:35.076Z"
-    },
-    {
       "key": "c|kofane>everton",
       "item": {
         "id": "e64a92e8f66d64b5",
@@ -1892,13 +1865,8 @@
         "at": "2026-12-18T20:31:54.610Z",
         "messageId": 94
       }
-    }
-  ],
-  "inflight": {
-    "postId": "20261219-tpc5dabd",
-    "startedAt": "2026-12-19T14:13:24.542Z",
-    "captionHead": "🚨 Obstacle emerges in Manchester United pursuit of Simakan\n\nAny potential swoop",
-    "pending": {
+    },
+    {
       "id": "20261219-tpc5dabd",
       "key": "m|simakan>manutd",
       "player": "Mohamed Simakan",
@@ -1920,10 +1888,13 @@
         "author": "",
         "license": "",
         "pageUrl": ""
-      }
-    },
-    "stage": "publishing"
-  },
+      },
+      "postedAt": "2026-12-19T14:05:35.076Z",
+      "mediaId": "18126833369471987",
+      "permalink": "https://www.instagram.com/reel/DhIhAZGBs8-/"
+    }
+  ],
+  "inflight": null,
   "dryRuns": [],
   "aiUsage": {
     "day": "2026-12-18",
