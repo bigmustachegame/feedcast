@@ -221,117 +221,49 @@
     "8bcf22409003e9b8": "2026-12-18T20:23:54.175Z",
     "d72e0efa1a9bf2de": "2026-12-18T20:23:54.175Z",
     "65956a1d59d99e01": "2026-12-18T20:23:54.175Z",
-    "21af1f56e6b8c8be": "2026-12-18T20:23:54.175Z"
+    "21af1f56e6b8c8be": "2026-12-18T20:23:54.175Z",
+    "d72d0304cfabc2e7": "2026-12-19T14:05:35.076Z",
+    "39069ad2ccab0562": "2026-12-19T14:05:35.076Z",
+    "ad6ec5b6a7f70517": "2026-12-19T14:05:35.076Z",
+    "42af6041d3de6f39": "2026-12-19T14:05:35.076Z",
+    "bdbbdbaa772d483d": "2026-12-19T14:05:35.076Z",
+    "a5adf61a104c27dc": "2026-12-19T14:05:35.076Z",
+    "f35fcf1c05896bb4": "2026-12-19T14:05:35.076Z",
+    "1b1a5970966cb2d2": "2026-12-19T14:05:35.076Z",
+    "d7daab537066f035": "2026-12-19T14:05:35.076Z",
+    "14b637d05060b2b9": "2026-12-19T14:05:35.076Z",
+    "ab5dac6ac52a75f2": "2026-12-19T14:05:35.076Z",
+    "3f08f0f26308a96b": "2026-12-19T14:05:35.076Z",
+    "1e05847f73de37e1": "2026-12-19T14:05:35.076Z",
+    "e64a92e8f66d64b5": "2026-12-19T14:05:35.076Z",
+    "018575cd27db0c5b": "2026-12-19T14:05:35.076Z",
+    "2b1517618aab57a7": "2026-12-19T14:05:35.076Z",
+    "ae2d13c6bdf578a9": "2026-12-19T14:05:35.076Z",
+    "9d9927ab17f43163": "2026-12-19T14:05:35.076Z",
+    "6b242eb28888efd6": "2026-12-19T14:05:35.076Z",
+    "2c34760cace566af": "2026-12-19T14:05:35.076Z",
+    "24d85ff167734f33": "2026-12-19T14:05:35.076Z",
+    "bb6f310ebb8e8cae": "2026-12-19T14:05:35.076Z",
+    "f461daf7b05add16": "2026-12-19T14:05:35.076Z",
+    "1426dca0c96e5fe2": "2026-12-19T14:05:35.076Z",
+    "8ae52fc98642c2d9": "2026-12-19T14:05:35.076Z",
+    "6c62e67dfe63e93c": "2026-12-19T14:05:35.076Z",
+    "db30c01263821e1b": "2026-12-19T14:05:35.076Z",
+    "53e7b16ea8760cc8": "2026-12-19T14:05:35.076Z",
+    "42e19b02e4187cbc": "2026-12-19T14:05:35.076Z",
+    "a218865b0173953e": "2026-12-19T14:05:35.076Z",
+    "13907d0b7f5dcf03": "2026-12-19T14:05:35.076Z",
+    "d7a5eeaca11832b9": "2026-12-19T14:05:35.076Z",
+    "22dcb601f297d7db": "2026-12-19T14:05:35.076Z",
+    "f7d02d9293271828": "2026-12-19T14:05:35.076Z",
+    "1c121efbf7394c7e": "2026-12-19T14:05:35.076Z",
+    "57ed0bbbc9fbd282": "2026-12-19T14:05:35.076Z",
+    "972d5c488eef9fa7": "2026-12-19T14:05:35.076Z",
+    "7ed1fb622cea2b02": "2026-12-19T14:05:35.076Z",
+    "9e5253a0db7c7458": "2026-12-19T14:05:35.076Z",
+    "249e37046c73f1c3": "2026-12-19T14:05:35.076Z"
   },
   "pool": [
-    {
-      "key": "nagida>acmilan",
-      "item": {
-        "id": "ba835df888a5d957",
-        "feedId": "tp-moretto",
-        "title": "Moretto: Milan ‘highly rate’ Nagida but Rennes want €40m – the situation",
-        "summary": "",
-        "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9SOEI3WThjMkxMbS15Z2JQaWpBTTBnZ05HWVViSXlsWGZ2cWFTRGZ3dUNqOVdOUERoZGVReTJCbFN5eUI0TFYzQ19IWVd5OThxR001dU51c3pOSUpsb2xjdnBTM2xqOVM2Y1Rz0gFwQVVfeXFMT3c0d2tIR3p4Ykh1OXZsZlFhUVczVkllVktJZ1B6OS11cVptbTBablJ3R2FGV2NkMzVNTG5UTndPYXo5TU94bENKYXlCWE5TNjU5ZWpqTVFWV1NVdWc3MGROU3R6MEtUaS1YMGc0enByNA?oc=5",
-        "source": "SempreMilan",
-        "publishedAt": "2026-12-17T10:00:00.000Z",
-        "trust": 8,
-        "reporter": "Matteo Moretto"
-      },
-      "cls": {
-        "index": 2,
-        "player": "Nagida",
-        "fromClub": "Rennes",
-        "toClub": "AC Milan",
-        "position": "DEF",
-        "role": "defender",
-        "nationality": null,
-        "stage": "warm",
-        "quote": "Moretto: Milan ‘highly rate’ Nagida but Rennes want €40m"
-      },
-      "stage": "warm",
-      "firstSeen": "2026-12-17T14:10:10.010Z"
-    },
-    {
-      "key": "i|rabbaj>ajax",
-      "item": {
-        "id": "4259939e32d8c99f",
-        "feedId": "tp-jacobs",
-        "title": "Ajax Benfica and PSG eye Chelsea youngster Ibrahim Rabbaj",
-        "summary": "",
-        "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQbUV4TzRIQl9BcUNkbEd1S2p5NFFOZWszQ09xT045dHFEMm82Q083SE5fdjR2VGFySHA1Q2Fkem4zMUg4bUJ0elJjWXBKbThvRWMwZGFVSmFUTlZ2blctNDJOMUlQM0ZRXzF3UzEyS0t5NTMtTU1zc3JTRlFLM1VIZVB5ZWI5Z0otbXRNV2VBX3ZsanZKS0E?oc=5",
-        "source": "Yabiladi.com",
-        "publishedAt": "2026-12-17T09:20:49.000Z",
-        "trust": 8,
-        "reporter": "Ben Jacobs"
-      },
-      "cls": {
-        "index": 3,
-        "player": "Ibrahim Rabbaj",
-        "fromClub": "Chelsea",
-        "toClub": "Ajax",
-        "position": "MID",
-        "role": "midfielder",
-        "nationality": null,
-        "stage": "warm",
-        "quote": "Ajax Benfica and PSG eye Chelsea youngster Ibrahim Rabbaj"
-      },
-      "stage": "warm",
-      "firstSeen": "2026-12-17T14:10:10.010Z"
-    },
-    {
-      "key": "f|balogun>acmilan",
-      "item": {
-        "id": "3363e2e387a9b2c8",
-        "feedId": "tp-moretto",
-        "title": "Mendes offers Folarin Balogun to Milan amid Juventus interest, with deal structure key",
-        "summary": "",
-        "link": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxPQ1A4SnBjbGlRazl1cVRLU21DQTRjcDlxVEZNZElrQXVGTzBMV2ZFYWNqQmVmSkNxMWhvNXpIUzBKOEZ0M01MbDRZR1VpSVBTMF8tZUtQckdkaEpFVUlRc0x0QUZWaWpSZUVoZjl3X1B3SXhWeGpyOHZkLW1zdlJpNUo1UGtaNzhKNThTaG9VQVY3emNFb2c2TGFlbUlnRTlKbl8tazdzNnFTSVUwMVFxNnVVNi00NmNvR3Qzd2l5VERNVVg0b1NXSU8xU29hZ05PU2x1YVVOcFRLZw?oc=5",
-        "source": "LiveScore",
-        "publishedAt": "2026-12-17T12:13:16.000Z",
-        "trust": 8,
-        "reporter": "Matteo Moretto"
-      },
-      "cls": {
-        "index": 0,
-        "player": "Folarin Balogun",
-        "fromClub": null,
-        "toClub": "AC Milan",
-        "position": "FWD",
-        "role": "striker",
-        "nationality": null,
-        "stage": "warm",
-        "quote": "Mendes offers Folarin Balogun to Milan amid Juventus interest, with deal structure key"
-      },
-      "stage": "warm",
-      "firstSeen": "2026-12-17T17:20:46.182Z"
-    },
-    {
-      "key": "olise>realmadrid",
-      "item": {
-        "id": "08ec06fc4371c8eb",
-        "feedId": "tp-hawkins",
-        "title": "Real Madrid and PSG eye Olise as he ignores Bayern contract offer",
-        "summary": "",
-        "link": "https://news.google.com/rss/articles/CBMifkFVX3lxTFBGV21pREU0ZXdDRmduREdaTzU0aE5xV0ZVd3hSRmZ6SlZiNXlNZ2U4RWRYdWZXQlRmdk9seGZqS1RoLWF4ZkVuT18xak9jR2xsODc2QWxUb3VoRnp0NzBCbk1zWWNTTnBPQ2pwVnhqckZwX2N0U183RDZlVmt4QQ?oc=5",
-        "source": "Yahoo Sports",
-        "publishedAt": "2026-12-17T15:58:00.000Z",
-        "trust": 7,
-        "reporter": "Fabrice Hawkins"
-      },
-      "cls": {
-        "index": 3,
-        "player": "Olise",
-        "fromClub": "Bayern",
-        "toClub": "Real Madrid",
-        "position": "MID",
-        "role": "winger",
-        "nationality": null,
-        "stage": "warm",
-        "quote": "Real Madrid and PSG eye Olise as he ignores Bayern contract offer"
-      },
-      "stage": "warm",
-      "firstSeen": "2026-12-17T17:20:46.182Z"
-    },
     {
       "key": "n|schlotterbeck>manutd",
       "item": {
@@ -469,32 +401,197 @@
       "firstSeen": "2026-12-18T20:23:54.175Z"
     },
     {
-      "key": "foden>bayern",
+      "key": "m|simakan>manutd",
       "item": {
-        "id": "b07d1209e52b9531",
-        "feedId": "tp-plettenberg",
-        "title": "Foden would not be a Bayern target in January despite just 492 league minutes at City",
+        "id": "bdbbdbaa772d483d",
+        "feedId": "tp-romano",
+        "title": "Al Nassr won't accept loan move for Mohamed Simakan, yet to receive formal Man Utd approach — Romano",
         "summary": "",
-        "link": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxOSkZ6M0ZLSFZhVy1GUWdTZUpaX3dzMkZMcEdFX2c4UExGN0pnNWVtQ0pVVm9kaFpUT3JGY3BuaFBxYllibEZlaFVubUItTnVQSUZjd3NKTTV1UGs4RkplaWRBQU5NMzNiRk0zcTA3YzQ0VXBGRTh4N1hQUE9WaTk1clBNc2hFTkJSSnI1b2c2Q19teU1XekgtX0RwMUM5aEYwVnRzeGFZeHV0WWJESXBzcWVmRWFhVjBWV2VPMUpxMGk4LWVVNGNRdG5Cd1Z1VnpuelR4SGR5OEI?oc=5",
-        "source": "El Futbolero US",
-        "publishedAt": "2026-12-17T21:17:16.000Z",
+        "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxQbHFJeGlQODFqU3E2aU9tbzdkTG1oNk1hWG5WYlFnQTk4LXEyZHpFQXItN0pQMTFJc2tCdlRvWjNvbFV2QzdveGlnczZtQlJOUS1YRkJIZ3JDdnhNdFRMbi1KOW9NaFA0djZLSEVTNkpHbW5QLUF5X3BEVTFJTzhMejNXRzVmWXhzUlpoRVhqdXJRdVVwN1hoT2tNN1NLYi1QU1B3elluZGV1ZW1NNjhjNGNzWnVIaWRhX0tLYl9SeE11QTBCSnZactIBzgFBVV95cUxPSllmMS00UUFvNmdYRkxOdjU2dHhZSGFHbmFaOHhjZzNzbHR1Nmp3cFRXbGExTF8wY2ZucUVQRWFJSTlKbXVqNF9qYUYzOC1GZ3pGbFlxNUlkeTlfS1BxRk04TGk2eE1sbUFDYVZtX0NRSWJodGMxUk1fYUV1Zk9uakVXTWlvSXBDUmNJX3lZb2UwUTNtRjBHWVhXcXdIUDc1YUtPTWpvSDdoNzgtTVFjRTlXbnRCRTRvQWVmSk9laHFNM2R4WXF4YVlCemttdw?oc=5",
+        "source": "Tribuna.com",
+        "publishedAt": "2026-12-19T10:28:00.000Z",
+        "trust": 8,
+        "reporter": "Fabrizio Romano"
+      },
+      "cls": {
+        "index": 4,
+        "player": "Mohamed Simakan",
+        "fromClub": "Al Nassr",
+        "toClub": "Manchester United",
+        "position": "DEF",
+        "role": "defender",
+        "nationality": null,
+        "stage": "warm",
+        "quote": "Al Nassr won't accept loan move for Mohamed Simakan, yet to receive formal Man Utd approach"
+      },
+      "stage": "warm",
+      "firstSeen": "2026-12-19T14:05:35.076Z"
+    },
+    {
+      "key": "c|kofane>everton",
+      "item": {
+        "id": "e64a92e8f66d64b5",
+        "feedId": "tp-romano",
+        "title": "Everton make ‘direct contact’ to sign Christian Kofane - Football-Talk",
+        "summary": "",
+        "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPZW0yUWVGRzc0V1kyd3BSMVFtbXl6T3lKRldIYVEwb2F1T0VQSERPSjQ4R2w4Y1NpT19PR1B1TTlHMXZGQVhzbmVfdGZ2NXBCT0JOZGYwc2xtaTFyRk9ubGdvYjlrVmI0Z2pSM3pLT25CM2lZOXNwazNyYlpELVpXSG1ENjk2RDRfTkxCS0dCYkE2dw?oc=5",
+        "source": "Football-Talk",
+        "publishedAt": "2026-12-19T06:47:04.000Z",
+        "trust": 8,
+        "reporter": "Fabrizio Romano"
+      },
+      "cls": {
+        "index": 1,
+        "player": "Christian Kofane",
+        "fromClub": null,
+        "toClub": "Everton",
+        "position": "FWD",
+        "role": "forward",
+        "nationality": null,
+        "stage": "warm",
+        "quote": "Everton make ‘direct contact’ to sign Christian Kofane - Football-Talk"
+      },
+      "stage": "warm",
+      "firstSeen": "2026-12-19T14:05:35.076Z"
+    },
+    {
+      "key": "gabriel>realmadrid",
+      "item": {
+        "id": "24d85ff167734f33",
+        "feedId": "tp-romano",
+        "title": "Romano: Gabriel to Real Madrid not off, clubs still negotiating transfer fee",
+        "summary": "",
+        "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQRTdUN0wzcUptbkZoWUNJa3FEeG5RZVRrbHVxaHpKRUtONDl3blFPNWpEX3FjTFpHTWo2SENfcTd5c2lVVHVqRUVPSnc4dFUzUlM3NjV1TTFLQ083WmY4S0gtT29DanhQZ0J1UGtuQU5HcHNPd1d3T1oyMjZBY1Q0VUZra2ZvSmlEZlhPVVh1WEM3T0tyTy1ZLTZjWnRnbTlpRVE2eU1zYWMwTXNqOUU3bEw3bHVPLUJKMmRpZGNsRmRCUdIBxwFBVV95cUxNZEdiSE81aWVHWlBsX19SRGJ3ejR6LWxiZnhYY2R3YzR6UV8zcDBhUjVxLTVidEU3SWV5UFNTUkQ4T2hBZEpoNGRvMzBYQW1MZWpOaEh6Umc4MGNnam45ZHlKaHlvYXRGVDJERm1MWWpaQVEtbTN6S01wNldNSWpzRk8wUWxiTjdHT3VGWDNwSkZ6TkR2UnB3ejR3OUY5dmFXSENDcldwQ0tTV2J0c2kzOWRhTi1RZE05S2U2cDV1LUNpejJBS2dJ?oc=5",
+        "source": "AllFootball",
+        "publishedAt": "2026-12-18T18:56:41.000Z",
+        "trust": 8,
+        "reporter": "Fabrizio Romano"
+      },
+      "cls": {
+        "index": 8,
+        "player": "Gabriel",
+        "fromClub": null,
+        "toClub": "Real Madrid",
+        "position": "DEF",
+        "role": "defender",
+        "nationality": null,
+        "stage": "hot",
+        "quote": "Gabriel to Real Madrid not off, clubs still negotiating transfer fee"
+      },
+      "stage": "hot",
+      "firstSeen": "2026-12-19T14:05:35.076Z"
+    },
+    {
+      "key": "rrahmani>besiktas",
+      "item": {
+        "id": "1426dca0c96e5fe2",
+        "feedId": "tp-dimarzio",
+        "title": "Report: Rrahmani asks to leave Napoli amidst interest from Besiktas",
+        "summary": "",
+        "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE9rN2JsMC1BNkxSWHpnR2I3YjUwVWh2RUJZSGl6a18wZkpXcWdHOUVtM0ltMGpTTXpqLUNXd3I3Wi0xdkZjblNSTGMtaTlnMU9xdTljQXNTcGFfQ1I2LTVuWGt0YW1NVlNCZ3V6cFl3MDlVVXPSAXhBVV95cUxPb1ItMm92VjRNQW11UTI4NERDdzZ3SDNRa0xReXRmc0wwRWFNaWZjNFlreWNRaTBCbzBMamprWlN1c0I0X2VJZFA5MWtZMzdsNmlleVdESDZXd2ZJOUd3UW9QRXYtNVZWVm1DTk80RmNELS1vMGhqaUQ?oc=5",
+        "source": "Football Italia",
+        "publishedAt": "2026-12-19T13:24:02.000Z",
+        "trust": 8,
+        "reporter": "Gianluca Di Marzio",
+        "outlet": "Football Italia"
+      },
+      "cls": {
+        "index": 11,
+        "player": "Rrahmani",
+        "fromClub": "Napoli",
+        "toClub": "Beşiktaş",
+        "position": "DEF",
+        "role": "defender",
+        "nationality": null,
+        "stage": "warm",
+        "quote": "Report: Rrahmani asks to leave Napoli amidst interest from Besiktas"
+      },
+      "stage": "warm",
+      "firstSeen": "2026-12-19T14:05:35.076Z"
+    },
+    {
+      "key": "a|nusa>arsenal",
+      "item": {
+        "id": "db30c01263821e1b",
+        "feedId": "tp-plettenberg",
+        "title": "RB Leipzig ‘aware of Arsenal talks with Antonio Nusa’ amid Chelsea hijack fears",
+        "summary": "",
+        "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxOU0stS3ZUcWhPN0d5UXlYajlHekctQXNYNUNRV1dqdGpOdnAxbGgtbWp6LXhFcm9BT0VHZWR5NFBybXYxNkkwakM4WXV5MzNtWHhKSF9SSi1tTnM2TXg5RnhEQVRfT1Q5dlFuZnNaOHZwRGZrajVRQlRSUWZGZFdCdzVn?oc=5",
+        "source": "AOL.co.uk",
+        "publishedAt": "2026-12-19T11:58:54.000Z",
         "trust": 8,
         "reporter": "Florian Plettenberg"
       },
       "cls": {
-        "index": 11,
-        "player": "Foden",
-        "fromClub": "City",
-        "toClub": "Bayern Munich",
-        "position": "MID",
-        "role": "midfielder",
+        "index": 2,
+        "player": "Antonio Nusa",
+        "fromClub": "RB Leipzig",
+        "toClub": "Arsenal",
+        "position": "FWD",
+        "role": "forward",
+        "nationality": null,
+        "stage": "hot",
+        "quote": "RB Leipzig ‘aware of Arsenal talks with Antonio Nusa’ amid Chelsea hijack fears"
+      },
+      "stage": "warm",
+      "stageNote": "claimed hot, evidence supports warm",
+      "firstSeen": "2026-12-19T14:05:35.076Z"
+    },
+    {
+      "key": "r|lewandowski>atlas",
+      "item": {
+        "id": "f7d02d9293271828",
+        "feedId": "tp-merlo",
+        "title": "Robert Lewandowski Was Not Targeted by Atlas Despite Transfer Rumors Linking Him to Chicago Fire",
+        "summary": "",
+        "link": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxNdm5UOHNMUGxTV3RPcHFXZzBvbV9ETExpeFNiUmJpQ0xiRFVfRmVqdDVxcDJpSy1yMXJIRG1tZTgyM1hnTmhBUE9lRWllazhCZ0JZYXpQWTYyMEpBUWFiOVNmLU9fZ2ZLcG84WEJVVkF4ZC00Tko4Yl92REdPSnRZV01yVWlIS2xUR3o2YjJuU3hNcjRRV0phb2pHQ3paNmlLVW1hZ0xGa1pWanlIdUU5Mjd4OEs2SnU1blAyNE5zUnBvamY5bkV2djZ6Yl9DNUw1RGF1dVhKbWdGM0tLSEthWFc3VVVFUmvSAecBQVVfeXFMTXZuVDhzTFBsU1d0T3BxV2cwb21fRExMaXhTYlJiaUNMYkRVX0ZlanQ1cXAyaUstcjFySERtbWU4MjNYZ05oQVBPZUVpZWs4QmdCWWF6UFk2MjBKQVFhYjlTZi1PX2dmS3BvOFhCVVZBeGQtNE5KOGJfdkRHT0p0WVdNclVpSEtsVEd6NmIyblN4TXI0UVdKYW9qR0N6WjZpS1VtYWdMRmtaVmp5SHVFOTI3eDhLNkp1NW5QMjROc1Jwb2pmOW5FdnY2emJfQzVMNURhdXVYSm1nRjNLS0hLYVhXN1VVRVJr?oc=5",
+        "source": "Pasión Fútbol",
+        "publishedAt": "2026-12-18T23:19:44.000Z",
+        "trust": 8,
+        "reporter": "César Luis Merlo"
+      },
+      "cls": {
+        "index": 9,
+        "player": "Robert Lewandowski",
+        "fromClub": null,
+        "toClub": "Atlas",
+        "position": "FWD",
+        "role": "striker",
         "nationality": null,
         "stage": "cold",
-        "quote": "Foden would not be a Bayern target in January despite just 492 league minutes at City"
+        "quote": "Robert Lewandowski Was Not Targeted by Atlas Despite Transfer Rumors Linking Him to Chicago Fire"
       },
       "stage": "warm",
       "stageNote": "claimed cold, evidence supports warm",
-      "firstSeen": "2026-12-18T20:23:54.175Z"
+      "firstSeen": "2026-12-19T14:05:35.076Z",
+      "failed": "club not known and not a big player (3496 views/day, no star money, no elite club behind him)"
+    },
+    {
+      "key": "k|havertz>bayern",
+      "item": {
+        "id": "57ed0bbbc9fbd282",
+        "feedId": "tp-falk",
+        "title": "Kai Havertz open to Bayern Munich move, says Falk",
+        "summary": "",
+        "link": "https://news.google.com/rss/articles/CBMifEFVX3lxTFBDbF85b2pnZzc1Vi1yNmszX2tmc1pnUy0xcElhQjZhazYtajNjNmIxSU1lV0k4dDhMajhIZEtqSGxRUzZvWm5QbVVUdi1uUEpGYlVqeTVsXzBPdkR0RFpxemgxOGdid1pYcTBXZzdUbVBjS1VSTVZKdkt3ZTM?oc=5",
+        "source": "Arsenal Core",
+        "publishedAt": "2026-12-19T10:54:48.000Z",
+        "trust": 7,
+        "reporter": "Christian Falk"
+      },
+      "cls": {
+        "index": 11,
+        "player": "Kai Havertz",
+        "fromClub": null,
+        "toClub": "Bayern Munich",
+        "position": "FWD",
+        "role": "forward",
+        "nationality": null,
+        "stage": "warm",
+        "quote": "Kai Havertz open to Bayern Munich move, says Falk"
+      },
+      "stage": "warm",
+      "firstSeen": "2026-12-19T14:05:35.076Z"
     }
   ],
   "posts": [
@@ -1797,7 +1894,36 @@
       }
     }
   ],
-  "inflight": null,
+  "inflight": {
+    "postId": "20261219-tpc5dabd",
+    "startedAt": "2026-12-19T14:13:24.542Z",
+    "captionHead": "🚨 Obstacle emerges in Manchester United pursuit of Simakan\n\nAny potential swoop",
+    "pending": {
+      "id": "20261219-tpc5dabd",
+      "key": "m|simakan>manutd",
+      "player": "Mohamed Simakan",
+      "fromClub": "Al-Nassr",
+      "toClub": "Manchester United",
+      "stage": "warm",
+      "evidence": "Al Nassr won't accept loan move for Mohamed Simakan, yet to receive formal Man Utd approach",
+      "reporter": "Fabrizio Romano",
+      "source": "@FabrizioRomano",
+      "caption": "🚨 Obstacle emerges in Manchester United pursuit of Simakan\n\nAny potential swoop for Mohamed Simakan will require a permanent proposal. Al-Nassr has ruled out a loan departure, though Manchester United has not made a formal move for the versatile defender.\n\nStage: WARM 🟡 (interest reported)\n\nWould he solve Manchester United defensive issues? 👇\nFollow @transferpacks for daily transfer packs 📦\n\n#MohamedSimakan #AlNassr #ManUtd #Transfer #TransferNews\n\nSource: @FabrizioRomano",
+      "editorial": {
+        "angle": "transfer stance",
+        "path": "llm-alt",
+        "notes": [
+          "llm rejected: overstates the WARM stage: \"official\""
+        ]
+      },
+      "photo": {
+        "author": "",
+        "license": "",
+        "pageUrl": ""
+      }
+    },
+    "stage": "publishing"
+  },
   "dryRuns": [],
   "aiUsage": {
     "day": "2026-12-18",
