@@ -320,39 +320,6 @@
       "firstSeen": "2026-12-18T20:23:54.175Z"
     },
     {
-      "key": "endrick>acmilan",
-      "item": {
-        "id": "1a23677866a65e6d",
-        "feedId": "tp-moretto",
-        "title": "Milan willing to pay €80 million for Endrick as verbal agreement reached – reports",
-        "summary": "",
-        "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNSURvNl9aaHVNcGFpbkZ0MFo2czlyMk9ycE9QYnBsUTYtOVFnR29rLTdCLXBVOGI1VGlfMlFqZ1FLSUllYTNTRWdYbEVFSmhVU3N1N1hZS0QxRnIwSEFhT1Q0MEV1ZW5jQXk4akhlNVRxTXdLeE8ybHN3Z0dfMVpKQmF5T2dMVDUzZ2I3Uy1UeDVhYktrZDhXX2JsNTgzcnptM3BzN2hTT2pZS2Foemlnd0FJSEpzdjN0YTlJ0gHAAUFVX3lxTE9OZjUyQ2RBZkZfQWtXbmViaUtqU052blMtOE1mNXlyUVppWi1fT3B6b1FYYko5Q3Rfdy1VWlN2ZnZIZzNzVy1mUEk4cXJqaUFHZk5xSDJ0bTVScU85dXBsWHNaX3NXWUNHQ2pqdzFNZGsxRVNVNnVoWnp5MXAxdXRsTlROdUl0TVpfS1VfUVNVQlE0R0FaQjVJcEg1QW1fMGw1SjRGQmNwOUlEQU5jbERtVGl1QlYtVzVZeE05TEhNeQ?oc=5",
-        "source": "Tribuna.com",
-        "publishedAt": "2026-12-19T16:38:00.000Z",
-        "trust": 8,
-        "reporter": "Matteo Moretto"
-      },
-      "cls": {
-        "index": 9,
-        "player": "Endrick",
-        "fromClub": null,
-        "toClub": "AC Milan",
-        "position": "FWD",
-        "role": "forward",
-        "nationality": null,
-        "stage": "sealed",
-        "quote": "Milan willing to pay €80 million for Endrick as verbal agreement reached – reports"
-      },
-      "stage": "sealed",
-      "money": {
-        "bid": {
-          "currency": "EUR",
-          "millions": 80
-        }
-      },
-      "firstSeen": "2026-12-18T20:23:54.175Z"
-    },
-    {
       "key": "c|kofane>everton",
       "item": {
         "id": "e64a92e8f66d64b5",
@@ -1946,13 +1913,8 @@
         "at": "2026-12-19T17:24:28.259Z",
         "messageId": 125
       }
-    }
-  ],
-  "inflight": {
-    "postId": "20261219-tpd9133b",
-    "startedAt": "2026-12-19T20:33:29.430Z",
-    "captionHead": "🤝 Endrick prepares for fresh chapter in Italy\n\nA blockbuster €80M agreement pav",
-    "pending": {
+    },
+    {
       "id": "20261219-tpd9133b",
       "key": "endrick>acmilan",
       "player": "Endrick",
@@ -1974,10 +1936,13 @@
         "author": "",
         "license": "",
         "pageUrl": ""
-      }
-    },
-    "stage": "publishing"
-  },
+      },
+      "postedAt": "2026-12-19T20:27:08.692Z",
+      "mediaId": "18656389225026414",
+      "permalink": "https://www.instagram.com/reel/DhJMf58hSS5/"
+    }
+  ],
+  "inflight": null,
   "dryRuns": [],
   "aiUsage": {
     "day": "2026-12-19",
