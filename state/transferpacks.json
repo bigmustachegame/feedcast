@@ -1958,6 +1958,10 @@
       "tiktok": {
         "at": "2026-12-19T20:35:01.230Z",
         "error": "tiktok token: refresh token rejected (invalid_grant: revoked, expired or already rotated). Re-run scripts/tp-tiktok-auth.ts and update TP_TT_REFRESH_TOKEN"
+      },
+      "tg": {
+        "at": "2026-12-19T20:35:07.628Z",
+        "messageId": 129
       }
     }
   ],
