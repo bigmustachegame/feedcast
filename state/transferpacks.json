@@ -1,24 +1,6 @@
 {
   "version": 1,
   "seen": {
-    "911751bbd9ef36ab": "2026-12-17T17:20:46.182Z",
-    "b04da11f48022e3d": "2026-12-17T17:20:46.182Z",
-    "39c843cb28f33366": "2026-12-17T17:20:46.182Z",
-    "f700d783a92322fd": "2026-12-17T17:20:46.182Z",
-    "2036f8de3487dbad": "2026-12-17T17:20:46.182Z",
-    "1bae612b68e5d940": "2026-12-17T17:20:46.182Z",
-    "16a1487eef2d7d35": "2026-12-17T17:20:46.182Z",
-    "916a83f976336eb1": "2026-12-17T17:20:46.182Z",
-    "3f4111e9c6d4295d": "2026-12-17T17:20:46.182Z",
-    "47a941da32e9b14c": "2026-12-17T17:20:46.182Z",
-    "09fec664a8077776": "2026-12-17T17:20:46.182Z",
-    "a321b1f910d75718": "2026-12-17T17:20:46.182Z",
-    "3363e2e387a9b2c8": "2026-12-17T17:20:46.182Z",
-    "8c9a30e7836e7941": "2026-12-17T17:20:46.182Z",
-    "ba5d27896a5c4539": "2026-12-17T17:20:46.182Z",
-    "08ec06fc4371c8eb": "2026-12-17T17:20:46.182Z",
-    "c0d493f72734f0e8": "2026-12-17T17:20:46.182Z",
-    "3c989d27d34311d5": "2026-12-17T17:20:46.182Z",
     "8d03394c277cea57": "2026-12-18T17:14:00.251Z",
     "76f2d0ca77dcde6d": "2026-12-18T17:14:00.251Z",
     "d56806a233fd033e": "2026-12-18T17:14:00.251Z",
@@ -234,63 +216,20 @@
     "85a8d6bbee80c16c": "2026-12-20T17:20:17.994Z",
     "7096694b965e5928": "2026-12-20T17:20:17.994Z",
     "f76709644141844d": "2026-12-20T17:20:17.994Z",
-    "462aa859e58fe8ec": "2026-12-20T17:20:17.994Z"
+    "462aa859e58fe8ec": "2026-12-20T17:20:17.994Z",
+    "ea21ac6e65abd397": "2026-12-20T20:30:22.381Z",
+    "c392d257dec86094": "2026-12-20T20:30:22.381Z",
+    "93be8f1b938a7569": "2026-12-20T20:30:22.381Z",
+    "c914167905cfc482": "2026-12-20T20:30:22.381Z",
+    "ecfa78088906648f": "2026-12-20T20:30:22.381Z",
+    "ec284f170b109ad7": "2026-12-20T20:30:22.381Z",
+    "a2a55615fa9743fc": "2026-12-20T20:30:22.381Z",
+    "289cbfd4f0a2056e": "2026-12-20T20:30:22.381Z",
+    "05bbe6cad505906a": "2026-12-20T20:30:22.381Z",
+    "8afd4036bffb3278": "2026-12-20T20:30:22.381Z",
+    "ca1cca3c628cd8ad": "2026-12-20T20:30:22.381Z"
   },
   "pool": [
-    {
-      "key": "n|schlotterbeck>manutd",
-      "item": {
-        "id": "6a9d6cf71f45f1e3",
-        "feedId": "tp-romano",
-        "title": "Fabrizio Romano provides update on Nico Schlotterbeck future amid Man United interest",
-        "summary": "",
-        "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQcUIzeXVOUnBTTkNsT3BHZElYUU94OWtRdHRjdnljbmR1b1ZzemY5YWg1LVVLdGl2M2tIbW0zNk8wY2t4RE11ak5fNVFsbk1VQVZXWkpTWDBIa0xKbnc3cDlPTFRwdFdvakhyS2VBVVlsZ0dLNmExMUp6aTdKbnpHcVUzS0JUYXF5b0JaOGs5LVhNQ2lLamNkcGNiVm9xUGJRVS04UjdiQnRRQXFwdDBCbEpuSXkwSnFjU1VxWlFHNkpNMDDSAcgBQVVfeXFMT1R0NTY0OHhlVEpQdlNEME1kT2NfMzRyTnZWSU00UlNFdW9MZDNrSm9OeGoxUl9pYlU4bzZELXJQc2w0Zm80bWdaS0ZVbEVHVTZiblA5Y0xZRWJxSE5vYVA3RXhLYUh0NFZ6aGxjV202TFFiY2wxRF9vWVlsUjJta2ZyS1JnSWtmNEp6NnBQV0dnaGRNMzlnTjVjMElDcXRham1VQV80WHZtZDNjT2ZpU3J3Mzlpdm8xbHdvNW5nMnFocnVjd1BCREM?oc=5",
-        "source": "Tribuna.com",
-        "publishedAt": "2026-12-19T06:28:00.000Z",
-        "trust": 8,
-        "reporter": "Fabrizio Romano"
-      },
-      "cls": {
-        "index": 3,
-        "player": "Nico Schlotterbeck",
-        "fromClub": null,
-        "toClub": "Manchester United",
-        "position": "DEF",
-        "role": "defender",
-        "nationality": null,
-        "stage": "warm",
-        "quote": "Fabrizio Romano provides update on Nico Schlotterbeck future amid Man United interest"
-      },
-      "stage": "warm",
-      "firstSeen": "2026-12-18T20:23:54.175Z"
-    },
-    {
-      "key": "c|kofane>everton",
-      "item": {
-        "id": "e64a92e8f66d64b5",
-        "feedId": "tp-romano",
-        "title": "Everton make ‘direct contact’ to sign Christian Kofane - Football-Talk",
-        "summary": "",
-        "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPZW0yUWVGRzc0V1kyd3BSMVFtbXl6T3lKRldIYVEwb2F1T0VQSERPSjQ4R2w4Y1NpT19PR1B1TTlHMXZGQVhzbmVfdGZ2NXBCT0JOZGYwc2xtaTFyRk9ubGdvYjlrVmI0Z2pSM3pLT25CM2lZOXNwazNyYlpELVpXSG1ENjk2RDRfTkxCS0dCYkE2dw?oc=5",
-        "source": "Football-Talk",
-        "publishedAt": "2026-12-19T06:47:04.000Z",
-        "trust": 8,
-        "reporter": "Fabrizio Romano"
-      },
-      "cls": {
-        "index": 1,
-        "player": "Christian Kofane",
-        "fromClub": null,
-        "toClub": "Everton",
-        "position": "FWD",
-        "role": "forward",
-        "nationality": null,
-        "stage": "warm",
-        "quote": "Everton make ‘direct contact’ to sign Christian Kofane - Football-Talk"
-      },
-      "stage": "warm",
-      "firstSeen": "2026-12-19T14:05:35.076Z"
-    },
     {
       "key": "a|nusa>arsenal",
       "item": {
@@ -322,26 +261,26 @@
     {
       "key": "k|havertz>bayern",
       "item": {
-        "id": "fce916626ce0845d",
-        "feedId": "tp-plettenberg",
-        "title": "Bayern Munich could target Arsenal star Kai Havertz for one key reason",
+        "id": "ca1cca3c628cd8ad",
+        "feedId": "tp-falk",
+        "title": "Kai Havertz open to Bayern move: 60m fee possible in 2027",
         "summary": "",
-        "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNOTcxQkk3aVdsYnB0bG55U0xVd3czOTcteDFfeHFJbFU1MXBGdm1QaXZNUmRkQVNXQTgzNHFiVk9YRDZIT25EcXN5akpDQkxrQnRuMmdLQmthMFNJYWp2bWFySHRmUGdGeWljTUp0ZjNQYThEN3ZpTUlvQVZ1UXhwZDJtZVZ4QmlkNVB6LV9WZU9pWlRGd1ZoRFRRUERVZmVFQnNjUTNSQVdwdTdCOTFF0gG0AUFVX3lxTFAtbDZIcXV1X2NGbXhYN2dOSFNnRDJ0dldzTzhTRHJnZl9QNnVDaUxiVm04VThNcGRFV1NTVE43cHhiZk00eXJ5MUJKRmptdmxDcmFzR3JiaHRSTGVISUpBeld3T2Z6MUhIbmVvaXZLa2NBYUVOOEZ4MUh5UjN2STJocVdRZ1d5TmlBazVFUVE0ZWVad29jWjdoem9NRVhKMjF6NTd4TmJXRUk1SUR2YUdzRmFxZQ?oc=5",
-        "source": "Tribuna.com",
-        "publishedAt": "2026-12-19T16:39:00.000Z",
-        "trust": 8,
-        "reporter": "Florian Plettenberg"
+        "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNYjMya2dNbkhnQmFSZUZKaHRpZGJaRW1Dbkx6TnA0eF9KZ2oxZElXYkpjV0ptVEJ1bURBTXprSnd2bnVYTFRIaEp1QWhfSzRPYmNaZUF0WnJrODh6WVZyNGNGTF9kTmRUVjU5UVBhZURwcnV2RVZaQWVBTEdaaHdSNlM4T1FValBicWdpS0o3dURjZmpEamVudWliWWZrTU0t?oc=5",
+        "source": "Tu Futbolero",
+        "publishedAt": "2026-12-20T10:10:36.000Z",
+        "trust": 7,
+        "reporter": "Christian Falk"
       },
       "cls": {
-        "index": 4,
+        "index": 10,
         "player": "Kai Havertz",
-        "fromClub": "Arsenal",
+        "fromClub": null,
         "toClub": "Bayern Munich",
         "position": "FWD",
         "role": "forward",
         "nationality": null,
         "stage": "warm",
-        "quote": "Bayern Munich could target Arsenal star Kai Havertz for one key reason"
+        "quote": "Kai Havertz open to Bayern move: 60m fee possible in 2027"
       },
       "stage": "warm",
       "firstSeen": "2026-12-19T14:05:35.076Z"
@@ -456,7 +395,7 @@
       },
       "stage": "warm",
       "firstSeen": "2026-12-20T14:09:04.508Z",
-      "attempts": 1
+      "attempts": 2
     },
     {
       "key": "h|armstrong>chelsea",
@@ -2119,7 +2058,33 @@
       }
     }
   ],
-  "inflight": null,
+  "inflight": {
+    "postId": "20261220-tpc89eab",
+    "startedAt": "2026-12-20T20:34:07.712Z",
+    "captionHead": "❄️ Arsenal refuses to back down on Nusa\n\nDespite talks cooling off, long-term pl",
+    "pending": {
+      "id": "20261220-tpc89eab",
+      "key": "a|nusa>arsenal",
+      "player": "Antonio Nusa",
+      "fromClub": "RB Leipzig",
+      "toClub": "Arsenal",
+      "stage": "cold",
+      "evidence": "Arsenal refuse to give up on Antonio Nusa as Fabrizio Romano reveals Andrea Berta’s transfer masterplan",
+      "reporter": "Fabrizio Romano",
+      "source": "@FabrizioRomano",
+      "caption": "❄️ Arsenal refuses to back down on Nusa\n\nDespite talks cooling off, long-term planning from the sporting department keeps the RB Leipzig winger on the radar.\n\nStage: COLD 🔵 (the move is off)\n\nFollow @transferpacks for daily transfer packs 📦\n\n#AntonioNusa #Leipzig #Arsenal #Transfer #TransferNews\n\nSource: @FabrizioRomano",
+      "editorial": {
+        "angle": "Strategic",
+        "path": "llm"
+      },
+      "photo": {
+        "author": "",
+        "license": "",
+        "pageUrl": ""
+      }
+    },
+    "stage": "publishing"
+  },
   "dryRuns": [],
   "aiUsage": {
     "day": "2026-12-20",
