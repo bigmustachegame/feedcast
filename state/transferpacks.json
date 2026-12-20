@@ -375,35 +375,6 @@
       "firstSeen": "2026-12-19T17:16:40.677Z"
     },
     {
-      "key": "mateta>manutd",
-      "item": {
-        "id": "4d60cfe9c939a339",
-        "feedId": "tp-romano",
-        "title": "Man Utd’s Mateta interest confirmed as transfer talks begin",
-        "summary": "",
-        "link": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxNcUx2ZGxFczdtQXpHT3dOWkUyaUtIVXg5c0ROZGd0dk1YaUpIM0J3bzdsZUk1dkVWdjFBMmgwZXhZNG44QWRySlNWVVFWSXBWODVseFFMX1JXaHR6UFVuU2NhTE16eFB5S011R1k3azNQNTEtZW12MkNYSktuYzA4YzZBVlhleVRiNUxWaTlOek5KdV9xR1hrWGg1QWtiWkVFVEJfdVZRYThOWDl3RGpmeVc5NUhNd3VjMjlxenRGODV3RWIybWQtWTNpWHN6QlVh?oc=5",
-        "source": "FootballTransfers.com",
-        "publishedAt": "2026-12-20T10:31:00.000Z",
-        "trust": 8,
-        "reporter": "Fabrizio Romano",
-        "outlet": "Football Transfers"
-      },
-      "cls": {
-        "index": 2,
-        "player": "Mateta",
-        "fromClub": null,
-        "toClub": "Manchester United",
-        "position": "FWD",
-        "role": "striker",
-        "nationality": null,
-        "stage": "hot",
-        "quote": "Man Utd’s Mateta interest confirmed as transfer talks begin"
-      },
-      "stage": "warm",
-      "stageNote": "claimed hot, evidence supports warm",
-      "firstSeen": "2026-12-20T14:09:04.508Z"
-    },
-    {
       "key": "j|mateta>manutd",
       "item": {
         "id": "3a20b0f255510dac",
@@ -2096,13 +2067,8 @@
         "at": "2026-12-20T14:17:30.024Z",
         "messageId": 146
       }
-    }
-  ],
-  "inflight": {
-    "postId": "20261220-tp6d5884",
-    "startedAt": "2026-12-20T17:25:54.357Z",
-    "captionHead": "👀 Mateta emerges on Manchester United's radar\n\nConversations have started regar",
-    "pending": {
+    },
+    {
       "id": "20261220-tp6d5884",
       "key": "mateta>manutd",
       "player": "Jean-Philippe Mateta",
@@ -2124,10 +2090,13 @@
         "author": "",
         "license": "",
         "pageUrl": ""
-      }
-    },
-    "stage": "publishing"
-  },
+      },
+      "postedAt": "2026-12-20T17:20:17.994Z",
+      "mediaId": "18106728152553969",
+      "permalink": "https://www.instagram.com/reel/DhLb072B1yE/"
+    }
+  ],
+  "inflight": null,
   "dryRuns": [],
   "aiUsage": {
     "day": "2026-12-20",
