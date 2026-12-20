@@ -2013,13 +2013,32 @@
       },
       "postedAt": "2026-12-20T14:09:04.508Z",
       "mediaId": "17922785136558767",
-      "permalink": "https://www.instagram.com/reel/DhLGF17BsfA/"
+      "permalink": "https://www.instagram.com/reel/DhLGF17BsfA/",
+      "threads": {
+        "at": "2026-12-20T14:16:47.002Z",
+        "id": "18105591089393188",
+        "permalink": "https://www.threads.com/@transferpacks/post/DhLGLW-xQXH"
+      },
+      "fb": {
+        "at": "2026-12-20T14:16:55.281Z",
+        "id": "4570441553102290",
+        "permalink": "https://www.facebook.com/reel/4570441553102290/"
+      },
+      "yt": {
+        "at": "2026-12-20T14:17:24.978Z",
+        "id": "qW07p8XsW-g",
+        "permalink": "https://youtube.com/shorts/qW07p8XsW-g"
+      },
+      "tiktok": {
+        "at": "2026-12-20T14:17:25.425Z",
+        "error": "tiktok token: refresh token rejected (invalid_grant: revoked, expired or already rotated). Re-run scripts/tp-tiktok-auth.ts and update TP_TT_REFRESH_TOKEN"
+      }
     }
   ],
   "inflight": null,
   "dryRuns": [],
   "aiUsage": {
-    "day": "2026-12-19",
-    "calls": 3
+    "day": "2026-12-20",
+    "calls": 0
   }
 }
