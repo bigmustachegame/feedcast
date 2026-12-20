@@ -1,46 +1,6 @@
 {
   "version": 1,
   "seen": {
-    "4fc4c611a74b343c": "2026-12-17T14:10:10.010Z",
-    "88c91ec7621e49ee": "2026-12-17T14:10:10.010Z",
-    "c71caae9dd7195aa": "2026-12-17T14:10:10.010Z",
-    "008048d150c9aa19": "2026-12-17T14:10:10.010Z",
-    "c254c5d4382d9432": "2026-12-17T14:10:10.010Z",
-    "a55aff2f7fb9928d": "2026-12-17T14:10:10.010Z",
-    "562d8e94170c5238": "2026-12-17T14:10:10.010Z",
-    "929b65984e684f98": "2026-12-17T14:10:10.010Z",
-    "e0ed304cff1f2d34": "2026-12-17T14:10:10.010Z",
-    "1e3808a40ae78a61": "2026-12-17T14:10:10.010Z",
-    "8b24adb50265359c": "2026-12-17T14:10:10.010Z",
-    "faf171c6951ae3c4": "2026-12-17T14:10:10.010Z",
-    "4cb3ef88f08fc60f": "2026-12-17T14:10:10.010Z",
-    "102f6284d66b9c00": "2026-12-17T14:10:10.010Z",
-    "8d7003945f2fe5c2": "2026-12-17T14:10:10.010Z",
-    "cca6e16b48174724": "2026-12-17T14:10:10.010Z",
-    "e04d64aee2d74f05": "2026-12-17T14:10:10.010Z",
-    "44ebc5f0f74c7a19": "2026-12-17T14:10:10.010Z",
-    "ec6c07dff754112b": "2026-12-17T14:10:10.010Z",
-    "b6b0e4cdd353b5ab": "2026-12-17T14:10:10.010Z",
-    "42fb0b52be6133b9": "2026-12-17T14:10:10.010Z",
-    "8f0a84544ec88cff": "2026-12-17T14:10:10.010Z",
-    "076093c83cd4db9b": "2026-12-17T14:10:10.010Z",
-    "60c93b3c1d80eda9": "2026-12-17T14:10:10.010Z",
-    "42fbd4aeb1f48999": "2026-12-17T14:10:10.010Z",
-    "d3108d5ff24c5d48": "2026-12-17T14:10:10.010Z",
-    "ba835df888a5d957": "2026-12-17T14:10:10.010Z",
-    "4259939e32d8c99f": "2026-12-17T14:10:10.010Z",
-    "61356485e2ee7452": "2026-12-17T14:10:10.010Z",
-    "331894fe1a866b2e": "2026-12-17T14:10:10.010Z",
-    "45a819eb4c659b48": "2026-12-17T14:10:10.010Z",
-    "30da05bb56cfc462": "2026-12-17T14:10:10.010Z",
-    "78fd27e8bf1dc88a": "2026-12-17T14:10:10.010Z",
-    "84fcb69966b80b87": "2026-12-17T14:10:10.010Z",
-    "93dd0f45588df605": "2026-12-17T14:10:10.010Z",
-    "bff9d89105d492dc": "2026-12-17T14:10:10.010Z",
-    "53f552b694aabac3": "2026-12-17T14:10:10.010Z",
-    "6f1d66a4f145a1f7": "2026-12-17T14:10:10.010Z",
-    "40918b31670722f3": "2026-12-17T14:10:10.010Z",
-    "5342cd3b6663f365": "2026-12-17T14:10:10.010Z",
     "911751bbd9ef36ab": "2026-12-17T17:20:46.182Z",
     "b04da11f48022e3d": "2026-12-17T17:20:46.182Z",
     "39c843cb28f33366": "2026-12-17T17:20:46.182Z",
@@ -257,7 +217,24 @@
     "9029a28f410ea934": "2026-12-20T14:09:04.508Z",
     "32d021b616b7934c": "2026-12-20T14:09:04.508Z",
     "07829ed9fc23c2f8": "2026-12-20T14:09:04.508Z",
-    "0436572aa5c229ff": "2026-12-20T14:09:04.508Z"
+    "0436572aa5c229ff": "2026-12-20T14:09:04.508Z",
+    "74c6fa48a0576331": "2026-12-20T17:20:17.994Z",
+    "cb1f9443246ccbc8": "2026-12-20T17:20:17.994Z",
+    "70acd39a2db5c4c0": "2026-12-20T17:20:17.994Z",
+    "b2daf06eb6bb591c": "2026-12-20T17:20:17.994Z",
+    "c844b6a74066e6e7": "2026-12-20T17:20:17.994Z",
+    "188ecb93ab15162e": "2026-12-20T17:20:17.994Z",
+    "8261fe752ca83ff3": "2026-12-20T17:20:17.994Z",
+    "bc99fc2e19e6df59": "2026-12-20T17:20:17.994Z",
+    "d64c6f8ff6f54f2c": "2026-12-20T17:20:17.994Z",
+    "a9413bf748114441": "2026-12-20T17:20:17.994Z",
+    "52de9a572bc0d7e3": "2026-12-20T17:20:17.994Z",
+    "a78fc135d68239ce": "2026-12-20T17:20:17.994Z",
+    "3368f6981ec44919": "2026-12-20T17:20:17.994Z",
+    "85a8d6bbee80c16c": "2026-12-20T17:20:17.994Z",
+    "7096694b965e5928": "2026-12-20T17:20:17.994Z",
+    "f76709644141844d": "2026-12-20T17:20:17.994Z",
+    "462aa859e58fe8ec": "2026-12-20T17:20:17.994Z"
   },
   "pool": [
     {
@@ -507,7 +484,8 @@
         "quote": "PSG eye Ibrahim Rabbaj, Chelsea's Moroccan teenage gem"
       },
       "stage": "warm",
-      "firstSeen": "2026-12-20T14:09:04.508Z"
+      "firstSeen": "2026-12-20T14:09:04.508Z",
+      "attempts": 1
     },
     {
       "key": "h|armstrong>chelsea",
@@ -535,6 +513,87 @@
       },
       "stage": "warm",
       "firstSeen": "2026-12-20T14:09:04.508Z"
+    },
+    {
+      "key": "m|olise>realmadrid",
+      "item": {
+        "id": "52de9a572bc0d7e3",
+        "feedId": "tp-hawkins",
+        "title": "Bayern Munich Prepares Lucrative Contract Extension for Michael Olise Amid Real Madrid Interest",
+        "summary": "",
+        "link": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxNaVFTQlB5NmFiaUg3NVRJVXhhZlFhN2RhSjRiYy11aUhYMEJaazRBOXlRZTNUUE5yczM1VnRoQTVWZXNzQ1dnckZXZHFoc3JfbzZhRUFGWVJyb3NJUy04TWhOZ2g5UXNTcy15cTN0aUJwaXRydjlHeFRrOGFXSVQ0eDVqSXRaakswTkZvWjYxZWZJbGhXVWVWM2hmeDdDMV9DVDJaNGRTalRUbkNrYWxQdTk3WGx2UmM0ZmVIZ0E2UkN4X3JFWjhhUl90VHVmOGQ0UVB3OUV5c2xSZnY0NlBxNDZB?oc=5",
+        "source": "Soy Futbol",
+        "publishedAt": "2026-12-20T15:46:08.000Z",
+        "trust": 7,
+        "reporter": "Fabrice Hawkins"
+      },
+      "cls": {
+        "index": 10,
+        "player": "Michael Olise",
+        "fromClub": "Bayern Munich",
+        "toClub": "Real Madrid",
+        "position": "FWD",
+        "role": "winger",
+        "nationality": null,
+        "stage": "warm",
+        "quote": "Bayern Munich Prepares Lucrative Contract Extension for Michael Olise Amid Real Madrid Interest"
+      },
+      "stage": "warm",
+      "firstSeen": "2026-12-20T17:20:17.994Z"
+    },
+    {
+      "key": "osimhen>bayern",
+      "item": {
+        "id": "a78fc135d68239ce",
+        "feedId": "tp-falk",
+        "title": "'You've got Harry Kane' - Insider insists Bayern won't sign Galatasaray striker Osimhen",
+        "summary": "",
+        "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPUXNKZ2NMNXJaV2pzNmh4clRiQnhLZ0RiWVNqSWJkREdKcFNFRDZFdUVBMHhHbUJLZjVmcGJzS0ZuVTF5WXZDSF8tUUdlTW82WE1kUUtPcEZJRnpKeHc5YllOOFo2dVFtTlZvcXdVNUpTQWpuS1FvLVVkNGpfd213amRUdmNxY1hIbzZrRTBnZXdqSWdRTy1iN0V1VjBGQkM5d1VERHd5WnpwVldhZDNIWnpPang?oc=5",
+        "source": "AllNigeriaSoccer",
+        "publishedAt": "2026-12-20T15:05:29.000Z",
+        "trust": 7,
+        "reporter": "Christian Falk"
+      },
+      "cls": {
+        "index": 11,
+        "player": "Osimhen",
+        "fromClub": "Galatasaray",
+        "toClub": "Bayern Munich",
+        "position": "FWD",
+        "role": "striker",
+        "nationality": null,
+        "stage": "cold",
+        "quote": "'You've got Harry Kane' - Insider insists Bayern won't sign Galatasaray striker Osimhen"
+      },
+      "stage": "cold",
+      "firstSeen": "2026-12-20T17:20:17.994Z"
+    },
+    {
+      "key": "kroupi>bayern",
+      "item": {
+        "id": "85a8d6bbee80c16c",
+        "feedId": "tp-hawkins",
+        "title": "Bayern reportedly set to join race for Bournemouth striker Kroupi",
+        "summary": "",
+        "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQelNXQ0VrSkRPanFxbmtLRnlQMnBNdW92V2NzcDdyZzNrTnZSU3NkNEY0eEdxQXdjSHZCVW1pSG9xclQ3MXpTZjlKXzIyR0hPM1lYcjNiUnlIZE5fLU56dlZ5Zm5uLUExd3VMd24zM0xIcnhJWmRuemlLZUtCV29CN09IMUdDcS1LaXRQUERwY1I?oc=5",
+        "source": "Yahoo Sports",
+        "publishedAt": "2026-12-20T14:40:00.000Z",
+        "trust": 7,
+        "reporter": "Fabrice Hawkins"
+      },
+      "cls": {
+        "index": 1,
+        "player": "Kroupi",
+        "fromClub": "Bournemouth",
+        "toClub": "Bayern Munich",
+        "position": "FWD",
+        "role": "striker",
+        "nationality": null,
+        "stage": "warm",
+        "quote": "Bayern reportedly set to join race for Bournemouth striker Kroupi"
+      },
+      "stage": "warm",
+      "firstSeen": "2026-12-20T17:20:17.994Z"
     }
   ],
   "posts": [
@@ -2039,7 +2098,36 @@
       }
     }
   ],
-  "inflight": null,
+  "inflight": {
+    "postId": "20261220-tp6d5884",
+    "startedAt": "2026-12-20T17:25:54.357Z",
+    "captionHead": "👀 Mateta emerges on Manchester United's radar\n\nConversations have started regar",
+    "pending": {
+      "id": "20261220-tp6d5884",
+      "key": "mateta>manutd",
+      "player": "Jean-Philippe Mateta",
+      "fromClub": "Crystal Palace",
+      "toClub": "Manchester United",
+      "stage": "warm",
+      "evidence": "Man Utd’s Mateta interest confirmed as transfer talks begin",
+      "reporter": "Fabrizio Romano",
+      "source": "@FabrizioRomano",
+      "caption": "👀 Mateta emerges on Manchester United's radar\n\nConversations have started regarding a potential switch for the Crystal Palace forward. The 29-year-old enters the frame as United looks to bolster its attacking options with an experienced target.\n\nStage: WARM 🟡 (interest reported)\n\nDoes the 29-year-old striker fit the profile United needs right now? 👇\nFollow @transferpacks for daily transfer packs 📦\n\n#JeanphilippeMateta #Palace #ManUtd #Transfer #TransferNews\n\nSource: @FabrizioRomano",
+      "editorial": {
+        "angle": "Strategic",
+        "path": "llm-alt",
+        "notes": [
+          "llm rejected: names not in the facts: Frenchman"
+        ]
+      },
+      "photo": {
+        "author": "",
+        "license": "",
+        "pageUrl": ""
+      }
+    },
+    "stage": "publishing"
+  },
   "dryRuns": [],
   "aiUsage": {
     "day": "2026-12-20",
