@@ -231,34 +231,6 @@
   },
   "pool": [
     {
-      "key": "a|nusa>arsenal",
-      "item": {
-        "id": "8514ff0aa3825bd9",
-        "feedId": "tp-romano",
-        "title": "Arsenal refuse to give up on Antonio Nusa as Fabrizio Romano reveals Andrea Berta’s transfer masterplan",
-        "summary": "",
-        "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxOT3IyV1YyZ09XSFB6MTRkMWxQeENXdEZ4QXhYaWRZT2d5cW5ra2hBUVhCWkdTT2plQkFhTEpQcTBkT0Y0ZVpRcGtXTzJ1MkI5Mm9SMTdFTWU5TFNqWWVUd3R1Rmp4dklFdk92M1MyNFBrSFlOcHZKTU5HQmh4bXpZWEh2WjkwRnUtNkdvSWo0bnZobHhYZnlCc0RQVGxDb2N0d0l4Q0JrblVGYUVSSEFDdFpaY3R4cEJhdl9YUXlHN2dVQURKMWhGTlVlOGo?oc=5",
-        "source": "https://aftv.co.uk/",
-        "publishedAt": "2026-12-20T11:02:52.000Z",
-        "trust": 8,
-        "reporter": "Fabrizio Romano"
-      },
-      "cls": {
-        "index": 1,
-        "player": "Antonio Nusa",
-        "fromClub": null,
-        "toClub": "Arsenal",
-        "position": "FWD",
-        "role": "winger",
-        "nationality": null,
-        "stage": "warm",
-        "quote": "Arsenal refuse to give up on Antonio Nusa as Fabrizio Romano reveals Andrea Berta’s transfer masterplan"
-      },
-      "stage": "cold",
-      "stageNote": "claimed warm, evidence says the move is off",
-      "firstSeen": "2026-12-19T14:05:35.076Z"
-    },
-    {
       "key": "k|havertz>bayern",
       "item": {
         "id": "ca1cca3c628cd8ad",
@@ -2056,13 +2028,8 @@
         "at": "2026-12-20T17:40:57.986Z",
         "messageId": 149
       }
-    }
-  ],
-  "inflight": {
-    "postId": "20261220-tpc89eab",
-    "startedAt": "2026-12-20T20:34:07.712Z",
-    "captionHead": "❄️ Arsenal refuses to back down on Nusa\n\nDespite talks cooling off, long-term pl",
-    "pending": {
+    },
+    {
       "id": "20261220-tpc89eab",
       "key": "a|nusa>arsenal",
       "player": "Antonio Nusa",
@@ -2081,10 +2048,13 @@
         "author": "",
         "license": "",
         "pageUrl": ""
-      }
-    },
-    "stage": "publishing"
-  },
+      },
+      "postedAt": "2026-12-20T20:30:22.381Z",
+      "mediaId": "18080231153771681",
+      "permalink": "https://www.instagram.com/reel/DhLxXL2BTw0/"
+    }
+  ],
+  "inflight": null,
   "dryRuns": [],
   "aiUsage": {
     "day": "2026-12-20",
