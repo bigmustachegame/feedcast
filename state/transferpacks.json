@@ -1,18 +1,6 @@
 {
   "version": 1,
   "seen": {
-    "af28c88ee62ab947": "2026-12-16T21:48:47.748Z",
-    "c1da2cbd03194a6c": "2026-12-16T21:48:47.748Z",
-    "80724824bc0c3e43": "2026-12-16T21:48:47.748Z",
-    "e1be0a351c6585e7": "2026-12-16T21:48:47.748Z",
-    "490805aed6e1a1c7": "2026-12-16T21:48:47.748Z",
-    "88a605db0b683538": "2026-12-16T21:48:47.748Z",
-    "1b09982d474d6042": "2026-12-16T21:48:47.748Z",
-    "779d3fc6b1d68597": "2026-12-16T21:48:47.748Z",
-    "a93378073901a97c": "2026-12-16T21:48:47.748Z",
-    "bf15d108e421cf33": "2026-12-16T21:48:47.748Z",
-    "dbb3073238a56ae4": "2026-12-16T21:48:47.748Z",
-    "79c36ac02fb82b07": "2026-12-16T21:48:47.748Z",
     "4fc4c611a74b343c": "2026-12-17T14:10:10.010Z",
     "88c91ec7621e49ee": "2026-12-17T14:10:10.010Z",
     "c71caae9dd7195aa": "2026-12-17T14:10:10.010Z",
@@ -235,7 +223,41 @@
     "0312113f3810c574": "2026-12-19T20:27:08.692Z",
     "b9c37442e50273d1": "2026-12-19T20:27:08.692Z",
     "7eaa9f486aabd49a": "2026-12-19T20:27:08.692Z",
-    "a0edd6538d1ec64f": "2026-12-19T20:27:08.692Z"
+    "a0edd6538d1ec64f": "2026-12-19T20:27:08.692Z",
+    "4aa55d586722e6b2": "2026-12-20T14:09:04.508Z",
+    "8514ff0aa3825bd9": "2026-12-20T14:09:04.508Z",
+    "4d60cfe9c939a339": "2026-12-20T14:09:04.508Z",
+    "3a20b0f255510dac": "2026-12-20T14:09:04.508Z",
+    "7e61eb0092e4ec07": "2026-12-20T14:09:04.508Z",
+    "85bcdcc853cb0d1a": "2026-12-20T14:09:04.508Z",
+    "dda4c80e71dadb94": "2026-12-20T14:09:04.508Z",
+    "d3205c852c6d8034": "2026-12-20T14:09:04.508Z",
+    "af261618280cf7a8": "2026-12-20T14:09:04.508Z",
+    "c381709002073ba5": "2026-12-20T14:09:04.508Z",
+    "e1987daad9314fa0": "2026-12-20T14:09:04.508Z",
+    "bcff3e452b251f2a": "2026-12-20T14:09:04.508Z",
+    "cd3d3cd84eea0b36": "2026-12-20T14:09:04.508Z",
+    "9c48666a9de8df1a": "2026-12-20T14:09:04.508Z",
+    "0a1f1ca0e2f11644": "2026-12-20T14:09:04.508Z",
+    "ef99a7e2c215e672": "2026-12-20T14:09:04.508Z",
+    "1ff0ef4dc1717fdb": "2026-12-20T14:09:04.508Z",
+    "55eca163a01c0680": "2026-12-20T14:09:04.508Z",
+    "ddc6f32811a711e9": "2026-12-20T14:09:04.508Z",
+    "5470b01fca6700ad": "2026-12-20T14:09:04.508Z",
+    "0bb11c312633a7af": "2026-12-20T14:09:04.508Z",
+    "8adff8c587f75757": "2026-12-20T14:09:04.508Z",
+    "a9a5be609c14a7fe": "2026-12-20T14:09:04.508Z",
+    "977231107fae6b13": "2026-12-20T14:09:04.508Z",
+    "de5cd875c54fedb3": "2026-12-20T14:09:04.508Z",
+    "d8102d3d93c38318": "2026-12-20T14:09:04.508Z",
+    "00902f3453d889de": "2026-12-20T14:09:04.508Z",
+    "0cad9901c717dc69": "2026-12-20T14:09:04.508Z",
+    "5be581fcb86e8faf": "2026-12-20T14:09:04.508Z",
+    "8dec4bb889ef8916": "2026-12-20T14:09:04.508Z",
+    "9029a28f410ea934": "2026-12-20T14:09:04.508Z",
+    "32d021b616b7934c": "2026-12-20T14:09:04.508Z",
+    "07829ed9fc23c2f8": "2026-12-20T14:09:04.508Z",
+    "0436572aa5c229ff": "2026-12-20T14:09:04.508Z"
   },
   "pool": [
     {
@@ -261,60 +283,6 @@
         "nationality": null,
         "stage": "warm",
         "quote": "Fabrizio Romano provides update on Nico Schlotterbeck future amid Man United interest"
-      },
-      "stage": "warm",
-      "firstSeen": "2026-12-18T20:23:54.175Z"
-    },
-    {
-      "key": "v|osimhen>manutd",
-      "item": {
-        "id": "0527148062716150",
-        "feedId": "tp-jacobs",
-        "title": "Victor Osimhen: How much Nigerian star reportedly wants to earn at Man United",
-        "summary": "",
-        "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOVlZaVXhocFhXaENHbkpaeWlmNWJxSVlsMWR5aEg3VGRzaEdTVXJjMWd3RkpDZmJvV2RfX0NGdmhYSFAtOERFTURNakZpb2J5eHRkMzkwcnIyc2Rmb2FUU0xQOWtyTkU5ejQyREtmM1duYnk2T0pTLTl4VjNQVGV6dnBpRm1uT3hHTG1sUDg1UFlmcWtGd19vWGpZWUNQOWFZZWpvYWN5Rk14SndLV2VvcllQank3UHhPZS1RZnFhakk?oc=5",
-        "source": "Yen News",
-        "publishedAt": "2026-12-18T13:35:09.000Z",
-        "trust": 8,
-        "reporter": "Ben Jacobs"
-      },
-      "cls": {
-        "index": 0,
-        "player": "Victor Osimhen",
-        "fromClub": null,
-        "toClub": "Manchester United",
-        "position": "FWD",
-        "role": "striker",
-        "nationality": "Nigerian",
-        "stage": "warm",
-        "quote": "How much Nigerian star reportedly wants to earn at Man United"
-      },
-      "stage": "warm",
-      "firstSeen": "2026-12-18T20:23:54.175Z"
-    },
-    {
-      "key": "h|armstrong>chelsea",
-      "item": {
-        "id": "26b54c54ecfbd6f1",
-        "feedId": "tp-law",
-        "title": "How Chelsea could seal January swoop for Harrison Armstrong amid Everton 'issue'",
-        "summary": "",
-        "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQbTJBTEdaRWkyc3paMDFXZFJUNVN4Y24zV0Q4T3JfYl9QRmhlOVcxMlB4N2JHSmhIbVR0dUdMb1I2U2s4dG5FYTBfMFFGTUl0MEhmSFBuV1drVU5UZHd5Njg3QVVBZFJPZER0cE1Xb21JWnphX3RHYjc5S09Yek5nTG55bHI5N2xyNHBDM185Tmw4cjJleFdWek85RURuVzg0dkwySVkzcXZrZTc2UjBBZmF5NEdEWmNn?oc=5",
-        "source": "Goodison News",
-        "publishedAt": "2026-12-18T17:30:00.000Z",
-        "trust": 7,
-        "reporter": "Matt Law"
-      },
-      "cls": {
-        "index": 9,
-        "player": "Harrison Armstrong",
-        "fromClub": "Everton",
-        "toClub": "Chelsea",
-        "position": "MID",
-        "role": "midfielder",
-        "nationality": null,
-        "stage": "warm",
-        "quote": "How Chelsea could seal January swoop for Harrison Armstrong amid Everton 'issue'"
       },
       "stage": "warm",
       "firstSeen": "2026-12-18T20:23:54.175Z"
@@ -347,48 +315,20 @@
       "firstSeen": "2026-12-19T14:05:35.076Z"
     },
     {
-      "key": "gabriel>realmadrid",
+      "key": "a|nusa>arsenal",
       "item": {
-        "id": "24d85ff167734f33",
+        "id": "8514ff0aa3825bd9",
         "feedId": "tp-romano",
-        "title": "Romano: Gabriel to Real Madrid not off, clubs still negotiating transfer fee",
+        "title": "Arsenal refuse to give up on Antonio Nusa as Fabrizio Romano reveals Andrea Berta’s transfer masterplan",
         "summary": "",
-        "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQRTdUN0wzcUptbkZoWUNJa3FEeG5RZVRrbHVxaHpKRUtONDl3blFPNWpEX3FjTFpHTWo2SENfcTd5c2lVVHVqRUVPSnc4dFUzUlM3NjV1TTFLQ083WmY4S0gtT29DanhQZ0J1UGtuQU5HcHNPd1d3T1oyMjZBY1Q0VUZra2ZvSmlEZlhPVVh1WEM3T0tyTy1ZLTZjWnRnbTlpRVE2eU1zYWMwTXNqOUU3bEw3bHVPLUJKMmRpZGNsRmRCUdIBxwFBVV95cUxNZEdiSE81aWVHWlBsX19SRGJ3ejR6LWxiZnhYY2R3YzR6UV8zcDBhUjVxLTVidEU3SWV5UFNTUkQ4T2hBZEpoNGRvMzBYQW1MZWpOaEh6Umc4MGNnam45ZHlKaHlvYXRGVDJERm1MWWpaQVEtbTN6S01wNldNSWpzRk8wUWxiTjdHT3VGWDNwSkZ6TkR2UnB3ejR3OUY5dmFXSENDcldwQ0tTV2J0c2kzOWRhTi1RZE05S2U2cDV1LUNpejJBS2dJ?oc=5",
-        "source": "AllFootball",
-        "publishedAt": "2026-12-18T18:56:41.000Z",
+        "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxOT3IyV1YyZ09XSFB6MTRkMWxQeENXdEZ4QXhYaWRZT2d5cW5ra2hBUVhCWkdTT2plQkFhTEpQcTBkT0Y0ZVpRcGtXTzJ1MkI5Mm9SMTdFTWU5TFNqWWVUd3R1Rmp4dklFdk92M1MyNFBrSFlOcHZKTU5HQmh4bXpZWEh2WjkwRnUtNkdvSWo0bnZobHhYZnlCc0RQVGxDb2N0d0l4Q0JrblVGYUVSSEFDdFpaY3R4cEJhdl9YUXlHN2dVQURKMWhGTlVlOGo?oc=5",
+        "source": "https://aftv.co.uk/",
+        "publishedAt": "2026-12-20T11:02:52.000Z",
         "trust": 8,
         "reporter": "Fabrizio Romano"
       },
       "cls": {
-        "index": 8,
-        "player": "Gabriel",
-        "fromClub": null,
-        "toClub": "Real Madrid",
-        "position": "DEF",
-        "role": "defender",
-        "nationality": null,
-        "stage": "hot",
-        "quote": "Gabriel to Real Madrid not off, clubs still negotiating transfer fee"
-      },
-      "stage": "hot",
-      "firstSeen": "2026-12-19T14:05:35.076Z",
-      "attempts": 2
-    },
-    {
-      "key": "a|nusa>arsenal",
-      "item": {
-        "id": "1c98e39823af9ddd",
-        "feedId": "tp-ornstein",
-        "title": "Will Arsenal sign Antonio Nusa in January?",
-        "summary": "",
-        "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1IUVZETDNqbFM4YVp3emNpUllVbW1iYVlmWmxsWFI1eWo0RFZRLVFkOXlwR2cwbV9PWFpSWE1DV3ZsRjdIaEZtVFBaQnAwenFoM1JxSlAyc0JsZFV6cUNlQ3pXMWdZd3FkNHo1Zk02aw?oc=5",
-        "source": "Daily Cannon",
-        "publishedAt": "2026-12-19T19:01:00.000Z",
-        "trust": 8,
-        "reporter": "David Ornstein"
-      },
-      "cls": {
-        "index": 5,
+        "index": 1,
         "player": "Antonio Nusa",
         "fromClub": null,
         "toClub": "Arsenal",
@@ -396,39 +336,11 @@
         "role": "winger",
         "nationality": null,
         "stage": "warm",
-        "quote": "Will Arsenal sign Antonio Nusa in January?"
+        "quote": "Arsenal refuse to give up on Antonio Nusa as Fabrizio Romano reveals Andrea Berta’s transfer masterplan"
       },
-      "stage": "warm",
+      "stage": "cold",
+      "stageNote": "claimed warm, evidence says the move is off",
       "firstSeen": "2026-12-19T14:05:35.076Z"
-    },
-    {
-      "key": "r|lewandowski>atlas",
-      "item": {
-        "id": "f7d02d9293271828",
-        "feedId": "tp-merlo",
-        "title": "Robert Lewandowski Was Not Targeted by Atlas Despite Transfer Rumors Linking Him to Chicago Fire",
-        "summary": "",
-        "link": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxNdm5UOHNMUGxTV3RPcHFXZzBvbV9ETExpeFNiUmJpQ0xiRFVfRmVqdDVxcDJpSy1yMXJIRG1tZTgyM1hnTmhBUE9lRWllazhCZ0JZYXpQWTYyMEpBUWFiOVNmLU9fZ2ZLcG84WEJVVkF4ZC00Tko4Yl92REdPSnRZV01yVWlIS2xUR3o2YjJuU3hNcjRRV0phb2pHQ3paNmlLVW1hZ0xGa1pWanlIdUU5Mjd4OEs2SnU1blAyNE5zUnBvamY5bkV2djZ6Yl9DNUw1RGF1dVhKbWdGM0tLSEthWFc3VVVFUmvSAecBQVVfeXFMTXZuVDhzTFBsU1d0T3BxV2cwb21fRExMaXhTYlJiaUNMYkRVX0ZlanQ1cXAyaUstcjFySERtbWU4MjNYZ05oQVBPZUVpZWs4QmdCWWF6UFk2MjBKQVFhYjlTZi1PX2dmS3BvOFhCVVZBeGQtNE5KOGJfdkRHT0p0WVdNclVpSEtsVEd6NmIyblN4TXI0UVdKYW9qR0N6WjZpS1VtYWdMRmtaVmp5SHVFOTI3eDhLNkp1NW5QMjROc1Jwb2pmOW5FdnY2emJfQzVMNURhdXVYSm1nRjNLS0hLYVhXN1VVRVJr?oc=5",
-        "source": "Pasión Fútbol",
-        "publishedAt": "2026-12-18T23:19:44.000Z",
-        "trust": 8,
-        "reporter": "César Luis Merlo"
-      },
-      "cls": {
-        "index": 9,
-        "player": "Robert Lewandowski",
-        "fromClub": null,
-        "toClub": "Atlas",
-        "position": "FWD",
-        "role": "striker",
-        "nationality": null,
-        "stage": "cold",
-        "quote": "Robert Lewandowski Was Not Targeted by Atlas Despite Transfer Rumors Linking Him to Chicago Fire"
-      },
-      "stage": "warm",
-      "stageNote": "claimed cold, evidence supports warm",
-      "firstSeen": "2026-12-19T14:05:35.076Z",
-      "failed": "club not known and not a big player (3496 views/day, no star money, no elite club behind him)"
     },
     {
       "key": "k|havertz>bayern",
@@ -486,32 +398,171 @@
       "firstSeen": "2026-12-19T17:16:40.677Z"
     },
     {
-      "key": "j|gabriel>realmadrid",
+      "key": "mateta>manutd",
       "item": {
-        "id": "b554a06d354d420f",
-        "feedId": "tp-cortegana",
-        "title": "Real Madrid agree seven-figure JJ Gabriel package and sell-on clause with Manchester United",
+        "id": "4d60cfe9c939a339",
+        "feedId": "tp-romano",
+        "title": "Man Utd’s Mateta interest confirmed as transfer talks begin",
         "summary": "",
-        "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQQU9JcDktZm90OEUySGs5SkhqQzg2ZmQ4OXdfQThOdmZ6MWw3a0hSX25qVU13dE42dHJCcGVGTE1udW9wSVBxOF9OcjZuUzl4OWF5QTlkOUVFVHNEZ1p5VUM1OFE2WHYwaHZPZnE3cFdxRVlkZzdWcVdNMHRnTkRGVXhISHJEUDZqdE55UElWdmNHdzNVNmprRjNJQXg4UDBnZnc0XzNnRjE?oc=5",
-        "source": "The Peoples Person",
-        "publishedAt": "2026-12-18T21:19:14.000Z",
-        "trust": 7,
-        "reporter": "Mario Cortegana"
+        "link": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxNcUx2ZGxFczdtQXpHT3dOWkUyaUtIVXg5c0ROZGd0dk1YaUpIM0J3bzdsZUk1dkVWdjFBMmgwZXhZNG44QWRySlNWVVFWSXBWODVseFFMX1JXaHR6UFVuU2NhTE16eFB5S011R1k3azNQNTEtZW12MkNYSktuYzA4YzZBVlhleVRiNUxWaTlOek5KdV9xR1hrWGg1QWtiWkVFVEJfdVZRYThOWDl3RGpmeVc5NUhNd3VjMjlxenRGODV3RWIybWQtWTNpWHN6QlVh?oc=5",
+        "source": "FootballTransfers.com",
+        "publishedAt": "2026-12-20T10:31:00.000Z",
+        "trust": 8,
+        "reporter": "Fabrizio Romano",
+        "outlet": "Football Transfers"
       },
       "cls": {
-        "index": 0,
-        "player": "JJ Gabriel",
-        "fromClub": "Manchester United",
-        "toClub": "Real Madrid",
+        "index": 2,
+        "player": "Mateta",
+        "fromClub": null,
+        "toClub": "Manchester United",
+        "position": "FWD",
+        "role": "striker",
+        "nationality": null,
+        "stage": "hot",
+        "quote": "Man Utd’s Mateta interest confirmed as transfer talks begin"
+      },
+      "stage": "warm",
+      "stageNote": "claimed hot, evidence supports warm",
+      "firstSeen": "2026-12-20T14:09:04.508Z"
+    },
+    {
+      "key": "j|mateta>manutd",
+      "item": {
+        "id": "3a20b0f255510dac",
+        "feedId": "tp-romano",
+        "title": "'It's not developing': Fabrizio Romano delivers Jean-Philippe Mateta update amid Man United interest",
+        "summary": "",
+        "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxQZmIzMkdIR3p0Z3o4M2loRlpvUld3anBNRGlwUS00Y1BRcmZaTjBzbTRHOVhvcE1rdGIzbUJCb1U1OTNGWnlKNm5mUC1qR0x3WUdiV0swdEJLTnotMHVuWE52RDVTQ3NJZHVNaVNFSHBhTmdOcXhhM2dHb0hHZzFQVDhqNnAzQkdjUGhfWllISkpROXNxQ0Z4QWE0VjZpRmxxQklwZDJhcGNoczJZNzQ3U2JSMk5Vb0RqcXJ0aTZlX21DRWYzX3paWdIBzgFBVV95cUxNUWhRQnFHS0RnaFRWdm80M0QxTThvSnRBTGJuRS1DdzBLMVdtd2dNc0laZkFENnhkM0ZobmVxb0trRl9aMGo4OFo2T3Y5SVdRWTZRem9jUGZLckxXbkMyeEl1MVhJSlVLZmo4aV9kY2hWTi1ORTdkTlpjYmFtaVNDeHJySGtueXJJb3JtWDNaNV9TM1djYS1xcTZ2a3RxZFVOZXpOd1hqR24zb200bnliVVNXYUxBX0ZfRHhTbktkdXAzWVJXWWNHYlVqS2xVQQ?oc=5",
+        "source": "Tribuna.com",
+        "publishedAt": "2026-12-20T10:09:55.000Z",
+        "trust": 8,
+        "reporter": "Fabrizio Romano"
+      },
+      "cls": {
+        "index": 3,
+        "player": "Jean-Philippe Mateta",
+        "fromClub": null,
+        "toClub": "Manchester United",
+        "position": "FWD",
+        "role": "striker",
+        "nationality": null,
+        "stage": "cold",
+        "quote": "'It's not developing': Fabrizio Romano delivers Jean-Philippe Mateta update amid Man United interest"
+      },
+      "stage": "warm",
+      "stageNote": "claimed cold, evidence supports warm",
+      "firstSeen": "2026-12-20T14:09:04.508Z"
+    },
+    {
+      "key": "r|ngumoha>bayern",
+      "item": {
+        "id": "c381709002073ba5",
+        "feedId": "tp-romano",
+        "title": "Rio Ngumoha prioritises Liverpool contract talks over Bayern Munich interest — Romano",
+        "summary": "",
+        "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQWk5aQi1EdWhMYVZLdW5WcXNuRDQ4TEVEcnFfeDE0S1ZiYUZXY1pwd0dmTGRBTEJoNkxya08zcWZHUXRseFdUT21QOW83WVhRUlBBX25uYXUyTVN2blNUSHFVUVN2TlRZcTJyQ2RZRXlydm9sRnJXeXRieFZENzI4SUd4aHNBcmFKSndrRXd3X1ctN3ZsOU1ZVHo3OFlibkVXMVh0dnlzN05TNjczQ2pxS0p0SEcxTlVqWXJ0Z3laTHPSAcYBQVVfeXFMT2JlVW42OWRtcUI3aUxNaUE2Vk5fMW5WTVVJdWpqeUZFbDkxLUZVdF9HSkxieG9ISnZpUVpFN2NTZ3JXMjZnT2pTR2VkeWhkVmdsUng2UUhJZHpZZGY0b2ZWMGpFS1hsZEJTSDU1Qnlsams1QWR4UWxYOVFjZnNsNDVqWHZCa2pVQXc5N1RJUXhqM3Z3cDBMUEJJWjRsaC1aVUEwRU83cW9KTXJKNTJGZHNVZ3ZYcmxodXQyaVdTa1FDTTg3ZXhR?oc=5",
+        "source": "Tribuna.com",
+        "publishedAt": "2026-12-20T08:01:00.000Z",
+        "trust": 8,
+        "reporter": "Fabrizio Romano"
+      },
+      "cls": {
+        "index": 9,
+        "player": "Rio Ngumoha",
+        "fromClub": "Liverpool",
+        "toClub": "Bayern Munich",
         "position": "FWD",
         "role": "forward",
         "nationality": null,
-        "stage": "sealed",
-        "quote": "Real Madrid agree seven-figure JJ Gabriel package and sell-on clause with Manchester United"
+        "stage": "cold",
+        "quote": "Rio Ngumoha prioritises Liverpool contract talks over Bayern Munich interest — Romano"
       },
-      "stage": "sealed",
-      "firstSeen": "2026-12-19T17:16:40.677Z",
-      "attempts": 2
+      "stage": "warm",
+      "stageNote": "claimed cold, evidence supports warm",
+      "firstSeen": "2026-12-20T14:09:04.508Z"
+    },
+    {
+      "key": "i|rabbaj>psg",
+      "item": {
+        "id": "55eca163a01c0680",
+        "feedId": "tp-jacobs",
+        "title": "PSG eye Ibrahim Rabbaj, Chelsea's Moroccan teenage gem",
+        "summary": "",
+        "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQakJaam1xMU9ORHFCR2lKcENTaGhIWk55bFExT0tuYV9Db3JpLVQ0dl8tT2ZSV1Qzd3d4blN1bmFXUThkV3pxSHN1bVhuQWxHWUZEQVFsTmlNN0M4MmpKcUxwNGVYcGFTMlBNQXREdjlhRlZEWk5yWjczV19uUk9OVTk3UjN4LTlrYngxR19oNi1mSWtnZGExOVI4VkY?oc=5",
+        "source": "Tu Futbolero",
+        "publishedAt": "2026-12-20T13:13:32.000Z",
+        "trust": 8,
+        "reporter": "Ben Jacobs"
+      },
+      "cls": {
+        "index": 5,
+        "player": "Ibrahim Rabbaj",
+        "fromClub": "Chelsea",
+        "toClub": "Paris Saint-Germain",
+        "position": "MID",
+        "role": "midfielder",
+        "nationality": "Moroccan",
+        "stage": "warm",
+        "quote": "PSG eye Ibrahim Rabbaj, Chelsea's Moroccan teenage gem"
+      },
+      "stage": "warm",
+      "firstSeen": "2026-12-20T14:09:04.508Z"
+    },
+    {
+      "key": "szoboszlai>realmadrid",
+      "item": {
+        "id": "5470b01fca6700ad",
+        "feedId": "tp-plettenberg",
+        "title": "Transfer rumors, news: Real Madrid eye Liverpool's Szoboszlai",
+        "summary": "",
+        "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPUVZyMXBUWngtYjQ0SHA3LTlwcjF1MTA2OTc2SmY5RjQzMlMyTmZURV9ZdkJta2NtSE1ZcGNqU0l3cHRWZEV3NlU2Q3J6WHVXN0tVYnZ5LVZORVJWTWpoMXoyLThGQXhwUFptVnBVQUk0NHRrdEpqWk5nSVRRUFl6Q3NockZwenZzRklkajZYQ2V3TjRpa3ZEaEVGZ3VubUhXX2pJ?oc=5",
+        "source": "ESPN",
+        "publishedAt": "2026-12-20T10:00:00.000Z",
+        "trust": 8,
+        "reporter": "Florian Plettenberg",
+        "outlet": "ESPN FC"
+      },
+      "cls": {
+        "index": 7,
+        "player": "Szoboszlai",
+        "fromClub": "Liverpool",
+        "toClub": "Real Madrid",
+        "position": "MID",
+        "role": "midfielder",
+        "nationality": null,
+        "stage": "warm",
+        "quote": "Real Madrid eye Liverpool's Szoboszlai"
+      },
+      "stage": "warm",
+      "firstSeen": "2026-12-20T14:09:04.508Z"
+    },
+    {
+      "key": "h|armstrong>chelsea",
+      "item": {
+        "id": "0cad9901c717dc69",
+        "feedId": "tp-law",
+        "title": "Chelsea keeping tabs on Everton midfielder Harrison Armstrong, could move in January on one condition — reports",
+        "summary": "",
+        "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPX1Jqck5wOEppZWZ4bWhnYjI5cGpJbnI1RkxjYkx6a3FuSTIxREFUZ0gxX25Tc25pTG9RbGtPbEVVUGZYcVdFcVR0V05kUHIwMjVEbDRGVW44cEhsblRidkFTMnRaQklNTGZmU2FVYlpNRWw2anVpVjY2d1Z2LV91SEEwQWYwbXVma2NsSFQ4VGIzdTYzSFpsenhleGhlZm1vWVlWZWtZeUhSRnFOdkJ3QXZMeV9kRzdidUZ4R2dQT2lZSnB1UTFtQ9IBzgFBVV95cUxPOFhFZ3FBbnh2TF90TmVsZDhBdVJuLTVhLVo2VklOU2U4U1N3SDh4SFYwTUFpUklRNngtVnAyMzlwQ24zdUl4U2E0WS1nUUhDUzdFYWlsMjVnWnQ5Q2dwUEpPbk9LVXJfMVBnTGlSUldtSGlfZ3VWZ3ZBdmZvbTU0dlFuYkhvdklCQmFIOEtQcHlvRVVfdzlpUm5ZUERaQUJhMVZaMHNhNDZuLWJ1dUNFUkxJYlZVNm1ZckdfRS1FUjFMTnh3UFg2cXFXdzRuZw?oc=5",
+        "source": "Tribuna.com",
+        "publishedAt": "2026-12-20T09:42:00.000Z",
+        "trust": 7,
+        "reporter": "Matt Law"
+      },
+      "cls": {
+        "index": 3,
+        "player": "Harrison Armstrong",
+        "fromClub": "Everton",
+        "toClub": "Chelsea",
+        "position": "MID",
+        "role": "midfielder",
+        "nationality": null,
+        "stage": "warm",
+        "quote": "Chelsea keeping tabs on Everton midfielder Harrison Armstrong, could move in January on one condition"
+      },
+      "stage": "warm",
+      "firstSeen": "2026-12-20T14:09:04.508Z"
     }
   ],
   "posts": [
@@ -1969,7 +2020,33 @@
       }
     }
   ],
-  "inflight": null,
+  "inflight": {
+    "postId": "20261220-tp14ac1a",
+    "startedAt": "2026-12-20T14:15:59.680Z",
+    "captionHead": "👀 Real Madrid evaluates Dominik Szoboszlai for midfield reinforcement\n\nThe Span",
+    "pending": {
+      "id": "20261220-tp14ac1a",
+      "key": "szoboszlai>realmadrid",
+      "player": "Dominik Szoboszlai",
+      "fromClub": "Liverpool",
+      "toClub": "Real Madrid",
+      "stage": "warm",
+      "evidence": "Real Madrid eye Liverpool's Szoboszlai",
+      "reporter": "Florian Plettenberg",
+      "source": "@Plettigoal",
+      "caption": "👀 Real Madrid evaluates Dominik Szoboszlai for midfield reinforcement\n\nThe Spanish giant is monitoring the 26-year-old Hungarian international, whose output stands at 62 goals across 279 club matches. Liverpool's midfielder has emerged on the radar in Madrid as the club assesses elite midfield profiles.\n\nStage: WARM 🟡 (interest reported)\n\nWould Szoboszlai fit into Real Madrid's current midfield setup? 👇\nFollow @transferpacks for daily transfer packs 📦\n\n#DominikSzoboszlai #Liverpool #Madrid #Transfer #TransferNews\n\nSource: @Plettigoal",
+      "editorial": {
+        "angle": "Strategic interest",
+        "path": "llm"
+      },
+      "photo": {
+        "author": "",
+        "license": "",
+        "pageUrl": ""
+      }
+    },
+    "stage": "publishing"
+  },
   "dryRuns": [],
   "aiUsage": {
     "day": "2026-12-19",
