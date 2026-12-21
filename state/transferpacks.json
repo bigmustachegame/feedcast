@@ -484,34 +484,6 @@
       "failed": "no English Wikipedia footballer article with a football infobox"
     },
     {
-      "key": "a|balde>napoli",
-      "item": {
-        "id": "49c69476277d8381",
-        "feedId": "tp-romano",
-        "title": "Alejandro Balde: Napoli deny transfer talks, Romano says",
-        "summary": "",
-        "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxON19tcUU4Mm50akRKekVhU2V4TGVIVlloYkw1QUlFLW8zc0s2SmN1NjFWelN3WXFTWlZVWTY2MnNDSEhzd1VqZE9rZElaN2hjUFdFT29ua1h4YmJKb1RvejlEWGFoUVhUTE9HcHl5dWJJUTJ0U2FHaW1LYkhUSEV3bFN6eloyZVNxZDV0MUx0SWJTU3JnS2Z3NmVHdE45QQ?oc=5",
-        "source": "Tu Futbolero",
-        "publishedAt": "2026-12-21T17:55:47.000Z",
-        "trust": 8,
-        "reporter": "Fabrizio Romano"
-      },
-      "cls": {
-        "index": 7,
-        "player": "Alejandro Balde",
-        "fromClub": null,
-        "toClub": "Napoli",
-        "position": "DEF",
-        "role": "defender",
-        "nationality": null,
-        "stage": "cold",
-        "quote": "Alejandro Balde: Napoli deny transfer talks, Romano says"
-      },
-      "stage": "warm",
-      "stageNote": "claimed cold, evidence supports warm",
-      "firstSeen": "2026-12-21T20:23:28.490Z"
-    },
-    {
       "key": "watkins>manutd",
       "item": {
         "id": "d60deced686372f6",
@@ -2261,13 +2233,8 @@
         "at": "2026-12-21T17:20:16.462Z",
         "error": "tiktok token: refresh token rejected (invalid_grant: revoked, expired or already rotated). Re-run scripts/tp-tiktok-auth.ts and update TP_TT_REFRESH_TOKEN"
       }
-    }
-  ],
-  "inflight": {
-    "postId": "20261221-tp984c74",
-    "startedAt": "2026-12-21T20:30:32.946Z",
-    "captionHead": "👀 Napoli is eyeing 23-year-old defender Alejandro Balde\n\nStage: WARM 🟡 (intere",
-    "pending": {
+    },
+    {
       "id": "20261221-tp984c74",
       "key": "a|balde>napoli",
       "player": "Alejandro Balde",
@@ -2290,10 +2257,13 @@
         "author": "",
         "license": "",
         "pageUrl": ""
-      }
-    },
-    "stage": "publishing"
-  },
+      },
+      "postedAt": "2026-12-21T20:23:28.490Z",
+      "mediaId": "17983033863159425",
+      "permalink": "https://www.instagram.com/reel/DhOVwHDyoN1/"
+    }
+  ],
+  "inflight": null,
   "dryRuns": [],
   "aiUsage": {
     "day": "2026-12-21",
