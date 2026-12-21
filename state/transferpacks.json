@@ -488,39 +488,6 @@
       },
       "stage": "warm",
       "firstSeen": "2026-12-20T17:20:17.994Z"
-    },
-    {
-      "key": "richarlison>trabzonspor",
-      "item": {
-        "id": "84734bfdd3b45371",
-        "feedId": "tp-mokbel",
-        "title": "Richarlison to Trabzonspor: Spurs Agree £10m Sale After £20m Snub (21 December)",
-        "summary": "",
-        "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNR2lJc1ZSM01TYXliWmtlY21RTXhNMFVCbC1IbW1RMXl2cXVSbzRtQWhRR3Z4M1k0MGRwOUlUZWZEX0JNaDhmYmhUTGZBOFpqajhlZDlXX3k2eDF4WTZMU3JQaWp4RkNmemlQbDVTYTY0TEVqc28zbDZ3V0ZXdDVONXo1dnJBMjIxcFVjMUhpQ3lTN2JqU3c?oc=5",
-        "source": "The False 9",
-        "publishedAt": "2026-12-21T11:41:21.000Z",
-        "trust": 7,
-        "reporter": "Sami Mokbel"
-      },
-      "cls": {
-        "index": 2,
-        "player": "Richarlison",
-        "fromClub": "Spurs",
-        "toClub": "Trabzonspor",
-        "position": "FWD",
-        "role": "striker",
-        "nationality": null,
-        "stage": "sealed",
-        "quote": "Spurs Agree £10m Sale After £20m Snub"
-      },
-      "stage": "sealed",
-      "money": {
-        "fee": {
-          "currency": "GBP",
-          "millions": 10
-        }
-      },
-      "firstSeen": "2026-12-21T14:02:20.216Z"
     }
   ],
   "posts": [
@@ -2116,13 +2083,8 @@
         "at": "2026-12-20T20:35:31.183Z",
         "error": "tiktok token: refresh token rejected (invalid_grant: revoked, expired or already rotated). Re-run scripts/tp-tiktok-auth.ts and update TP_TT_REFRESH_TOKEN"
       }
-    }
-  ],
-  "inflight": {
-    "postId": "20261221-tpdbac9a",
-    "startedAt": "2026-12-21T14:05:58.772Z",
-    "captionHead": "🤝 Trabzonspor agrees a deal with Tottenham for Richarlison\nReported fee: £10M.\n",
-    "pending": {
+    },
+    {
       "id": "20261221-tpdbac9a",
       "key": "richarlison>trabzonspor",
       "player": "Richarlison",
@@ -2144,10 +2106,13 @@
         "author": "",
         "license": "",
         "pageUrl": ""
-      }
-    },
-    "stage": "publishing"
-  },
+      },
+      "postedAt": "2026-12-21T14:02:20.216Z",
+      "mediaId": "17939451429147075",
+      "permalink": "https://www.instagram.com/reel/DhNpvhyBsjx/"
+    }
+  ],
+  "inflight": null,
   "dryRuns": [],
   "aiUsage": {
     "day": "2026-12-20",
