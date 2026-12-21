@@ -227,7 +227,47 @@
     "289cbfd4f0a2056e": "2026-12-20T20:30:22.381Z",
     "05bbe6cad505906a": "2026-12-20T20:30:22.381Z",
     "8afd4036bffb3278": "2026-12-20T20:30:22.381Z",
-    "ca1cca3c628cd8ad": "2026-12-20T20:30:22.381Z"
+    "ca1cca3c628cd8ad": "2026-12-20T20:30:22.381Z",
+    "428e0b6184cc21ee": "2026-12-21T14:02:20.216Z",
+    "737bfe39ef939ce2": "2026-12-21T14:02:20.216Z",
+    "973f4607518a4208": "2026-12-21T14:02:20.216Z",
+    "654c20b302fa1fb9": "2026-12-21T14:02:20.216Z",
+    "8df1ae7c27b6d2b0": "2026-12-21T14:02:20.216Z",
+    "7dd83fec27401eee": "2026-12-21T14:02:20.216Z",
+    "db5c9229c781d2e1": "2026-12-21T14:02:20.216Z",
+    "7ca4b29722426a3d": "2026-12-21T14:02:20.216Z",
+    "7027018a8fde3a09": "2026-12-21T14:02:20.216Z",
+    "450493fbbe53bb35": "2026-12-21T14:02:20.216Z",
+    "1569280a7b4db0aa": "2026-12-21T14:02:20.216Z",
+    "5d8867fdf76a1591": "2026-12-21T14:02:20.216Z",
+    "b75beb43917bf660": "2026-12-21T14:02:20.216Z",
+    "d984a380f6f25808": "2026-12-21T14:02:20.216Z",
+    "e9c4488af882f609": "2026-12-21T14:02:20.216Z",
+    "dcbd510308f15f00": "2026-12-21T14:02:20.216Z",
+    "f0b8cbdbef1e489e": "2026-12-21T14:02:20.216Z",
+    "842ffca305dfcc86": "2026-12-21T14:02:20.216Z",
+    "6216b24af1731e15": "2026-12-21T14:02:20.216Z",
+    "e7495a71bafdaf5d": "2026-12-21T14:02:20.216Z",
+    "a9f040a53b750561": "2026-12-21T14:02:20.216Z",
+    "2332182a2ada8aba": "2026-12-21T14:02:20.216Z",
+    "426874f0bb250a5f": "2026-12-21T14:02:20.216Z",
+    "3a2dbdf6483779aa": "2026-12-21T14:02:20.216Z",
+    "f0d775577c3a8e9b": "2026-12-21T14:02:20.216Z",
+    "e93b73107b2bacec": "2026-12-21T14:02:20.216Z",
+    "c3013a5ce7b8d227": "2026-12-21T14:02:20.216Z",
+    "d27c3b9e3dccb4ec": "2026-12-21T14:02:20.216Z",
+    "de248e1d1fcbf222": "2026-12-21T14:02:20.216Z",
+    "ba04a56e557756ff": "2026-12-21T14:02:20.216Z",
+    "e64f9f483cb223ab": "2026-12-21T14:02:20.216Z",
+    "1bb9c412edd9b437": "2026-12-21T14:02:20.216Z",
+    "ece48fa8aeca52bf": "2026-12-21T14:02:20.216Z",
+    "78178396b8260e5f": "2026-12-21T14:02:20.216Z",
+    "fb01ed8f8892b35e": "2026-12-21T14:02:20.216Z",
+    "02b5d3c61bed7b86": "2026-12-21T14:02:20.216Z",
+    "d329c20813e6db0e": "2026-12-21T14:02:20.216Z",
+    "75644d9db7e606f1": "2026-12-21T14:02:20.216Z",
+    "84734bfdd3b45371": "2026-12-21T14:02:20.216Z",
+    "5ffbf4cad3b792f6": "2026-12-21T14:02:20.216Z"
   },
   "pool": [
     {
@@ -256,34 +296,6 @@
       },
       "stage": "warm",
       "firstSeen": "2026-12-19T14:05:35.076Z"
-    },
-    {
-      "key": "jashari>manutd",
-      "item": {
-        "id": "61b54c92148becb5",
-        "feedId": "tp-moretto",
-        "title": "Moretto: Milan will ‘start listening’ to Jashari offers in the summer as Man Utd interest cools",
-        "summary": "",
-        "link": "https://news.google.com/rss/articles/CBMieEFVX3lxTE1ibC1HVWVQcmg5dVBWZGpIWkZSTV9vOV9aMHN1aUhEel9udzQ1ZjFYcVdjUjlvLVhuaEx0ZDMyM3pJWjJlZ01vUGtERGVXdWhLbHpZTEZCZEhmVTVHN0tJUy1hM2dkcUFwdVRubkRPZEt5dDRMaTdLbtIBfkFVX3lxTE5oSllSMVdSMkhpVWZGNnJFS1Y1V0NBQXowMkd6clR1RjFyRVV4NXoyazA3anVrMjVjb0JBdEZkVEhzT3Z2MTloTWw5cXlnWnJUa2ZJYVVGZTZ5cE9Oa1JhcDJwZHJQVC1WMi05TXhiaUtGV1NDX0RpNUVJeHZTQQ?oc=5",
-        "source": "SempreMilan",
-        "publishedAt": "2026-12-19T15:00:00.000Z",
-        "trust": 8,
-        "reporter": "Matteo Moretto"
-      },
-      "cls": {
-        "index": 9,
-        "player": "Jashari",
-        "fromClub": "Milan",
-        "toClub": "Manchester United",
-        "position": "MID",
-        "role": "midfielder",
-        "nationality": null,
-        "stage": "cold",
-        "quote": "Milan will ‘start listening’ to Jashari offers in the summer as Man Utd interest cools"
-      },
-      "stage": "warm",
-      "stageNote": "claimed cold, evidence supports warm",
-      "firstSeen": "2026-12-19T17:16:40.677Z"
     },
     {
       "key": "j|mateta>manutd",
@@ -367,7 +379,7 @@
       },
       "stage": "warm",
       "firstSeen": "2026-12-20T14:09:04.508Z",
-      "attempts": 2
+      "attempts": 3
     },
     {
       "key": "h|armstrong>chelsea",
@@ -476,6 +488,39 @@
       },
       "stage": "warm",
       "firstSeen": "2026-12-20T17:20:17.994Z"
+    },
+    {
+      "key": "richarlison>trabzonspor",
+      "item": {
+        "id": "84734bfdd3b45371",
+        "feedId": "tp-mokbel",
+        "title": "Richarlison to Trabzonspor: Spurs Agree £10m Sale After £20m Snub (21 December)",
+        "summary": "",
+        "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNR2lJc1ZSM01TYXliWmtlY21RTXhNMFVCbC1IbW1RMXl2cXVSbzRtQWhRR3Z4M1k0MGRwOUlUZWZEX0JNaDhmYmhUTGZBOFpqajhlZDlXX3k2eDF4WTZMU3JQaWp4RkNmemlQbDVTYTY0TEVqc28zbDZ3V0ZXdDVONXo1dnJBMjIxcFVjMUhpQ3lTN2JqU3c?oc=5",
+        "source": "The False 9",
+        "publishedAt": "2026-12-21T11:41:21.000Z",
+        "trust": 7,
+        "reporter": "Sami Mokbel"
+      },
+      "cls": {
+        "index": 2,
+        "player": "Richarlison",
+        "fromClub": "Spurs",
+        "toClub": "Trabzonspor",
+        "position": "FWD",
+        "role": "striker",
+        "nationality": null,
+        "stage": "sealed",
+        "quote": "Spurs Agree £10m Sale After £20m Snub"
+      },
+      "stage": "sealed",
+      "money": {
+        "fee": {
+          "currency": "GBP",
+          "millions": 10
+        }
+      },
+      "firstSeen": "2026-12-21T14:02:20.216Z"
     }
   ],
   "posts": [
@@ -2073,7 +2118,36 @@
       }
     }
   ],
-  "inflight": null,
+  "inflight": {
+    "postId": "20261221-tpdbac9a",
+    "startedAt": "2026-12-21T14:05:58.772Z",
+    "captionHead": "🤝 Trabzonspor agrees a deal with Tottenham for Richarlison\nReported fee: £10M.\n",
+    "pending": {
+      "id": "20261221-tpdbac9a",
+      "key": "richarlison>trabzonspor",
+      "player": "Richarlison",
+      "fromClub": "Tottenham",
+      "toClub": "Trabzonspor",
+      "stage": "sealed",
+      "evidence": "Spurs Agree £10m Sale After £20m Snub",
+      "reporter": "Sami Mokbel",
+      "source": "@SamiMokbel_BBC",
+      "caption": "🤝 Trabzonspor agrees a deal with Tottenham for Richarlison\nReported fee: £10M.\n\nStage: SEALED 🟢 (agreement reported)\n29-year-old Brazil striker, 101 goals in 354 club games.\n\nIs £10M worth it for Richarlison? 👇\nFollow @transferpacks for daily transfer packs 📦\n\n#Richarlison #Tottenham #Trabzonspor #Transfer #TransferNews\n\nSource: @SamiMokbel_BBC",
+      "editorial": {
+        "angle": "",
+        "path": "template",
+        "notes": [
+          "editorial call failed: gemini HTTP 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+        ]
+      },
+      "photo": {
+        "author": "",
+        "license": "",
+        "pageUrl": ""
+      }
+    },
+    "stage": "publishing"
+  },
   "dryRuns": [],
   "aiUsage": {
     "day": "2026-12-20",
