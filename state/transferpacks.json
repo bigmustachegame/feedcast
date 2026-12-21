@@ -267,7 +267,42 @@
     "d329c20813e6db0e": "2026-12-21T14:02:20.216Z",
     "75644d9db7e606f1": "2026-12-21T14:02:20.216Z",
     "84734bfdd3b45371": "2026-12-21T14:02:20.216Z",
-    "5ffbf4cad3b792f6": "2026-12-21T14:02:20.216Z"
+    "5ffbf4cad3b792f6": "2026-12-21T14:02:20.216Z",
+    "ad36cab5b455fc73": "2026-12-21T17:13:15.029Z",
+    "cb594ac16e34bd0a": "2026-12-21T17:13:15.029Z",
+    "ad61e139c18a693b": "2026-12-21T17:13:15.029Z",
+    "db4d1016c1fca2ec": "2026-12-21T17:13:15.029Z",
+    "57aaa253a2a44654": "2026-12-21T17:13:15.029Z",
+    "fc6fcbc77051d082": "2026-12-21T17:13:15.029Z",
+    "e2b21098a7ab57d1": "2026-12-21T17:13:15.029Z",
+    "8f7526681307da67": "2026-12-21T17:13:15.029Z",
+    "ab9616d833a35cc9": "2026-12-21T17:13:15.029Z",
+    "ff46ca224930770b": "2026-12-21T17:13:15.029Z",
+    "28457bd1dad86158": "2026-12-21T17:13:15.029Z",
+    "4c6695de10ee174c": "2026-12-21T17:13:15.029Z",
+    "b62109f59628fe96": "2026-12-21T17:13:15.029Z",
+    "01ca3c06bc7bc20c": "2026-12-21T17:13:15.029Z",
+    "d1ea4787d71875a6": "2026-12-21T17:13:15.029Z",
+    "1a19f355bf6edeeb": "2026-12-21T17:13:15.029Z",
+    "016142f412ab4863": "2026-12-21T17:13:15.029Z",
+    "5fcf720f5db2c29b": "2026-12-21T17:13:15.029Z",
+    "c826661bfb81b871": "2026-12-21T17:13:15.029Z",
+    "ab3dc7e75cc30e51": "2026-12-21T17:13:15.029Z",
+    "852a154f8c5c16d4": "2026-12-21T17:13:15.029Z",
+    "277fd22ce00ea011": "2026-12-21T17:13:15.029Z",
+    "44367416df53497f": "2026-12-21T17:13:15.029Z",
+    "3c97254a0bc26f15": "2026-12-21T17:13:15.029Z",
+    "e1a5493e70050ba5": "2026-12-21T17:13:15.029Z",
+    "91af2b448265620f": "2026-12-21T17:13:15.029Z",
+    "eb7dd4fee01ac3ac": "2026-12-21T17:13:15.029Z",
+    "ec4ebb864f72e88e": "2026-12-21T17:13:15.029Z",
+    "07ba15951c0e45de": "2026-12-21T17:13:15.029Z",
+    "dc60d5808b7a12e0": "2026-12-21T17:13:15.029Z",
+    "d0fbfdafc00513f2": "2026-12-21T17:13:15.029Z",
+    "25266358c2bf8de8": "2026-12-21T17:13:15.029Z",
+    "35e84ea920ece604": "2026-12-21T17:13:15.029Z",
+    "866946df7afb1bd6": "2026-12-21T17:13:15.029Z",
+    "4d9470ad8c403505": "2026-12-21T17:13:15.029Z"
   },
   "pool": [
     {
@@ -352,34 +387,6 @@
       "stage": "warm",
       "stageNote": "claimed cold, evidence supports warm",
       "firstSeen": "2026-12-20T14:09:04.508Z"
-    },
-    {
-      "key": "i|rabbaj>psg",
-      "item": {
-        "id": "55eca163a01c0680",
-        "feedId": "tp-jacobs",
-        "title": "PSG eye Ibrahim Rabbaj, Chelsea's Moroccan teenage gem",
-        "summary": "",
-        "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQakJaam1xMU9ORHFCR2lKcENTaGhIWk55bFExT0tuYV9Db3JpLVQ0dl8tT2ZSV1Qzd3d4blN1bmFXUThkV3pxSHN1bVhuQWxHWUZEQVFsTmlNN0M4MmpKcUxwNGVYcGFTMlBNQXREdjlhRlZEWk5yWjczV19uUk9OVTk3UjN4LTlrYngxR19oNi1mSWtnZGExOVI4VkY?oc=5",
-        "source": "Tu Futbolero",
-        "publishedAt": "2026-12-20T13:13:32.000Z",
-        "trust": 8,
-        "reporter": "Ben Jacobs"
-      },
-      "cls": {
-        "index": 5,
-        "player": "Ibrahim Rabbaj",
-        "fromClub": "Chelsea",
-        "toClub": "Paris Saint-Germain",
-        "position": "MID",
-        "role": "midfielder",
-        "nationality": "Moroccan",
-        "stage": "warm",
-        "quote": "PSG eye Ibrahim Rabbaj, Chelsea's Moroccan teenage gem"
-      },
-      "stage": "warm",
-      "firstSeen": "2026-12-20T14:09:04.508Z",
-      "attempts": 3
     },
     {
       "key": "h|armstrong>chelsea",
@@ -488,6 +495,33 @@
       },
       "stage": "warm",
       "firstSeen": "2026-12-20T17:20:17.994Z"
+    },
+    {
+      "key": "a|nusa>arsenal",
+      "item": {
+        "id": "28457bd1dad86158",
+        "feedId": "tp-ornstein",
+        "title": "Antonio Nusa is Arsenal's top target, Ornstein says",
+        "summary": "",
+        "link": "https://news.google.com/rss/articles/CBMieEFVX3lxTE1Nalh5V3EwcmRVUkZrbWRWMUFtU1ZGQUhpeFEwem9aMThfa003RGtpd2NjbnRxcERpTXFDRzlJQk9iVkYzcEJDMXZ0b3VjSV9meUY4UmxLTVdsaFlNVUNaTGxMMWZlWXpZMEFoWXVmU0FNaEQ3dXFvcQ?oc=5",
+        "source": "Arsenal Core",
+        "publishedAt": "2026-12-21T17:07:55.000Z",
+        "trust": 8,
+        "reporter": "David Ornstein"
+      },
+      "cls": {
+        "index": 10,
+        "player": "Antonio Nusa",
+        "fromClub": null,
+        "toClub": "Arsenal",
+        "position": "FWD",
+        "role": "winger",
+        "nationality": null,
+        "stage": "warm",
+        "quote": "Antonio Nusa is Arsenal's top target, Ornstein says"
+      },
+      "stage": "warm",
+      "firstSeen": "2026-12-21T17:13:15.029Z"
     }
   ],
   "posts": [
@@ -2135,7 +2169,37 @@
       }
     }
   ],
-  "inflight": null,
+  "inflight": {
+    "postId": "20261221-tpfa6140",
+    "startedAt": "2026-12-21T17:18:33.929Z",
+    "captionHead": "🚨 Arsenal wants 21-year-old Antonio Nusa\n\nStage: WARM 🟡 (interest reported)\n24",
+    "pending": {
+      "id": "20261221-tpfa6140",
+      "key": "a|nusa>arsenal",
+      "player": "Antonio Nusa",
+      "fromClub": "RB Leipzig",
+      "toClub": "Arsenal",
+      "stage": "warm",
+      "evidence": "Antonio Nusa is Arsenal's top target, Ornstein says",
+      "reporter": "David Ornstein",
+      "source": "@David_Ornstein",
+      "caption": "🚨 Arsenal wants 21-year-old Antonio Nusa\n\nStage: WARM 🟡 (interest reported)\n24 goals in 142 club games at 21.\n\nShould RB Leipzig sell? 👇\nFollow @transferpacks for daily transfer packs 📦\n\n#AntonioNusa #Leipzig #Arsenal #Transfer #TransferNews\n\nSource: @David_Ornstein",
+      "editorial": {
+        "angle": "",
+        "path": "template",
+        "notes": [
+          "llm rejected: names not in the facts: London, Mikel, Arteta",
+          "llm-alt rejected: names not in the facts: Stadium, Mikel, Arteta"
+        ]
+      },
+      "photo": {
+        "author": "",
+        "license": "",
+        "pageUrl": ""
+      }
+    },
+    "stage": "publishing"
+  },
   "dryRuns": [],
   "aiUsage": {
     "day": "2026-12-21",
