@@ -1,46 +1,6 @@
 {
   "version": 1,
   "seen": {
-    "8d03394c277cea57": "2026-12-18T17:14:00.251Z",
-    "76f2d0ca77dcde6d": "2026-12-18T17:14:00.251Z",
-    "d56806a233fd033e": "2026-12-18T17:14:00.251Z",
-    "f3764910864f1529": "2026-12-18T17:14:00.251Z",
-    "627e81dae839ea38": "2026-12-18T17:14:00.251Z",
-    "9caeeb471a144a80": "2026-12-18T17:14:00.251Z",
-    "838065daea92734f": "2026-12-18T17:14:00.251Z",
-    "3b4a4f9558ac3dc0": "2026-12-18T17:14:00.251Z",
-    "e7c5f1fbf190886f": "2026-12-18T17:14:00.251Z",
-    "086d8558efe5308c": "2026-12-18T17:14:00.251Z",
-    "3fe7bd85caf7fbe6": "2026-12-18T17:14:00.251Z",
-    "43826fb8c055a43b": "2026-12-18T17:14:00.251Z",
-    "a2b70a02b2b89f32": "2026-12-18T17:14:00.251Z",
-    "3ff4882e9a7f903a": "2026-12-18T17:14:00.251Z",
-    "b50c1ac8229cdeb3": "2026-12-18T17:14:00.251Z",
-    "1e23e3d2b18f95c6": "2026-12-18T17:14:00.251Z",
-    "f0e0791667c7465b": "2026-12-18T17:14:00.251Z",
-    "be0a6477b825d762": "2026-12-18T17:14:00.251Z",
-    "f90f44b8664798ab": "2026-12-18T17:14:00.251Z",
-    "96f7f841bc004663": "2026-12-18T17:14:00.251Z",
-    "31a3cf9a9e23f4f2": "2026-12-18T17:14:00.251Z",
-    "485ce19fc8b48bd6": "2026-12-18T17:14:00.251Z",
-    "d6167170065f0f7e": "2026-12-18T17:14:00.251Z",
-    "eae76e3ae4af65ed": "2026-12-18T17:14:00.251Z",
-    "6a090092b4389d09": "2026-12-18T17:14:00.251Z",
-    "7dbdaa02f1e95486": "2026-12-18T17:14:00.251Z",
-    "774db4cdc6739abe": "2026-12-18T17:14:00.251Z",
-    "ccc685cc9db15128": "2026-12-18T17:14:00.251Z",
-    "4aec237d9a3d3b54": "2026-12-18T17:14:00.251Z",
-    "42841fe808ca5392": "2026-12-18T17:14:00.251Z",
-    "492f836b8f954d7c": "2026-12-18T17:14:00.251Z",
-    "4f514cfe836047e2": "2026-12-18T17:14:00.251Z",
-    "c2243e6b20f70137": "2026-12-18T17:14:00.251Z",
-    "ec02cf81da818dce": "2026-12-18T17:14:00.251Z",
-    "fccb24080f8b6715": "2026-12-18T17:14:00.251Z",
-    "0d0ef312e29eac87": "2026-12-18T17:14:00.251Z",
-    "f0e62d4b43df7858": "2026-12-18T17:14:00.251Z",
-    "e5a10990ddcd7c7c": "2026-12-18T17:14:00.251Z",
-    "eebb08d10f9a87e5": "2026-12-18T17:14:00.251Z",
-    "6d12ec6b7aa1247e": "2026-12-18T17:14:00.251Z",
     "89031b6133a31aff": "2026-12-18T20:23:54.175Z",
     "eae5579dab34b152": "2026-12-18T20:23:54.175Z",
     "e30934935cd9a596": "2026-12-18T20:23:54.175Z",
@@ -302,7 +262,34 @@
     "25266358c2bf8de8": "2026-12-21T17:13:15.029Z",
     "35e84ea920ece604": "2026-12-21T17:13:15.029Z",
     "866946df7afb1bd6": "2026-12-21T17:13:15.029Z",
-    "4d9470ad8c403505": "2026-12-21T17:13:15.029Z"
+    "4d9470ad8c403505": "2026-12-21T17:13:15.029Z",
+    "fcbd7d2febe6ba9a": "2026-12-21T20:23:28.490Z",
+    "9e7ae171c87133ae": "2026-12-21T20:23:28.490Z",
+    "e6b771c1697b423a": "2026-12-21T20:23:28.490Z",
+    "fd71a7d7e0a795ee": "2026-12-21T20:23:28.490Z",
+    "eb2199172090bbaa": "2026-12-21T20:23:28.490Z",
+    "00d75b7c03e499d0": "2026-12-21T20:23:28.490Z",
+    "393ae07e2e36d059": "2026-12-21T20:23:28.490Z",
+    "49c69476277d8381": "2026-12-21T20:23:28.490Z",
+    "60a28be3c015125e": "2026-12-21T20:23:28.490Z",
+    "39d8808e69592985": "2026-12-21T20:23:28.490Z",
+    "cbaf1ebb348c1533": "2026-12-21T20:23:28.490Z",
+    "3c333bef0888f672": "2026-12-21T20:23:28.490Z",
+    "49ab91bf20d50a40": "2026-12-21T20:23:28.490Z",
+    "2557d080d75ddd76": "2026-12-21T20:23:28.490Z",
+    "16051e58148f0974": "2026-12-21T20:23:28.490Z",
+    "ed3dec38f5b60097": "2026-12-21T20:23:28.490Z",
+    "4bf70a476956f4ab": "2026-12-21T20:23:28.490Z",
+    "1c1f67e4589b480c": "2026-12-21T20:23:28.490Z",
+    "d60deced686372f6": "2026-12-21T20:23:28.490Z",
+    "8a861376fe5e6913": "2026-12-21T20:23:28.490Z",
+    "d891e595ae2413b0": "2026-12-21T20:23:28.490Z",
+    "e5aea21a6757205b": "2026-12-21T20:23:28.490Z",
+    "6265e31d97abe7cc": "2026-12-21T20:23:28.490Z",
+    "d20b154efe1dd49e": "2026-12-21T20:23:28.490Z",
+    "dc57ba21f0f26dd0": "2026-12-21T20:23:28.490Z",
+    "75fb470371cc83ae": "2026-12-21T20:23:28.490Z",
+    "1ec832d63773de8c": "2026-12-21T20:23:28.490Z"
   },
   "pool": [
     {
@@ -355,34 +342,6 @@
         "nationality": null,
         "stage": "cold",
         "quote": "'It's not developing': Fabrizio Romano delivers Jean-Philippe Mateta update amid Man United interest"
-      },
-      "stage": "warm",
-      "stageNote": "claimed cold, evidence supports warm",
-      "firstSeen": "2026-12-20T14:09:04.508Z"
-    },
-    {
-      "key": "r|ngumoha>bayern",
-      "item": {
-        "id": "c381709002073ba5",
-        "feedId": "tp-romano",
-        "title": "Rio Ngumoha prioritises Liverpool contract talks over Bayern Munich interest — Romano",
-        "summary": "",
-        "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQWk5aQi1EdWhMYVZLdW5WcXNuRDQ4TEVEcnFfeDE0S1ZiYUZXY1pwd0dmTGRBTEJoNkxya08zcWZHUXRseFdUT21QOW83WVhRUlBBX25uYXUyTVN2blNUSHFVUVN2TlRZcTJyQ2RZRXlydm9sRnJXeXRieFZENzI4SUd4aHNBcmFKSndrRXd3X1ctN3ZsOU1ZVHo3OFlibkVXMVh0dnlzN05TNjczQ2pxS0p0SEcxTlVqWXJ0Z3laTHPSAcYBQVVfeXFMT2JlVW42OWRtcUI3aUxNaUE2Vk5fMW5WTVVJdWpqeUZFbDkxLUZVdF9HSkxieG9ISnZpUVpFN2NTZ3JXMjZnT2pTR2VkeWhkVmdsUng2UUhJZHpZZGY0b2ZWMGpFS1hsZEJTSDU1Qnlsams1QWR4UWxYOVFjZnNsNDVqWHZCa2pVQXc5N1RJUXhqM3Z3cDBMUEJJWjRsaC1aVUEwRU83cW9KTXJKNTJGZHNVZ3ZYcmxodXQyaVdTa1FDTTg3ZXhR?oc=5",
-        "source": "Tribuna.com",
-        "publishedAt": "2026-12-20T08:01:00.000Z",
-        "trust": 8,
-        "reporter": "Fabrizio Romano"
-      },
-      "cls": {
-        "index": 9,
-        "player": "Rio Ngumoha",
-        "fromClub": "Liverpool",
-        "toClub": "Bayern Munich",
-        "position": "FWD",
-        "role": "forward",
-        "nationality": null,
-        "stage": "cold",
-        "quote": "Rio Ngumoha prioritises Liverpool contract talks over Bayern Munich interest — Romano"
       },
       "stage": "warm",
       "stageNote": "claimed cold, evidence supports warm",
@@ -495,6 +454,117 @@
       },
       "stage": "warm",
       "firstSeen": "2026-12-20T17:20:17.994Z"
+    },
+    {
+      "key": "thorstvedt>napoli",
+      "item": {
+        "id": "fd71a7d7e0a795ee",
+        "feedId": "tp-romano",
+        "title": "Thorstvedt, deal agreed with Napoli: January or July?",
+        "summary": "",
+        "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxON3VmZVJnTDM5T2tCOWhZeGJ4UUtYTTNyTklId0hEUS14dFVHSmFzV1pabk1zY2JoZ1ctQjMwZHBBeklGb054b21xSUJPcUI0d1hLcFBsMEVZUlNGY2IwZVhjVmJTS0I5aW1mV2NRUnhPU1RPTlJQWmFHUm4tTWdCeDB4UzBndHZLS0M3a0VhYlUxTGo2U285dQ?oc=5",
+        "source": "Tu Futbolero",
+        "publishedAt": "2026-12-21T18:57:26.000Z",
+        "trust": 8,
+        "reporter": "Fabrizio Romano"
+      },
+      "cls": {
+        "index": 3,
+        "player": "Thorstvedt",
+        "fromClub": null,
+        "toClub": "Napoli",
+        "position": "MID",
+        "role": "midfielder",
+        "nationality": null,
+        "stage": "sealed",
+        "quote": "Thorstvedt, deal agreed with Napoli: January or July?"
+      },
+      "stage": "sealed",
+      "firstSeen": "2026-12-21T20:23:28.490Z",
+      "failed": "no English Wikipedia footballer article with a football infobox"
+    },
+    {
+      "key": "a|balde>napoli",
+      "item": {
+        "id": "49c69476277d8381",
+        "feedId": "tp-romano",
+        "title": "Alejandro Balde: Napoli deny transfer talks, Romano says",
+        "summary": "",
+        "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxON19tcUU4Mm50akRKekVhU2V4TGVIVlloYkw1QUlFLW8zc0s2SmN1NjFWelN3WXFTWlZVWTY2MnNDSEhzd1VqZE9rZElaN2hjUFdFT29ua1h4YmJKb1RvejlEWGFoUVhUTE9HcHl5dWJJUTJ0U2FHaW1LYkhUSEV3bFN6eloyZVNxZDV0MUx0SWJTU3JnS2Z3NmVHdE45QQ?oc=5",
+        "source": "Tu Futbolero",
+        "publishedAt": "2026-12-21T17:55:47.000Z",
+        "trust": 8,
+        "reporter": "Fabrizio Romano"
+      },
+      "cls": {
+        "index": 7,
+        "player": "Alejandro Balde",
+        "fromClub": null,
+        "toClub": "Napoli",
+        "position": "DEF",
+        "role": "defender",
+        "nationality": null,
+        "stage": "cold",
+        "quote": "Alejandro Balde: Napoli deny transfer talks, Romano says"
+      },
+      "stage": "warm",
+      "stageNote": "claimed cold, evidence supports warm",
+      "firstSeen": "2026-12-21T20:23:28.490Z"
+    },
+    {
+      "key": "watkins>manutd",
+      "item": {
+        "id": "d60deced686372f6",
+        "feedId": "tp-jacobs",
+        "title": "Man United plot January move for Watkins as two Prem clubs monitor situation",
+        "summary": "",
+        "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxPeUpfdXgwLVNyZDdKaGVhRERIWWhHWjMtUjU2Q1FqTnUzS0RHdU10ZmZCakFnZmlQTFloVE94LUpMMENsUFhwd09qUlNpQmNtTTR3X0xrUUdsZ3FvV3pTa3JaandfSW9PZ21Ea2Y3UlU1SXozZ19rNG1PbHZ5YnJWVENXVHg1OEZ5Y1E?oc=5",
+        "source": "talkSPORT",
+        "publishedAt": "2026-12-21T17:24:11.000Z",
+        "trust": 8,
+        "reporter": "Ben Jacobs",
+        "outlet": "talkSPORT"
+      },
+      "cls": {
+        "index": 6,
+        "player": "Watkins",
+        "fromClub": null,
+        "toClub": "Manchester United",
+        "position": "FWD",
+        "role": "forward",
+        "nationality": null,
+        "stage": "warm",
+        "quote": "Man United plot January move for Watkins as two Prem clubs monitor situation"
+      },
+      "stage": "warm",
+      "firstSeen": "2026-12-21T20:23:28.490Z"
+    },
+    {
+      "key": "araujo>acmilan",
+      "item": {
+        "id": "d891e595ae2413b0",
+        "feedId": "tp-moretto",
+        "title": "Moretto: ‘Amorim is very interested’ – Araujo is becoming a concrete option for Milan",
+        "summary": "",
+        "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE91cmlxN2o4NDctNUdzYzNyaExEcFVNb29lWERLbGtfNWktSkx0Wm1NblVyMng3Z0VWRDdMLU9PUHBRVmZxMWJLdTdVWkMxUUlOejdoUVM1ZzdnRk9IeUFZdzJqTUVfQzBqTi1hajRn0gFzQVVfeXFMT28wRVlndlo3VFZ6SUtRNGJaNXdfSjRQZHFWWmdBNi03WUpJQVhQdGc5T0MwTTBZSUg1allCVHlPU3Vxb3RmQ3ZhLUJKcUw4TnREbDlmVkVtQ3cteFppRmlKRzhCTDBNc3hNbVJqT0liWE90QQ?oc=5",
+        "source": "SempreMilan",
+        "publishedAt": "2026-12-21T16:20:00.000Z",
+        "trust": 8,
+        "reporter": "Matteo Moretto"
+      },
+      "cls": {
+        "index": 8,
+        "player": "Araujo",
+        "fromClub": null,
+        "toClub": "AC Milan",
+        "position": "DEF",
+        "role": "defender",
+        "nationality": null,
+        "stage": "warm",
+        "quote": "Amorim is very interested’ – Araujo is becoming a concrete option for Milan"
+      },
+      "stage": "warm",
+      "firstSeen": "2026-12-21T20:23:28.490Z"
     }
   ],
   "posts": [
@@ -2193,7 +2263,37 @@
       }
     }
   ],
-  "inflight": null,
+  "inflight": {
+    "postId": "20261221-tp984c74",
+    "startedAt": "2026-12-21T20:30:32.946Z",
+    "captionHead": "👀 Napoli is eyeing 23-year-old defender Alejandro Balde\n\nStage: WARM 🟡 (intere",
+    "pending": {
+      "id": "20261221-tp984c74",
+      "key": "a|balde>napoli",
+      "player": "Alejandro Balde",
+      "fromClub": "Barcelona",
+      "toClub": "Napoli",
+      "stage": "warm",
+      "evidence": "Alejandro Balde: Napoli deny transfer talks, Romano says",
+      "reporter": "Fabrizio Romano",
+      "source": "@FabrizioRomano",
+      "caption": "👀 Napoli is eyeing 23-year-old defender Alejandro Balde\n\nStage: WARM 🟡 (interest reported)\n23-year-old Spain defender, 1 goal in 149 club games.\n\nGood move for Balde? 👇\nFollow @transferpacks for daily transfer packs 📦\n\n#AlejandroBalde #Barcelona #Napoli #Transfer #TransferNews\n\nSource: @FabrizioRomano",
+      "editorial": {
+        "angle": "",
+        "path": "template",
+        "notes": [
+          "llm rejected: names a source",
+          "llm-alt rejected: overstates the WARM stage: \"official\""
+        ]
+      },
+      "photo": {
+        "author": "",
+        "license": "",
+        "pageUrl": ""
+      }
+    },
+    "stage": "publishing"
+  },
   "dryRuns": [],
   "aiUsage": {
     "day": "2026-12-21",
