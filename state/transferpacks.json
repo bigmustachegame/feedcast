@@ -1,46 +1,6 @@
 {
   "version": 1,
   "seen": {
-    "89031b6133a31aff": "2026-12-18T20:23:54.175Z",
-    "eae5579dab34b152": "2026-12-18T20:23:54.175Z",
-    "e30934935cd9a596": "2026-12-18T20:23:54.175Z",
-    "d776de1a977db25b": "2026-12-18T20:23:54.175Z",
-    "8124d119612dd1b2": "2026-12-18T20:23:54.175Z",
-    "4ab4419ae2a1094d": "2026-12-18T20:23:54.175Z",
-    "e166651b3558a5a7": "2026-12-18T20:23:54.175Z",
-    "a8bd64921f805ffc": "2026-12-18T20:23:54.175Z",
-    "d52c549bb23e0dbd": "2026-12-18T20:23:54.175Z",
-    "374a854dd2d3f990": "2026-12-18T20:23:54.175Z",
-    "6d01244a03ba9924": "2026-12-18T20:23:54.175Z",
-    "440e86e7cc28f4b4": "2026-12-18T20:23:54.175Z",
-    "0527148062716150": "2026-12-18T20:23:54.175Z",
-    "4a26003f2bc9148f": "2026-12-18T20:23:54.175Z",
-    "47200e1f8ecde592": "2026-12-18T20:23:54.175Z",
-    "c25e496f23749acd": "2026-12-18T20:23:54.175Z",
-    "6310cc9c3f7460f0": "2026-12-18T20:23:54.175Z",
-    "7c17a338cc3a6058": "2026-12-18T20:23:54.175Z",
-    "b5dc95b8024e868c": "2026-12-18T20:23:54.175Z",
-    "02015502b8afa989": "2026-12-18T20:23:54.175Z",
-    "adab597cf14f6dc2": "2026-12-18T20:23:54.175Z",
-    "26b54c54ecfbd6f1": "2026-12-18T20:23:54.175Z",
-    "07c05a350754dbe6": "2026-12-18T20:23:54.175Z",
-    "e7ef01e221c1b4c3": "2026-12-18T20:23:54.175Z",
-    "452a304b0d862a36": "2026-12-18T20:23:54.175Z",
-    "0f4f73b740b62d25": "2026-12-18T20:23:54.175Z",
-    "2d102bb75902719f": "2026-12-18T20:23:54.175Z",
-    "e8226e8433332446": "2026-12-18T20:23:54.175Z",
-    "6be4e6c8c5459212": "2026-12-18T20:23:54.175Z",
-    "0e8816ad4063c8f3": "2026-12-18T20:23:54.175Z",
-    "081c91d28052e824": "2026-12-18T20:23:54.175Z",
-    "35129c1f7bf33423": "2026-12-18T20:23:54.175Z",
-    "c30ee9b6a261559e": "2026-12-18T20:23:54.175Z",
-    "965c64c1688afaa1": "2026-12-18T20:23:54.175Z",
-    "29780d2627849847": "2026-12-18T20:23:54.175Z",
-    "b07d1209e52b9531": "2026-12-18T20:23:54.175Z",
-    "8bcf22409003e9b8": "2026-12-18T20:23:54.175Z",
-    "d72e0efa1a9bf2de": "2026-12-18T20:23:54.175Z",
-    "65956a1d59d99e01": "2026-12-18T20:23:54.175Z",
-    "21af1f56e6b8c8be": "2026-12-18T20:23:54.175Z",
     "d72d0304cfabc2e7": "2026-12-19T14:05:35.076Z",
     "39069ad2ccab0562": "2026-12-19T14:05:35.076Z",
     "ad6ec5b6a7f70517": "2026-12-19T14:05:35.076Z",
@@ -289,172 +249,49 @@
     "d20b154efe1dd49e": "2026-12-21T20:23:28.490Z",
     "dc57ba21f0f26dd0": "2026-12-21T20:23:28.490Z",
     "75fb470371cc83ae": "2026-12-21T20:23:28.490Z",
-    "1ec832d63773de8c": "2026-12-21T20:23:28.490Z"
+    "1ec832d63773de8c": "2026-12-21T20:23:28.490Z",
+    "e5a0cea1fd1c0ec3": "2026-12-22T14:05:22.760Z",
+    "84561ebb3d8282fa": "2026-12-22T14:05:22.760Z",
+    "f2394d824530b6cd": "2026-12-22T14:05:22.760Z",
+    "53942e12a8dc04dd": "2026-12-22T14:05:22.760Z",
+    "a55aff2f7fb9928d": "2026-12-22T14:05:22.760Z",
+    "896ea710f9af3d92": "2026-12-22T14:05:22.760Z",
+    "cdd4ecd1fa9fc24f": "2026-12-22T14:05:22.760Z",
+    "b89c20b0143d6b3b": "2026-12-22T14:05:22.760Z",
+    "24802eb18a2e3af6": "2026-12-22T14:05:22.760Z",
+    "7822f688ef22f77c": "2026-12-22T14:05:22.760Z",
+    "86f3f82afcdad0c3": "2026-12-22T14:05:22.760Z",
+    "053e4546150dbf34": "2026-12-22T14:05:22.760Z",
+    "e6fbac58dfc851ec": "2026-12-22T14:05:22.760Z",
+    "5dcd895b618af515": "2026-12-22T14:05:22.760Z",
+    "179d0fcf6d3d8bd0": "2026-12-22T14:05:22.760Z",
+    "1c61f06442d9b603": "2026-12-22T14:05:22.760Z",
+    "f3764910864f1529": "2026-12-22T14:05:22.760Z",
+    "d44fc1f02cbb1060": "2026-12-22T14:05:22.760Z",
+    "b1c38d21d3baffe5": "2026-12-22T14:05:22.760Z",
+    "dac07162c02af322": "2026-12-22T14:05:22.760Z",
+    "769d07ea262d7fa4": "2026-12-22T14:05:22.760Z",
+    "a7ecf36ed43248cb": "2026-12-22T14:05:22.760Z",
+    "3e7e1710edd4cd80": "2026-12-22T14:05:22.760Z",
+    "a11491374c94077d": "2026-12-22T14:05:22.760Z",
+    "79c7b2a9771a3cfb": "2026-12-22T14:05:22.760Z",
+    "dd58e19cf779def2": "2026-12-22T14:05:22.760Z",
+    "e852c7baa7093c2e": "2026-12-22T14:05:22.760Z",
+    "e125ff5e33e7c687": "2026-12-22T14:05:22.760Z",
+    "0428b2b10447f594": "2026-12-22T14:05:22.760Z",
+    "4637177bd84ba02a": "2026-12-22T14:05:22.760Z",
+    "a59e8bdf79f53032": "2026-12-22T14:05:22.760Z",
+    "27a153783cabe159": "2026-12-22T14:05:22.760Z",
+    "0580308abc95acc2": "2026-12-22T14:05:22.760Z",
+    "41632323ce26efd3": "2026-12-22T14:05:22.760Z",
+    "87b5118fb92f9d1f": "2026-12-22T14:05:22.760Z",
+    "b8efac38fb3c5759": "2026-12-22T14:05:22.760Z",
+    "5cfd95ff7bb362e9": "2026-12-22T14:05:22.760Z",
+    "f1096aa76d7c12ef": "2026-12-22T14:05:22.760Z",
+    "833147dd4a74aa86": "2026-12-22T14:05:22.760Z",
+    "b356be44f2f98c8a": "2026-12-22T14:05:22.760Z"
   },
   "pool": [
-    {
-      "key": "k|havertz>bayern",
-      "item": {
-        "id": "ca1cca3c628cd8ad",
-        "feedId": "tp-falk",
-        "title": "Kai Havertz open to Bayern move: 60m fee possible in 2027",
-        "summary": "",
-        "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNYjMya2dNbkhnQmFSZUZKaHRpZGJaRW1Dbkx6TnA0eF9KZ2oxZElXYkpjV0ptVEJ1bURBTXprSnd2bnVYTFRIaEp1QWhfSzRPYmNaZUF0WnJrODh6WVZyNGNGTF9kTmRUVjU5UVBhZURwcnV2RVZaQWVBTEdaaHdSNlM4T1FValBicWdpS0o3dURjZmpEamVudWliWWZrTU0t?oc=5",
-        "source": "Tu Futbolero",
-        "publishedAt": "2026-12-20T10:10:36.000Z",
-        "trust": 7,
-        "reporter": "Christian Falk"
-      },
-      "cls": {
-        "index": 10,
-        "player": "Kai Havertz",
-        "fromClub": null,
-        "toClub": "Bayern Munich",
-        "position": "FWD",
-        "role": "forward",
-        "nationality": null,
-        "stage": "warm",
-        "quote": "Kai Havertz open to Bayern move: 60m fee possible in 2027"
-      },
-      "stage": "warm",
-      "firstSeen": "2026-12-19T14:05:35.076Z"
-    },
-    {
-      "key": "j|mateta>manutd",
-      "item": {
-        "id": "3a20b0f255510dac",
-        "feedId": "tp-romano",
-        "title": "'It's not developing': Fabrizio Romano delivers Jean-Philippe Mateta update amid Man United interest",
-        "summary": "",
-        "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxQZmIzMkdIR3p0Z3o4M2loRlpvUld3anBNRGlwUS00Y1BRcmZaTjBzbTRHOVhvcE1rdGIzbUJCb1U1OTNGWnlKNm5mUC1qR0x3WUdiV0swdEJLTnotMHVuWE52RDVTQ3NJZHVNaVNFSHBhTmdOcXhhM2dHb0hHZzFQVDhqNnAzQkdjUGhfWllISkpROXNxQ0Z4QWE0VjZpRmxxQklwZDJhcGNoczJZNzQ3U2JSMk5Vb0RqcXJ0aTZlX21DRWYzX3paWdIBzgFBVV95cUxNUWhRQnFHS0RnaFRWdm80M0QxTThvSnRBTGJuRS1DdzBLMVdtd2dNc0laZkFENnhkM0ZobmVxb0trRl9aMGo4OFo2T3Y5SVdRWTZRem9jUGZLckxXbkMyeEl1MVhJSlVLZmo4aV9kY2hWTi1ORTdkTlpjYmFtaVNDeHJySGtueXJJb3JtWDNaNV9TM1djYS1xcTZ2a3RxZFVOZXpOd1hqR24zb200bnliVVNXYUxBX0ZfRHhTbktkdXAzWVJXWWNHYlVqS2xVQQ?oc=5",
-        "source": "Tribuna.com",
-        "publishedAt": "2026-12-20T10:09:55.000Z",
-        "trust": 8,
-        "reporter": "Fabrizio Romano"
-      },
-      "cls": {
-        "index": 3,
-        "player": "Jean-Philippe Mateta",
-        "fromClub": null,
-        "toClub": "Manchester United",
-        "position": "FWD",
-        "role": "striker",
-        "nationality": null,
-        "stage": "cold",
-        "quote": "'It's not developing': Fabrizio Romano delivers Jean-Philippe Mateta update amid Man United interest"
-      },
-      "stage": "warm",
-      "stageNote": "claimed cold, evidence supports warm",
-      "firstSeen": "2026-12-20T14:09:04.508Z"
-    },
-    {
-      "key": "h|armstrong>chelsea",
-      "item": {
-        "id": "0cad9901c717dc69",
-        "feedId": "tp-law",
-        "title": "Chelsea keeping tabs on Everton midfielder Harrison Armstrong, could move in January on one condition — reports",
-        "summary": "",
-        "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPX1Jqck5wOEppZWZ4bWhnYjI5cGpJbnI1RkxjYkx6a3FuSTIxREFUZ0gxX25Tc25pTG9RbGtPbEVVUGZYcVdFcVR0V05kUHIwMjVEbDRGVW44cEhsblRidkFTMnRaQklNTGZmU2FVYlpNRWw2anVpVjY2d1Z2LV91SEEwQWYwbXVma2NsSFQ4VGIzdTYzSFpsenhleGhlZm1vWVlWZWtZeUhSRnFOdkJ3QXZMeV9kRzdidUZ4R2dQT2lZSnB1UTFtQ9IBzgFBVV95cUxPOFhFZ3FBbnh2TF90TmVsZDhBdVJuLTVhLVo2VklOU2U4U1N3SDh4SFYwTUFpUklRNngtVnAyMzlwQ24zdUl4U2E0WS1nUUhDUzdFYWlsMjVnWnQ5Q2dwUEpPbk9LVXJfMVBnTGlSUldtSGlfZ3VWZ3ZBdmZvbTU0dlFuYkhvdklCQmFIOEtQcHlvRVVfdzlpUm5ZUERaQUJhMVZaMHNhNDZuLWJ1dUNFUkxJYlZVNm1ZckdfRS1FUjFMTnh3UFg2cXFXdzRuZw?oc=5",
-        "source": "Tribuna.com",
-        "publishedAt": "2026-12-20T09:42:00.000Z",
-        "trust": 7,
-        "reporter": "Matt Law"
-      },
-      "cls": {
-        "index": 3,
-        "player": "Harrison Armstrong",
-        "fromClub": "Everton",
-        "toClub": "Chelsea",
-        "position": "MID",
-        "role": "midfielder",
-        "nationality": null,
-        "stage": "warm",
-        "quote": "Chelsea keeping tabs on Everton midfielder Harrison Armstrong, could move in January on one condition"
-      },
-      "stage": "warm",
-      "firstSeen": "2026-12-20T14:09:04.508Z"
-    },
-    {
-      "key": "m|olise>realmadrid",
-      "item": {
-        "id": "52de9a572bc0d7e3",
-        "feedId": "tp-hawkins",
-        "title": "Bayern Munich Prepares Lucrative Contract Extension for Michael Olise Amid Real Madrid Interest",
-        "summary": "",
-        "link": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxNaVFTQlB5NmFiaUg3NVRJVXhhZlFhN2RhSjRiYy11aUhYMEJaazRBOXlRZTNUUE5yczM1VnRoQTVWZXNzQ1dnckZXZHFoc3JfbzZhRUFGWVJyb3NJUy04TWhOZ2g5UXNTcy15cTN0aUJwaXRydjlHeFRrOGFXSVQ0eDVqSXRaakswTkZvWjYxZWZJbGhXVWVWM2hmeDdDMV9DVDJaNGRTalRUbkNrYWxQdTk3WGx2UmM0ZmVIZ0E2UkN4X3JFWjhhUl90VHVmOGQ0UVB3OUV5c2xSZnY0NlBxNDZB?oc=5",
-        "source": "Soy Futbol",
-        "publishedAt": "2026-12-20T15:46:08.000Z",
-        "trust": 7,
-        "reporter": "Fabrice Hawkins"
-      },
-      "cls": {
-        "index": 10,
-        "player": "Michael Olise",
-        "fromClub": "Bayern Munich",
-        "toClub": "Real Madrid",
-        "position": "FWD",
-        "role": "winger",
-        "nationality": null,
-        "stage": "warm",
-        "quote": "Bayern Munich Prepares Lucrative Contract Extension for Michael Olise Amid Real Madrid Interest"
-      },
-      "stage": "warm",
-      "firstSeen": "2026-12-20T17:20:17.994Z"
-    },
-    {
-      "key": "osimhen>bayern",
-      "item": {
-        "id": "a78fc135d68239ce",
-        "feedId": "tp-falk",
-        "title": "'You've got Harry Kane' - Insider insists Bayern won't sign Galatasaray striker Osimhen",
-        "summary": "",
-        "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPUXNKZ2NMNXJaV2pzNmh4clRiQnhLZ0RiWVNqSWJkREdKcFNFRDZFdUVBMHhHbUJLZjVmcGJzS0ZuVTF5WXZDSF8tUUdlTW82WE1kUUtPcEZJRnpKeHc5YllOOFo2dVFtTlZvcXdVNUpTQWpuS1FvLVVkNGpfd213amRUdmNxY1hIbzZrRTBnZXdqSWdRTy1iN0V1VjBGQkM5d1VERHd5WnpwVldhZDNIWnpPang?oc=5",
-        "source": "AllNigeriaSoccer",
-        "publishedAt": "2026-12-20T15:05:29.000Z",
-        "trust": 7,
-        "reporter": "Christian Falk"
-      },
-      "cls": {
-        "index": 11,
-        "player": "Osimhen",
-        "fromClub": "Galatasaray",
-        "toClub": "Bayern Munich",
-        "position": "FWD",
-        "role": "striker",
-        "nationality": null,
-        "stage": "cold",
-        "quote": "'You've got Harry Kane' - Insider insists Bayern won't sign Galatasaray striker Osimhen"
-      },
-      "stage": "cold",
-      "firstSeen": "2026-12-20T17:20:17.994Z"
-    },
-    {
-      "key": "kroupi>bayern",
-      "item": {
-        "id": "85a8d6bbee80c16c",
-        "feedId": "tp-hawkins",
-        "title": "Bayern reportedly set to join race for Bournemouth striker Kroupi",
-        "summary": "",
-        "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQelNXQ0VrSkRPanFxbmtLRnlQMnBNdW92V2NzcDdyZzNrTnZSU3NkNEY0eEdxQXdjSHZCVW1pSG9xclQ3MXpTZjlKXzIyR0hPM1lYcjNiUnlIZE5fLU56dlZ5Zm5uLUExd3VMd24zM0xIcnhJWmRuemlLZUtCV29CN09IMUdDcS1LaXRQUERwY1I?oc=5",
-        "source": "Yahoo Sports",
-        "publishedAt": "2026-12-20T14:40:00.000Z",
-        "trust": 7,
-        "reporter": "Fabrice Hawkins"
-      },
-      "cls": {
-        "index": 1,
-        "player": "Kroupi",
-        "fromClub": "Bournemouth",
-        "toClub": "Bayern Munich",
-        "position": "FWD",
-        "role": "striker",
-        "nationality": null,
-        "stage": "warm",
-        "quote": "Bayern reportedly set to join race for Bournemouth striker Kroupi"
-      },
-      "stage": "warm",
-      "firstSeen": "2026-12-20T17:20:17.994Z"
-    },
     {
       "key": "thorstvedt>napoli",
       "item": {
@@ -509,7 +346,8 @@
         "quote": "Man United plot January move for Watkins as two Prem clubs monitor situation"
       },
       "stage": "warm",
-      "firstSeen": "2026-12-21T20:23:28.490Z"
+      "firstSeen": "2026-12-21T20:23:28.490Z",
+      "failed": "no English Wikipedia footballer article with a football infobox"
     },
     {
       "key": "araujo>acmilan",
@@ -537,6 +375,129 @@
       },
       "stage": "warm",
       "firstSeen": "2026-12-21T20:23:28.490Z"
+    },
+    {
+      "key": "a|balde>liverpool",
+      "item": {
+        "id": "b1c38d21d3baffe5",
+        "feedId": "tp-romano",
+        "title": "Alejandro Balde could accept January Liverpool move after fresh Hansi Flick snub",
+        "summary": "",
+        "link": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxOR3RQSmQzSEg5QVd0SktKeldHU0twRUp6ZjE0UGdvVXRBTmd5MG9ib1NxMlVYUzVQNkxudXotemlxVTU0a3NxMEI4OWJVRDM0SnZ4anVhX25VQWg4aEx3VnA5RThsNzl2NmdNbm04UWdqTFpzWWMyMEhIeFREYTItSnlzTVVscUR5UWE4VG9XY1d0ZkxqMk9wYnVROHJKWHBJZkJEN21CaFIzYkc3TFBzaGN2NEdNVFlQaHhFR0U5dFlYQVV0ZlphNGtaX0dGSXRtMnc?oc=5",
+        "source": "El Futbolero US",
+        "publishedAt": "2026-12-21T22:52:55.000Z",
+        "trust": 8,
+        "reporter": "Fabrizio Romano"
+      },
+      "cls": {
+        "index": 6,
+        "player": "Alejandro Balde",
+        "fromClub": "Barcelona",
+        "toClub": "Liverpool",
+        "position": "DEF",
+        "role": "defender",
+        "nationality": null,
+        "stage": "warm",
+        "quote": "Alejandro Balde could accept January Liverpool move after fresh Hansi Flick snub"
+      },
+      "stage": "cold",
+      "stageNote": "claimed warm, evidence says the move is off",
+      "firstSeen": "2026-12-22T14:05:22.760Z",
+      "attempts": 1
+    },
+    {
+      "key": "l|camara>liverpool",
+      "item": {
+        "id": "a11491374c94077d",
+        "feedId": "tp-romano",
+        "title": "Liverpool could pursue £59m Lamine Camara in January with Chelsea unlikely to return",
+        "summary": "",
+        "link": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxOWkg2TTBJeG5nM2hhNXZrYVVLN3Q1UnRXY3R4YTBtQ0FVQmJab1k5WGwxVVUzMWJiUXF3WXI2M0k2dUtWWWl0ZU5yVkpPUG1qRkdhWmdVdWpHVHdScmt4SHlsR1RGcDY1TzJ4VlRVTldyYkk0aUpSeldMNGxSM3VycmJVMDkxVV9jNFRUSUxWMHN0LThoNmhoUnBybmM2OGIyTDc3Mm9Ea1l6M2J2NHh5RFhzb19TRndERzdxUnRKVkpSN2JOaEt4al9OODc3MnRZNjVGTDBB?oc=5",
+        "source": "El Futbolero US",
+        "publishedAt": "2026-12-21T21:11:53.000Z",
+        "trust": 8,
+        "reporter": "Fabrizio Romano"
+      },
+      "cls": {
+        "index": 11,
+        "player": "Lamine Camara",
+        "fromClub": null,
+        "toClub": "Liverpool",
+        "position": "MID",
+        "role": "midfielder",
+        "nationality": null,
+        "stage": "warm",
+        "quote": "Liverpool could pursue £59m Lamine Camara in January with Chelsea unlikely to return"
+      },
+      "stage": "warm",
+      "money": {
+        "asking": {
+          "currency": "GBP",
+          "millions": 59
+        }
+      },
+      "firstSeen": "2026-12-22T14:05:22.760Z",
+      "failed": "no English Wikipedia footballer article with a football infobox"
+    },
+    {
+      "key": "richarlison>trabzonspor",
+      "item": {
+        "id": "4637177bd84ba02a",
+        "feedId": "tp-romano",
+        "title": "Is Richarlison leaving Tottenham? Spurs reportedly agree €12m Trabzonspor deal, Romano says",
+        "summary": "",
+        "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPZTNOTGprS2NrNjJMcExheHk1eG1hbUNvVHRzdlVUN2V6RURaaEI0Vy0zNzhDTGJRbDVyY1VMNERLY2RCWDFzZlFxQWJmU2pTS3VSc0pQYUxpRzRFTGhCeGJVTkJtd2swZ2VDekhoSlJFdXVSd19rMUFFS0owUC03Y1ZGSWVKd2JEZ0ZiYkNlVmJRNnAxNmJJN3psY01SVW9VR2xTNw?oc=5",
+        "source": "Nacionale",
+        "publishedAt": "2026-12-21T20:32:41.000Z",
+        "trust": 8,
+        "reporter": "Fabrizio Romano"
+      },
+      "cls": {
+        "index": 5,
+        "player": "Richarlison",
+        "fromClub": "Tottenham",
+        "toClub": "Trabzonspor",
+        "position": "FWD",
+        "role": "striker",
+        "nationality": null,
+        "stage": "sealed",
+        "quote": "Spurs reportedly agree €12m Trabzonspor deal, Romano says"
+      },
+      "stage": "sealed",
+      "money": {
+        "fee": {
+          "currency": "EUR",
+          "millions": 12
+        }
+      },
+      "firstSeen": "2026-12-22T14:05:22.760Z"
+    },
+    {
+      "key": "j|mateta>manutd",
+      "item": {
+        "id": "a59e8bdf79f53032",
+        "feedId": "tp-romano",
+        "title": "Jean-Philippe Mateta open to joining Man United in January, but Crystal Palace reluctant to sell - Fabrizio Romano",
+        "summary": "",
+        "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNaEdMamdzODNLQWFHLVNydjY3cTk5WFEyNU42X1p1THhoVU9JYVNTSjFfM1dvc0dOTUhOa0lJWUVuWk15MFQtTUVid1pNS2k4M0FYT0VETHhRNXd5RXFBRmxBMUhiWEdtN2MwZzRvV0lWd0pNa1lvSElZaTlaZWY4bGJKQ3lxcmZkSGoyWDNTSk1xZW43Z2E4RV9JdkJwTWt3MUZ6aWhjX2pUUkF1dmJnbHBiQ053YzNPSjdLQUdRMGFJZjREcGFFVdIBzgFBVV95cUxNejY0azByR2dkX3FrMXdsQ3hlYllBbDg5bXZwZE5KOFJnYk5rSC1qdVI4QTZ1Q2hFODZqSjl3WFBqeWVrSG9iVXVrS2ROWE1kNEtzNTg5VDhaYTFCVDVsRk9GaWpmZHB1THZkOEdOMUN3TnY1M3lsOVJMYUl1TVRCSV9SODR4Rk1OOUotcHZzUjVpZ3dwSkJ0NnZSdEtYY1FnUHBITHJ4a0wyMEluVU5hcTBvYTcxWERuMV9wVnB1WU5KUzVDb05ZR2k3UThXdw?oc=5",
+        "source": "Tribuna.com",
+        "publishedAt": "2026-12-21T20:25:00.000Z",
+        "trust": 8,
+        "reporter": "Fabrizio Romano"
+      },
+      "cls": {
+        "index": 6,
+        "player": "Jean-Philippe Mateta",
+        "fromClub": "Crystal Palace",
+        "toClub": "Manchester United",
+        "position": "FWD",
+        "role": "striker",
+        "nationality": null,
+        "stage": "warm",
+        "quote": "Jean-Philippe Mateta open to joining Man United in January, but Crystal Palace reluctant to sell"
+      },
+      "stage": "warm",
+      "firstSeen": "2026-12-22T14:05:22.760Z"
     }
   ],
   "posts": [
@@ -2289,7 +2250,7 @@
   "inflight": null,
   "dryRuns": [],
   "aiUsage": {
-    "day": "2026-12-21",
-    "calls": 2
+    "day": "2026-12-22",
+    "calls": 0
   }
 }
