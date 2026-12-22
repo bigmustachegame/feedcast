@@ -1,46 +1,6 @@
 {
   "version": 1,
   "seen": {
-    "d72d0304cfabc2e7": "2026-12-19T14:05:35.076Z",
-    "39069ad2ccab0562": "2026-12-19T14:05:35.076Z",
-    "ad6ec5b6a7f70517": "2026-12-19T14:05:35.076Z",
-    "42af6041d3de6f39": "2026-12-19T14:05:35.076Z",
-    "bdbbdbaa772d483d": "2026-12-19T14:05:35.076Z",
-    "a5adf61a104c27dc": "2026-12-19T14:05:35.076Z",
-    "f35fcf1c05896bb4": "2026-12-19T14:05:35.076Z",
-    "1b1a5970966cb2d2": "2026-12-19T14:05:35.076Z",
-    "d7daab537066f035": "2026-12-19T14:05:35.076Z",
-    "14b637d05060b2b9": "2026-12-19T14:05:35.076Z",
-    "ab5dac6ac52a75f2": "2026-12-19T14:05:35.076Z",
-    "3f08f0f26308a96b": "2026-12-19T14:05:35.076Z",
-    "1e05847f73de37e1": "2026-12-19T14:05:35.076Z",
-    "e64a92e8f66d64b5": "2026-12-19T14:05:35.076Z",
-    "018575cd27db0c5b": "2026-12-19T14:05:35.076Z",
-    "2b1517618aab57a7": "2026-12-19T14:05:35.076Z",
-    "ae2d13c6bdf578a9": "2026-12-19T14:05:35.076Z",
-    "9d9927ab17f43163": "2026-12-19T14:05:35.076Z",
-    "6b242eb28888efd6": "2026-12-19T14:05:35.076Z",
-    "2c34760cace566af": "2026-12-19T14:05:35.076Z",
-    "24d85ff167734f33": "2026-12-19T14:05:35.076Z",
-    "bb6f310ebb8e8cae": "2026-12-19T14:05:35.076Z",
-    "f461daf7b05add16": "2026-12-19T14:05:35.076Z",
-    "1426dca0c96e5fe2": "2026-12-19T14:05:35.076Z",
-    "8ae52fc98642c2d9": "2026-12-19T14:05:35.076Z",
-    "6c62e67dfe63e93c": "2026-12-19T14:05:35.076Z",
-    "db30c01263821e1b": "2026-12-19T14:05:35.076Z",
-    "53e7b16ea8760cc8": "2026-12-19T14:05:35.076Z",
-    "42e19b02e4187cbc": "2026-12-19T14:05:35.076Z",
-    "a218865b0173953e": "2026-12-19T14:05:35.076Z",
-    "13907d0b7f5dcf03": "2026-12-19T14:05:35.076Z",
-    "d7a5eeaca11832b9": "2026-12-19T14:05:35.076Z",
-    "22dcb601f297d7db": "2026-12-19T14:05:35.076Z",
-    "f7d02d9293271828": "2026-12-19T14:05:35.076Z",
-    "1c121efbf7394c7e": "2026-12-19T14:05:35.076Z",
-    "57ed0bbbc9fbd282": "2026-12-19T14:05:35.076Z",
-    "972d5c488eef9fa7": "2026-12-19T14:05:35.076Z",
-    "7ed1fb622cea2b02": "2026-12-19T14:05:35.076Z",
-    "9e5253a0db7c7458": "2026-12-19T14:05:35.076Z",
-    "249e37046c73f1c3": "2026-12-19T14:05:35.076Z",
     "6c33f6aa5b78da36": "2026-12-19T17:16:40.677Z",
     "7f393c512188a5bd": "2026-12-19T17:16:40.677Z",
     "74f9f578e83ebf4c": "2026-12-19T17:16:40.677Z",
@@ -289,7 +249,42 @@
     "5cfd95ff7bb362e9": "2026-12-22T14:05:22.760Z",
     "f1096aa76d7c12ef": "2026-12-22T14:05:22.760Z",
     "833147dd4a74aa86": "2026-12-22T14:05:22.760Z",
-    "b356be44f2f98c8a": "2026-12-22T14:05:22.760Z"
+    "b356be44f2f98c8a": "2026-12-22T14:05:22.760Z",
+    "3c311794b22775c2": "2026-12-22T14:36:10.901Z",
+    "11f5137b2b0c45e1": "2026-12-22T14:36:10.901Z",
+    "a7978a089ec3b9d4": "2026-12-22T14:36:10.901Z",
+    "15e5cbd3827d13e5": "2026-12-22T14:36:10.901Z",
+    "6636708b851f2264": "2026-12-22T14:36:10.901Z",
+    "4073300d053d146a": "2026-12-22T14:36:10.901Z",
+    "637b9bc2cb085375": "2026-12-22T14:36:10.901Z",
+    "2063e3ef611cda1f": "2026-12-22T14:36:10.901Z",
+    "324e7b2ca996f0d5": "2026-12-22T14:36:10.901Z",
+    "be0f6e30742023f0": "2026-12-22T14:36:10.901Z",
+    "08903934e273d820": "2026-12-22T14:36:10.901Z",
+    "57790b42d4534410": "2026-12-22T14:36:10.901Z",
+    "0899dda73f13eb88": "2026-12-22T14:36:10.901Z",
+    "8795b0bc198b7063": "2026-12-22T14:36:10.901Z",
+    "19ddbe971409d518": "2026-12-22T14:36:10.901Z",
+    "9e9ea4ad1bc5cf8f": "2026-12-22T14:36:10.901Z",
+    "5f0d89d5e717aa0e": "2026-12-22T14:36:10.901Z",
+    "c8cb3e0e1e319645": "2026-12-22T14:36:10.901Z",
+    "5697315198903579": "2026-12-22T14:36:10.901Z",
+    "9fc3db1efc5cd09b": "2026-12-22T14:36:10.901Z",
+    "428661bb80be9957": "2026-12-22T14:36:10.901Z",
+    "8e463119863dd82a": "2026-12-22T14:36:10.901Z",
+    "4697be72dd9cbb82": "2026-12-22T14:36:10.901Z",
+    "2761399e31431eed": "2026-12-22T14:36:10.901Z",
+    "6db23dcf45e59317": "2026-12-22T14:36:10.901Z",
+    "efceeb67d09fb9ee": "2026-12-22T14:36:10.901Z",
+    "cbe4bb38d5217ad5": "2026-12-22T14:36:10.901Z",
+    "adb1349648e81af3": "2026-12-22T14:36:10.901Z",
+    "6d78aca192f305dd": "2026-12-22T14:36:10.901Z",
+    "b0ebce74c528df4d": "2026-12-22T14:36:10.901Z",
+    "6e7d9afb9c938fd4": "2026-12-22T14:36:10.901Z",
+    "fa9ef2c892b54cfa": "2026-12-22T14:36:10.901Z",
+    "e01a587d1185e095": "2026-12-22T14:36:10.901Z",
+    "047f61bd1cdffbf7": "2026-12-22T14:36:10.901Z",
+    "ded2235e87c4654f": "2026-12-22T14:36:10.901Z"
   },
   "pool": [
     {
@@ -498,6 +493,89 @@
       },
       "stage": "warm",
       "firstSeen": "2026-12-22T14:05:22.760Z"
+    },
+    {
+      "key": "okoli>parma",
+      "item": {
+        "id": "11f5137b2b0c45e1",
+        "feedId": "tp-dimarzio",
+        "title": "Parma lodge enquiry for Leicester City defender Okoli",
+        "summary": "",
+        "link": "https://news.google.com/rss/articles/CBMieEFVX3lxTFBtcGMzU2o1Z1VLRll0Y3FYT09sQktNNnY5bXhUWTBXd3o2dDM0WUJnU09xN21VdjJuU3ZILTVRdDZtMGoxai1OVDI0dFFtREV5Z2hOQWVwcFVvSEJMY3Y0SmVCSzNURHptdUNRU29PeEhxTUFUQmxYT9IBfkFVX3lxTE9oal9qd04zTVN5RjBsSmY0akw5Z3VXcl9qZ1ZWUGZPWjhDNmpXMTZjQmhJdUtnd3NSOE96alhGNFo4UlJsNmZNMW1VREhyODRYOG95SVVuYkxpaEhGN0V5S29XZUM4aThMeVUtQk5rU0l5bk50czcwNmk0SVQ2QQ?oc=5",
+        "source": "Football Italia",
+        "publishedAt": "2026-12-22T13:59:01.000Z",
+        "trust": 8,
+        "reporter": "Gianluca Di Marzio",
+        "outlet": "Football Italia"
+      },
+      "cls": {
+        "index": 1,
+        "player": "Okoli",
+        "fromClub": "Leicester City",
+        "toClub": "Parma",
+        "position": "DEF",
+        "role": "defender",
+        "nationality": null,
+        "stage": "warm",
+        "quote": "Parma lodge enquiry for Leicester City defender Okoli"
+      },
+      "stage": "warm",
+      "firstSeen": "2026-12-22T14:36:10.901Z"
+    },
+    {
+      "key": "r|ngumoha>bayern",
+      "item": {
+        "id": "15e5cbd3827d13e5",
+        "feedId": "tp-plettenberg",
+        "title": "Bayern Munich plot January raid for Liverpool starlet Rio Ngumoha as personal terms agreed",
+        "summary": "",
+        "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPeVNUdlpEbUxSQl91NWhsS21MQUxSdU9rZWREbW01VGUwX3BEMDhNSXBpMzV6LUtqcTlteFA3ZU1ZTXBXN1UwOFcwRXhVMzNkYndoX2JsSVMxUHA4N1lSUVg1T3FtcnlXa2FmeDJZOTNoYXNsRnFvVjVTT2xCX205UllxUXZLOWV1N0tQSkxPY2VWM0Y0TDFOeDBDMzFBODdjcXJVRlVMS3ZJeTdUbmc?oc=5",
+        "source": "Goal.com",
+        "publishedAt": "2026-12-22T11:30:21.000Z",
+        "trust": 8,
+        "reporter": "Florian Plettenberg",
+        "outlet": "GOAL"
+      },
+      "cls": {
+        "index": 3,
+        "player": "Rio Ngumoha",
+        "fromClub": "Liverpool",
+        "toClub": "Bayern Munich",
+        "position": "FWD",
+        "role": "starlet",
+        "nationality": null,
+        "stage": "hot",
+        "quote": "Bayern Munich plot January raid for Liverpool starlet Rio Ngumoha as personal terms agreed"
+      },
+      "stage": "hot",
+      "firstSeen": "2026-12-22T14:36:10.901Z"
+    },
+    {
+      "key": "kovacic>acmilan",
+      "item": {
+        "id": "be0f6e30742023f0",
+        "feedId": "tp-moretto",
+        "title": "Moretto: ‘Definitely looking for a midfielder’ – Milan eye Man City’s Kovacic ahead of 2027-28",
+        "summary": "",
+        "link": "https://news.google.com/rss/articles/CBMickFVX3lxTFBpY2pPVEpFVUUzT0hGVjJxY2hPcE9VeV9kYVlDeU83QnlMOEJtYV93cTMwb19nUDFfQnhOZzNWV0hGOXFnczFnbGRMekoxdUNCVW95UnE4MVQ5Q2NHYXV5dnZpZEhwQnFlVTdJZVNzUlRrd9IBd0FVX3lxTE9xMnJ0YWZjdm9vbUVkUzV3bkhTV0ViekdXZk1rN3F6UlczVEFwRWdFdDBNRENMZ2wxaFNYTGZocnNRMHc5amlqMUJ3MUc0UG9aVmFoUFdZU1lHVjZOekhYeXRBejU3b3ZPSGVzVHdOaTVUWGY4dFJ3?oc=5",
+        "source": "SempreMilan",
+        "publishedAt": "2026-12-22T09:30:00.000Z",
+        "trust": 8,
+        "reporter": "Matteo Moretto"
+      },
+      "cls": {
+        "index": 9,
+        "player": "Kovacic",
+        "fromClub": "Man City",
+        "toClub": "AC Milan",
+        "position": "MID",
+        "role": "midfielder",
+        "nationality": null,
+        "stage": "warm",
+        "quote": "Milan eye Man City’s Kovacic ahead of 2027-28"
+      },
+      "stage": "warm",
+      "firstSeen": "2026-12-22T14:36:10.901Z"
     }
   ],
   "posts": [
@@ -2247,7 +2325,37 @@
       }
     }
   ],
-  "inflight": null,
+  "inflight": {
+    "postId": "20261222-tp4d7bb2",
+    "startedAt": "2026-12-22T14:39:40.911Z",
+    "captionHead": "🔥 Bayern Munich is pushing hard for Liverpool's Rio Ngumoha\n\nStage: HOT 🟠 (bid",
+    "pending": {
+      "id": "20261222-tp4d7bb2",
+      "key": "r|ngumoha>bayern",
+      "player": "Rio Ngumoha",
+      "fromClub": "Liverpool",
+      "toClub": "Bayern Munich",
+      "stage": "hot",
+      "evidence": "Bayern Munich plot January raid for Liverpool starlet Rio Ngumoha as personal terms agreed",
+      "reporter": "Florian Plettenberg",
+      "source": "@Plettigoal",
+      "caption": "🔥 Bayern Munich is pushing hard for Liverpool's Rio Ngumoha\n\nStage: HOT 🟠 (bid or advanced talks reported)\n3 goals in 33 club games at 18.\n\nWould Ngumoha fit at Bayern? 👇\nFollow @transferpacks for daily transfer packs 📦\n\n#RioNgumoha #Liverpool #Bayern #Transfer #TransferNews\n\nSource: @Plettigoal",
+      "editorial": {
+        "angle": "",
+        "path": "template",
+        "notes": [
+          "llm rejected: names not in the facts: January",
+          "llm-alt rejected: names not in the facts: January"
+        ]
+      },
+      "photo": {
+        "author": "",
+        "license": "",
+        "pageUrl": ""
+      }
+    },
+    "stage": "publishing"
+  },
   "dryRuns": [],
   "aiUsage": {
     "day": "2026-12-22",
