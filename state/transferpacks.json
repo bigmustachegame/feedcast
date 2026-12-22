@@ -523,34 +523,6 @@
       "firstSeen": "2026-12-22T14:36:10.901Z"
     },
     {
-      "key": "r|ngumoha>bayern",
-      "item": {
-        "id": "15e5cbd3827d13e5",
-        "feedId": "tp-plettenberg",
-        "title": "Bayern Munich plot January raid for Liverpool starlet Rio Ngumoha as personal terms agreed",
-        "summary": "",
-        "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPeVNUdlpEbUxSQl91NWhsS21MQUxSdU9rZWREbW01VGUwX3BEMDhNSXBpMzV6LUtqcTlteFA3ZU1ZTXBXN1UwOFcwRXhVMzNkYndoX2JsSVMxUHA4N1lSUVg1T3FtcnlXa2FmeDJZOTNoYXNsRnFvVjVTT2xCX205UllxUXZLOWV1N0tQSkxPY2VWM0Y0TDFOeDBDMzFBODdjcXJVRlVMS3ZJeTdUbmc?oc=5",
-        "source": "Goal.com",
-        "publishedAt": "2026-12-22T11:30:21.000Z",
-        "trust": 8,
-        "reporter": "Florian Plettenberg",
-        "outlet": "GOAL"
-      },
-      "cls": {
-        "index": 3,
-        "player": "Rio Ngumoha",
-        "fromClub": "Liverpool",
-        "toClub": "Bayern Munich",
-        "position": "FWD",
-        "role": "starlet",
-        "nationality": null,
-        "stage": "hot",
-        "quote": "Bayern Munich plot January raid for Liverpool starlet Rio Ngumoha as personal terms agreed"
-      },
-      "stage": "hot",
-      "firstSeen": "2026-12-22T14:36:10.901Z"
-    },
-    {
       "key": "kovacic>acmilan",
       "item": {
         "id": "be0f6e30742023f0",
@@ -2323,13 +2295,8 @@
         "at": "2026-12-21T20:32:03.325Z",
         "messageId": 176
       }
-    }
-  ],
-  "inflight": {
-    "postId": "20261222-tp4d7bb2",
-    "startedAt": "2026-12-22T14:39:40.911Z",
-    "captionHead": "🔥 Bayern Munich is pushing hard for Liverpool's Rio Ngumoha\n\nStage: HOT 🟠 (bid",
-    "pending": {
+    },
+    {
       "id": "20261222-tp4d7bb2",
       "key": "r|ngumoha>bayern",
       "player": "Rio Ngumoha",
@@ -2352,10 +2319,13 @@
         "author": "",
         "license": "",
         "pageUrl": ""
-      }
-    },
-    "stage": "publishing"
-  },
+      },
+      "postedAt": "2026-12-22T14:36:10.901Z",
+      "mediaId": "18176824159508874",
+      "permalink": "https://www.instagram.com/reel/DhQSaB6h39m/"
+    }
+  ],
+  "inflight": null,
   "dryRuns": [],
   "aiUsage": {
     "day": "2026-12-22",
