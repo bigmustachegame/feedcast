@@ -2355,7 +2355,26 @@
       },
       "postedAt": "2026-12-22T17:46:10.247Z",
       "mediaId": "18166367941454625",
-      "permalink": "https://www.instagram.com/reel/DhQogfNh0WC/"
+      "permalink": "https://www.instagram.com/reel/DhQogfNh0WC/",
+      "threads": {
+        "at": "2026-12-22T17:53:32.658Z",
+        "id": "18079977002487169",
+        "permalink": "https://www.threads.com/@transferpacks/post/DhQokdxsJow"
+      },
+      "fb": {
+        "at": "2026-12-22T17:53:45.254Z",
+        "id": "1564553148862790",
+        "permalink": "https://www.facebook.com/reel/1564553148862790/"
+      },
+      "yt": {
+        "at": "2026-12-22T17:54:11.126Z",
+        "id": "hPu9bHcNZzM",
+        "permalink": "https://youtube.com/shorts/hPu9bHcNZzM"
+      },
+      "tiktok": {
+        "at": "2026-12-22T17:54:12.060Z",
+        "error": "tiktok token: refresh token rejected (invalid_grant: revoked, expired or already rotated). Re-run scripts/tp-tiktok-auth.ts and update TP_TT_REFRESH_TOKEN"
+      }
     },
     {
       "id": "20261222-tpd1c80e-c2",
@@ -2382,13 +2401,32 @@
       },
       "postedAt": "2026-12-22T17:46:10.247Z",
       "mediaId": "18166367941454625",
-      "permalink": "https://www.instagram.com/reel/DhQogfNh0WC/"
+      "permalink": "https://www.instagram.com/reel/DhQogfNh0WC/",
+      "threads": {
+        "at": "2026-12-22T17:53:32.658Z",
+        "id": "18079977002487169",
+        "permalink": "https://www.threads.com/@transferpacks/post/DhQokdxsJow"
+      },
+      "fb": {
+        "at": "2026-12-22T17:53:45.254Z",
+        "id": "1564553148862790",
+        "permalink": "https://www.facebook.com/reel/1564553148862790/"
+      },
+      "yt": {
+        "at": "2026-12-22T17:54:11.126Z",
+        "id": "hPu9bHcNZzM",
+        "permalink": "https://youtube.com/shorts/hPu9bHcNZzM"
+      },
+      "tiktok": {
+        "at": "2026-12-22T17:54:12.060Z",
+        "error": "tiktok token: refresh token rejected (invalid_grant: revoked, expired or already rotated). Re-run scripts/tp-tiktok-auth.ts and update TP_TT_REFRESH_TOKEN"
+      }
     }
   ],
   "inflight": null,
   "dryRuns": [],
   "aiUsage": {
     "day": "2026-12-22",
-    "calls": 0
+    "calls": 2
   }
 }
