@@ -363,62 +363,6 @@
       "firstSeen": "2026-12-21T20:23:28.490Z"
     },
     {
-      "key": "a|balde>liverpool",
-      "item": {
-        "id": "b1c38d21d3baffe5",
-        "feedId": "tp-romano",
-        "title": "Alejandro Balde could accept January Liverpool move after fresh Hansi Flick snub",
-        "summary": "",
-        "link": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxOR3RQSmQzSEg5QVd0SktKeldHU0twRUp6ZjE0UGdvVXRBTmd5MG9ib1NxMlVYUzVQNkxudXotemlxVTU0a3NxMEI4OWJVRDM0SnZ4anVhX25VQWg4aEx3VnA5RThsNzl2NmdNbm04UWdqTFpzWWMyMEhIeFREYTItSnlzTVVscUR5UWE4VG9XY1d0ZkxqMk9wYnVROHJKWHBJZkJEN21CaFIzYkc3TFBzaGN2NEdNVFlQaHhFR0U5dFlYQVV0ZlphNGtaX0dGSXRtMnc?oc=5",
-        "source": "El Futbolero US",
-        "publishedAt": "2026-12-21T22:52:55.000Z",
-        "trust": 8,
-        "reporter": "Fabrizio Romano"
-      },
-      "cls": {
-        "index": 6,
-        "player": "Alejandro Balde",
-        "fromClub": "Barcelona",
-        "toClub": "Liverpool",
-        "position": "DEF",
-        "role": "defender",
-        "nationality": null,
-        "stage": "warm",
-        "quote": "Alejandro Balde could accept January Liverpool move after fresh Hansi Flick snub"
-      },
-      "stage": "cold",
-      "stageNote": "claimed warm, evidence says the move is off",
-      "firstSeen": "2026-12-22T14:05:22.760Z",
-      "attempts": 1
-    },
-    {
-      "key": "l|camara>liverpool",
-      "item": {
-        "id": "50fe0a6bdffa970f",
-        "feedId": "tp-romano",
-        "title": "Monaco ready to sell Lamine Camara in January amid Liverpool interest — Romano",
-        "summary": "",
-        "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNQXMtUllzVF9ZT0c1eWNYUVJ4d0ZoTWM1NnJBWkRtYmpQaUx0b0Z3SGFSX3hNS2hod05Cd1JCVldRN2RyRUJ6MEtGLWtKNzY3MUFxajIwcmVUeVVLckNZcDNmVFNfU1dZTzJERlVkM0tick9aUTg2YzRyMFRoY1VxdlNmRUFkS2FpdmJVdmJpbmVhOVQzbnNkTUIxWXZITGlfRUN5aVhtZGJrR3FWX0VNWjFOSXJKeTDSAbwBQVVfeXFMUHJMNWpPN0YyeS0xb294aUQ1UzBrRmR4QkszOFIzSUVaeEJnTGZMQ21jM240VFFMYTFVYUxMVUx4aGJENG94OVJfcUV3cGpEODA5ckRCQmFkRFFXdGFHOW5PQmVxeXBzX3FsZEZXMEUyR25CSVhpeDU3T1RwMHRXbk1BU1Q0TGwyZGpmTHdIMXpJSHJneFNQckxGNTRtdmcxMXdiSXdrWHprWjQ5Zzctam5DTTNOVlRpRGhBYUU?oc=5",
-        "source": "Tribuna.com",
-        "publishedAt": "2026-12-22T14:36:36.000Z",
-        "trust": 8,
-        "reporter": "Fabrizio Romano"
-      },
-      "cls": {
-        "index": 5,
-        "player": "Lamine Camara",
-        "fromClub": "Monaco",
-        "toClub": "Liverpool",
-        "position": "MID",
-        "role": "midfielder",
-        "nationality": null,
-        "stage": "warm",
-        "quote": "Monaco ready to sell Lamine Camara in January amid Liverpool interest"
-      },
-      "stage": "warm",
-      "firstSeen": "2026-12-22T14:05:22.760Z"
-    },
-    {
       "key": "richarlison>trabzonspor",
       "item": {
         "id": "4637177bd84ba02a",
@@ -2385,13 +2329,8 @@
         "at": "2026-12-22T14:41:14.823Z",
         "messageId": 192
       }
-    }
-  ],
-  "inflight": {
-    "postId": "20261222-tpd1c80e",
-    "startedAt": "2026-12-22T17:52:43.531Z",
-    "captionHead": "🔥 Liverpool has 2 targets on the list\n\nLamine Camara (Monaco) · WARM 🟡\nAlejand",
-    "pending": {
+    },
+    {
       "id": "20261222-tpd1c80e",
       "key": "l|camara>liverpool",
       "player": "Lamine Camara",
@@ -2413,36 +2352,40 @@
         "author": "",
         "license": "",
         "pageUrl": ""
-      }
+      },
+      "postedAt": "2026-12-22T17:46:10.247Z",
+      "mediaId": "18166367941454625",
+      "permalink": "https://www.instagram.com/reel/DhQogfNh0WC/"
     },
-    "more": [
-      {
-        "id": "20261222-tpd1c80e-c2",
-        "key": "a|balde>liverpool",
-        "player": "Alejandro Balde",
-        "fromClub": "Barcelona",
-        "toClub": "Liverpool",
-        "stage": "cold",
-        "evidence": "Alejandro Balde could accept January Liverpool move after fresh Hansi Flick snub",
-        "reporter": "Fabrizio Romano",
-        "source": "@FabrizioRomano",
-        "caption": "🔥 Liverpool has 2 targets on the list\n\nLamine Camara (Monaco) · WARM 🟡\nAlejandro Balde (Barcelona) · COLD 🔵\n\nWhich one lands first? 👇\nFollow @transferpacks for daily transfer packs 📦\n\n#Liverpool #LamineCamara #AlejandroBalde #Transfer #TransferNews\n\nSource: @FabrizioRomano",
-        "editorial": {
-          "angle": "",
-          "path": "template",
-          "notes": [
-            "editorial call failed: gemini HTTP 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
-          ]
-        },
-        "photo": {
-          "author": "",
-          "license": "",
-          "pageUrl": ""
-        }
-      }
-    ],
-    "stage": "publishing"
-  },
+    {
+      "id": "20261222-tpd1c80e-c2",
+      "key": "a|balde>liverpool",
+      "player": "Alejandro Balde",
+      "fromClub": "Barcelona",
+      "toClub": "Liverpool",
+      "stage": "cold",
+      "evidence": "Alejandro Balde could accept January Liverpool move after fresh Hansi Flick snub",
+      "reporter": "Fabrizio Romano",
+      "source": "@FabrizioRomano",
+      "caption": "🔥 Liverpool has 2 targets on the list\n\nLamine Camara (Monaco) · WARM 🟡\nAlejandro Balde (Barcelona) · COLD 🔵\n\nWhich one lands first? 👇\nFollow @transferpacks for daily transfer packs 📦\n\n#Liverpool #LamineCamara #AlejandroBalde #Transfer #TransferNews\n\nSource: @FabrizioRomano",
+      "editorial": {
+        "angle": "",
+        "path": "template",
+        "notes": [
+          "editorial call failed: gemini HTTP 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+        ]
+      },
+      "photo": {
+        "author": "",
+        "license": "",
+        "pageUrl": ""
+      },
+      "postedAt": "2026-12-22T17:46:10.247Z",
+      "mediaId": "18166367941454625",
+      "permalink": "https://www.instagram.com/reel/DhQogfNh0WC/"
+    }
+  ],
+  "inflight": null,
   "dryRuns": [],
   "aiUsage": {
     "day": "2026-12-22",
