@@ -2245,6 +2245,10 @@
       "tiktok": {
         "at": "2026-12-21T17:20:16.462Z",
         "error": "tiktok token: refresh token rejected (invalid_grant: revoked, expired or already rotated). Re-run scripts/tp-tiktok-auth.ts and update TP_TT_REFRESH_TOKEN"
+      },
+      "tg": {
+        "at": "2026-12-23T20:35:23.132Z",
+        "messageId": 265
       }
     },
     {
@@ -2540,6 +2544,10 @@
       "tiktok": {
         "at": "2026-12-23T17:34:23.953Z",
         "error": "tiktok token: refresh token rejected (invalid_grant: revoked, expired or already rotated). Re-run scripts/tp-tiktok-auth.ts and update TP_TT_REFRESH_TOKEN"
+      },
+      "tg": {
+        "at": "2026-12-23T20:35:25.895Z",
+        "messageId": 268
       }
     },
     {
@@ -2583,6 +2591,10 @@
       "tiktok": {
         "at": "2026-12-23T17:34:23.953Z",
         "error": "tiktok token: refresh token rejected (invalid_grant: revoked, expired or already rotated). Re-run scripts/tp-tiktok-auth.ts and update TP_TT_REFRESH_TOKEN"
+      },
+      "tg": {
+        "at": "2026-12-23T20:35:25.895Z",
+        "messageId": 268
       }
     }
   ],
