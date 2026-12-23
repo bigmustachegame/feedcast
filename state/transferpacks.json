@@ -410,33 +410,6 @@
       },
       "stage": "warm",
       "firstSeen": "2026-12-22T17:46:10.247Z"
-    },
-    {
-      "key": "simakan>inter",
-      "item": {
-        "id": "90a5058d42a74e6f",
-        "feedId": "tp-romano",
-        "title": "Inter make contact with Al-Nassr defender Simakan ahead of January move - Romano",
-        "summary": "",
-        "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQQjFBdEVfaF9YaVN5VFBKWXJaQS13eGtIbHcwYmRJREZSaDhkalBlb1E1a2t1Mk90OHZaUjRLbmVCSWdJMnhVdlZ6a3ZPNmxTelZ6NHlZSzdsWDh0QTNkcXRLdnRYc2hFR2JZYVRVS2VodGRnMmNSRTBibzF0TzVJU2FBYUNteXc0SE1Xb3Mzdy1tTU1NTHRDc3ZaWmI0NWhvT2pVcnh6Mi14dmo4NmVGcENSeExxMnZS0gG-AUFVX3lxTE9IbURVRTk5S2xyZ0M5ZjFOYmstZXpuS19PSVBjZWJpRUtUTjdfVmNNVVlzTFhUczBFRUdKdGlqcjUwSDNpd1dmUXkwLTdTZXA5MkFodTEwSWRLR2gtTHNOcUdlN1ppVnUxR0h3WnVQbm5LNEVyZXE1aVZza3ZuY3k4NEREUG9pdWs1eDZZNWQwNDdMOG1VdmVYWlhySHZpUnI3eDlJVjhTMGRpX2s0bDlYMnQtZ2VSQy1WNm1vOUE?oc=5",
-        "source": "Tribuna.com",
-        "publishedAt": "2026-12-23T07:39:00.000Z",
-        "trust": 8,
-        "reporter": "Fabrizio Romano"
-      },
-      "cls": {
-        "index": 1,
-        "player": "Simakan",
-        "fromClub": "Al-Nassr",
-        "toClub": "Inter Milan",
-        "position": "DEF",
-        "role": "defender",
-        "nationality": null,
-        "stage": "warm",
-        "quote": "Inter make contact with Al-Nassr defender Simakan ahead of January move"
-      },
-      "stage": "warm",
-      "firstSeen": "2026-12-23T14:08:43.129Z"
     }
   ],
   "posts": [
@@ -2335,13 +2308,8 @@
         "at": "2026-12-22T17:54:17.260Z",
         "messageId": 197
       }
-    }
-  ],
-  "inflight": {
-    "postId": "20261223-tpfe4f90",
-    "startedAt": "2026-12-23T14:13:02.807Z",
-    "captionHead": "👀 Inter Milan is eyeing 26-year-old defender Mohamed Simakan\n\nStage: WARM 🟡 (i",
-    "pending": {
+    },
+    {
       "id": "20261223-tpfe4f90",
       "key": "simakan>inter",
       "player": "Mohamed Simakan",
@@ -2363,10 +2331,13 @@
         "author": "",
         "license": "",
         "pageUrl": ""
-      }
-    },
-    "stage": "publishing"
-  },
+      },
+      "postedAt": "2026-12-23T14:08:43.129Z",
+      "mediaId": "18126435491054509",
+      "permalink": "https://www.instagram.com/reel/DhS0JNPxgYA/"
+    }
+  ],
+  "inflight": null,
   "dryRuns": [],
   "aiUsage": {
     "day": "2026-12-22",
