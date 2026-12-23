@@ -1,23 +1,6 @@
 {
   "version": 1,
   "seen": {
-    "aca6593bb0e94d83": "2026-12-19T20:27:08.692Z",
-    "ff437e229587f243": "2026-12-19T20:27:08.692Z",
-    "ae7c94b18de7a8d0": "2026-12-19T20:27:08.692Z",
-    "a45cf2f691180603": "2026-12-19T20:27:08.692Z",
-    "58fbf5bbd67877da": "2026-12-19T20:27:08.692Z",
-    "1c98e39823af9ddd": "2026-12-19T20:27:08.692Z",
-    "606aa445c5b52b3e": "2026-12-19T20:27:08.692Z",
-    "d7ac22dd06c0f439": "2026-12-19T20:27:08.692Z",
-    "a3b22014c4770c1a": "2026-12-19T20:27:08.692Z",
-    "1a23677866a65e6d": "2026-12-19T20:27:08.692Z",
-    "10d2bee8874c610d": "2026-12-19T20:27:08.692Z",
-    "eebe8015b397f11e": "2026-12-19T20:27:08.692Z",
-    "963b84a650641236": "2026-12-19T20:27:08.692Z",
-    "0312113f3810c574": "2026-12-19T20:27:08.692Z",
-    "b9c37442e50273d1": "2026-12-19T20:27:08.692Z",
-    "7eaa9f486aabd49a": "2026-12-19T20:27:08.692Z",
-    "a0edd6538d1ec64f": "2026-12-19T20:27:08.692Z",
     "4aa55d586722e6b2": "2026-12-20T14:09:04.508Z",
     "8514ff0aa3825bd9": "2026-12-20T14:09:04.508Z",
     "4d60cfe9c939a339": "2026-12-20T14:09:04.508Z",
@@ -275,153 +258,49 @@
     "b0f37ce8e6ae0ec7": "2026-12-22T17:46:10.247Z",
     "238101670938bde2": "2026-12-22T17:46:10.247Z",
     "1f1713badf015989": "2026-12-22T17:46:10.247Z",
-    "156e6202f059c117": "2026-12-22T17:46:10.247Z"
+    "156e6202f059c117": "2026-12-22T17:46:10.247Z",
+    "91a9d9a94c119d57": "2026-12-23T14:08:43.129Z",
+    "a077435c9eeb6038": "2026-12-23T14:08:43.129Z",
+    "279c03d633a4e984": "2026-12-23T14:08:43.129Z",
+    "a0307e9ce9cba7fe": "2026-12-23T14:08:43.129Z",
+    "e1bfffe77c4f83d0": "2026-12-23T14:08:43.129Z",
+    "f4217c2f473360e7": "2026-12-23T14:08:43.129Z",
+    "b942a512770c64cf": "2026-12-23T14:08:43.129Z",
+    "424c58da6d397b93": "2026-12-23T14:08:43.129Z",
+    "c6a390e98043a852": "2026-12-23T14:08:43.129Z",
+    "ccd678214d5e35d0": "2026-12-23T14:08:43.129Z",
+    "aeaedf7b7f90543a": "2026-12-23T14:08:43.129Z",
+    "7b922a437c4e7fd9": "2026-12-23T14:08:43.129Z",
+    "d0dc3afd28cb7ff8": "2026-12-23T14:08:43.129Z",
+    "90a5058d42a74e6f": "2026-12-23T14:08:43.129Z",
+    "11bd68e1b67800db": "2026-12-23T14:08:43.129Z",
+    "975bda9bce0dd2f6": "2026-12-23T14:08:43.129Z",
+    "0cfc691f5485da05": "2026-12-23T14:08:43.129Z",
+    "8d2f6d6339ed5f45": "2026-12-23T14:08:43.129Z",
+    "3d5da3ed553f41b4": "2026-12-23T14:08:43.129Z",
+    "a35ba8246014417a": "2026-12-23T14:08:43.129Z",
+    "bfaee6d5d279f260": "2026-12-23T14:08:43.129Z",
+    "96b673e4a5444e9b": "2026-12-23T14:08:43.129Z",
+    "74ebb5f4137b1ac7": "2026-12-23T14:08:43.129Z",
+    "4fbe71a1dd759228": "2026-12-23T14:08:43.129Z",
+    "79c1ba24cafff640": "2026-12-23T14:08:43.129Z",
+    "dcac5d9a7547dfc3": "2026-12-23T14:08:43.129Z",
+    "3f50a3e46a4fcf7c": "2026-12-23T14:08:43.129Z",
+    "4aca6c58da0f833a": "2026-12-23T14:08:43.129Z",
+    "b3c6e08693c26682": "2026-12-23T14:08:43.129Z",
+    "5ff6367a36209976": "2026-12-23T14:08:43.129Z",
+    "949037d2e019db19": "2026-12-23T14:08:43.129Z",
+    "aca8d3b6e55e0684": "2026-12-23T14:08:43.129Z",
+    "f8a53e90d84076c5": "2026-12-23T14:08:43.129Z",
+    "24f828ebdb59bd16": "2026-12-23T14:08:43.129Z",
+    "34a079cdf7c92b3d": "2026-12-23T14:08:43.129Z",
+    "20f47362a5785ac4": "2026-12-23T14:08:43.129Z",
+    "ed3ce4b593a387e6": "2026-12-23T14:08:43.129Z",
+    "184341e324ee8c6d": "2026-12-23T14:08:43.129Z",
+    "ddb1a7c509e18347": "2026-12-23T14:08:43.129Z",
+    "d7fc4b8ea285e346": "2026-12-23T14:08:43.129Z"
   },
   "pool": [
-    {
-      "key": "thorstvedt>napoli",
-      "item": {
-        "id": "fd71a7d7e0a795ee",
-        "feedId": "tp-romano",
-        "title": "Thorstvedt, deal agreed with Napoli: January or July?",
-        "summary": "",
-        "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxON3VmZVJnTDM5T2tCOWhZeGJ4UUtYTTNyTklId0hEUS14dFVHSmFzV1pabk1zY2JoZ1ctQjMwZHBBeklGb054b21xSUJPcUI0d1hLcFBsMEVZUlNGY2IwZVhjVmJTS0I5aW1mV2NRUnhPU1RPTlJQWmFHUm4tTWdCeDB4UzBndHZLS0M3a0VhYlUxTGo2U285dQ?oc=5",
-        "source": "Tu Futbolero",
-        "publishedAt": "2026-12-21T18:57:26.000Z",
-        "trust": 8,
-        "reporter": "Fabrizio Romano"
-      },
-      "cls": {
-        "index": 3,
-        "player": "Thorstvedt",
-        "fromClub": null,
-        "toClub": "Napoli",
-        "position": "MID",
-        "role": "midfielder",
-        "nationality": null,
-        "stage": "sealed",
-        "quote": "Thorstvedt, deal agreed with Napoli: January or July?"
-      },
-      "stage": "sealed",
-      "firstSeen": "2026-12-21T20:23:28.490Z",
-      "failed": "no English Wikipedia footballer article with a football infobox"
-    },
-    {
-      "key": "watkins>manutd",
-      "item": {
-        "id": "d60deced686372f6",
-        "feedId": "tp-jacobs",
-        "title": "Man United plot January move for Watkins as two Prem clubs monitor situation",
-        "summary": "",
-        "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxPeUpfdXgwLVNyZDdKaGVhRERIWWhHWjMtUjU2Q1FqTnUzS0RHdU10ZmZCakFnZmlQTFloVE94LUpMMENsUFhwd09qUlNpQmNtTTR3X0xrUUdsZ3FvV3pTa3JaandfSW9PZ21Ea2Y3UlU1SXozZ19rNG1PbHZ5YnJWVENXVHg1OEZ5Y1E?oc=5",
-        "source": "talkSPORT",
-        "publishedAt": "2026-12-21T17:24:11.000Z",
-        "trust": 8,
-        "reporter": "Ben Jacobs",
-        "outlet": "talkSPORT"
-      },
-      "cls": {
-        "index": 6,
-        "player": "Watkins",
-        "fromClub": null,
-        "toClub": "Manchester United",
-        "position": "FWD",
-        "role": "forward",
-        "nationality": null,
-        "stage": "warm",
-        "quote": "Man United plot January move for Watkins as two Prem clubs monitor situation"
-      },
-      "stage": "warm",
-      "firstSeen": "2026-12-21T20:23:28.490Z",
-      "failed": "no English Wikipedia footballer article with a football infobox"
-    },
-    {
-      "key": "araujo>acmilan",
-      "item": {
-        "id": "d891e595ae2413b0",
-        "feedId": "tp-moretto",
-        "title": "Moretto: ‘Amorim is very interested’ – Araujo is becoming a concrete option for Milan",
-        "summary": "",
-        "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE91cmlxN2o4NDctNUdzYzNyaExEcFVNb29lWERLbGtfNWktSkx0Wm1NblVyMng3Z0VWRDdMLU9PUHBRVmZxMWJLdTdVWkMxUUlOejdoUVM1ZzdnRk9IeUFZdzJqTUVfQzBqTi1hajRn0gFzQVVfeXFMT28wRVlndlo3VFZ6SUtRNGJaNXdfSjRQZHFWWmdBNi03WUpJQVhQdGc5T0MwTTBZSUg1allCVHlPU3Vxb3RmQ3ZhLUJKcUw4TnREbDlmVkVtQ3cteFppRmlKRzhCTDBNc3hNbVJqT0liWE90QQ?oc=5",
-        "source": "SempreMilan",
-        "publishedAt": "2026-12-21T16:20:00.000Z",
-        "trust": 8,
-        "reporter": "Matteo Moretto"
-      },
-      "cls": {
-        "index": 8,
-        "player": "Araujo",
-        "fromClub": null,
-        "toClub": "AC Milan",
-        "position": "DEF",
-        "role": "defender",
-        "nationality": null,
-        "stage": "warm",
-        "quote": "Amorim is very interested’ – Araujo is becoming a concrete option for Milan"
-      },
-      "stage": "warm",
-      "firstSeen": "2026-12-21T20:23:28.490Z"
-    },
-    {
-      "key": "richarlison>trabzonspor",
-      "item": {
-        "id": "4637177bd84ba02a",
-        "feedId": "tp-romano",
-        "title": "Is Richarlison leaving Tottenham? Spurs reportedly agree €12m Trabzonspor deal, Romano says",
-        "summary": "",
-        "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPZTNOTGprS2NrNjJMcExheHk1eG1hbUNvVHRzdlVUN2V6RURaaEI0Vy0zNzhDTGJRbDVyY1VMNERLY2RCWDFzZlFxQWJmU2pTS3VSc0pQYUxpRzRFTGhCeGJVTkJtd2swZ2VDekhoSlJFdXVSd19rMUFFS0owUC03Y1ZGSWVKd2JEZ0ZiYkNlVmJRNnAxNmJJN3psY01SVW9VR2xTNw?oc=5",
-        "source": "Nacionale",
-        "publishedAt": "2026-12-21T20:32:41.000Z",
-        "trust": 8,
-        "reporter": "Fabrizio Romano"
-      },
-      "cls": {
-        "index": 5,
-        "player": "Richarlison",
-        "fromClub": "Tottenham",
-        "toClub": "Trabzonspor",
-        "position": "FWD",
-        "role": "striker",
-        "nationality": null,
-        "stage": "sealed",
-        "quote": "Spurs reportedly agree €12m Trabzonspor deal, Romano says"
-      },
-      "stage": "sealed",
-      "money": {
-        "fee": {
-          "currency": "EUR",
-          "millions": 12
-        }
-      },
-      "firstSeen": "2026-12-22T14:05:22.760Z"
-    },
-    {
-      "key": "j|mateta>manutd",
-      "item": {
-        "id": "a59e8bdf79f53032",
-        "feedId": "tp-romano",
-        "title": "Jean-Philippe Mateta open to joining Man United in January, but Crystal Palace reluctant to sell - Fabrizio Romano",
-        "summary": "",
-        "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNaEdMamdzODNLQWFHLVNydjY3cTk5WFEyNU42X1p1THhoVU9JYVNTSjFfM1dvc0dOTUhOa0lJWUVuWk15MFQtTUVid1pNS2k4M0FYT0VETHhRNXd5RXFBRmxBMUhiWEdtN2MwZzRvV0lWd0pNa1lvSElZaTlaZWY4bGJKQ3lxcmZkSGoyWDNTSk1xZW43Z2E4RV9JdkJwTWt3MUZ6aWhjX2pUUkF1dmJnbHBiQ053YzNPSjdLQUdRMGFJZjREcGFFVdIBzgFBVV95cUxNejY0azByR2dkX3FrMXdsQ3hlYllBbDg5bXZwZE5KOFJnYk5rSC1qdVI4QTZ1Q2hFODZqSjl3WFBqeWVrSG9iVXVrS2ROWE1kNEtzNTg5VDhaYTFCVDVsRk9GaWpmZHB1THZkOEdOMUN3TnY1M3lsOVJMYUl1TVRCSV9SODR4Rk1OOUotcHZzUjVpZ3dwSkJ0NnZSdEtYY1FnUHBITHJ4a0wyMEluVU5hcTBvYTcxWERuMV9wVnB1WU5KUzVDb05ZR2k3UThXdw?oc=5",
-        "source": "Tribuna.com",
-        "publishedAt": "2026-12-21T20:25:00.000Z",
-        "trust": 8,
-        "reporter": "Fabrizio Romano"
-      },
-      "cls": {
-        "index": 6,
-        "player": "Jean-Philippe Mateta",
-        "fromClub": "Crystal Palace",
-        "toClub": "Manchester United",
-        "position": "FWD",
-        "role": "striker",
-        "nationality": null,
-        "stage": "warm",
-        "quote": "Jean-Philippe Mateta open to joining Man United in January, but Crystal Palace reluctant to sell"
-      },
-      "stage": "warm",
-      "firstSeen": "2026-12-22T14:05:22.760Z"
-    },
     {
       "key": "okoli>parma",
       "item": {
@@ -531,6 +410,33 @@
       },
       "stage": "warm",
       "firstSeen": "2026-12-22T17:46:10.247Z"
+    },
+    {
+      "key": "simakan>inter",
+      "item": {
+        "id": "90a5058d42a74e6f",
+        "feedId": "tp-romano",
+        "title": "Inter make contact with Al-Nassr defender Simakan ahead of January move - Romano",
+        "summary": "",
+        "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQQjFBdEVfaF9YaVN5VFBKWXJaQS13eGtIbHcwYmRJREZSaDhkalBlb1E1a2t1Mk90OHZaUjRLbmVCSWdJMnhVdlZ6a3ZPNmxTelZ6NHlZSzdsWDh0QTNkcXRLdnRYc2hFR2JZYVRVS2VodGRnMmNSRTBibzF0TzVJU2FBYUNteXc0SE1Xb3Mzdy1tTU1NTHRDc3ZaWmI0NWhvT2pVcnh6Mi14dmo4NmVGcENSeExxMnZS0gG-AUFVX3lxTE9IbURVRTk5S2xyZ0M5ZjFOYmstZXpuS19PSVBjZWJpRUtUTjdfVmNNVVlzTFhUczBFRUdKdGlqcjUwSDNpd1dmUXkwLTdTZXA5MkFodTEwSWRLR2gtTHNOcUdlN1ppVnUxR0h3WnVQbm5LNEVyZXE1aVZza3ZuY3k4NEREUG9pdWs1eDZZNWQwNDdMOG1VdmVYWlhySHZpUnI3eDlJVjhTMGRpX2s0bDlYMnQtZ2VSQy1WNm1vOUE?oc=5",
+        "source": "Tribuna.com",
+        "publishedAt": "2026-12-23T07:39:00.000Z",
+        "trust": 8,
+        "reporter": "Fabrizio Romano"
+      },
+      "cls": {
+        "index": 1,
+        "player": "Simakan",
+        "fromClub": "Al-Nassr",
+        "toClub": "Inter Milan",
+        "position": "DEF",
+        "role": "defender",
+        "nationality": null,
+        "stage": "warm",
+        "quote": "Inter make contact with Al-Nassr defender Simakan ahead of January move"
+      },
+      "stage": "warm",
+      "firstSeen": "2026-12-23T14:08:43.129Z"
     }
   ],
   "posts": [
@@ -2431,7 +2337,36 @@
       }
     }
   ],
-  "inflight": null,
+  "inflight": {
+    "postId": "20261223-tpfe4f90",
+    "startedAt": "2026-12-23T14:13:02.807Z",
+    "captionHead": "👀 Inter Milan is eyeing 26-year-old defender Mohamed Simakan\n\nStage: WARM 🟡 (i",
+    "pending": {
+      "id": "20261223-tpfe4f90",
+      "key": "simakan>inter",
+      "player": "Mohamed Simakan",
+      "fromClub": "Al-Nassr",
+      "toClub": "Inter Milan",
+      "stage": "warm",
+      "evidence": "Inter make contact with Al-Nassr defender Simakan ahead of January move",
+      "reporter": "Fabrizio Romano",
+      "source": "@FabrizioRomano",
+      "caption": "👀 Inter Milan is eyeing 26-year-old defender Mohamed Simakan\n\nStage: WARM 🟡 (interest reported)\n26-year-old France defender, 11 goals in 212 club games.\n\nWould Simakan fit at Inter Milan? 👇\nFollow @transferpacks for daily transfer packs 📦\n\n#MohamedSimakan #AlNassr #Inter #Transfer #TransferNews\n\nSource: @FabrizioRomano",
+      "editorial": {
+        "angle": "",
+        "path": "template",
+        "notes": [
+          "editorial call failed: gemini HTTP 503: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+        ]
+      },
+      "photo": {
+        "author": "",
+        "license": "",
+        "pageUrl": ""
+      }
+    },
+    "stage": "publishing"
+  },
   "dryRuns": [],
   "aiUsage": {
     "day": "2026-12-22",
