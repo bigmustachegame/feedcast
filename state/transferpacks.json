@@ -333,33 +333,6 @@
       "firstSeen": "2026-12-22T14:36:10.901Z"
     },
     {
-      "key": "kovacic>acmilan",
-      "item": {
-        "id": "be0f6e30742023f0",
-        "feedId": "tp-moretto",
-        "title": "Moretto: ‘Definitely looking for a midfielder’ – Milan eye Man City’s Kovacic ahead of 2027-28",
-        "summary": "",
-        "link": "https://news.google.com/rss/articles/CBMickFVX3lxTFBpY2pPVEpFVUUzT0hGVjJxY2hPcE9VeV9kYVlDeU83QnlMOEJtYV93cTMwb19nUDFfQnhOZzNWV0hGOXFnczFnbGRMekoxdUNCVW95UnE4MVQ5Q2NHYXV5dnZpZEhwQnFlVTdJZVNzUlRrd9IBd0FVX3lxTE9xMnJ0YWZjdm9vbUVkUzV3bkhTV0ViekdXZk1rN3F6UlczVEFwRWdFdDBNRENMZ2wxaFNYTGZocnNRMHc5amlqMUJ3MUc0UG9aVmFoUFdZU1lHVjZOekhYeXRBejU3b3ZPSGVzVHdOaTVUWGY4dFJ3?oc=5",
-        "source": "SempreMilan",
-        "publishedAt": "2026-12-22T09:30:00.000Z",
-        "trust": 8,
-        "reporter": "Matteo Moretto"
-      },
-      "cls": {
-        "index": 9,
-        "player": "Kovacic",
-        "fromClub": "Man City",
-        "toClub": "AC Milan",
-        "position": "MID",
-        "role": "midfielder",
-        "nationality": null,
-        "stage": "warm",
-        "quote": "Milan eye Man City’s Kovacic ahead of 2027-28"
-      },
-      "stage": "warm",
-      "firstSeen": "2026-12-22T14:36:10.901Z"
-    },
-    {
       "key": "a|vucic>redbullsalzburg",
       "item": {
         "id": "1ab0e0538d421a3e",
@@ -467,33 +440,6 @@
         "quote": "Adrián Niño on Lyon's radar, but he wants to stay at Málaga"
       },
       "stage": "cold",
-      "firstSeen": "2026-12-23T17:19:30.678Z"
-    },
-    {
-      "key": "w|singo>acmilan",
-      "item": {
-        "id": "135833bbc7071923",
-        "feedId": "tp-moretto",
-        "title": "Wilfried Singo on Milan's radar: Galatasaray want €30 million",
-        "summary": "",
-        "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQVE50NlFQMVhkd2FPWS1KdElpeGFRNEVLVHNsVG0xZ1RPVE5abllzaWhMV25zSFFIdThkaUluLTRCTGptR3pWOFQ0VEMwSTBRUG4tRDZQSTRZVFNRRVV2UkZ0TTlYZ3VDN20xbk5fZlZOWlc0SlJLVzl4ZUhJaDZucTZhdkticVktNVNicTZkY3pXWlNBalBuWE5adnZwdTQ0SlFwVg?oc=5",
-        "source": "Tu Futbolero",
-        "publishedAt": "2026-12-23T12:03:06.000Z",
-        "trust": 8,
-        "reporter": "Matteo Moretto"
-      },
-      "cls": {
-        "index": 0,
-        "player": "Wilfried Singo",
-        "fromClub": null,
-        "toClub": "AC Milan",
-        "position": "DEF",
-        "role": "defender",
-        "nationality": null,
-        "stage": "warm",
-        "quote": "Wilfried Singo on Milan's radar: Galatasaray want €30 million"
-      },
-      "stage": "warm",
       "firstSeen": "2026-12-23T17:19:30.678Z"
     },
     {
@@ -2552,13 +2498,8 @@
         "at": "2026-12-23T14:14:51.156Z",
         "messageId": 242
       }
-    }
-  ],
-  "inflight": {
-    "postId": "20261223-tpc621ba",
-    "startedAt": "2026-12-23T17:32:57.438Z",
-    "captionHead": "🚨 Milan plotting ambitious double swoop\n\nThe Italian side is eyeing Manchester ",
-    "pending": {
+    },
+    {
       "id": "20261223-tpc621ba",
       "key": "kovacic>acmilan",
       "player": "Mateo Kovačić",
@@ -2577,33 +2518,37 @@
         "author": "",
         "license": "",
         "pageUrl": ""
-      }
+      },
+      "postedAt": "2026-12-23T17:19:30.678Z",
+      "mediaId": "17888691420529423",
+      "permalink": "https://www.instagram.com/reel/DhTLBPNgSnS/"
     },
-    "more": [
-      {
-        "id": "20261223-tpc621ba-c2",
-        "key": "w|singo>acmilan",
-        "player": "Wilfried Singo",
-        "fromClub": "Galatasaray",
-        "toClub": "AC Milan",
-        "stage": "warm",
-        "evidence": "Wilfried Singo on Milan's radar: Galatasaray want €30 million",
-        "reporter": "Matteo Moretto",
-        "source": "@MatteMoretto",
-        "caption": "🚨 Milan plotting ambitious double swoop\n\nThe Italian side is eyeing Manchester City midfielder Mateo Kovacic alongside Galatasaray defender Wilfried Singo. Galatasaray has valued the defender at 30 million.\n\nMateo Kovačić (Manchester City) · WARM 🟡\nWilfried Singo (Galatasaray) · WARM 🟡\n\nWhich of these two potential additions would impact Milan more? 👇\nFollow @transferpacks for daily transfer packs 📦\n\n#Milan #MateoKovacic #WilfriedSingo #Transfer #TransferNews\n\nSource: @MatteMoretto",
-        "editorial": {
-          "angle": "Strategic planning",
-          "path": "llm"
-        },
-        "photo": {
-          "author": "",
-          "license": "",
-          "pageUrl": ""
-        }
-      }
-    ],
-    "stage": "publishing"
-  },
+    {
+      "id": "20261223-tpc621ba-c2",
+      "key": "w|singo>acmilan",
+      "player": "Wilfried Singo",
+      "fromClub": "Galatasaray",
+      "toClub": "AC Milan",
+      "stage": "warm",
+      "evidence": "Wilfried Singo on Milan's radar: Galatasaray want €30 million",
+      "reporter": "Matteo Moretto",
+      "source": "@MatteMoretto",
+      "caption": "🚨 Milan plotting ambitious double swoop\n\nThe Italian side is eyeing Manchester City midfielder Mateo Kovacic alongside Galatasaray defender Wilfried Singo. Galatasaray has valued the defender at 30 million.\n\nMateo Kovačić (Manchester City) · WARM 🟡\nWilfried Singo (Galatasaray) · WARM 🟡\n\nWhich of these two potential additions would impact Milan more? 👇\nFollow @transferpacks for daily transfer packs 📦\n\n#Milan #MateoKovacic #WilfriedSingo #Transfer #TransferNews\n\nSource: @MatteMoretto",
+      "editorial": {
+        "angle": "Strategic planning",
+        "path": "llm"
+      },
+      "photo": {
+        "author": "",
+        "license": "",
+        "pageUrl": ""
+      },
+      "postedAt": "2026-12-23T17:19:30.678Z",
+      "mediaId": "17888691420529423",
+      "permalink": "https://www.instagram.com/reel/DhTLBPNgSnS/"
+    }
+  ],
+  "inflight": null,
   "dryRuns": [],
   "aiUsage": {
     "day": "2026-12-23",
