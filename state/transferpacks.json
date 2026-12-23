@@ -1,40 +1,6 @@
 {
   "version": 1,
   "seen": {
-    "4aa55d586722e6b2": "2026-12-20T14:09:04.508Z",
-    "8514ff0aa3825bd9": "2026-12-20T14:09:04.508Z",
-    "4d60cfe9c939a339": "2026-12-20T14:09:04.508Z",
-    "3a20b0f255510dac": "2026-12-20T14:09:04.508Z",
-    "7e61eb0092e4ec07": "2026-12-20T14:09:04.508Z",
-    "85bcdcc853cb0d1a": "2026-12-20T14:09:04.508Z",
-    "dda4c80e71dadb94": "2026-12-20T14:09:04.508Z",
-    "d3205c852c6d8034": "2026-12-20T14:09:04.508Z",
-    "af261618280cf7a8": "2026-12-20T14:09:04.508Z",
-    "c381709002073ba5": "2026-12-20T14:09:04.508Z",
-    "e1987daad9314fa0": "2026-12-20T14:09:04.508Z",
-    "bcff3e452b251f2a": "2026-12-20T14:09:04.508Z",
-    "cd3d3cd84eea0b36": "2026-12-20T14:09:04.508Z",
-    "9c48666a9de8df1a": "2026-12-20T14:09:04.508Z",
-    "0a1f1ca0e2f11644": "2026-12-20T14:09:04.508Z",
-    "ef99a7e2c215e672": "2026-12-20T14:09:04.508Z",
-    "1ff0ef4dc1717fdb": "2026-12-20T14:09:04.508Z",
-    "55eca163a01c0680": "2026-12-20T14:09:04.508Z",
-    "ddc6f32811a711e9": "2026-12-20T14:09:04.508Z",
-    "5470b01fca6700ad": "2026-12-20T14:09:04.508Z",
-    "0bb11c312633a7af": "2026-12-20T14:09:04.508Z",
-    "8adff8c587f75757": "2026-12-20T14:09:04.508Z",
-    "a9a5be609c14a7fe": "2026-12-20T14:09:04.508Z",
-    "977231107fae6b13": "2026-12-20T14:09:04.508Z",
-    "de5cd875c54fedb3": "2026-12-20T14:09:04.508Z",
-    "d8102d3d93c38318": "2026-12-20T14:09:04.508Z",
-    "00902f3453d889de": "2026-12-20T14:09:04.508Z",
-    "0cad9901c717dc69": "2026-12-20T14:09:04.508Z",
-    "5be581fcb86e8faf": "2026-12-20T14:09:04.508Z",
-    "8dec4bb889ef8916": "2026-12-20T14:09:04.508Z",
-    "9029a28f410ea934": "2026-12-20T14:09:04.508Z",
-    "32d021b616b7934c": "2026-12-20T14:09:04.508Z",
-    "07829ed9fc23c2f8": "2026-12-20T14:09:04.508Z",
-    "0436572aa5c229ff": "2026-12-20T14:09:04.508Z",
     "74c6fa48a0576331": "2026-12-20T17:20:17.994Z",
     "cb1f9443246ccbc8": "2026-12-20T17:20:17.994Z",
     "70acd39a2db5c4c0": "2026-12-20T17:20:17.994Z",
@@ -298,7 +264,44 @@
     "ed3ce4b593a387e6": "2026-12-23T14:08:43.129Z",
     "184341e324ee8c6d": "2026-12-23T14:08:43.129Z",
     "ddb1a7c509e18347": "2026-12-23T14:08:43.129Z",
-    "d7fc4b8ea285e346": "2026-12-23T14:08:43.129Z"
+    "d7fc4b8ea285e346": "2026-12-23T14:08:43.129Z",
+    "6eb14368f19fa18c": "2026-12-23T17:19:30.678Z",
+    "7c556137ec93518f": "2026-12-23T17:19:30.678Z",
+    "c4c71ba783fb3660": "2026-12-23T17:19:30.678Z",
+    "b5c666c4c424d1b8": "2026-12-23T17:19:30.678Z",
+    "f29538aec9190d12": "2026-12-23T17:19:30.678Z",
+    "67102dffba5a965a": "2026-12-23T17:19:30.678Z",
+    "a0982b2aa2215bbe": "2026-12-23T17:19:30.678Z",
+    "a5d92a634cc1408a": "2026-12-23T17:19:30.678Z",
+    "af4bfbcdcae48a48": "2026-12-23T17:19:30.678Z",
+    "f98568bf4eca858b": "2026-12-23T17:19:30.678Z",
+    "cfed614180590d65": "2026-12-23T17:19:30.678Z",
+    "44f7ee7a8381e4ac": "2026-12-23T17:19:30.678Z",
+    "135833bbc7071923": "2026-12-23T17:19:30.678Z",
+    "b101b7c8e3c178a4": "2026-12-23T17:19:30.678Z",
+    "92796e3177b4b79a": "2026-12-23T17:19:30.678Z",
+    "bda1ab048d3e5dca": "2026-12-23T17:19:30.678Z",
+    "962d8f03ade2c073": "2026-12-23T17:19:30.678Z",
+    "b007254d136ffdaf": "2026-12-23T17:19:30.678Z",
+    "087f5c87aa113568": "2026-12-23T17:19:30.678Z",
+    "b51503aabaf4af34": "2026-12-23T17:19:30.678Z",
+    "b2a5c3f2221eba12": "2026-12-23T17:19:30.678Z",
+    "0ce87ea63a8a2fc4": "2026-12-23T17:19:30.678Z",
+    "94b7623e93b229b6": "2026-12-23T17:19:30.678Z",
+    "ac03841ff34dd387": "2026-12-23T17:19:30.678Z",
+    "2cc8593a04045db5": "2026-12-23T17:19:30.678Z",
+    "0d736ab8313cd04a": "2026-12-23T17:19:30.678Z",
+    "a285f0a6cb9c63f8": "2026-12-23T17:19:30.678Z",
+    "5ee319d4e2b42e10": "2026-12-23T17:19:30.678Z",
+    "4aec376406276d40": "2026-12-23T17:19:30.678Z",
+    "1575d5e749476574": "2026-12-23T17:19:30.678Z",
+    "ca2d12ebce683654": "2026-12-23T17:19:30.678Z",
+    "911ea6b8e9779dea": "2026-12-23T17:19:30.678Z",
+    "684a73eaa9e1edf6": "2026-12-23T17:19:30.678Z",
+    "6cf0a801c461b3fd": "2026-12-23T17:19:30.678Z",
+    "68c57b7a25726e27": "2026-12-23T17:19:30.678Z",
+    "6289bd2a3ee162da": "2026-12-23T17:19:30.678Z",
+    "9da8b884a90eb740": "2026-12-23T17:19:30.678Z"
   },
   "pool": [
     {
@@ -410,6 +413,197 @@
       },
       "stage": "warm",
       "firstSeen": "2026-12-22T17:46:10.247Z"
+    },
+    {
+      "key": "m|simakan>inter",
+      "item": {
+        "id": "7c556137ec93518f",
+        "feedId": "tp-romano",
+        "title": "Romano - Inter want Mohamed Simakan: Al-Nassr contacted, Cristiano Ronaldo's club respond",
+        "summary": "",
+        "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxPZEtETVY1YlZ3Z0JWbDdoMzVIR29sOEc4YXF4MTgyUTg4QTFEMlJJQVA2SW91dWhnQXFYZDlQODZVUkNWOEVlZWg5YldnYVRESktXU2M1c05aS183N1BQWW5qWHhhRHdCWjJ2Ukxpb1VtQTE5OHFJVDNYSE9ZZGU5T3BwZ3pmT3VUUk9PMWRvWmR4b291TjhfdGxtRTh4MzRoNzFiXzcyaGpsdms5NmlsYjNhWmk4Vnl2UUlGdmJOSTFUVVRJcGJRUENCQVhma28?oc=5",
+        "source": "Goal.com",
+        "publishedAt": "2026-12-23T17:05:04.000Z",
+        "trust": 8,
+        "reporter": "Fabrizio Romano",
+        "outlet": "GOAL"
+      },
+      "cls": {
+        "index": 1,
+        "player": "Mohamed Simakan",
+        "fromClub": null,
+        "toClub": "Inter Milan",
+        "position": "DEF",
+        "role": "defender",
+        "nationality": null,
+        "stage": "warm",
+        "quote": "Inter want Mohamed Simakan: Al-Nassr contacted, Cristiano Ronaldo's club respond"
+      },
+      "stage": "warm",
+      "firstSeen": "2026-12-23T17:19:30.678Z"
+    },
+    {
+      "key": "a|nino>lyon",
+      "item": {
+        "id": "f98568bf4eca858b",
+        "feedId": "tp-moretto",
+        "title": "Adrián Niño on Lyon's radar, but he wants to stay at Málaga",
+        "summary": "",
+        "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQbVMyTC1QVVo1YTd6S3FGOGU1WlhvbFNuRUtaOU9uNVhCVmR2N21aU2dFdnBGdFBxdjljMUJVWlBVMXpWcWY5amQtazJaczQ1QS1uYW9jRWxfRHJCSU5FLUk5S2RUTUZpaUJNX2hRd3k1RHV2OUF6NXJzalYxRS1TX3VfNnF2ZVdTR3YxZE9SU2QzX0dRbUZhTjJHV2lqM05YSFdB?oc=5",
+        "source": "Tu Futbolero",
+        "publishedAt": "2026-12-23T14:26:07.000Z",
+        "trust": 8,
+        "reporter": "Matteo Moretto"
+      },
+      "cls": {
+        "index": 9,
+        "player": "Adrián Niño",
+        "fromClub": "Málaga",
+        "toClub": "Lyon",
+        "position": "FWD",
+        "role": "forward",
+        "nationality": null,
+        "stage": "cold",
+        "quote": "Adrián Niño on Lyon's radar, but he wants to stay at Málaga"
+      },
+      "stage": "cold",
+      "firstSeen": "2026-12-23T17:19:30.678Z"
+    },
+    {
+      "key": "w|singo>acmilan",
+      "item": {
+        "id": "135833bbc7071923",
+        "feedId": "tp-moretto",
+        "title": "Wilfried Singo on Milan's radar: Galatasaray want €30 million",
+        "summary": "",
+        "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQVE50NlFQMVhkd2FPWS1KdElpeGFRNEVLVHNsVG0xZ1RPVE5abllzaWhMV25zSFFIdThkaUluLTRCTGptR3pWOFQ0VEMwSTBRUG4tRDZQSTRZVFNRRVV2UkZ0TTlYZ3VDN20xbk5fZlZOWlc0SlJLVzl4ZUhJaDZucTZhdkticVktNVNicTZkY3pXWlNBalBuWE5adnZwdTQ0SlFwVg?oc=5",
+        "source": "Tu Futbolero",
+        "publishedAt": "2026-12-23T12:03:06.000Z",
+        "trust": 8,
+        "reporter": "Matteo Moretto"
+      },
+      "cls": {
+        "index": 0,
+        "player": "Wilfried Singo",
+        "fromClub": null,
+        "toClub": "AC Milan",
+        "position": "DEF",
+        "role": "defender",
+        "nationality": null,
+        "stage": "warm",
+        "quote": "Wilfried Singo on Milan's radar: Galatasaray want €30 million"
+      },
+      "stage": "warm",
+      "firstSeen": "2026-12-23T17:19:30.678Z"
+    },
+    {
+      "key": "nagida>manutd",
+      "item": {
+        "id": "0ce87ea63a8a2fc4",
+        "feedId": "tp-konur",
+        "title": "Liverpool and Man Utd tracking Rennes' Cameroonian defender: £34m battle brewing for Nagida",
+        "summary": "",
+        "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNWmJOWUdnaEtsaktQTGZoVmQ3aGpXZTRvQUxya1p0WGY0QjJrWTRtNXZVdUxXay1DSFhTUWk0Q1ZkRzZDa1FobUhCNm9EY2JQTm0taHBuMFJfUGlsRGRfenJTdVE0UFlMRkZsVnBMM0h6NnNuOUx2ZlNEUk54ZnNKV05uRE96ckpxQk1ld3NVVnZXZDI2Q2FWYktma0g3MmtYQkh1SnMxVGpGd0tFQWgxNE9Lcnc4X3BvWHc?oc=5",
+        "source": "Dailysports",
+        "publishedAt": "2026-12-23T13:49:54.000Z",
+        "trust": 7,
+        "reporter": "Ekrem Konur"
+      },
+      "cls": {
+        "index": 9,
+        "player": "Nagida",
+        "fromClub": "Rennes",
+        "toClub": "Manchester United",
+        "position": "DEF",
+        "role": "defender",
+        "nationality": "Cameroonian",
+        "stage": "warm",
+        "quote": "Liverpool and Man Utd tracking Rennes' Cameroonian defender: £34m battle brewing for Nagida"
+      },
+      "stage": "warm",
+      "firstSeen": "2026-12-23T17:19:30.678Z"
+    },
+    {
+      "key": "a|robinson>manutd",
+      "item": {
+        "id": "94b7623e93b229b6",
+        "feedId": "tp-tavolieri",
+        "title": "Transfer rumors, news: Man United revive pursuit of USMNT's Antonee Robinson",
+        "summary": "",
+        "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQMzdHSnNzc0pDc3pTendnOHJrUkFzbXFlNUNPME1TZHVTX3JXRG42emxMYVpPZUVFUTdCWW5rV1RQcVBTSTByeHlwbDlPVThmUTVFeWYyWk83bktPV2hPWVlhOFVmSmZ2VjlRX3ROZFNRZTNIWHpSQlc3OUpDNEM5ZzdMQ2syczVjT1dGdWsyblZpTmdySmJLZ0l6YWN1SVFtNU56OXBoeTUzZw?oc=5",
+        "source": "ESPN",
+        "publishedAt": "2026-12-22T22:18:21.000Z",
+        "trust": 8,
+        "reporter": "Sacha Tavolieri",
+        "outlet": "ESPN FC"
+      },
+      "cls": {
+        "index": 10,
+        "player": "Antonee Robinson",
+        "fromClub": null,
+        "toClub": "Manchester United",
+        "position": "DEF",
+        "role": "defender",
+        "nationality": null,
+        "stage": "warm",
+        "quote": "Man United revive pursuit of USMNT's Antonee Robinson"
+      },
+      "stage": "warm",
+      "firstSeen": "2026-12-23T17:19:30.678Z"
+    },
+    {
+      "key": "c|bassey>atletico",
+      "item": {
+        "id": "ac03841ff34dd387",
+        "feedId": "tp-konur",
+        "title": "Atletico Madrid join Man United in the race for Calvin Bassey",
+        "summary": "",
+        "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOdmNaeHlJOTJ6djQwV0JQLXVrbEdmaWZoN2xPUS1XWWJPd09SSFJQVUUwcFZnSFNlc19tVnhhRUxRS0ZsVmc2RDQtc0JtZUxESXhrdmxTZ1p5VGFCQW1YeEU4cEt3bFl2cEhoMFprWUJ5VndkOFhPcy10NHpydkdKWU5DNFU0eWhMSWJSS3VIVXc0QW9wSEJZRTN3NEI?oc=5",
+        "source": "Soccer News",
+        "publishedAt": "2026-12-23T09:37:44.000Z",
+        "trust": 7,
+        "reporter": "Ekrem Konur"
+      },
+      "cls": {
+        "index": 11,
+        "player": "Calvin Bassey",
+        "fromClub": null,
+        "toClub": "Atlético Madrid",
+        "position": "DEF",
+        "role": "defender",
+        "nationality": null,
+        "stage": "warm",
+        "quote": "Atletico Madrid join Man United in the race for Calvin Bassey"
+      },
+      "stage": "warm",
+      "firstSeen": "2026-12-23T17:19:30.678Z"
+    },
+    {
+      "key": "thorstvedt>napoli",
+      "item": {
+        "id": "a285f0a6cb9c63f8",
+        "feedId": "tp-dimarzio",
+        "title": "Napoli reaches agreement to sign Thorstvedt",
+        "summary": "",
+        "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPZHFnNnBrTXRibWJPaEx3VzYzUFBjQjl3OGFRRWRLUWtzclVmclhPUFBzSTh0YTZMa2FpM19nVXVHVDJhRUJHOEtfTmhYRzdSR3R6TUxkdVEtM1dlWWs5LWtwaUFQTzZheFlrX21xRDFLZENhdXFfenpKTlNUOU8zTXYxTENWYXlFbGdaYk93?oc=5",
+        "source": "YSscores",
+        "publishedAt": "2026-12-22T19:51:44.000Z",
+        "trust": 8,
+        "reporter": "Gianluca Di Marzio"
+      },
+      "cls": {
+        "index": 2,
+        "player": "Thorstvedt",
+        "fromClub": null,
+        "toClub": "Napoli",
+        "position": "MID",
+        "role": "midfielder",
+        "nationality": null,
+        "stage": "sealed",
+        "quote": "Napoli reaches agreement to sign Thorstvedt"
+      },
+      "stage": "sealed",
+      "firstSeen": "2026-12-23T17:19:30.678Z"
     }
   ],
   "posts": [
@@ -2360,7 +2554,56 @@
       }
     }
   ],
-  "inflight": null,
+  "inflight": {
+    "postId": "20261223-tpc621ba",
+    "startedAt": "2026-12-23T17:32:57.438Z",
+    "captionHead": "🚨 Milan plotting ambitious double swoop\n\nThe Italian side is eyeing Manchester ",
+    "pending": {
+      "id": "20261223-tpc621ba",
+      "key": "kovacic>acmilan",
+      "player": "Mateo Kovačić",
+      "fromClub": "Manchester City",
+      "toClub": "AC Milan",
+      "stage": "warm",
+      "evidence": "Milan eye Man City’s Kovacic ahead of 2027-28",
+      "reporter": "Matteo Moretto",
+      "source": "@MatteMoretto",
+      "caption": "🚨 Milan plotting ambitious double swoop\n\nThe Italian side is eyeing Manchester City midfielder Mateo Kovacic alongside Galatasaray defender Wilfried Singo. Galatasaray has valued the defender at 30 million.\n\nMateo Kovačić (Manchester City) · WARM 🟡\nWilfried Singo (Galatasaray) · WARM 🟡\n\nWhich of these two potential additions would impact Milan more? 👇\nFollow @transferpacks for daily transfer packs 📦\n\n#Milan #MateoKovacic #WilfriedSingo #Transfer #TransferNews\n\nSource: @MatteMoretto",
+      "editorial": {
+        "angle": "Strategic planning",
+        "path": "llm"
+      },
+      "photo": {
+        "author": "",
+        "license": "",
+        "pageUrl": ""
+      }
+    },
+    "more": [
+      {
+        "id": "20261223-tpc621ba-c2",
+        "key": "w|singo>acmilan",
+        "player": "Wilfried Singo",
+        "fromClub": "Galatasaray",
+        "toClub": "AC Milan",
+        "stage": "warm",
+        "evidence": "Wilfried Singo on Milan's radar: Galatasaray want €30 million",
+        "reporter": "Matteo Moretto",
+        "source": "@MatteMoretto",
+        "caption": "🚨 Milan plotting ambitious double swoop\n\nThe Italian side is eyeing Manchester City midfielder Mateo Kovacic alongside Galatasaray defender Wilfried Singo. Galatasaray has valued the defender at 30 million.\n\nMateo Kovačić (Manchester City) · WARM 🟡\nWilfried Singo (Galatasaray) · WARM 🟡\n\nWhich of these two potential additions would impact Milan more? 👇\nFollow @transferpacks for daily transfer packs 📦\n\n#Milan #MateoKovacic #WilfriedSingo #Transfer #TransferNews\n\nSource: @MatteMoretto",
+        "editorial": {
+          "angle": "Strategic planning",
+          "path": "llm"
+        },
+        "photo": {
+          "author": "",
+          "license": "",
+          "pageUrl": ""
+        }
+      }
+    ],
+    "stage": "publishing"
+  },
   "dryRuns": [],
   "aiUsage": {
     "day": "2026-12-23",
