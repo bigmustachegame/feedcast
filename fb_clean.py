@@ -40,13 +40,15 @@ for i, x in {**reels, **vids}.items():
 for i, x in posts.items(): print("post", i.split("_")[-1], x.get("created_time", "")[:16], x.get("status_type"), repr((x.get("message") or "").split("\n")[0][:60]), x.get("permalink_url", "")[-40:])
 if MODE != "delete": sys.exit(0)
 
-bad = 0
-for i in list({**reels, **vids, **{k: 0 for k in state}}):
+from concurrent.futures import ThreadPoolExecutor
+if len(reels) != 43: sys.exit(f"{len(reels)} reels instead of the 43 that were listed, nothing deleted")
+
+
+def gone(i):
     c, b = call(i, "DELETE"); g, _ = call(i, fields="id")
-    ok = g != 200; bad += not ok
-    print("video", i, "deleted" if ok else f"STILL THERE {c} {b.get('error', {}).get('message', '')[:150]}", flush=True)
-    time.sleep(1)
-for i, x in {x["id"]: x for x in every("published_posts", "id,status_type,message")}.items():
-    if x.get("status_type") in ("added_video", "mobile_status_update", "shared_story", "added_photos") and x.get("message"):
-        c, b = call(i, "DELETE"); print("post", i.split("_")[-1], c, b.get("error", {}).get("message", "ok")[:150]); time.sleep(1)
-print("LEFT: reels", len(every("video_reels", "id")), "videos", len(every("videos", "id")), "posts", len(every("published_posts", "id")), "| failed", bad)
+    print("reel", i, "deleted" if g != 200 else f"STILL THERE {c} {b.get('error', {}).get('message', '')[:150]}", flush=True)
+
+
+with ThreadPoolExecutor(3) as ex: list(ex.map(gone, reels))
+time.sleep(5)
+print("LEFT: reels", len(every("video_reels", "id")), "| videos", [x["id"] for x in every("videos", "id")], "| posts", [(x["id"].split("_")[-1], x.get("status_type")) for x in every("published_posts", "id,status_type")])
