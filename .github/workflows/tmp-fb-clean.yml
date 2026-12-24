@@ -1,0 +1,17 @@
+name: tmp-fb-clean
+on:
+  push:
+    branches: [tmp-fb-clean]
+    paths: [fb_mode.txt]
+permissions:
+  contents: read
+jobs:
+  fb:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      TP_FB_PAGE_ID: ${{ secrets.TP_FB_PAGE_ID || vars.TP_FB_PAGE_ID }}
+      TP_FB_PAGE_TOKEN: ${{ secrets.TP_FB_PAGE_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 fb_clean.py
