@@ -1,41 +1,6 @@
 {
   "version": 1,
   "seen": {
-    "ad36cab5b455fc73": "2026-12-21T17:13:15.029Z",
-    "cb594ac16e34bd0a": "2026-12-21T17:13:15.029Z",
-    "ad61e139c18a693b": "2026-12-21T17:13:15.029Z",
-    "db4d1016c1fca2ec": "2026-12-21T17:13:15.029Z",
-    "57aaa253a2a44654": "2026-12-21T17:13:15.029Z",
-    "fc6fcbc77051d082": "2026-12-21T17:13:15.029Z",
-    "e2b21098a7ab57d1": "2026-12-21T17:13:15.029Z",
-    "8f7526681307da67": "2026-12-21T17:13:15.029Z",
-    "ab9616d833a35cc9": "2026-12-21T17:13:15.029Z",
-    "ff46ca224930770b": "2026-12-21T17:13:15.029Z",
-    "28457bd1dad86158": "2026-12-21T17:13:15.029Z",
-    "4c6695de10ee174c": "2026-12-21T17:13:15.029Z",
-    "b62109f59628fe96": "2026-12-21T17:13:15.029Z",
-    "01ca3c06bc7bc20c": "2026-12-21T17:13:15.029Z",
-    "d1ea4787d71875a6": "2026-12-21T17:13:15.029Z",
-    "1a19f355bf6edeeb": "2026-12-21T17:13:15.029Z",
-    "016142f412ab4863": "2026-12-21T17:13:15.029Z",
-    "5fcf720f5db2c29b": "2026-12-21T17:13:15.029Z",
-    "c826661bfb81b871": "2026-12-21T17:13:15.029Z",
-    "ab3dc7e75cc30e51": "2026-12-21T17:13:15.029Z",
-    "852a154f8c5c16d4": "2026-12-21T17:13:15.029Z",
-    "277fd22ce00ea011": "2026-12-21T17:13:15.029Z",
-    "44367416df53497f": "2026-12-21T17:13:15.029Z",
-    "3c97254a0bc26f15": "2026-12-21T17:13:15.029Z",
-    "e1a5493e70050ba5": "2026-12-21T17:13:15.029Z",
-    "91af2b448265620f": "2026-12-21T17:13:15.029Z",
-    "eb7dd4fee01ac3ac": "2026-12-21T17:13:15.029Z",
-    "ec4ebb864f72e88e": "2026-12-21T17:13:15.029Z",
-    "07ba15951c0e45de": "2026-12-21T17:13:15.029Z",
-    "dc60d5808b7a12e0": "2026-12-21T17:13:15.029Z",
-    "d0fbfdafc00513f2": "2026-12-21T17:13:15.029Z",
-    "25266358c2bf8de8": "2026-12-21T17:13:15.029Z",
-    "35e84ea920ece604": "2026-12-21T17:13:15.029Z",
-    "866946df7afb1bd6": "2026-12-21T17:13:15.029Z",
-    "4d9470ad8c403505": "2026-12-21T17:13:15.029Z",
     "fcbd7d2febe6ba9a": "2026-12-21T20:23:28.490Z",
     "9e7ae171c87133ae": "2026-12-21T20:23:28.490Z",
     "e6b771c1697b423a": "2026-12-21T20:23:28.490Z",
@@ -313,7 +278,33 @@
     "dad45caef7061f76": "2026-12-24T17:11:51.311Z",
     "660a2aa8a7258798": "2026-12-24T17:11:51.311Z",
     "a809649212e382e5": "2026-12-24T17:11:51.311Z",
-    "e599054a7531bdfa": "2026-12-24T17:11:51.311Z"
+    "e599054a7531bdfa": "2026-12-24T17:11:51.311Z",
+    "cf5ebb4f15b32638": "2026-12-24T17:42:00.593Z",
+    "14f19125fae7087e": "2026-12-24T17:42:00.593Z",
+    "ff3729e4d59fd1fe": "2026-12-24T17:42:00.593Z",
+    "2f49b260bed4151d": "2026-12-24T17:42:00.593Z",
+    "2f9d18e3b765bde8": "2026-12-24T17:42:00.593Z",
+    "4728e187204fe1cd": "2026-12-24T17:42:00.593Z",
+    "ccb006e7e8d47403": "2026-12-24T17:42:00.593Z",
+    "8972ff506849148f": "2026-12-24T17:42:00.593Z",
+    "74e94f0ff44e2f4d": "2026-12-24T17:42:00.593Z",
+    "20b218e6930ef61b": "2026-12-24T17:42:00.593Z",
+    "a522c79df75d9339": "2026-12-24T17:42:00.593Z",
+    "3a41676a7e8848bd": "2026-12-24T17:42:00.593Z",
+    "2042b741ae581f5a": "2026-12-24T17:42:00.593Z",
+    "f29f863266ae8f67": "2026-12-24T17:42:00.593Z",
+    "652394b7657b7af8": "2026-12-24T17:42:00.593Z",
+    "a59d3bcfd3a133ad": "2026-12-24T17:42:00.593Z",
+    "8dee3406726241ed": "2026-12-24T17:42:00.593Z",
+    "f89e8147a873376c": "2026-12-24T17:42:00.593Z",
+    "444c3b440bb12130": "2026-12-24T17:42:00.593Z",
+    "76e8b7e93efe6697": "2026-12-24T17:42:00.593Z",
+    "a8f1860ba25a05e2": "2026-12-24T17:42:00.593Z",
+    "b37ec792ecd9e266": "2026-12-24T17:42:00.593Z",
+    "24407d696e62d145": "2026-12-24T17:42:00.593Z",
+    "8c0d641da8850f4b": "2026-12-24T17:42:00.593Z",
+    "424ac31c7bda770e": "2026-12-24T17:42:00.593Z",
+    "5f32afa661cba3f0": "2026-12-24T17:42:00.593Z"
   },
   "pool": [
     {
@@ -374,18 +365,18 @@
     {
       "key": "c|bassey>atletico",
       "item": {
-        "id": "ac03841ff34dd387",
+        "id": "4728e187204fe1cd",
         "feedId": "tp-konur",
-        "title": "Atletico Madrid join Man United in the race for Calvin Bassey",
+        "title": "Atletico de Madrid join Manchester United and Inter Milan in race for Calvin Bassey",
         "summary": "",
-        "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOdmNaeHlJOTJ6djQwV0JQLXVrbEdmaWZoN2xPUS1XWWJPd09SSFJQVUUwcFZnSFNlc19tVnhhRUxRS0ZsVmc2RDQtc0JtZUxESXhrdmxTZ1p5VGFCQW1YeEU4cEt3bFl2cEhoMFprWUJ5VndkOFhPcy10NHpydkdKWU5DNFU0eWhMSWJSS3VIVXc0QW9wSEJZRTN3NEI?oc=5",
-        "source": "Soccer News",
-        "publishedAt": "2026-12-23T09:37:44.000Z",
+        "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNS2s4aHdyR1NjYXRvZTJkX3pnaTlXUzc3bUNsSVFCaFJmbnVpMGtuQ192aXpYcTNvZnF2UFJDNzloaUUxcjV5VUJHckdDbUhPcWJfZnNqSVVvMHFRT0k4SFA0ZjJxSnFvblhXV1F3T3JfT09uNW1EYWQzWktIaXdWa2QxSVFfQ09vR3NrZ19JeTBQQkhxb0VfdDlWQ3RnbER0R1dMa2JaOTVxQUJnbXc?oc=5",
+        "source": "AfricaSoccer.com",
+        "publishedAt": "2026-12-24T15:50:57.000Z",
         "trust": 7,
         "reporter": "Ekrem Konur"
       },
       "cls": {
-        "index": 11,
+        "index": 5,
         "player": "Calvin Bassey",
         "fromClub": null,
         "toClub": "Atlético Madrid",
@@ -393,7 +384,7 @@
         "role": "defender",
         "nationality": null,
         "stage": "warm",
-        "quote": "Atletico Madrid join Man United in the race for Calvin Bassey"
+        "quote": "Atletico de Madrid join Manchester United and Inter Milan in race for Calvin Bassey"
       },
       "stage": "warm",
       "firstSeen": "2026-12-23T17:19:30.678Z"
@@ -478,7 +469,12 @@
         "quote": "Roma submit first bid for Dorgu"
       },
       "stage": "hot",
-      "firstSeen": "2026-12-24T17:11:51.311Z"
+      "firstSeen": "2026-12-24T17:11:51.311Z",
+      "deferred": {
+        "reason": "daily AI budget used up (0 calls)",
+        "at": "2026-12-24T17:42:00.593Z",
+        "tries": 0
+      }
     },
     {
       "key": "l|suarez>everton",
@@ -540,6 +536,123 @@
       },
       "stage": "hot",
       "firstSeen": "2026-12-24T17:11:51.311Z"
+    },
+    {
+      "key": "m|olise>realmadrid",
+      "item": {
+        "id": "2f49b260bed4151d",
+        "feedId": "tp-plettenberg",
+        "title": "Florian Plettenberg predicts Michael Olise will join Real Madrid",
+        "summary": "",
+        "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxORVhMUHpMU05VaFhMM0s3V2V0ZnZfclJKeW5wTWpWTFpaa3RQZDRUNEVQbno4aFM1RDVfa3FsRTJ1SUR0LWNYQmlVYmU0bzhpZ19zaW1IdmJZdXVBWFNfaHUwVFdPVmlpblBTc1VWMmtuWm5MZUdlUnRPRTU0OG5xLThVZmxjZW1Ub1EzSks0SnYxSUs3?oc=5",
+        "source": "AfricaSoccer.com",
+        "publishedAt": "2026-12-24T17:27:22.000Z",
+        "trust": 8,
+        "reporter": "Florian Plettenberg"
+      },
+      "cls": {
+        "index": 3,
+        "player": "Michael Olise",
+        "fromClub": null,
+        "toClub": "Real Madrid",
+        "position": "FWD",
+        "role": "forward",
+        "nationality": null,
+        "stage": "warm",
+        "quote": "Florian Plettenberg predicts Michael Olise will join Real Madrid"
+      },
+      "stage": "warm",
+      "firstSeen": "2026-12-24T17:42:00.593Z"
+    },
+    {
+      "key": "richarlison>trabzonspor",
+      "item": {
+        "id": "20b218e6930ef61b",
+        "feedId": "tp-mokbel",
+        "title": "Richarlison transfer news: Brazil striker agrees £10m to join Trabzonspor from Tottenham",
+        "summary": "",
+        "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE4zTzUzWWRJLUVwR2lBd3o0VW96S1ZYcTg1WVNWcFloWUpFMUtvVXhGT3RSVkdVZGZ3dHVGLTRXb2lUamt5TzhnVkZKT3FVYWVFUjV4MzZtaTQzOGlhMjliZzhxVmJDS0hYWms4?oc=5",
+        "source": "BBC",
+        "publishedAt": "2026-12-24T13:10:57.000Z",
+        "trust": 7,
+        "reporter": "Sami Mokbel",
+        "outlet": "BBC Sport"
+      },
+      "cls": {
+        "index": 9,
+        "player": "Richarlison",
+        "fromClub": "Tottenham",
+        "toClub": "Trabzonspor",
+        "position": "FWD",
+        "role": "striker",
+        "nationality": "Brazil",
+        "stage": "sealed",
+        "quote": "Richarlison transfer news: Brazil striker agrees £10m to join Trabzonspor from Tottenham"
+      },
+      "stage": "sealed",
+      "money": {
+        "fee": {
+          "currency": "GBP",
+          "millions": 10
+        }
+      },
+      "firstSeen": "2026-12-24T17:42:00.593Z"
+    },
+    {
+      "key": "k|havertz>bayern",
+      "item": {
+        "id": "24407d696e62d145",
+        "feedId": "tp-falk",
+        "title": "Mikel Arteta breaks silence on Kai Havertz future amid Bayern Munich interest",
+        "summary": "",
+        "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNdi1tb0k0bGpGeTNlaEc2c1hzMEpvR2FxdFBqYXZsZUhoTkgxS1BHbUNGZHd5ZkZNR084b015RmZiMlo2a2VxR3J6MDlEX0NobHJ1NlpueHhNU2pDemE0VUxCbXRaVGtPa1RwcWt5YnNKeWF0blpRSDdHOTJ0NUJsN3ViRXZ6QzdFZ0hpeW0zSGFBUGFxa2puS0JaRUFSWUREV1HSAacBQVVfeXFMTnlXVUdzVnRxTGtJdmNUU0ZOOTltTjMyOGJ6ZWtpUnh5c3BWdFRHVVJETmdsMXlqZ3lYTTFDcDl4R2ZqWDFCVl9JNm1oWHpTcjhaSzhTYnRCeWltUExQb3R2TTg1VEdMT0pJTDg0QjZrTHozbzlzZ0ZBemlRZUtIcEJTXzVEVm5mN2hFQkFYSE95RFdGdzR0aWZiVktXNHNxVDRWX2U4ZUk?oc=5",
+        "source": "CaughtOffside",
+        "publishedAt": "2026-12-24T05:56:35.000Z",
+        "trust": 7,
+        "reporter": "Christian Falk",
+        "outlet": "CaughtOffside"
+      },
+      "cls": {
+        "index": 10,
+        "player": "Kai Havertz",
+        "fromClub": null,
+        "toClub": "Bayern Munich",
+        "position": "FWD",
+        "role": "forward",
+        "nationality": null,
+        "stage": "warm",
+        "quote": "Mikel Arteta breaks silence on Kai Havertz future amid Bayern Munich interest"
+      },
+      "stage": "warm",
+      "firstSeen": "2026-12-24T17:42:00.593Z"
+    },
+    {
+      "key": "tresoldi>acmilan",
+      "item": {
+        "id": "8c0d641da8850f4b",
+        "feedId": "tp-moretto",
+        "title": "Milan drop Tresoldi, want an Endrick-type forward for January",
+        "summary": "",
+        "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNVXRhUmZYZ3Z5NGdsVHM0ZXVDOEZFaHRnemwtZ0hibUhIOC1kclU3MGJwcGpBMnhES3Z5ZUs3Skp4NExLRldLbmtJeEtTUHVYejZZRkI5RThjU0lrdlNvcGJsUjROdDlDUjlrQnc1Y2xRRUpQMTVsRVZ6aFRBRVNMSk1ES0M4YjFjQVc0bDY4Rl9SWDFCN0cxd2M0X1l1X3pFd0djdVhn?oc=5",
+        "source": "Tu Futbolero",
+        "publishedAt": "2026-12-23T17:55:52.000Z",
+        "trust": 8,
+        "reporter": "Matteo Moretto"
+      },
+      "cls": {
+        "index": 11,
+        "player": "Tresoldi",
+        "fromClub": null,
+        "toClub": "AC Milan",
+        "position": "FWD",
+        "role": "forward",
+        "nationality": null,
+        "stage": "cold",
+        "quote": "Milan drop Tresoldi, want an Endrick-type forward for January"
+      },
+      "stage": "warm",
+      "stageNote": "claimed cold, evidence supports warm",
+      "firstSeen": "2026-12-24T17:42:00.593Z"
     }
   ],
   "posts": [
@@ -2688,7 +2801,33 @@
       }
     }
   ],
-  "inflight": null,
+  "inflight": {
+    "postId": "20261224-tpb656be",
+    "startedAt": "2026-12-24T17:48:10.618Z",
+    "captionHead": "🚨 Roma keeping tabs on Ademola Lookman\n\nThe Atlético Madrid forward has emerged",
+    "pending": {
+      "id": "20261224-tpb656be",
+      "key": "lookman>roma",
+      "player": "Ademola Lookman",
+      "fromClub": "Atlético Madrid",
+      "toClub": "Roma",
+      "stage": "warm",
+      "evidence": "'One to watch' - Romano provides update on Lookman's future amid interest from Roma",
+      "reporter": "Fabrizio Romano",
+      "source": "@FabrizioRomano",
+      "caption": "🚨 Roma keeping tabs on Ademola Lookman\n\nThe Atlético Madrid forward has emerged as a player to watch amid growing speculation over his future in Spain. Roma is currently monitoring the situation as interest builds around the 29 year old.\n\nStage: WARM 🟡 (interest reported)\n\nWould he be a good fit in Serie A? 👇\nFollow @transferpacks for daily transfer packs 📦\n\n#AdemolaLookman #Atletico #Roma #Transfer #TransferNews\n\nSource: @FabrizioRomano",
+      "editorial": {
+        "angle": "transfer interest",
+        "path": "llm"
+      },
+      "photo": {
+        "author": "",
+        "license": "",
+        "pageUrl": ""
+      }
+    },
+    "stage": "publishing"
+  },
   "dryRuns": [],
   "aiUsage": {
     "day": "2026-12-24",
