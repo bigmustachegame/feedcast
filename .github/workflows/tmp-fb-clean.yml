@@ -8,7 +8,7 @@ permissions:
 jobs:
   fb:
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 90
     env:
       TP_FB_PAGE_ID: ${{ secrets.TP_FB_PAGE_ID || vars.TP_FB_PAGE_ID }}
       TP_FB_PAGE_TOKEN: ${{ secrets.TP_FB_PAGE_TOKEN }}
