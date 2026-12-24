@@ -1,34 +1,6 @@
 {
   "version": 1,
   "seen": {
-    "74c6fa48a0576331": "2026-12-20T17:20:17.994Z",
-    "cb1f9443246ccbc8": "2026-12-20T17:20:17.994Z",
-    "70acd39a2db5c4c0": "2026-12-20T17:20:17.994Z",
-    "b2daf06eb6bb591c": "2026-12-20T17:20:17.994Z",
-    "c844b6a74066e6e7": "2026-12-20T17:20:17.994Z",
-    "188ecb93ab15162e": "2026-12-20T17:20:17.994Z",
-    "8261fe752ca83ff3": "2026-12-20T17:20:17.994Z",
-    "bc99fc2e19e6df59": "2026-12-20T17:20:17.994Z",
-    "d64c6f8ff6f54f2c": "2026-12-20T17:20:17.994Z",
-    "a9413bf748114441": "2026-12-20T17:20:17.994Z",
-    "52de9a572bc0d7e3": "2026-12-20T17:20:17.994Z",
-    "a78fc135d68239ce": "2026-12-20T17:20:17.994Z",
-    "3368f6981ec44919": "2026-12-20T17:20:17.994Z",
-    "85a8d6bbee80c16c": "2026-12-20T17:20:17.994Z",
-    "7096694b965e5928": "2026-12-20T17:20:17.994Z",
-    "f76709644141844d": "2026-12-20T17:20:17.994Z",
-    "462aa859e58fe8ec": "2026-12-20T17:20:17.994Z",
-    "ea21ac6e65abd397": "2026-12-20T20:30:22.381Z",
-    "c392d257dec86094": "2026-12-20T20:30:22.381Z",
-    "93be8f1b938a7569": "2026-12-20T20:30:22.381Z",
-    "c914167905cfc482": "2026-12-20T20:30:22.381Z",
-    "ecfa78088906648f": "2026-12-20T20:30:22.381Z",
-    "ec284f170b109ad7": "2026-12-20T20:30:22.381Z",
-    "a2a55615fa9743fc": "2026-12-20T20:30:22.381Z",
-    "289cbfd4f0a2056e": "2026-12-20T20:30:22.381Z",
-    "05bbe6cad505906a": "2026-12-20T20:30:22.381Z",
-    "8afd4036bffb3278": "2026-12-20T20:30:22.381Z",
-    "ca1cca3c628cd8ad": "2026-12-20T20:30:22.381Z",
     "428e0b6184cc21ee": "2026-12-21T14:02:20.216Z",
     "737bfe39ef939ce2": "2026-12-21T14:02:20.216Z",
     "973f4607518a4208": "2026-12-21T14:02:20.216Z",
@@ -301,92 +273,49 @@
     "6cf0a801c461b3fd": "2026-12-23T17:19:30.678Z",
     "68c57b7a25726e27": "2026-12-23T17:19:30.678Z",
     "6289bd2a3ee162da": "2026-12-23T17:19:30.678Z",
-    "9da8b884a90eb740": "2026-12-23T17:19:30.678Z"
+    "9da8b884a90eb740": "2026-12-23T17:19:30.678Z",
+    "595a404660974a55": "2026-12-24T14:01:52.771Z",
+    "ac090adef57c96c7": "2026-12-24T14:01:52.771Z",
+    "2ee39299a9051535": "2026-12-24T14:01:52.771Z",
+    "2091e80aa7303334": "2026-12-24T14:01:52.771Z",
+    "79ea32ad41bb29bd": "2026-12-24T14:01:52.771Z",
+    "98b53c320491b480": "2026-12-24T14:01:52.771Z",
+    "a7833d15cdc8070b": "2026-12-24T14:01:52.771Z",
+    "903be1fdafa1c854": "2026-12-24T14:01:52.771Z",
+    "e2481bf29a0c3c3a": "2026-12-24T14:01:52.771Z",
+    "0b741b47dcf950fb": "2026-12-24T14:01:52.771Z",
+    "b6c5574d9b4e0a05": "2026-12-24T14:01:52.771Z",
+    "44e7492c2deea0f5": "2026-12-24T14:01:52.771Z",
+    "ba1d405ca52bcb39": "2026-12-24T14:01:52.771Z",
+    "4448931e68454428": "2026-12-24T14:01:52.771Z",
+    "5fedabd46fcf4bcb": "2026-12-24T14:01:52.771Z",
+    "a69d216b1452d4e2": "2026-12-24T14:01:52.771Z",
+    "d048ce52a1a53dbf": "2026-12-24T14:01:52.771Z",
+    "902af97eb87b5386": "2026-12-24T14:01:52.771Z",
+    "41ffb97e356b772f": "2026-12-24T14:01:52.771Z",
+    "1a4dc234a8dce5af": "2026-12-24T14:01:52.771Z",
+    "a899c147fa8d2cd0": "2026-12-24T14:01:52.771Z",
+    "ee04e7e3c5e0b5c3": "2026-12-24T14:01:52.771Z",
+    "5d2f66954ac62c8e": "2026-12-24T14:01:52.771Z",
+    "72c549b56517a2ef": "2026-12-24T14:01:52.771Z",
+    "8188ae9b4cb5a955": "2026-12-24T14:01:52.771Z",
+    "9ed7958958383014": "2026-12-24T14:01:52.771Z",
+    "d9487f0b435bbb4e": "2026-12-24T14:01:52.771Z",
+    "d2111772a762753f": "2026-12-24T14:01:52.771Z",
+    "39133c8db0dd52dd": "2026-12-24T14:01:52.771Z",
+    "d49d3f486b574ae1": "2026-12-24T14:01:52.771Z",
+    "97d81e0d8ad1721a": "2026-12-24T14:01:52.771Z",
+    "2745849818b6dc4b": "2026-12-24T14:01:52.771Z",
+    "db0b753ab31de8a2": "2026-12-24T14:01:52.771Z",
+    "a46a0ff4c70c91c7": "2026-12-24T14:01:52.771Z",
+    "806ad1138b4b3fc1": "2026-12-24T14:01:52.771Z",
+    "df041e6e797cd591": "2026-12-24T14:01:52.771Z",
+    "5cfd89d438bfca3d": "2026-12-24T14:01:52.771Z",
+    "8cbe60830fc87093": "2026-12-24T14:01:52.771Z",
+    "cc94a5bf3ebf243c": "2026-12-24T14:01:52.771Z",
+    "3cf4d9ae7bbbf52a": "2026-12-24T14:01:52.771Z"
   },
   "pool": [
-    {
-      "key": "okoli>parma",
-      "item": {
-        "id": "11f5137b2b0c45e1",
-        "feedId": "tp-dimarzio",
-        "title": "Parma lodge enquiry for Leicester City defender Okoli",
-        "summary": "",
-        "link": "https://news.google.com/rss/articles/CBMieEFVX3lxTFBtcGMzU2o1Z1VLRll0Y3FYT09sQktNNnY5bXhUWTBXd3o2dDM0WUJnU09xN21VdjJuU3ZILTVRdDZtMGoxai1OVDI0dFFtREV5Z2hOQWVwcFVvSEJMY3Y0SmVCSzNURHptdUNRU29PeEhxTUFUQmxYT9IBfkFVX3lxTE9oal9qd04zTVN5RjBsSmY0akw5Z3VXcl9qZ1ZWUGZPWjhDNmpXMTZjQmhJdUtnd3NSOE96alhGNFo4UlJsNmZNMW1VREhyODRYOG95SVVuYkxpaEhGN0V5S29XZUM4aThMeVUtQk5rU0l5bk50czcwNmk0SVQ2QQ?oc=5",
-        "source": "Football Italia",
-        "publishedAt": "2026-12-22T13:59:01.000Z",
-        "trust": 8,
-        "reporter": "Gianluca Di Marzio",
-        "outlet": "Football Italia"
-      },
-      "cls": {
-        "index": 1,
-        "player": "Okoli",
-        "fromClub": "Leicester City",
-        "toClub": "Parma",
-        "position": "DEF",
-        "role": "defender",
-        "nationality": null,
-        "stage": "warm",
-        "quote": "Parma lodge enquiry for Leicester City defender Okoli"
-      },
-      "stage": "warm",
-      "firstSeen": "2026-12-22T14:36:10.901Z"
-    },
-    {
-      "key": "a|vucic>redbullsalzburg",
-      "item": {
-        "id": "1ab0e0538d421a3e",
-        "feedId": "tp-romano",
-        "title": "Fabrizio Romano: Red Bull Salzburg reach verbal agreement for 15-year-old Aron Vučić in potential record sale for Koper",
-        "summary": "",
-        "link": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxNSlNnWFZzeGxYeGE2UGJJSUxqZHZKdlItOS1OY3FyOHV3NXdLS2FMeXVmNXh0M0phaklqQ2V2eGdHQkJ2b0EyWVZTTHFqS2V5X25vVmN2TTFTSG5lWjZaREtoOWV1eWVKWU5DOVZaLU43emlKUkllRlQ3aHNucEFzbk9KWndVSnZFeEtSeGcxN2k0SVBkU2YzTURfM3J5WlpKU1RsTG1lZk9RZ3ZWTmZMNWR4SWRCR2MwVUFVSjhJODRyRks0blM1SzlkYk5CbkVxaHdLaEVyRFFkS1lNc0dtZEFB?oc=5",
-        "source": "Nogomania",
-        "publishedAt": "2026-12-22T09:37:18.000Z",
-        "trust": 8,
-        "reporter": "Fabrizio Romano"
-      },
-      "cls": {
-        "index": 8,
-        "player": "Aron Vučić",
-        "fromClub": "Koper",
-        "toClub": "Red Bull Salzburg",
-        "position": "MID",
-        "role": "midfielder",
-        "nationality": null,
-        "stage": "sealed",
-        "quote": "Red Bull Salzburg reach verbal agreement for 15-year-old Aron Vučić in potential record sale"
-      },
-      "stage": "sealed",
-      "firstSeen": "2026-12-22T17:46:10.247Z",
-      "failed": "no English Wikipedia footballer article with a football infobox"
-    },
-    {
-      "key": "m|kovacic>acmilan",
-      "item": {
-        "id": "238101670938bde2",
-        "feedId": "tp-moretto",
-        "title": "AC Milan consider summer move for Manchester City midfielder Mateo Kovacic",
-        "summary": "",
-        "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNSGRCOGc4SXctUW9FQTg5NUpRRXozU0l5cXByS2JjQ0J0Q01oank5czJ3cTVzUVJHTldxQXNocjhGMVJlclNBLVdsdklEZjFnZlFDTTdzUkhyWDA1dUpsQVNwbzZ1YktiREtOeUo5YVU4anF3VUdrT1hlX2NoaElLazZycGdhQ3RtOUYteGR4VlpDRkhQMFBtM2k1NEtwTWZLRm5zckV1MnNmZE1Pak1qWlg4STXSAboBQVVfeXFMUFpLdlA5a0t1UDF4VG5iLTlSc1RYa0lyaElSWHRxWHM2M2hFa3NUWlBOUzNPMjhrVTdHNk5WOHl0ck13SVg1bjRGcHBKR0VtZGgtYzhEQTdFcEJBdU13S2E2a3NsRnpZLXpmLUNFWlMySlo1SXp0cDF4ZkxPUVJmaVJQczE1MGRvUEpWOWhUN2E1N1pOMTRmNWdUSndRcjNyS1VKYXo2NktMOXFCOW5YYU05cjZGVTNkQjVn?oc=5",
-        "source": "Tribuna.com",
-        "publishedAt": "2026-12-22T10:00:00.000Z",
-        "trust": 8,
-        "reporter": "Matteo Moretto"
-      },
-      "cls": {
-        "index": 4,
-        "player": "Mateo Kovacic",
-        "fromClub": "Manchester City",
-        "toClub": "AC Milan",
-        "position": "MID",
-        "role": "midfielder",
-        "nationality": null,
-        "stage": "warm",
-        "quote": "AC Milan consider summer move for Manchester City midfielder Mateo Kovacic"
-      },
-      "stage": "warm",
-      "firstSeen": "2026-12-22T17:46:10.247Z"
-    },
     {
       "key": "m|simakan>inter",
       "item": {
@@ -470,34 +399,6 @@
       "firstSeen": "2026-12-23T17:19:30.678Z"
     },
     {
-      "key": "a|robinson>manutd",
-      "item": {
-        "id": "94b7623e93b229b6",
-        "feedId": "tp-tavolieri",
-        "title": "Transfer rumors, news: Man United revive pursuit of USMNT's Antonee Robinson",
-        "summary": "",
-        "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQMzdHSnNzc0pDc3pTendnOHJrUkFzbXFlNUNPME1TZHVTX3JXRG42emxMYVpPZUVFUTdCWW5rV1RQcVBTSTByeHlwbDlPVThmUTVFeWYyWk83bktPV2hPWVlhOFVmSmZ2VjlRX3ROZFNRZTNIWHpSQlc3OUpDNEM5ZzdMQ2syczVjT1dGdWsyblZpTmdySmJLZ0l6YWN1SVFtNU56OXBoeTUzZw?oc=5",
-        "source": "ESPN",
-        "publishedAt": "2026-12-22T22:18:21.000Z",
-        "trust": 8,
-        "reporter": "Sacha Tavolieri",
-        "outlet": "ESPN FC"
-      },
-      "cls": {
-        "index": 10,
-        "player": "Antonee Robinson",
-        "fromClub": null,
-        "toClub": "Manchester United",
-        "position": "DEF",
-        "role": "defender",
-        "nationality": null,
-        "stage": "warm",
-        "quote": "Man United revive pursuit of USMNT's Antonee Robinson"
-      },
-      "stage": "warm",
-      "firstSeen": "2026-12-23T17:19:30.678Z"
-    },
-    {
       "key": "c|bassey>atletico",
       "item": {
         "id": "ac03841ff34dd387",
@@ -525,31 +426,32 @@
       "firstSeen": "2026-12-23T17:19:30.678Z"
     },
     {
-      "key": "thorstvedt>napoli",
+      "key": "a|brown>manutd",
       "item": {
-        "id": "a285f0a6cb9c63f8",
-        "feedId": "tp-dimarzio",
-        "title": "Napoli reaches agreement to sign Thorstvedt",
+        "id": "d9487f0b435bbb4e",
+        "feedId": "tp-sabuncuoglu-en",
+        "title": "Man United hold talks with agents of Fenerbahce left-back Archie Brown — reports",
         "summary": "",
-        "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPZHFnNnBrTXRibWJPaEx3VzYzUFBjQjl3OGFRRWRLUWtzclVmclhPUFBzSTh0YTZMa2FpM19nVXVHVDJhRUJHOEtfTmhYRzdSR3R6TUxkdVEtM1dlWWs5LWtwaUFQTzZheFlrX21xRDFLZENhdXFfenpKTlNUOU8zTXYxTENWYXlFbGdaYk93?oc=5",
-        "source": "YSscores",
-        "publishedAt": "2026-12-22T19:51:44.000Z",
+        "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOa0dHd29acmRLbXV3UHg1V0tHT3B4T0ZIVGxyN2NUakQwd1U2MFRUSGI3LU13eG1GbmFEWl8xM2tsQjM4LTJfeVdZV3NGUXZWWmpHRDJONG8tMzgtZDBjeTE1RS1ZSzZRMmRlY3dCV25tT3RzbFE2TGNwZnFjYWJidDRnSmYwSXZ4VU1tdDZjTGwza3ZFWkFmU1dtTXVXOTBmUXBCZ21IZFJuRF9GYXdCa3RyZ1JRNmJR0gG-AUFVX3lxTE9wVHRYaXFRY0ZCMUlzbWFrQUVvYmRhdk5sVWRXcDFOdzNfZ0VuclRiME4xT1FMR0dWZzA0NmE3c2Q0cUUycmRfUmRVNU9lclczMDBIalJSc1BvR2J2UnRaOUFqZ2JZTldwMXVBM0N0eEY5N01qMTV6RlZPVDR0WkRGLUJncGR1M3A2WHdDbFJPektPMEd3MnJseEdKMVpMazRUU1g4VmJmeC1HbVE5M2FCMjgwUHdsV2lUTENmMGc?oc=5",
+        "source": "Tribuna.com",
+        "publishedAt": "2026-12-23T20:40:00.000Z",
         "trust": 8,
-        "reporter": "Gianluca Di Marzio"
+        "reporter": "Yağız Sabuncuoğlu"
       },
       "cls": {
         "index": 2,
-        "player": "Thorstvedt",
-        "fromClub": null,
-        "toClub": "Napoli",
-        "position": "MID",
-        "role": "midfielder",
+        "player": "Archie Brown",
+        "fromClub": "Fenerbahce",
+        "toClub": "Manchester United",
+        "position": "DEF",
+        "role": "left-back",
         "nationality": null,
-        "stage": "sealed",
-        "quote": "Napoli reaches agreement to sign Thorstvedt"
+        "stage": "hot",
+        "quote": "Man United hold talks with agents of Fenerbahce left-back Archie Brown"
       },
-      "stage": "sealed",
-      "firstSeen": "2026-12-23T17:19:30.678Z"
+      "stage": "warm",
+      "stageNote": "claimed hot, evidence supports warm",
+      "firstSeen": "2026-12-24T14:01:52.771Z"
     }
   ],
   "posts": [
@@ -2598,7 +2500,62 @@
       }
     }
   ],
-  "inflight": null,
+  "inflight": {
+    "postId": "20261224-tp0f0627",
+    "startedAt": "2026-12-24T14:12:34.510Z",
+    "captionHead": "👀 Manchester United is eyeing 2 targets\n\nArchie Brown (Fenerbahçe) · WARM 🟡\nAb",
+    "pending": {
+      "id": "20261224-tp0f0627",
+      "key": "a|brown>manutd",
+      "player": "Archie Brown",
+      "fromClub": "Fenerbahçe",
+      "toClub": "Manchester United",
+      "stage": "warm",
+      "evidence": "Man United hold talks with agents of Fenerbahce left-back Archie Brown",
+      "reporter": "Yağız Sabuncuoğlu",
+      "source": "@yagosabuncuoglu",
+      "caption": "👀 Manchester United is eyeing 2 targets\n\nArchie Brown (Fenerbahçe) · WARM 🟡\nAboubakar Nagida (Rennes) · WARM 🟡\n\nWhich one lands first? 👇\nFollow @transferpacks for daily transfer packs 📦\n\n#ManUtd #ArchieBrown #AboubakarNagida #Transfer #TransferNews\n\nSource: @yagosabuncuoglu, @Ekremkonur",
+      "editorial": {
+        "angle": "",
+        "path": "template",
+        "notes": [
+          "editorial answer is not the expected JSON"
+        ]
+      },
+      "photo": {
+        "author": "",
+        "license": "",
+        "pageUrl": ""
+      }
+    },
+    "more": [
+      {
+        "id": "20261224-tp0f0627-c2",
+        "key": "nagida>manutd",
+        "player": "Aboubakar Nagida",
+        "fromClub": "Rennes",
+        "toClub": "Manchester United",
+        "stage": "warm",
+        "evidence": "Liverpool and Man Utd tracking Rennes' Cameroonian defender: £34m battle brewing for Nagida",
+        "reporter": "Ekrem Konur",
+        "source": "@Ekremkonur",
+        "caption": "👀 Manchester United is eyeing 2 targets\n\nArchie Brown (Fenerbahçe) · WARM 🟡\nAboubakar Nagida (Rennes) · WARM 🟡\n\nWhich one lands first? 👇\nFollow @transferpacks for daily transfer packs 📦\n\n#ManUtd #ArchieBrown #AboubakarNagida #Transfer #TransferNews\n\nSource: @yagosabuncuoglu, @Ekremkonur",
+        "editorial": {
+          "angle": "",
+          "path": "template",
+          "notes": [
+            "editorial answer is not the expected JSON"
+          ]
+        },
+        "photo": {
+          "author": "",
+          "license": "",
+          "pageUrl": ""
+        }
+      }
+    ],
+    "stage": "publishing"
+  },
   "dryRuns": [],
   "aiUsage": {
     "day": "2026-12-23",
