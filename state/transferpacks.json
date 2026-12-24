@@ -1,46 +1,6 @@
 {
   "version": 1,
   "seen": {
-    "428e0b6184cc21ee": "2026-12-21T14:02:20.216Z",
-    "737bfe39ef939ce2": "2026-12-21T14:02:20.216Z",
-    "973f4607518a4208": "2026-12-21T14:02:20.216Z",
-    "654c20b302fa1fb9": "2026-12-21T14:02:20.216Z",
-    "8df1ae7c27b6d2b0": "2026-12-21T14:02:20.216Z",
-    "7dd83fec27401eee": "2026-12-21T14:02:20.216Z",
-    "db5c9229c781d2e1": "2026-12-21T14:02:20.216Z",
-    "7ca4b29722426a3d": "2026-12-21T14:02:20.216Z",
-    "7027018a8fde3a09": "2026-12-21T14:02:20.216Z",
-    "450493fbbe53bb35": "2026-12-21T14:02:20.216Z",
-    "1569280a7b4db0aa": "2026-12-21T14:02:20.216Z",
-    "5d8867fdf76a1591": "2026-12-21T14:02:20.216Z",
-    "b75beb43917bf660": "2026-12-21T14:02:20.216Z",
-    "d984a380f6f25808": "2026-12-21T14:02:20.216Z",
-    "e9c4488af882f609": "2026-12-21T14:02:20.216Z",
-    "dcbd510308f15f00": "2026-12-21T14:02:20.216Z",
-    "f0b8cbdbef1e489e": "2026-12-21T14:02:20.216Z",
-    "842ffca305dfcc86": "2026-12-21T14:02:20.216Z",
-    "6216b24af1731e15": "2026-12-21T14:02:20.216Z",
-    "e7495a71bafdaf5d": "2026-12-21T14:02:20.216Z",
-    "a9f040a53b750561": "2026-12-21T14:02:20.216Z",
-    "2332182a2ada8aba": "2026-12-21T14:02:20.216Z",
-    "426874f0bb250a5f": "2026-12-21T14:02:20.216Z",
-    "3a2dbdf6483779aa": "2026-12-21T14:02:20.216Z",
-    "f0d775577c3a8e9b": "2026-12-21T14:02:20.216Z",
-    "e93b73107b2bacec": "2026-12-21T14:02:20.216Z",
-    "c3013a5ce7b8d227": "2026-12-21T14:02:20.216Z",
-    "d27c3b9e3dccb4ec": "2026-12-21T14:02:20.216Z",
-    "de248e1d1fcbf222": "2026-12-21T14:02:20.216Z",
-    "ba04a56e557756ff": "2026-12-21T14:02:20.216Z",
-    "e64f9f483cb223ab": "2026-12-21T14:02:20.216Z",
-    "1bb9c412edd9b437": "2026-12-21T14:02:20.216Z",
-    "ece48fa8aeca52bf": "2026-12-21T14:02:20.216Z",
-    "78178396b8260e5f": "2026-12-21T14:02:20.216Z",
-    "fb01ed8f8892b35e": "2026-12-21T14:02:20.216Z",
-    "02b5d3c61bed7b86": "2026-12-21T14:02:20.216Z",
-    "d329c20813e6db0e": "2026-12-21T14:02:20.216Z",
-    "75644d9db7e606f1": "2026-12-21T14:02:20.216Z",
-    "84734bfdd3b45371": "2026-12-21T14:02:20.216Z",
-    "5ffbf4cad3b792f6": "2026-12-21T14:02:20.216Z",
     "ad36cab5b455fc73": "2026-12-21T17:13:15.029Z",
     "cb594ac16e34bd0a": "2026-12-21T17:13:15.029Z",
     "ad61e139c18a693b": "2026-12-21T17:13:15.029Z",
@@ -313,7 +273,47 @@
     "5cfd89d438bfca3d": "2026-12-24T14:01:52.771Z",
     "8cbe60830fc87093": "2026-12-24T14:01:52.771Z",
     "cc94a5bf3ebf243c": "2026-12-24T14:01:52.771Z",
-    "3cf4d9ae7bbbf52a": "2026-12-24T14:01:52.771Z"
+    "3cf4d9ae7bbbf52a": "2026-12-24T14:01:52.771Z",
+    "0b1a51147fd4951b": "2026-12-24T17:11:51.311Z",
+    "b59c74aa5e38d9a8": "2026-12-24T17:11:51.311Z",
+    "68a6a744289157fc": "2026-12-24T17:11:51.311Z",
+    "1e213eb4adfa7a36": "2026-12-24T17:11:51.311Z",
+    "11fe8d2d0010f580": "2026-12-24T17:11:51.311Z",
+    "7de2737fd2a5b7f6": "2026-12-24T17:11:51.311Z",
+    "537bb1a6d7b891a2": "2026-12-24T17:11:51.311Z",
+    "edf974f220222fa9": "2026-12-24T17:11:51.311Z",
+    "70b40785080422a8": "2026-12-24T17:11:51.311Z",
+    "b86b5b03dde52349": "2026-12-24T17:11:51.311Z",
+    "703d8678b23f2a04": "2026-12-24T17:11:51.311Z",
+    "2b05a2800d7677ca": "2026-12-24T17:11:51.311Z",
+    "cbf1de73fe1b7050": "2026-12-24T17:11:51.311Z",
+    "d3ed4659d1c43f9f": "2026-12-24T17:11:51.311Z",
+    "fb7a824615986e93": "2026-12-24T17:11:51.311Z",
+    "671e039b03341a3f": "2026-12-24T17:11:51.311Z",
+    "8334fdedfeeba373": "2026-12-24T17:11:51.311Z",
+    "b72b8467e273263b": "2026-12-24T17:11:51.311Z",
+    "f9320b3ad4285d3b": "2026-12-24T17:11:51.311Z",
+    "b14c99834d43c26b": "2026-12-24T17:11:51.311Z",
+    "08c06fa631321019": "2026-12-24T17:11:51.311Z",
+    "3bed21bc087179f0": "2026-12-24T17:11:51.311Z",
+    "0c292b9e367cc1e5": "2026-12-24T17:11:51.311Z",
+    "751c4b98768523a2": "2026-12-24T17:11:51.311Z",
+    "54c48d9912c7dddf": "2026-12-24T17:11:51.311Z",
+    "c6fe773e6c5c1d84": "2026-12-24T17:11:51.311Z",
+    "1bee87516795ad6e": "2026-12-24T17:11:51.311Z",
+    "c70b111592e67778": "2026-12-24T17:11:51.311Z",
+    "4350cebdea108cce": "2026-12-24T17:11:51.311Z",
+    "e48217796b694a3d": "2026-12-24T17:11:51.311Z",
+    "c75dc23fbe3cbfd9": "2026-12-24T17:11:51.311Z",
+    "738b68a09fb7c792": "2026-12-24T17:11:51.311Z",
+    "a5ab34fcec3ea318": "2026-12-24T17:11:51.311Z",
+    "a1b0b8a951b230b9": "2026-12-24T17:11:51.311Z",
+    "d5d140cd5367d6aa": "2026-12-24T17:11:51.311Z",
+    "e49d07ca01e64f28": "2026-12-24T17:11:51.311Z",
+    "dad45caef7061f76": "2026-12-24T17:11:51.311Z",
+    "660a2aa8a7258798": "2026-12-24T17:11:51.311Z",
+    "a809649212e382e5": "2026-12-24T17:11:51.311Z",
+    "e599054a7531bdfa": "2026-12-24T17:11:51.311Z"
   },
   "pool": [
     {
@@ -397,6 +397,149 @@
       },
       "stage": "warm",
       "firstSeen": "2026-12-23T17:19:30.678Z"
+    },
+    {
+      "key": "l|camara>liverpool",
+      "item": {
+        "id": "1e213eb4adfa7a36",
+        "feedId": "tp-romano",
+        "title": "Liverpool have approached Monaco over signing Lamine Camara",
+        "summary": "",
+        "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPSE1hcmp3aUt6cjMzU1BnTGpjdUZIcWtFQ2ZoNDFJdS1kci1keGVuZ1pFSzI2LXFNRXVKeDJRenpia3ItSFY1aTZhRlR6a29oQ1hUdXlyRm1Kanlkd2N1UmUyWmxUX0xQZ2dFNTBSUXJCM3NleEVBU2EzYjM4V2pXN2pmaXQwZUJvdGpoaUhxYmNWMVpRMFdZeER4WUE?oc=5",
+        "source": "Yahoo Sports",
+        "publishedAt": "2026-12-24T15:25:00.000Z",
+        "trust": 8,
+        "reporter": "Fabrizio Romano"
+      },
+      "cls": {
+        "index": 3,
+        "player": "Lamine Camara",
+        "fromClub": "Monaco",
+        "toClub": "Liverpool",
+        "position": "MID",
+        "role": "midfielder",
+        "nationality": null,
+        "stage": "warm",
+        "quote": "Liverpool have approached Monaco over signing Lamine Camara"
+      },
+      "stage": "warm",
+      "firstSeen": "2026-12-24T17:11:51.311Z"
+    },
+    {
+      "key": "lookman>roma",
+      "item": {
+        "id": "b86b5b03dde52349",
+        "feedId": "tp-romano",
+        "title": "'One to watch' - Romano provides update on Lookman's future amid interest from Roma",
+        "summary": "",
+        "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOamoyckJacWZ1c0x2QkQzT1VaMlQzd3hDUjM0RTM1TlpJR2ZqSGhzQVhoTmE5anI3bENSeGd5bjliaHhnZTRtM0ZMaUtBc2xxOU43dUkyV3BaQXdfSUppM1M0QUd3dk01WWw5RGdCVTFoZTV4R25uYWQwRWh2cVFtMXQtaWxfZG4yMFhJQlhGVmlTbF9CeG1sem9tUWEzZ1ZDdFZobDEzUTNYaEhxRllKbA?oc=5",
+        "source": "AllNigeriaSoccer",
+        "publishedAt": "2026-12-24T14:32:38.000Z",
+        "trust": 8,
+        "reporter": "Fabrizio Romano"
+      },
+      "cls": {
+        "index": 9,
+        "player": "Lookman",
+        "fromClub": null,
+        "toClub": "Roma",
+        "position": "FWD",
+        "role": "forward",
+        "nationality": null,
+        "stage": "warm",
+        "quote": "'One to watch' - Romano provides update on Lookman's future amid interest from Roma"
+      },
+      "stage": "warm",
+      "firstSeen": "2026-12-24T17:11:51.311Z",
+      "attempts": 1
+    },
+    {
+      "key": "dorgu>roma",
+      "item": {
+        "id": "3bed21bc087179f0",
+        "feedId": "tp-jacobs",
+        "title": "Roma submit first bid for Dorgu",
+        "summary": "",
+        "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFBkbDVCVDNLTlBMemVyS2pRbkt5XzB5VWdLTERZZDZ6U0pWM2tTSWJNN2RVWWo5ajFabXY2V0V5QTRBSmtxMlNEMFhXTVJlSUxlTG5NSGZyS3VxMy1DdFVscndyOHQ?oc=5",
+        "source": "RomaPress",
+        "publishedAt": "2026-12-24T13:36:50.000Z",
+        "trust": 8,
+        "reporter": "Ben Jacobs"
+      },
+      "cls": {
+        "index": 9,
+        "player": "Dorgu",
+        "fromClub": null,
+        "toClub": "Roma",
+        "position": "DEF",
+        "role": "defender",
+        "nationality": null,
+        "stage": "hot",
+        "quote": "Roma submit first bid for Dorgu"
+      },
+      "stage": "hot",
+      "firstSeen": "2026-12-24T17:11:51.311Z"
+    },
+    {
+      "key": "l|suarez>everton",
+      "item": {
+        "id": "0c292b9e367cc1e5",
+        "feedId": "tp-jacobs",
+        "title": "Sporting reject Everton’s €45m bid for Luis Suarez",
+        "summary": "",
+        "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPNUFiMWN2RlplT1doQWdQcDJKY1djb3RqQlNGdVBrckNRMTltamFCUlc1VHQ2ZUZGMHdZczhYZnJVTG9ZS0hSc0dFTnFJWUhTMG9tY2h1aElJeUhhS1JHdVlMNm1ncmtFUWh5WlBuM1lWamk0UVFsckt2UzEwT2VDcEh1YzN6Y0FHWWNGN052cUM?oc=5",
+        "source": "Yahoo Sports",
+        "publishedAt": "2026-12-24T13:10:00.000Z",
+        "trust": 8,
+        "reporter": "Ben Jacobs"
+      },
+      "cls": {
+        "index": 10,
+        "player": "Luis Suarez",
+        "fromClub": "Sporting",
+        "toClub": "Everton",
+        "position": "FWD",
+        "role": "striker",
+        "nationality": null,
+        "stage": "cold",
+        "quote": "Sporting reject Everton’s €45m bid for Luis Suarez"
+      },
+      "stage": "cold",
+      "money": {
+        "bid": {
+          "currency": "EUR",
+          "millions": 45
+        }
+      },
+      "firstSeen": "2026-12-24T17:11:51.311Z"
+    },
+    {
+      "key": "a|scott>chelsea",
+      "item": {
+        "id": "a809649212e382e5",
+        "feedId": "tp-tavolieri",
+        "title": "Transfer Rumours: Arsenal in Alex Scott hijack as Chelsea offer confirmed",
+        "summary": "",
+        "link": "https://news.google.com/rss/articles/CBMihgJBVV95cUxQeTdHWWRUOWcwYnliTmNYeDJHSzNaTXpLRGpyU2h6UFhDOWdjQm1jc21HVXIwM0xYWGFVUTc2bURtVThFSXg1R2FuZkFaRU11em05T3kydFM4Smh5V0YwZEhyLTk3RU83VHRnWWlvOVktNU5WMkFFTC0wWUZ1Nk4xU2NBNXpJR3NZZU0tOEdvWTBKRXNpNHFGbUkzaTNLcmVHUFk1Y3c5UzA4R0Uxb2hhSWRZV3lQYlBfRlRtQ2VMZWg2ejNEYmhTUWZSQ3RKemhwWDB2ZnFnbFlTMERZNUU2Vk4wa2g3dU5Ka25iaUVLNGJoMldDa0xJTVRzcEJUZDFNVXduWDhB?oc=5",
+        "source": "FootballTransfers.com",
+        "publishedAt": "2026-12-24T06:02:00.000Z",
+        "trust": 8,
+        "reporter": "Sacha Tavolieri",
+        "outlet": "Football Transfers"
+      },
+      "cls": {
+        "index": 2,
+        "player": "Alex Scott",
+        "fromClub": null,
+        "toClub": "Chelsea",
+        "position": "MID",
+        "role": "midfielder",
+        "nationality": null,
+        "stage": "hot",
+        "quote": "Arsenal in Alex Scott hijack as Chelsea offer confirmed"
+      },
+      "stage": "hot",
+      "firstSeen": "2026-12-24T17:11:51.311Z"
     }
   ],
   "posts": [
@@ -2549,6 +2692,6 @@
   "dryRuns": [],
   "aiUsage": {
     "day": "2026-12-24",
-    "calls": 3
+    "calls": 6
   }
 }
