@@ -372,33 +372,6 @@
       "firstSeen": "2026-12-23T17:19:30.678Z"
     },
     {
-      "key": "nagida>manutd",
-      "item": {
-        "id": "0ce87ea63a8a2fc4",
-        "feedId": "tp-konur",
-        "title": "Liverpool and Man Utd tracking Rennes' Cameroonian defender: £34m battle brewing for Nagida",
-        "summary": "",
-        "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNWmJOWUdnaEtsaktQTGZoVmQ3aGpXZTRvQUxya1p0WGY0QjJrWTRtNXZVdUxXay1DSFhTUWk0Q1ZkRzZDa1FobUhCNm9EY2JQTm0taHBuMFJfUGlsRGRfenJTdVE0UFlMRkZsVnBMM0h6NnNuOUx2ZlNEUk54ZnNKV05uRE96ckpxQk1ld3NVVnZXZDI2Q2FWYktma0g3MmtYQkh1SnMxVGpGd0tFQWgxNE9Lcnc4X3BvWHc?oc=5",
-        "source": "Dailysports",
-        "publishedAt": "2026-12-23T13:49:54.000Z",
-        "trust": 7,
-        "reporter": "Ekrem Konur"
-      },
-      "cls": {
-        "index": 9,
-        "player": "Nagida",
-        "fromClub": "Rennes",
-        "toClub": "Manchester United",
-        "position": "DEF",
-        "role": "defender",
-        "nationality": "Cameroonian",
-        "stage": "warm",
-        "quote": "Liverpool and Man Utd tracking Rennes' Cameroonian defender: £34m battle brewing for Nagida"
-      },
-      "stage": "warm",
-      "firstSeen": "2026-12-23T17:19:30.678Z"
-    },
-    {
       "key": "c|bassey>atletico",
       "item": {
         "id": "ac03841ff34dd387",
@@ -424,34 +397,6 @@
       },
       "stage": "warm",
       "firstSeen": "2026-12-23T17:19:30.678Z"
-    },
-    {
-      "key": "a|brown>manutd",
-      "item": {
-        "id": "d9487f0b435bbb4e",
-        "feedId": "tp-sabuncuoglu-en",
-        "title": "Man United hold talks with agents of Fenerbahce left-back Archie Brown — reports",
-        "summary": "",
-        "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOa0dHd29acmRLbXV3UHg1V0tHT3B4T0ZIVGxyN2NUakQwd1U2MFRUSGI3LU13eG1GbmFEWl8xM2tsQjM4LTJfeVdZV3NGUXZWWmpHRDJONG8tMzgtZDBjeTE1RS1ZSzZRMmRlY3dCV25tT3RzbFE2TGNwZnFjYWJidDRnSmYwSXZ4VU1tdDZjTGwza3ZFWkFmU1dtTXVXOTBmUXBCZ21IZFJuRF9GYXdCa3RyZ1JRNmJR0gG-AUFVX3lxTE9wVHRYaXFRY0ZCMUlzbWFrQUVvYmRhdk5sVWRXcDFOdzNfZ0VuclRiME4xT1FMR0dWZzA0NmE3c2Q0cUUycmRfUmRVNU9lclczMDBIalJSc1BvR2J2UnRaOUFqZ2JZTldwMXVBM0N0eEY5N01qMTV6RlZPVDR0WkRGLUJncGR1M3A2WHdDbFJPektPMEd3MnJseEdKMVpMazRUU1g4VmJmeC1HbVE5M2FCMjgwUHdsV2lUTENmMGc?oc=5",
-        "source": "Tribuna.com",
-        "publishedAt": "2026-12-23T20:40:00.000Z",
-        "trust": 8,
-        "reporter": "Yağız Sabuncuoğlu"
-      },
-      "cls": {
-        "index": 2,
-        "player": "Archie Brown",
-        "fromClub": "Fenerbahce",
-        "toClub": "Manchester United",
-        "position": "DEF",
-        "role": "left-back",
-        "nationality": null,
-        "stage": "hot",
-        "quote": "Man United hold talks with agents of Fenerbahce left-back Archie Brown"
-      },
-      "stage": "warm",
-      "stageNote": "claimed hot, evidence supports warm",
-      "firstSeen": "2026-12-24T14:01:52.771Z"
     }
   ],
   "posts": [
@@ -2498,13 +2443,8 @@
         "at": "2026-12-23T20:35:25.895Z",
         "messageId": 268
       }
-    }
-  ],
-  "inflight": {
-    "postId": "20261224-tp0f0627",
-    "startedAt": "2026-12-24T14:12:34.510Z",
-    "captionHead": "👀 Manchester United is eyeing 2 targets\n\nArchie Brown (Fenerbahçe) · WARM 🟡\nAb",
-    "pending": {
+    },
+    {
       "id": "20261224-tp0f0627",
       "key": "a|brown>manutd",
       "player": "Archie Brown",
@@ -2526,36 +2466,40 @@
         "author": "",
         "license": "",
         "pageUrl": ""
-      }
+      },
+      "postedAt": "2026-12-24T14:01:52.771Z",
+      "mediaId": "18123062594581168",
+      "permalink": "https://www.instagram.com/reel/DhVY4dfh6_L/"
     },
-    "more": [
-      {
-        "id": "20261224-tp0f0627-c2",
-        "key": "nagida>manutd",
-        "player": "Aboubakar Nagida",
-        "fromClub": "Rennes",
-        "toClub": "Manchester United",
-        "stage": "warm",
-        "evidence": "Liverpool and Man Utd tracking Rennes' Cameroonian defender: £34m battle brewing for Nagida",
-        "reporter": "Ekrem Konur",
-        "source": "@Ekremkonur",
-        "caption": "👀 Manchester United is eyeing 2 targets\n\nArchie Brown (Fenerbahçe) · WARM 🟡\nAboubakar Nagida (Rennes) · WARM 🟡\n\nWhich one lands first? 👇\nFollow @transferpacks for daily transfer packs 📦\n\n#ManUtd #ArchieBrown #AboubakarNagida #Transfer #TransferNews\n\nSource: @yagosabuncuoglu, @Ekremkonur",
-        "editorial": {
-          "angle": "",
-          "path": "template",
-          "notes": [
-            "editorial answer is not the expected JSON"
-          ]
-        },
-        "photo": {
-          "author": "",
-          "license": "",
-          "pageUrl": ""
-        }
-      }
-    ],
-    "stage": "publishing"
-  },
+    {
+      "id": "20261224-tp0f0627-c2",
+      "key": "nagida>manutd",
+      "player": "Aboubakar Nagida",
+      "fromClub": "Rennes",
+      "toClub": "Manchester United",
+      "stage": "warm",
+      "evidence": "Liverpool and Man Utd tracking Rennes' Cameroonian defender: £34m battle brewing for Nagida",
+      "reporter": "Ekrem Konur",
+      "source": "@Ekremkonur",
+      "caption": "👀 Manchester United is eyeing 2 targets\n\nArchie Brown (Fenerbahçe) · WARM 🟡\nAboubakar Nagida (Rennes) · WARM 🟡\n\nWhich one lands first? 👇\nFollow @transferpacks for daily transfer packs 📦\n\n#ManUtd #ArchieBrown #AboubakarNagida #Transfer #TransferNews\n\nSource: @yagosabuncuoglu, @Ekremkonur",
+      "editorial": {
+        "angle": "",
+        "path": "template",
+        "notes": [
+          "editorial answer is not the expected JSON"
+        ]
+      },
+      "photo": {
+        "author": "",
+        "license": "",
+        "pageUrl": ""
+      },
+      "postedAt": "2026-12-24T14:01:52.771Z",
+      "mediaId": "18123062594581168",
+      "permalink": "https://www.instagram.com/reel/DhVY4dfh6_L/"
+    }
+  ],
+  "inflight": null,
   "dryRuns": [],
   "aiUsage": {
     "day": "2026-12-23",
