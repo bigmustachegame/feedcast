@@ -25,6 +25,7 @@ def every(edge, fields):
         c, d = call(n)
 
 
+if MODE.startswith("delete"): time.sleep(65 * 60)   # the hourly request limit has to pass
 c, me = call(PAGE, fields="name,username,followers_count,link")
 print("PAGE", c, me.get("name"), me.get("username"), me.get("followers_count"))
 if "transferpacks" not in (str(me.get("name")) + str(me.get("username"))).lower().replace(" ", ""):
@@ -38,10 +39,9 @@ print("in state but not on the page:", [i for i in state if i not in reels and i
 for i, x in {**reels, **vids}.items():
     if i not in state: print("video not from the bot:", i, x.get("created_time"), repr((x.get("description") or "")[:70]))
 for i, x in posts.items(): print("post", i.split("_")[-1], x.get("created_time", "")[:16], x.get("status_type"), repr((x.get("message") or "").split("\n")[0][:60]), x.get("permalink_url", "")[-40:])
-if MODE != "delete": sys.exit(0)
+if not MODE.startswith("delete"): sys.exit(0)
 
-from concurrent.futures import ThreadPoolExecutor
-if len(reels) != 43: sys.exit(f"{len(reels)} reels instead of the 43 that were listed, nothing deleted")
+if len(reels) > 12: sys.exit(f"{len(reels)} reels instead of the 12 that were left, nothing deleted")
 
 
 def gone(i):
@@ -49,6 +49,7 @@ def gone(i):
     print("reel", i, "deleted" if g != 200 else f"STILL THERE {c} {b.get('error', {}).get('message', '')[:150]}", flush=True)
 
 
-with ThreadPoolExecutor(3) as ex: list(ex.map(gone, reels))
+for i in reels:
+    gone(i); time.sleep(20)
 time.sleep(5)
 print("LEFT: reels", len(every("video_reels", "id")), "| videos", [x["id"] for x in every("videos", "id")], "| posts", [(x["id"].split("_")[-1], x.get("status_type")) for x in every("published_posts", "id,status_type")])
