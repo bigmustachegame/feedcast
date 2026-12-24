@@ -417,34 +417,6 @@
       "firstSeen": "2026-12-24T17:11:51.311Z"
     },
     {
-      "key": "lookman>roma",
-      "item": {
-        "id": "b86b5b03dde52349",
-        "feedId": "tp-romano",
-        "title": "'One to watch' - Romano provides update on Lookman's future amid interest from Roma",
-        "summary": "",
-        "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOamoyckJacWZ1c0x2QkQzT1VaMlQzd3hDUjM0RTM1TlpJR2ZqSGhzQVhoTmE5anI3bENSeGd5bjliaHhnZTRtM0ZMaUtBc2xxOU43dUkyV3BaQXdfSUppM1M0QUd3dk01WWw5RGdCVTFoZTV4R25uYWQwRWh2cVFtMXQtaWxfZG4yMFhJQlhGVmlTbF9CeG1sem9tUWEzZ1ZDdFZobDEzUTNYaEhxRllKbA?oc=5",
-        "source": "AllNigeriaSoccer",
-        "publishedAt": "2026-12-24T14:32:38.000Z",
-        "trust": 8,
-        "reporter": "Fabrizio Romano"
-      },
-      "cls": {
-        "index": 9,
-        "player": "Lookman",
-        "fromClub": null,
-        "toClub": "Roma",
-        "position": "FWD",
-        "role": "forward",
-        "nationality": null,
-        "stage": "warm",
-        "quote": "'One to watch' - Romano provides update on Lookman's future amid interest from Roma"
-      },
-      "stage": "warm",
-      "firstSeen": "2026-12-24T17:11:51.311Z",
-      "attempts": 1
-    },
-    {
       "key": "dorgu>roma",
       "item": {
         "id": "3bed21bc087179f0",
@@ -2799,13 +2771,8 @@
         "at": "2026-12-24T14:14:10.475Z",
         "messageId": 304
       }
-    }
-  ],
-  "inflight": {
-    "postId": "20261224-tpb656be",
-    "startedAt": "2026-12-24T17:48:10.618Z",
-    "captionHead": "🚨 Roma keeping tabs on Ademola Lookman\n\nThe Atlético Madrid forward has emerged",
-    "pending": {
+    },
+    {
       "id": "20261224-tpb656be",
       "key": "lookman>roma",
       "player": "Ademola Lookman",
@@ -2824,10 +2791,13 @@
         "author": "",
         "license": "",
         "pageUrl": ""
-      }
-    },
-    "stage": "publishing"
-  },
+      },
+      "postedAt": "2026-12-24T17:42:00.593Z",
+      "mediaId": "17956096650053672",
+      "permalink": "https://www.instagram.com/reel/DhVxjmMBlUh/"
+    }
+  ],
+  "inflight": null,
   "dryRuns": [],
   "aiUsage": {
     "day": "2026-12-24",
